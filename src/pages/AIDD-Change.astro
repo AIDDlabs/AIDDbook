@@ -1,0 +1,36 @@
+---
+import Explainer from '../layouts/Explainer.astro';
+import '../styles/change.css';
+---
+
+<Explainer title="AIDD · Change management" section="change">
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Change.</h1><p class="muted">Changes use and update project knowledge and automation.</p></div>
+<section class="shared">
+<h2>Vibe / Intent</h2>
+<p>Start with a written purpose or refine an idea in chat until the change is clear.</p>
+</section>
+<div class="lanes">
+<article class="card lane" id="spec-less">
+<h2>Spec-less</h2>
+<div class="flow-gap" aria-hidden="true"></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Work directly from the intent.</small></div>
+<div class="flow-gap" aria-hidden="true"></div>
+</article>
+<article class="card lane" id="spec-first">
+<h2>Spec-first</h2>
+<div class="flow-step spec-step"><strong>Write the spec</strong><small>Define this change.</small></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Use the spec to check the change.</small></div>
+<div class="flow-step spec-step"><strong>Archive the spec</strong><small>Keep a record of this change.</small></div>
+</article>
+<article class="card lane" id="spec-anchored">
+<h2>Spec-anchored</h2>
+<div class="flow-step spec-step"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Use the specs to check the change.</small></div>
+<div class="flow-step spec-step"><strong>Keep the specs current</strong><small>Archive the final Intent with links to the affected specs.</small></div>
+</article>
+</div>
+<section class="shared result">
+<h2>Verified code + Git history</h2>
+
+</section>
+</Explainer>

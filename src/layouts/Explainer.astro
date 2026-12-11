@@ -1,0 +1,70 @@
+---
+import { explainers } from '../explainers.mjs';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import '../styles/base.css';
+
+interface Props {
+  title: string;
+  section: string;
+  wide?: boolean;
+}
+
+const { title, section, wide = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        const isLocalFile = location.protocol === 'file:';
+        let theme;
+        try {
+          theme = localStorage.getItem('aidd-theme');
+        } catch {
+          // Storage can be unavailable for local files or blocked by the browser.
+        }
+        const linkedTheme = new URLSearchParams(location.search).get('theme');
+        const hasLinkedTheme = isLocalFile && (linkedTheme === 'dark' || linkedTheme === 'light');
+        if (hasLinkedTheme) {
+          theme = linkedTheme;
+        }
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+  </head>
+  <body class:list={{ wide }}>
+    <header>
+      <a class="brand" href={import.meta.env.BASE_URL} aria-label="AIDDbook home" aria-current={section === 'home' ? 'page' : undefined}>
+        <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+        <span>AIDDbook</span>
+      </a>
+      <nav class="explainer-nav" aria-label="AIDD explainers">
+        {explainers.map(page => (
+          <a href={page.href} aria-current={page.section === section ? 'page' : undefined}>
+            {page.label}
+          </a>
+        ))}
+      </nav>
+      <ThemeToggle />
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
+      <nav aria-label="Contact and projects">
+        <ul>
+          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
+          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
+          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
+        </ul>
+      </nav>
+    </footer>
+    <slot name="script" />
+  </body>
+</html>

@@ -1,0 +1,177 @@
+a {
+  color: var(--primary);
+}
+button {
+  font: inherit;
+  color: var(--primary);
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+
+h1 {
+  font:
+    400 clamp(2.2rem, 6vw, 4rem)/1.15 Audiowide,
+    system-ui,
+    sans-serif;
+  margin: 12px 0;
+}
+h2 {
+  font-size: 1.45rem;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+p {
+  margin: 0 0 12px;
+}
+.hero {
+  padding: 24px 0;
+}
+.eyebrow,
+.label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.muted,
+small {
+  color: var(--muted);
+}
+code {
+  font-family: "Fira Code", monospace;
+  font-size: 0.94em;
+}
+.lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 16px 0;
+}
+.card,
+.shared {
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+}
+.shared {
+  text-align: center;
+}
+.shared h2 {
+  color: var(--accent);
+}
+.shared p,
+.card p:last-child {
+  margin-bottom: 0;
+}
+.shared.result {
+  border-color: var(--accent);
+}
+.lane {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 4;
+  row-gap: 24px;
+  text-align: center;
+}
+.lane h2,
+.shared.result h2 {
+  margin: 0;
+}
+.flow-step {
+  position: relative;
+  display: grid;
+  align-content: center;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 1px solid var(--outline);
+  border-radius: 8px;
+  background: var(--canvas);
+}
+.flow-step strong,
+.flow-step small {
+  display: block;
+}
+.flow-step::before {
+  content: "↓";
+  position: absolute;
+  inset: -25px 0 auto;
+  color: var(--accent);
+  line-height: 24px;
+}
+.flow-gap {
+  display: grid;
+  justify-items: center;
+}
+.flow-gap::after {
+  content: "";
+  border-inline-start: 1px dashed var(--accent);
+}
+.spec-step {
+  border-color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .lanes {
+    grid-template-columns: 1fr;
+  }
+  .lane {
+    grid-row: auto;
+    grid-template-rows: auto;
+  }
+  .flow-gap {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  main,
+  header,
+  footer {
+    padding: 16px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand small {
+    display: none;
+  }
+  .card,
+  .shared {
+    padding: 16px;
+  }
+  .hero {
+    padding: 18px 0;
+  }
+}
+@media print {
+  body {
+    --canvas: #fff;
+    --surface: #fff;
+    --outline: #cbd5e1;
+    --ink: #0f172a;
+    --muted: #475569;
+    --primary: #1d4ed8;
+    --accent: #15803d;
+    color-scheme: light;
+  }
+  header button {
+    display: none;
+  }
+  .card,
+  .shared {
+    break-inside: avoid;
+  }
+}

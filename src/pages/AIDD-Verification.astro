@@ -1,0 +1,73 @@
+---
+import Explainer from '../layouts/Explainer.astro';
+import '../styles/verification.css';
+import behavior from '../scripts/verification.js?raw';
+---
+
+<Explainer title="AIDD · Requirements and verification" section="verification">
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Spec-anchored example</div><h1>Trace the behavior.</h1></div>
+<section aria-labelledby="trace-title">
+<h2 id="trace-title">From spec to feature</h2>
+<div class="trace">
+<div class="column">
+<span class="label">Spec · Markdown</span>
+<div class="card spec-card">
+<h3><code class="trace-id">S0001.user-access.spec.md</code></h3>
+<div class="trace-options" role="group" aria-label="Select an EARS requirement">
+<button data-requirement="R1" aria-pressed="true"><code>R1</code> Grant access</button>
+<button data-requirement="R2" aria-pressed="false"><code>R2</code> Deny access</button>
+</div>
+<pre class="trace-example"><code id="trace-rule"></code></pre>
+</div>
+</div>
+<div class="column">
+<span class="label">Feature · Gherkin</span>
+<div class="card spec-card">
+<h3><code class="trace-id" id="trace-feature"></code></h3>
+<div class="trace-options" id="scenarios" role="group" aria-label="Select a Gherkin scenario"></div>
+<pre class="trace-example"><code id="trace-steps"></code></pre>
+</div>
+</div>
+</div>
+<div class="identity" aria-live="polite"><code>S0001</code><span>+</span><code id="local-id">R1</code><span>→</span><code id="full-id">S0001R1</code><span>→</span><code id="scenario-id">SC1</code><span id="scenario-label">Correct password</span></div>
+<p class="note">In the current Spec-anchored SDLC, each requirement has zero or one <code>.feature</code> file. A file can contain several scenarios. Its requirement tag applies to all of them.</p>
+<details><summary>Why one file per requirement?</summary><p class="note">This layout makes it easy to find every scenario for one requirement. Grouping by spec is an experiment for scenarios with shared setup. In a grouped file, tag each scenario with its own requirement ID.</p></details>
+</section>
+<section aria-labelledby="paths-title">
+<h2 id="paths-title">Verification across change paths</h2>
+<div class="paths">
+<article class="card path">
+<h3>Spec-less</h3>
+<div class="path-step"><span class="label">Verify</span><strong>Check the change directly</strong><small>Test or manual check</small></div>
+<div class="path-step"><span class="label">Keep</span><strong>Useful regression tests</strong><small>Link to the behavior or issue</small></div>
+</article>
+<article class="card path">
+<h3>Spec-first</h3>
+<div class="path-step"><span class="label">Verify</span><strong>Check against the change spec</strong><small>Scenarios and tests</small></div>
+<div class="path-step"><span class="label">Keep</span><strong>Archived spec</strong><small>Keep scenarios and tests that still apply</small></div>
+</article>
+<article class="card path">
+<h3>Spec-anchored</h3>
+<div class="path-step"><span class="label">Verify</span><strong>Check against the living spec</strong><small>Scenarios and tests</small></div>
+<div class="path-step"><span class="label">Keep</span><strong>Living spec</strong><small>Update scenarios and tests with it</small></div>
+</article>
+</div>
+</section>
+<section aria-labelledby="syntax-title">
+<h2 id="syntax-title">Spec and feature examples</h2>
+<p>Each <code>.feature</code> file describes scenarios for one requirement. See the <a href="https://alistairmavin.com/ears/" target="_blank" rel="noopener">EARS syntax</a> for requirements and the <a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener">Gherkin reference</a> for scenarios.</p>
+<div class="syntax-examples">
+<article class="code-card">
+<h3>Spec · Markdown</h3>
+<code class="file">S0001.user-access.spec.md</code>
+<pre><code id="spec-example"></code></pre>
+</article>
+<article class="code-card" aria-live="polite">
+<h3>Feature · Gherkin</h3>
+<code class="file" id="feature-file"></code>
+<pre><code id="feature-example"></code></pre>
+</article>
+</div>
+</section>
+<script slot="script" is:inline set:html={behavior}></script>
+</Explainer>
