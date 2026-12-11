@@ -1,0 +1,36 @@
+# AIDDbook
+
+A practical guide to AI-driven development. Learn how to give people and AI agents shared project context, manage changes, and verify the results.
+
+[AIDDbook repository on GitHub](https://github.com/AIDDlabs/AIDDbook)
+
+- [Read AIDDbook](https://aiddlabs.github.io/AIDDbook/) for the interactive guide.
+- [Working model](docs/framework/foundation.md) explains the framework and its documents.
+- [Spec-anchored SDLC](docs/framework/SDLC-SDD.md) describes how to manage and verify a change against a living Spec.
+- [Design system](docs/framework/DESIGN.md) describes how the guide presents the framework.
+
+AIDDbook uses its own process. See the [Playbook](docs/process.playbook.md) and the [first Intent](docs/intents/I0001.publish-aiddbook.intent.md).
+
+## Run locally
+
+Use Bun 1.4.5 and Node.js 24.
+
+1. Run `bun install --frozen-lockfile`.
+2. Run `bun run dev`.
+3. Open [the local guide](http://localhost:4321/AIDDbook/). If Astro selects another port, use the address it shows.
+
+Run `bun run verify` to build the guide, check the JavaScript project, and verify navigation in the generated site. Astro writes the output to `dist/`.
+
+## Publish
+
+Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow verifies changes on pull requests. A verified push to `main` publishes `dist/` to GitHub Pages.
+
+## License
+
+[MIT](LICENSE)
+
+## Author
+
+Created by [Alberto Basalo](https://albertobasalo.dev).
+
+[AIDDbot.com](https://aiddbot.com) · [AIDDlabs on GitHub](https://github.com/AIDDlabs) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/)

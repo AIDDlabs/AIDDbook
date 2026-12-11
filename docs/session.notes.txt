@@ -1,0 +1,18 @@
+Session notes
+==============
+
+LAST
+----
+- Se prepararon las fuentes de AIDDbook, el Intent inicial, la Spec del sitio y el workflow de Pages. Pasó bun run verify. Edge abrió el sitio compilado bajo /AIDDbook/, comprobó las cuatro rutas y conservó el tema al navegar. Se completaron el README y la metadata del paquete. La entrega inicial se agrupó en commits de documentación, sitio y despliegue.
+
+NEXT
+----
+- Publicar en GitHub Pages y verificar la URL pública.
+
+BLOCK
+-----
+- La publicación y su verificación están pendientes.
+
+QUESTION
+--------
+- Ninguna.
