@@ -1,0 +1,102 @@
+---
+import { aiddlabs } from '../explainers.mjs';
+import Explainer from '../layouts/Explainer.astro';
+
+const starters = [
+  { name: 'Archetype Builder', repo: 'archetype-builder', description: 'Build a project from a reusable archetype.' },
+  { name: 'Web Archetype', repo: 'archetype-web', description: 'Start a full-stack web application.' },
+  { name: 'CLI Archetype', repo: 'archetype-cli', description: 'Start a command-line application.' },
+  { name: 'Domain Samples', repo: 'domain-samples', description: 'Find example business domains for demos and practice.' },
+];
+---
+
+<Explainer title="AIDDlabs · Project directory" section={aiddlabs.section}>
+  <h1>AIDDlabs</h1>
+  <p class="intro">Explore the guides, tools, and starters for working with AI agents across a software project.</p>
+
+  <section aria-labelledby="projects-title">
+    <h2 id="projects-title">The AIDD projects</h2>
+    <ul class="project-grid">
+      <li>
+        <h3><a href={import.meta.env.BASE_URL}>AIDDbook</a></h3>
+        <p>Learn the AIDD framework and see how to plan, deliver, and verify a change.</p>
+      </li>
+      <li>
+        <h3><a href={`${aiddlabs.organizationUrl}/AIDDbrain`} target="_blank" rel="noopener">AIDDbrain</a></h3>
+        <p>Maintain a living project wiki that people and agents can consult.</p>
+      </li>
+      <li>
+        <h3><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></h3>
+        <p>Equip a coding agent with skills for design, implementation, and verification.</p>
+      </li>
+      <li>
+        <h3>AIDDbase <span class="status">Planned</span></h3>
+        <p>Start a new project with the documents and conventions needed to put AIDD into practice.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="starters-title">
+    <h2 id="starters-title">Starters and examples</h2>
+    <ul class="project-grid">
+      {starters.map(({ name, repo, description }) => (
+        <li>
+          <h3><a href={`${aiddlabs.organizationUrl}/${repo}`} target="_blank" rel="noopener">{name}</a></h3>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Explainer>
+
+<style>
+  h1 {
+    margin: 0 0 12px;
+    font: 400 clamp(2rem, 5vw, 3.5rem)/1.15 Audiowide, system-ui, sans-serif;
+  }
+
+  .intro {
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 1.125rem;
+  }
+
+  section {
+    margin-top: 32px;
+  }
+
+  h2 {
+    margin: 0 0 12px;
+  }
+
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-grid li {
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  h3 {
+    margin: 0 0 6px;
+  }
+
+  .project-grid p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .status {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+  }
+</style>

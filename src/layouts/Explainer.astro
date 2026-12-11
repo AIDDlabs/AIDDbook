@@ -1,5 +1,5 @@
 ---
-import { explainers } from '../explainers.mjs';
+import { aiddlabs, navigation } from '../explainers.mjs';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/base.css';
 
@@ -44,8 +44,8 @@ const { title, section, wide = false } = Astro.props;
         <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
         <span>AIDDbook</span>
       </a>
-      <nav class="explainer-nav" aria-label="AIDD explainers">
-        {explainers.map(page => (
+      <nav class="explainer-nav" aria-label="Main navigation">
+        {navigation.map(page => (
           <a href={page.href} aria-current={page.section === section ? 'page' : undefined}>
             {page.label}
           </a>
@@ -58,6 +58,7 @@ const { title, section, wide = false } = Astro.props;
       <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
       <nav aria-label="Contact and projects">
         <ul>
+          <li><a href={aiddlabs.organizationUrl} target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
           <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>

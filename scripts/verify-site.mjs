@@ -1,16 +1,16 @@
 import config from '../astro.config.mjs';
-import { explainers } from '../src/explainers.mjs';
+import { aiddlabs, explainers, navigation } from '../src/explainers.mjs';
 
 const home = new URL(config.base, config.site);
 const output = new URL('../dist/', import.meta.url);
 
-const routeNames = explainers.map(({ href }) => href);
+const routeNames = navigation.map(({ href }) => href);
 const homePath = home.pathname;
-const explainerPaths = routeNames.map(name => new URL(name, home).pathname);
-const expectedHeaderLinks = [homePath, ...explainerPaths];
+const explainerPaths = explainers.map(({ href }) => new URL(href, home).pathname);
+const expectedHeaderLinks = [homePath, ...routeNames.map(name => new URL(name, home).pathname)];
 
 async function readNavigation(page) {
-  const links = { header: [], directory: [], current: [] };
+  const links = { header: [], directory: [], current: [], organization: [] };
   const pageUrl = new URL(page, home);
   const html = await Bun.file(new URL(page, output)).text();
 
@@ -34,6 +34,15 @@ async function readNavigation(page) {
         links.directory.push(destination(anchor));
       },
     })
+    .on('footer a[href]', {
+      element(anchor) {
+        const href = anchor.getAttribute('href');
+        const isOrganization = href === aiddlabs.organizationUrl;
+        if (isOrganization) {
+          links.organization.push(href);
+        }
+      },
+    })
     .transform(new Response(html))
     .text();
 
@@ -52,11 +61,13 @@ const index = await readNavigation('index.html');
 expectLinks(index.header, expectedHeaderLinks, 'Home navigation');
 expectLinks(index.directory, explainerPaths, 'Home directory');
 expectLinks(index.current, [homePath], 'Active home link');
+expectLinks(index.organization, [aiddlabs.organizationUrl], 'Home organization link');
 
 for (const name of routeNames) {
   const page = await readNavigation(name);
   expectLinks(page.header, expectedHeaderLinks, `${name} navigation`);
   expectLinks(page.current, [new URL(name, home).pathname], `${name} active link`);
+  expectLinks(page.organization, [aiddlabs.organizationUrl], `${name} organization link`);
 }
 
-console.log('Verified the home directory and navigation on all five pages.');
+console.log('Verified the home directory, navigation, and footer on all six pages.');

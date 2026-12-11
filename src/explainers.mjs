@@ -24,3 +24,12 @@ export const explainers = [
     description: 'Write requirements and trace them to scenarios, checks, and evidence.',
   },
 ];
+
+export const aiddlabs = {
+  section: 'labs',
+  label: 'AIDDlabs',
+  href: 'AIDDlabs.html',
+  organizationUrl: 'https://github.com/AIDDlabs',
+};
+
+export const navigation = [...explainers, aiddlabs];

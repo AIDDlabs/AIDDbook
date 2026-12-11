@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Se sustituyó el workflow de Pages por un release local que compila, verifica y sube gh-pages. Se probó el comando completo dos veces contra un remoto local. La rama main siguió intacta y la segunda ejecución reutilizó el commit. La URL pública prevista figura en el README y en el manifiesto.
+- Se añadió el directorio AIDDlabs al menú y el enlace a la organización en el pie común. Pasó bun run verify para las seis páginas. Edge verificó la navegación y el tema en móvil y escritorio. AGENTS quedó como directorio y exige ASD-STE100. Brief, Blueprint y Playbook tienen una introducción breve seguida de listas.
 
 NEXT
 ----
-- Publicar en GitHub Pages y verificar la URL pública.
+- Publicar el directorio AIDDlabs en GitHub Pages y verificar la nueva ruta.
 
 BLOCK
 -----
