@@ -1,11 +1,18 @@
-# AIDDbook — Agent Instructions
+# AIDDbook — Agent instructions
 
-Read the [Brief](docs/product.brief.md), [Blueprint](docs/tech.blueprint.md), and [Playbook](docs/process.playbook.md) before you make changes.
+Use this directory to find the documents that apply to your task.
 
-- Use the terms in the [AIDD working model](docs/framework/foundation.md).
-- Put explanations of the published framework in `docs/framework/`.
-- Use the [Spec-anchored SDLC](docs/framework/SDLC-SDD.md) for changes to a living Spec.
-- Write Specs with the sections Problem, Solution, and Verification, in that order.
-- Run `bun run verify`. Check the affected interactions in a browser.
-- Update the session notes with the result and the next step.
-- Commit, push, and publish only when the project owner requests it.
+## Document directory
+
+- [Brief](docs/product.brief.md). Purpose, readers, and scope.
+- [Blueprint](docs/tech.blueprint.md). Site architecture, tools, and deployment.
+- [Playbook](docs/process.playbook.md). How to make, verify, and publish changes.
+- [AIDD working model](docs/framework/foundation.md). Framework terms and document roles.
+- [Session notes](docs/session.notes.txt). Current work, next step, and open issues.
+- [README](README.md). Local setup and publication commands.
+
+## General rules
+
+- Use ASD-STE100 (Simplified Technical English) for all project documentation and instructions.
+- Follow the [Playbook](docs/process.playbook.md) for all changes.
+- Commit, push, or publish only with the project owner's approval.

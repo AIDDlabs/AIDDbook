@@ -1,7 +1,12 @@
 # AIDDbook — Blueprint
 
-Astro builds the guide as a static site. Bun manages dependencies and runs the verification commands. Node.js runs Astro. GitHub Pages serves the static site from the root of the gh-pages branch.
+AIDDbook is a static site. The source files and the written framework are in the same repository.
 
-The site uses the `/AIDDbook/` base path in development and production. The home page builds to `dist/index.html`. The four explainers use the shared layout and navigation. The written framework lives in `docs/framework/` and can be read in GitHub.
-
-Keep generated files in `dist/`. The release command builds and verifies the site locally, then prepares and pushes a commit on gh-pages. Run `bun run verify` to check the sources and the generated navigation before publication.
+- Use Astro to build the site. Run Astro with Node.js.
+- Use Bun to install dependencies and run project commands.
+- Use the `/AIDDbook/` base path in development and production.
+- Build the home page to `dist/index.html`.
+- Use the shared layout for the home page, the four explainers, and the AIDDlabs directory. Keep the menu and footer in that layout.
+- Keep the written framework in `docs/framework/`.
+- Keep the generated site in `dist/`.
+- Build and verify the site locally before release. Serve the compiled files from the root of `gh-pages` on GitHub Pages.

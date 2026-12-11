@@ -1,9 +1,25 @@
 # AIDDbook — Playbook
 
-Follow the [AIDD working model](framework/foundation.md). Apply the [Spec-anchored SDLC](framework/SDLC-SDD.md) to changes that affect a living Spec. For work that needs no Spec change, use the Spec-less path.
+This Playbook applies the AIDD working model to changes in AIDDbook. It defines what to record, what to verify, and how to release.
 
-Keep active Intents in `docs/intents/` and Specs in `docs/specs/`. Verify the result before you close an Intent. Record a user-facing change in [CHANGELOG.md](../CHANGELOG.md).
+## Changes
 
-Run `bun run verify` and check the affected interactions in a browser. For publication, run `bun run release` when the owner authorizes publication. The command builds locally and pushes gh-pages. Check the Pages deployment and its public URL before you close the cycle.
+- Use the terms in the [AIDD working model](framework/foundation.md).
+- Follow the [Spec-anchored SDLC](framework/SDLC-SDD.md) when a change affects a living Spec.
+- Use the Spec-less path when a change needs no Spec update.
+- Keep active Intents in `docs/intents/` and Specs in `docs/specs/`.
+- Write the Spec sections in this order: Problem, Solution, and Verification.
+- Record changes that affect readers in [CHANGELOG.md](../CHANGELOG.md).
 
-Read [session notes](session.notes.txt) at the start of a session. Update them at the end.
+## Verification and release
+
+- Run `bun run verify` after a change.
+- Check the affected interactions in a browser.
+- Record the verification result before you close an Intent.
+- Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
+- Check the public URL after publication. Close the release cycle after the checks pass.
+
+## Sessions
+
+- Read the [session notes](session.notes.txt) at the start of the session.
+- Update the notes with the result and the next step at the end of the session.
