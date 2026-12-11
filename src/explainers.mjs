@@ -32,4 +32,4 @@ export const aiddlabs = {
   organizationUrl: 'https://github.com/AIDDlabs',
 };
 
-export const navigation = [...explainers, aiddlabs];
+export const navigation = explainers;

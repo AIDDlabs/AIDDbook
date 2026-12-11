@@ -40,10 +40,13 @@ const { title, section, wide = false } = Astro.props;
   </head>
   <body class:list={{ wide }}>
     <header>
-      <a class="brand" href={import.meta.env.BASE_URL} aria-label="AIDDbook home" aria-current={section === 'home' ? 'page' : undefined}>
-        <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
-        <span>AIDDbook</span>
-      </a>
+      <div class="brand-group">
+        <a class="brand" href={import.meta.env.BASE_URL} aria-label="AIDDbook home" aria-current={section === 'home' ? 'page' : undefined}>
+          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <span>AIDDbook</span>
+        </a>
+        <a class="labs-link" href={aiddlabs.href} aria-current={section === aiddlabs.section ? 'page' : undefined}>by {aiddlabs.label}</a>
+      </div>
       <nav class="explainer-nav" aria-label="Main navigation">
         {navigation.map(page => (
           <a href={page.href} aria-current={page.section === section ? 'page' : undefined}>

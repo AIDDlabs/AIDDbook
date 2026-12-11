@@ -3,10 +3,12 @@ Session notes
 
 LAST
 ----
+- Put “by AIDDlabs” next to the AIDDbook logo and name. Use a blue border. `bun run verify` passed on all six pages. The browser tool has no available browser.
 - Se publicaron el directorio AIDDlabs, el enlace en el pie y la documentación fundacional revisada. Pasó bun run verify. Las seis páginas públicas sirven el menú y el pie nuevos desde el commit 0f707f4 de gh-pages.
 
 NEXT
 ----
+- Check the new menu link in a browser before release.
 - Completar los checks públicos del primer Intent antes de cerrar S0001.
 
 BLOCK

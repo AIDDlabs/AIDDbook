@@ -4,7 +4,7 @@ import { aiddlabs, explainers, navigation } from '../src/explainers.mjs';
 const home = new URL(config.base, config.site);
 const output = new URL('../dist/', import.meta.url);
 
-const routeNames = navigation.map(({ href }) => href);
+const routeNames = [aiddlabs, ...navigation].map(({ href }) => href);
 const homePath = home.pathname;
 const explainerPaths = explainers.map(({ href }) => new URL(href, home).pathname);
 const expectedHeaderLinks = [homePath, ...routeNames.map(name => new URL(name, home).pathname)];
