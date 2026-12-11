@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Se prepararon las fuentes de AIDDbook, el Intent inicial, la Spec del sitio y el workflow de Pages. Pasó bun run verify. Edge abrió el sitio compilado bajo /AIDDbook/, comprobó las cuatro rutas y conservó el tema al navegar. Se completaron el README y la metadata del paquete. La entrega inicial se agrupó en commits de documentación, sitio y despliegue.
+- Se sustituyó el workflow de Pages por un release local que compila, verifica y sube gh-pages. Se probó el comando completo dos veces contra un remoto local. La rama main siguió intacta y la segunda ejecución reutilizó el commit. La URL pública prevista figura en el README y en el manifiesto.
 
 NEXT
 ----

@@ -28,7 +28,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "verify": "bun run build && bun check --allowJs --skipLibCheck src astro.config.mjs && bun scripts/verify-site.mjs"
+    "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages",
+    "verify": "bun run build && bun check --allowJs --skipLibCheck src scripts astro.config.mjs && bun scripts/verify-site.mjs"
   },
   "devDependencies": {
     "astro": "7.5.0"

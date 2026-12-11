@@ -23,7 +23,11 @@ Run `bun run verify` to build the guide, check the JavaScript project, and verif
 
 ## Publish
 
-Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The workflow verifies changes on pull requests. A verified push to `main` publishes `dist/` to GitHub Pages.
+1. Run `bun run release`. The command builds and verifies the site locally, then pushes the compiled files to `gh-pages`.
+2. For the first deployment, open **Settings → Pages**, select **Deploy from a branch**, and choose **gh-pages** and **/ (root)**.
+3. Open [the public guide](https://aiddlabs.github.io/AIDDbook/) and check the deployment.
+
+Push source changes to `main` whenever you need to share them. Run the release command when you want to publish the site.
 
 ## License
 
