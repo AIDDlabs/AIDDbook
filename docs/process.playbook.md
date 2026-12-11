@@ -14,6 +14,8 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 ## Verification and release
 
 - Run `bun run verify` after a change.
+- This command builds the site with Astro, checks JavaScript types with
+  `bun check --allowJs`, and checks the links in the generated HTML.
 - Check the affected interactions in a browser.
 - Record the verification result before you close an Intent.
 - Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.

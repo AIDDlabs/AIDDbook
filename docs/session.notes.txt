@@ -3,6 +3,12 @@ Session notes
 
 LAST
 ----
+- Use the header logo as the favicon on all six pages. Verify the generated HTML.
+- Move the Design system to `docs/DESIGN.md`. Link it from the README, AGENTS,
+  and Blueprint.
+- Review the Foundation documentation. Record the Bun type check for JavaScript
+  in the Blueprint and the verification procedure in the Playbook.
+  `bun run verify` passed on all six pages.
 - Put “by AIDDlabs” next to the AIDDbook logo and name. Use a blue border. `bun run verify` passed on all six pages. The browser tool has no available browser.
 - Se publicaron el directorio AIDDlabs, el enlace en el pie y la documentación fundacional revisada. Pasó bun run verify. Las seis páginas públicas sirven el menú y el pie nuevos desde el commit 0f707f4 de gh-pages.
 

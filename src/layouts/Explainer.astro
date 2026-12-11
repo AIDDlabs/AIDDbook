@@ -10,6 +10,7 @@ interface Props {
 }
 
 const { title, section, wide = false } = Astro.props;
+const logoUrl = 'https://albertobasalo.dev/logo_2.png';
 ---
 <!doctype html>
 <html lang="en" data-theme="light">
@@ -17,6 +18,7 @@ const { title, section, wide = false } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title}</title>
+    <link rel="icon" type="image/png" href={logoUrl}>
     <script is:inline>
       (() => {
         const isLocalFile = location.protocol === 'file:';
@@ -42,7 +44,7 @@ const { title, section, wide = false } = Astro.props;
     <header>
       <div class="brand-group">
         <a class="brand" href={import.meta.env.BASE_URL} aria-label="AIDDbook home" aria-current={section === 'home' ? 'page' : undefined}>
-          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <img src={logoUrl} alt="" width="40" height="40">
           <span>AIDDbook</span>
         </a>
         <a class="labs-link" href={aiddlabs.href} aria-current={section === aiddlabs.section ? 'page' : undefined}>by {aiddlabs.label}</a>

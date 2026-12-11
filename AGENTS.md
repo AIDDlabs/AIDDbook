@@ -6,6 +6,7 @@ Use this directory to find the documents that apply to your task.
 
 - [Brief](docs/product.brief.md). Purpose, readers, and scope.
 - [Blueprint](docs/tech.blueprint.md). Site architecture, tools, and deployment.
+- [Design system](docs/DESIGN.md). Visual identity, typography, and colors.
 - [Playbook](docs/process.playbook.md). How to make, verify, and publish changes.
 - [AIDD working model](docs/framework/foundation.md). Framework terms and document roles.
 - [Session notes](docs/session.notes.txt). Current work, next step, and open issues.

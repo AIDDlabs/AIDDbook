@@ -143,8 +143,12 @@ Brief defines vision, objectives, scope, and product capabilities.
 Blueprint defines the main architecture, technology, and design decisions.
 Playbook selects and adapts framework practices, including continuity and automation.
 
-These documents are living but relatively stable. They delegate details to
-project resources.
+Keep these documents current. Record stable project decisions in them.
+Link to project resources for details.
+
+For an example, see the [AIDDbook Blueprint](../tech.blueprint.md) for the
+project's language and tools. See the [AIDDbook Playbook](../process.playbook.md)
+for the procedure to verify a change.
 
 ## 4. Project
 
@@ -167,8 +171,8 @@ and process.
 Skills can apply knowledge from any Foundation perspective.
 They can use scripts and other tools for deterministic operations.
 
-Example: Blueprint sets a technical decision, a skill guides its application,
-and a linter checks the rules that can be automated.
+Record a technical rule in the Blueprint. Use a skill to guide its application.
+Use a linter to check rules that it can verify automatically.
 Declarative rules belong in Knowledge.
 
 ### Change

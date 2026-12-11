@@ -88,9 +88,9 @@ the theme colors below. Blue marks actions. Green marks important context.
 
 ## Working model presentation
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../README.md#run-locally).
 
-Use the [working model](foundation.md) for artifact responsibilities and the
+Use the [working model](framework/foundation.md) for artifact responsibilities and the
 [visual overview](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) for the presentation pattern.
 
 | Explainer | Visual responsibility |
@@ -136,6 +136,8 @@ Use the [working model](foundation.md) for artifact responsibilities and the
 <img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="80" height="80">
 
 Use the original icon beside the text `AIDD`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
+
+Use the same PNG as the favicon on all pages.
 
 Open question: AIDD uses the author's icon for now. Decide later if AIDD needs its own logo.
 
