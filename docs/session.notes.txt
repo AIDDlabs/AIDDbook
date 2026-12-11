@@ -3,15 +3,15 @@ Session notes
 
 LAST
 ----
-- Se añadió el directorio AIDDlabs al menú y el enlace a la organización en el pie común. Pasó bun run verify para las seis páginas. Edge verificó la navegación y el tema en móvil y escritorio. AGENTS quedó como directorio y exige ASD-STE100. Brief, Blueprint y Playbook tienen una introducción breve seguida de listas.
+- Se publicaron el directorio AIDDlabs, el enlace en el pie y la documentación fundacional revisada. Pasó bun run verify. Las seis páginas públicas sirven el menú y el pie nuevos desde el commit 0f707f4 de gh-pages.
 
 NEXT
 ----
-- Publicar el directorio AIDDlabs en GitHub Pages y verificar la nueva ruta.
+- Completar los checks públicos del primer Intent antes de cerrar S0001.
 
 BLOCK
 -----
-- La publicación y su verificación están pendientes.
+- No hay bloqueos pendientes.
 
 QUESTION
 --------
