@@ -5,9 +5,9 @@ brief: ['product.brief.md — Product', 'Project vision, scope, and business nee
 blueprint: ['tech.blueprint.md — Technology', 'Architecture, technology, and structural decisions. Links to technical models and implementation rules.'],
 playbook: ['process.playbook.md — Process', 'Project practices for documentation, development, verification, and releases.'],
 sessionNotes: ['session.notes.txt — Resume work', 'Read the notes at session start and update them at session end.'],
-log: ['yyyymmdd.log — Work performed', 'Actions, checks, and results. Changelog tracks product changes.'],
-knowledge: ['Knowledge — What we know', 'glossary.md, ROADMAP.md, CHANGELOG.md, models, ADRs, and living specs.'],
-change: ['Change — One intervention', 'One intervention. Use and update project resources. Explore the three paths below.'],
+log: ['YYYY-MM-DD.log — Work performed', 'Record actions, checks, and results. Write one entry per line with local time (HH:mm), level, and message.'],
+knowledge: ['Living knowledge — What we know', 'Keep the glossary, models, rules, and diagrams current as the project changes.'],
+change: ['Change management — How we make changes', 'Use intents, specs, feature files, and reports to describe, verify, and record changes.'],
 };
 const $ = id => document.getElementById(id);
 function selectDocument(button) {

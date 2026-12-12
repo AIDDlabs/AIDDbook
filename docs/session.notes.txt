@@ -3,6 +3,27 @@ Session notes
 
 LAST
 ----
+- Show the report resolution above the Markdown details in Verification.
+- Use the linked Intent or Spec resolution in verification reports at closure.
+- Add Report fields to the Catalog frontmatter table.
+- Add Intent, Spec, requirement, feature file, and scenario references to the verification report example.
+- Show the overall result in the report frontmatter. Shorten the report and log rows in the Catalog.
+- End the Verification page with the full code examples.
+- Put the full Markdown and Gherkin examples directly below the Verification tree.
+- Show EARS rules and Gherkin steps in the Verification tree. Use the same example in the interactive panels.
+- Show the check and adjustment cycle in the Spec-less path.
+- Present the three change paths as alternatives that lead to verified code.
+- Add the change document flow to the Change page and link it from the working model.
+- Describe the purpose of change documents in one sentence.
+- Show diagrams under Living knowledge and refer to Specs under Change management.
+- Set the daily log format in Foundation and Catalog.
+- Present living knowledge and change management in the Foundation page.
+  Describe Automation in the written model where it supports execution and verification.
+- Show Project above Foundation in the overview. Put Framework beside them.
+  Align the map with the other sections and use the same style for each card.
+- Add an overview to Foundation. Present Foundation, Project, and Framework
+  in that order. Align the working model, SDLC, and Design system.
+  The local page returned the new sections and map links. Bun verification passed.
 - Use the header logo as the favicon on all six pages. Verify the generated HTML.
 - Move the Design system to `docs/DESIGN.md`. Link it from the README, AGENTS,
   and Blueprint.
@@ -14,6 +35,7 @@ LAST
 
 NEXT
 ----
+- Review the Foundation overview and cards in the browser with the owner.
 - Check the new menu link in a browser before release.
 - Completar los checks públicos del primer Intent antes de cerrar S0001.
 

@@ -69,6 +69,28 @@ button:hover {
 .three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.overview-stack {
+  display: grid;
+  gap: 14px;
+}
+.overview .card {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  text-decoration: none;
+}
+.overview .card:hover strong,
+.overview .card:focus-visible strong {
+  text-decoration: underline;
+}
+.overview small {
+  color: var(--muted);
+}
 .card {
   background: var(--surface);
   border: 1px solid var(--outline);
@@ -232,7 +254,8 @@ pre {
   .detail {
     min-block-size: 10rem;
   }
-  .grid {
+  .grid,
+  .overview {
     grid-template-columns: 1fr;
   }
   .card {

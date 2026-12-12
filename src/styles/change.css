@@ -53,11 +53,27 @@ code {
   font-family: "Fira Code", monospace;
   font-size: 0.94em;
 }
+.flow-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 8px;
+  color: var(--accent);
+  font-size: 0.82rem;
+  text-align: center;
+}
+.flow-connector::before,
+.flow-connector::after {
+  content: "";
+  width: 25px;
+  border-top: 1px solid currentColor;
+}
 .lanes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
-  margin: 16px 0;
+  margin: 0;
 }
 .card,
 .shared {
@@ -76,9 +92,6 @@ code {
 .shared p,
 .card p:last-child {
   margin-bottom: 0;
-}
-.shared.result {
-  border-color: var(--accent);
 }
 .lane {
   display: grid;
@@ -111,6 +124,8 @@ code {
   inset: -25px 0 auto;
   color: var(--accent);
   line-height: 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
 }
 .flow-gap {
   display: grid;
@@ -120,13 +135,39 @@ code {
   content: "";
   border-inline-start: 1px dashed var(--accent);
 }
-.spec-step {
-  border-color: var(--accent);
+.document-flow {
+  margin-block: 36px;
+}
+.document-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.document-steps .flow-step {
+  text-align: center;
+}
+.document-steps .flow-step::before {
+  content: none;
+}
+.document-steps .flow-step + .flow-step::before {
+  content: "→" / "";
+  inset: auto 100% auto auto;
+  width: 25px;
+  align-self: center;
 }
 
 @media (max-width: 760px) {
-  .lanes {
+  .lanes,
+  .document-steps {
     grid-template-columns: 1fr;
+  }
+  .document-steps .flow-step + .flow-step::before {
+    content: "↓" / "";
+    inset: -25px 0 auto;
+    width: auto;
   }
   .lane {
     grid-row: auto;

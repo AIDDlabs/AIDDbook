@@ -10,7 +10,7 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 
 | Explainer | Subject |
 |---|---|
-| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Framework → Foundation → Project. |
+| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Foundation → Project → Framework. |
 | [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Spec-less · Spec-first · Spec-anchored. |
 | [Verification](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) | Spec and feature files; EARS, Gherkin, and traceability. |
 | [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Document, Purpose, Condition, Scope, and Evolution. |
@@ -31,13 +31,13 @@ Evolution is separate from state. A Living spec can have a `closed` cycle.
 A Temporary cycle report can remain as history. This SDLC stores cycle reports
 in a shared file per spec; section 6 defines that storage convention.
 
-### Framework → Foundation → Project
+### Foundation → Project → Framework
 
 | Group | Application in this SDLC |
 |---|---|
-| Framework | Humans set direction. Agents act within scope. Checks verify results. |
 | Foundation | The project Playbook selects and adapts this SDLC. Brief and Blueprint guide product and technology decisions. |
-| Project | Knowledge and Automation support each Change and can be updated by it. |
+| Project | Living Knowledge guides each Change. Each Change can update Knowledge. Automation supports execution and verification. |
+| Framework | Humans set direction. Agents act within scope. Checks verify results. |
 
 - Living specs, EARS requirements, and maintained `.feature` scenarios belong in Knowledge.
 - Executable tests, evals, skills, scripts, and workflows belong in Automation.
@@ -381,7 +381,7 @@ Only the product has a SemVer version. Intent IDs identify spec cycles.
 
 ## 11. Work continuity
 
-Follow the [Framework mechanisms](foundation.md#2-framework).
+Follow the [Framework mechanisms](foundation.md#4-framework).
 The Playbook selects their use for the project.
 
 | Mechanism | Use | Scope | Evolution |

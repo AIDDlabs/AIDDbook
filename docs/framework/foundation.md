@@ -13,7 +13,7 @@ defines procedures for the Spec-anchored path.
 
 Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
 
-- [Visual overview: Framework → Foundation → Project](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
+- [Visual overview: Foundation → Project → Framework](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
 - [Requirements and verification: Spec → Feature](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html).
 - [Document catalog: purpose, condition, scope, and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
@@ -21,18 +21,22 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 
 ## 1. General model
 
-**Framework → Foundation → Project**
+**Reading order: Foundation → Project → Framework**
+
+The visual overview puts Project above Foundation. Foundation provides the
+decisions that guide Project. Framework sits beside them and supports continuity.
 
 | Group | Question | Content |
 |---|---|---|
-| Framework | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
 | Foundation | What guides this project? | README and AGENTS lead to Brief, Blueprint, and Playbook. |
-| Project | What do we use and change? | Knowledge, Automation, and Change. |
+| Project | What do we use and change? | Living knowledge and change management. |
+| Framework | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
 
 ```mermaid
 graph TD
-    Framework[Framework] -->|guides| Foundation[Foundation]
-    Foundation -->|defines decisions for| Project[Project]
+    Foundation[Foundation] -->|guides| Project[Project]
+    Project -->|uses continuity practices from| Framework[Framework]
+    Framework -.->|guides| Foundation
     Project -->|maintains| Knowledge[Knowledge]
     Project -->|provides| Automation[Automation]
     Project -->|evolves through| Change[Change]
@@ -42,8 +46,9 @@ graph TD
     Change -->|updates| Automation
 ```
 
-Framework supplies working principles. Foundation adapts them to a project.
-Project holds the resources and interventions that put the decisions to work.
+Start with README and AGENTS in Foundation. They guide readers to project decisions.
+Project uses these decisions and current knowledge to guide changes. Each change can update that knowledge. Automation supports execution and verification.
+Framework provides working principles and keeps work going across sessions with shared notes and a log.
 These groups do not prescribe a directory structure.
 
 ### Document catalog
@@ -59,11 +64,9 @@ document types with five columns:
 | Purpose | Main responsibility. |
 | Condition | Always required, required under a stated condition, or optional. |
 
-The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes existing Intent
-and Spec fields: id, slug, type, impact, status, resolution, and intent_ids.
+The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Intents, Specs, and standalone verification reports.
 The cards below the table explain the allowed values. Status tracks work.
-Resolution records its outcome at closure. Use these fields for Intent and Spec
-documents. Keep document names in their titles.
+Resolution records its outcome at closure. Use the fields that apply to each document. Keep document names in their titles.
 
 | Evolution | Behavior |
 |---|---|
@@ -82,43 +85,7 @@ README, Brief, Blueprint, and Playbook are always present; AGENTS is required
 when agents work on the project. Apply the selected SDLC to conditional change
 documents. Keep example names distinct from prescribed filename patterns.
 
-## 2. Framework
-
-| Role | Responsibility |
-|---|---|
-| Humans | Set direction, priorities, and authority boundaries. |
-| Agents | Propose and carry out work within the agreed scope. |
-| Checks | Verify results against expected behavior. |
-
-Give agents relevant project decisions, current knowledge, and the change purpose.
-Use references instead of duplicate facts.
-
-### Continuity
-
-| Mechanism | Purpose |
-|---|---|
-| Session notes | Last completed work, next actions, blockers, and open questions. |
-| Log | Relevant actions, checks, results, and handovers. |
-
-Update the session notes as work advances.
-Move stable project rules to their reference documents.
-Log records agent work; Changelog records product changes.
-
-Session notes are Living. Log is Cumulative. Use `yyyymmdd.log` for
-the log filename. Log storage and retention rules remain open.
-
-### Execution
-
-| Mechanism | Purpose |
-|---|---|
-| Skills | Guide interpretation, reasoning, and judgment. |
-| Scripts | Execute defined operations with repeatable results. |
-
-Prefer deterministic tools when a task does not require interpretation.
-A skill can combine instructions, references, and scripts.
-Framework defines their use. Project Automation contains the concrete resources.
-
-## 3. Foundation
+## 2. Foundation
 
 Adapt the framework to the project: **product, technology, and process**.
 
@@ -150,13 +117,13 @@ For an example, see the [AIDDbook Blueprint](../tech.blueprint.md) for the
 project's language and tools. See the [AIDDbook Playbook](../process.playbook.md)
 for the procedure to verify a change.
 
-## 4. Project
+## 3. Project
 
-Knowledge and Automation support each Change. Changes can update both.
+Use current Knowledge to guide each Change. Update Knowledge when the Change affects it. Use Automation to do and check the work.
 
 | Part | Responsibility | Examples |
 |---|---|---|
-| Knowledge | Describe the system and working practices. | Glossary, models, rules, ADRs, SDLC, Roadmap, Changelog, living specs, and behavior scenarios. |
+| Knowledge | Describe the system and working practices. | Glossary, models, rules, diagrams, ADRs, SDLC, Roadmap, and Changelog. |
 | Automation | Provide reusable execution and checks. | Skills, scripts, linters, workflows, executable tests, and executable evals. |
 | Change | Organize one intervention and its evidence. | Intents, issues, plans, change specs, and reports, as required by the SDLC. |
 
@@ -178,11 +145,62 @@ Declarative rules belong in Knowledge.
 ### Change
 
 A feature, fix, refactoring, test change, or maintenance task uses project context and resources.
-The selected SDLC defines its artifacts, verification, and closure.
+The selected SDLC defines verification, closure, and which documents to use.
+The [change document flow](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#change-documents)
+shows the relationships when these documents are used. The Intent states why
+the change is needed. The Spec defines the expected behavior. Feature files
+describe scenarios for Spec requirements. A report records the checks and results.
 
 **[Explore change management →](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)**
 
 Spec-less · Spec-first · Spec-anchored
+
+## 4. Framework
+
+| Role | Responsibility |
+|---|---|
+| Humans | Set direction, priorities, and authority boundaries. |
+| Agents | Propose and carry out work within the agreed scope. |
+| Checks | Verify results against expected behavior. |
+
+Give agents relevant project decisions, current knowledge, and the change purpose.
+Use references instead of duplicate facts.
+
+### Continuity
+
+| Mechanism | Purpose |
+|---|---|
+| Session notes | Last completed work, next actions, blockers, and open questions. |
+| Log | Relevant actions, checks, results, and handovers. |
+
+Update the session notes as work advances.
+Move stable project rules to their reference documents.
+Log records agent work; Changelog records product changes.
+
+Session notes are Living. Log is Cumulative. Use the local date in the
+filename (`YYYY-MM-DD.log`). Write one entry per line with the local time
+(`HH:mm`), level (`INFO`, `WARN`, or `ERROR`), and message. Use a space
+between fields.
+
+Example entries for `2026-12-12.log`:
+
+```text
+11:29 INFO Foundation links verified.
+11:30 WARN Browser preview unavailable.
+```
+
+Log storage and retention rules remain open.
+
+### Execution
+
+| Mechanism | Purpose |
+|---|---|
+| Skills | Guide interpretation, reasoning, and judgment. |
+| Scripts | Execute defined operations with repeatable results. |
+
+Prefer deterministic tools when a task does not require interpretation.
+A skill can combine instructions, references, and scripts.
+Framework defines their use. Project Automation contains the concrete resources.
 
 ## 5. Reference documents
 
@@ -218,13 +236,12 @@ closed cycle records when adding a later report.
 
 | Path | Spec role | After implementation and verification |
 |---|---|---|
-| Spec-less | Implement from the agreed purpose. | Keep code and useful regression tests. |
+| Spec-less | Implement from the agreed purpose. Check the result, adjust, and check again as needed. | Keep code and useful regression tests. |
 | Spec-first | One spec describes one change. | Archive the spec as a record of the change. Maintain current behavior in project resources. |
 | Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Archive the final Intent and preserve its links to affected specs. |
 
-All paths start from a written purpose or an idea refined in chat. Implement
-and verify the change in each path. The shared result is verified code and
-Git history.
+All paths start from a written purpose or an idea refined in chat. Choose one path to implement
+and verify the change. All three paths produce verified code.
 
 ### Artifact responsibilities in SDD
 
@@ -246,6 +263,22 @@ them through successive Intents. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
 Verification applies across the model.
 
+Use a [verification report](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html#verification-report)
+to record failed or unavailable checks for a change. Put the local date and time in `timestamp`. At closure, use the linked
+Intent or Spec value in `resolution`.
+List failed or unavailable
+checks and the next actions in the report body. One report can cover several
+checks. Add `intent_id` and `spec_id` to the frontmatter when they exist.
+For each failure, record the full requirement ID, feature filename, and local
+scenario ID when available. Include the test run or code revision if it helps
+to find the evidence. If a check
+passes after a correction in the same iteration, continue with the change.
+Follow the selected SDLC for any additional reporting rules.
+
+For a Spec-less change that starts in chat, identify the change by its
+purpose. In the Spec-anchored SDLC, record results by change cycle in the
+shared spec report.
+
 | Area | Responsibility |
 |---|---|
 | Framework | Establish the principle: check results against expected behavior. |
@@ -260,6 +293,7 @@ their granularity, location, and relation to executable tests.
 In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated tests;
 it is not executed directly.
 
+A Spec contains requirements. Scenarios show concrete examples of a requirement.
 See the [traceability and syntax explainer](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) for a linked
 example of spec sections, EARS requirements, and Gherkin scenarios. Inside
 the spec, a criterion such as R1 has a local ID. Outside it, S0001R1 combines

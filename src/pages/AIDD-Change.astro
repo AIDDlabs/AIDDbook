@@ -9,28 +9,40 @@ import '../styles/change.css';
 <h2>Vibe / Intent</h2>
 <p>Start with a written purpose or refine an idea in chat until the change is clear.</p>
 </section>
+<div class="flow-connector">choose one path to implement and verify the change</div>
 <div class="lanes">
 <article class="card lane" id="spec-less">
-<h2>Spec-less</h2>
+<h2>Spec-less <small>(vibe coding)</small></h2>
 <div class="flow-gap" aria-hidden="true"></div>
-<div class="flow-step"><strong>Implement + verify</strong><small>Work directly from the intent.</small></div>
+<div class="flow-step"><strong>Implement + verify</strong><small>Loop and check the intended change.</small></div>
 <div class="flow-gap" aria-hidden="true"></div>
 </article>
 <article class="card lane" id="spec-first">
 <h2>Spec-first</h2>
-<div class="flow-step spec-step"><strong>Write the spec</strong><small>Define this change.</small></div>
+<div class="flow-step"><strong>Write the spec</strong><small>Define this change.</small></div>
 <div class="flow-step"><strong>Implement + verify</strong><small>Use the spec to check the change.</small></div>
-<div class="flow-step spec-step"><strong>Archive the spec</strong><small>Keep a record of this change.</small></div>
+<div class="flow-step"><strong>Archive the spec</strong><small>Keep a record of this change.</small></div>
 </article>
 <article class="card lane" id="spec-anchored">
 <h2>Spec-anchored</h2>
-<div class="flow-step spec-step"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div>
+<div class="flow-step"><strong>Write or update specs</strong><small>Define the resulting behavior.</small></div>
 <div class="flow-step"><strong>Implement + verify</strong><small>Use the specs to check the change.</small></div>
-<div class="flow-step spec-step"><strong>Keep the specs current</strong><small>Archive the final Intent with links to the affected specs.</small></div>
+<div class="flow-step"><strong>Keep the specs current</strong><small>Archive the Intent.</small></div>
 </article>
 </div>
+<div class="flow-connector">all paths lead to</div>
 <section class="shared result">
-<h2>Verified code + Git history</h2>
+<h2>Verified code</h2>
 
+</section>
+<section class="document-flow" id="change-documents" aria-labelledby="change-documents-title">
+  <h2 id="change-documents-title">Change documents</h2>
+  <p class="muted">The change path determines which documents to use.</p>
+  <ol class="document-steps">
+    <li class="flow-step"><strong>Intent</strong><small>State why the change is needed.</small></li>
+    <li class="flow-step"><strong>Spec</strong><small>Define the expected behavior.</small></li>
+    <li class="flow-step"><strong>Feature file</strong><small>Describe scenarios for a requirement.</small></li>
+    <li class="flow-step"><strong>Report</strong><small>Record the checks and their results.</small></li>
+  </ol>
 </section>
 </Explainer>

@@ -102,12 +102,12 @@ Use the [working model](framework/foundation.md) for artifact responsibilities a
 
 | View | Order and content |
 |---|---|
-| Overview | Framework → Foundation → Project. |
-| Framework | `session.notes.txt` and `yyyymmdd.log`. |
+| Overview | Use the same label and card columns as the sections below. Stack Project on Foundation. Put Framework beside the stack. Use the same card style for all three groups. Summarize Project with living knowledge and change management. |
+| Framework | `session.notes.txt` and `YYYY-MM-DD.log`. |
 | Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
 | Project | Knowledge and Change. |
-| Change | Shared Vibe / Intent and verified code. Align Spec-less, Spec-first, and Spec-anchored in three lanes. |
-| Verification | Spec and feature panels with matching selectors. Show Markdown and Gherkin examples together. |
+| Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared intent to verified code. |
+| Verification | Start with a tree of requirements and scenarios. Show the EARS rule and Gherkin steps in their cards. Follow the tree with the Markdown and Gherkin examples. Use a selector to show the feature file for each requirement. End with a report card. Show the resolution above the failed checks. |
 | Catalog | Scope, Document, Evolution, Purpose, Condition. Show scope and evolution filter buttons. |
 
 - Prefer diagrams, short labels, and one-line descriptions.

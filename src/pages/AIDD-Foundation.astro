@@ -5,16 +5,30 @@ import behavior from '../scripts/framework.js?raw';
 ---
 
 <Explainer title="AIDD · AI-driven development framework" section="framework">
-<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Documentation, put to work.</h1></div>
-<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">01 / Framework</h2><p class="muted">Continuity for working with agents.</p>
-<div class="lane"><div class="label">Continuity</div><div class="grid"><button class="node" data-key="sessionNotes" aria-pressed="true"><strong>session.notes.txt</strong><small>Resume work</small></button><button class="node" data-key="log" aria-pressed="false"><strong>yyyymmdd.log</strong><small>Work performed</small></button></div></div>
+<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Project documentation for AI-driven development</h1>
+<p class="lead">Organize project documentation so people and AI agents can find decisions, make changes, and check the results.</p></div>
+<section id="overview" class="section" aria-labelledby="overview-title">
+  <h2 id="overview-title">00 / Overview</h2>
+  <div class="lane">
+    <div class="label">Working model</div>
+    <div class="overview">
+      <div class="overview-stack">
+        <a class="card" href="#project"><strong>Project</strong><small>Living knowledge · Change management</small></a>
+        <a class="card" href="#foundation"><strong>Foundation</strong><small>README · AGENTS · Project decisions</small></a>
+      </div>
+      <a class="card" href="#framework"><strong>Framework</strong><small>Session notes · Activity log</small></a>
+    </div>
+  </div>
+</section>
+<section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">01 / Foundation</h2><p class="muted">Start with README and AGENTS to find the decisions that guide the project.</p>
+<div class="lane"><div class="label">Entry points</div><div class="grid"><button class="node" data-key="readme" aria-pressed="true"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
+<div class="lane"><div class="label">Project decisions</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="false"><strong>product.brief.md</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>tech.blueprint.md</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>process.playbook.md</strong><small>Process · How we work</small></button></div></div>
+<div class="card detail" aria-live="polite"><h3 id="detailTitle">README.md — Humans</h3><p id="detailText">Project introduction, purpose, and first steps. Guides readers to the relevant documentation.</p></div></section>
+<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">02 / Project</h2><p class="muted">Use current project knowledge to guide each change. Update that knowledge when the change affects it.</p>
+<div class="lane"><div class="label">Project work</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Living knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change management</strong><small>How we make changes</small></button></div></div>
+<div class="card detail" aria-live="polite"><h3 id="projectTitle">Living knowledge — What we know</h3><p id="projectText">Keep the glossary, models, rules, and diagrams current as the project changes.</p></div></section>
+<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">03 / Framework</h2><p class="muted">Use session notes to resume work. Use a log to record actions, checks, and results.</p>
+<div class="lane"><div class="label">Continuity</div><div class="grid"><button class="node" data-key="sessionNotes" aria-pressed="true"><strong>session.notes.txt</strong><small>Resume work</small></button><button class="node" data-key="log" aria-pressed="false"><strong>YYYY-MM-DD.log</strong><small>Work performed</small></button></div></div>
 <div class="card detail" aria-live="polite"><h3 id="frameworkTitle">session.notes.txt — Resume work</h3><p id="frameworkText">Read the notes at session start and update them at session end.</p></div></section>
-<section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">02 / Foundation</h2><p class="muted">Adapt the framework: product, technology, and process.</p>
-<div class="lane"><div class="label">01 · Entry</div><div class="grid"><button class="node" data-key="readme" aria-pressed="false"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
-<div class="lane"><div class="label">02 · Foundation</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="true"><strong>product.brief.md</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>tech.blueprint.md</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>process.playbook.md</strong><small>Process · How we work</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="detailTitle">product.brief.md — Product</h3><p id="detailText">Project vision, scope, and business needs. Links to domain models and rules.</p></div></section>
-<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">03 / Project</h2><p class="muted">Project knowledge supports each change.</p>
-<div class="lane"><div class="label">Context &amp; change</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change</strong><small>What we change</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="projectTitle">Knowledge — What we know</h3><p id="projectText">glossary.md, ROADMAP.md, CHANGELOG.md, models, ADRs, and living specs.</p></div></section>
 <script slot="script" is:inline set:html={behavior}></script>
 </Explainer>
