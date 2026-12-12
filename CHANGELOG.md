@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Group Catalog documents under Foundation, Knowledge, and Workflow. Filter by area, scope, and evolution.
+
+- Group the Catalog by area. Show Knowledge and Change under Project.
+
+- List `ADR.md`, `ROADMAP.md`, and `CHANGELOG.md` in the Catalog.
+
+- List the glossary and design rules in the Catalog.
+
+- List diagram documents in the Catalog.
+
 - Add a verification report example and list it in the Catalog.
 
 - Show the hierarchy of specs, requirements, and scenarios on the Verification page.

@@ -8,13 +8,20 @@ import behavior from '../scripts/catalog.js?raw';
 <div class="hero"><div class="eyebrow">AIDD · Alpha · Document types</div><h1>Document catalog.</h1></div>
 <section id="document-types" aria-labelledby="types-title">
 <h2 id="types-title">Document types</h2>
+<p id="catalog-description">Area shows the main function. Scope shows whether the document type serves the project or supports a change. Evolution shows how its content changes over time.</p>
 <div class="toolbar">
+<div class="filter-options" role="group" id="area" aria-labelledby="area-label">
+<span class="filter-label" id="area-label">Area</span>
+<button type="button" value="all" aria-pressed="true">All areas</button>
+<button type="button" value="Foundation" aria-pressed="false">Foundation</button>
+<button type="button" value="Knowledge" aria-pressed="false">Knowledge</button>
+<button type="button" value="Workflow" aria-pressed="false">Workflow</button>
+</div>
 <div class="filter-options" role="group" id="scope" aria-labelledby="scope-label">
 <span class="filter-label" id="scope-label">Scope</span>
 <button type="button" value="all" aria-pressed="true">All scopes</button>
-<button type="button" value="Foundation" aria-pressed="false">Foundation</button>
 <button type="button" value="Project" aria-pressed="false">Project</button>
-<button type="button" value="Framework" aria-pressed="false">Framework</button>
+<button type="button" value="Change" aria-pressed="false">Change</button>
 </div>
 <div class="filter-options" role="group" id="evolution" aria-labelledby="evolution-label">
 <span class="filter-label" id="evolution-label">Evolution</span>
@@ -26,22 +33,35 @@ import behavior from '../scripts/catalog.js?raw';
 <span class="count" id="count" role="status" aria-live="polite"></span>
 </div>
 <p class="mobile-hint" id="scroll-hint">Scroll the table horizontally to see all columns.</p>
-<div class="table-wrap" role="region" aria-label="Document catalog" tabindex="0">
+<div class="table-wrap" role="region" aria-label="Document types by area" aria-describedby="catalog-description" tabindex="0">
 <table class="documents">
-<caption>Documents by scope and evolution</caption>
-<thead><tr><th scope="col">Scope</th><th scope="col">Document</th><th scope="col">Evolution</th><th scope="col">Purpose</th><th scope="col">Condition</th></tr></thead>
+<caption>Document types by area, scope, and evolution</caption>
+<thead><tr><th scope="col">Document</th><th scope="col">Scope</th><th scope="col">Evolution</th><th scope="col">Purpose</th><th scope="col">Condition</th></tr></thead>
 <tbody>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>README.md</code></th><td class="evolution">Living</td><td>Introduce the project and first steps.</td><td>Always.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>AGENTS.md</code></th><td class="evolution">Living</td><td>Guide agents to rules and context.</td><td>When agents contribute.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>product.brief.md</code></th><td class="evolution">Living</td><td>Define product vision and scope.</td><td>Always.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>tech.blueprint.md</code></th><td class="evolution">Living</td><td>Define architecture and technology.</td><td>Always.</td></tr>
-<tr data-scope="Foundation" data-evolution="Living"><td><span class="scope">Foundation</span></td><th scope="row"><code>process.playbook.md</code></th><td class="evolution">Living</td><td>Select and adapt working practices.</td><td>Always.</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.intent.md</code></th><td class="evolution">Temporary</td><td>State why a change is needed.</td><td>Spec-anchored: archive at closure.</td></tr>
-<tr data-scope="Project" data-evolution="Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.feature</code></th><td class="evolution">Living</td><td>Describe Gherkin scenarios.</td><td>One per EARS requirement in a spec.</td></tr>
-<tr data-scope="Project" data-evolution="Temporary Living"><td><span class="scope">Project</span></td><th scope="row"><code>*.spec.md</code></th><td class="evolution">Temporary / Living</td><td>Define expected behavior.</td><td>Spec-first or Spec-anchored.</td></tr>
-<tr data-scope="Project" data-evolution="Temporary"><td><span class="scope">Project</span></td><th scope="row"><code>*.report.md</code></th><td class="evolution">Temporary</td><td>Record verification failures.</td><td>If checks fail or cannot run.</td></tr>
-<tr data-scope="Framework" data-evolution="Living"><td><span class="scope">Framework</span></td><th scope="row"><code>session.notes.txt</code></th><td class="evolution">Living</td><td>Help resume work.</td><td>Optional by default.</td></tr>
-<tr data-scope="Framework" data-evolution="Cumulative"><td><span class="scope">Framework</span></td><th scope="row"><code>YYYY-MM-DD.log</code></th><td class="evolution">Cumulative</td><td>Record work and checks.</td><td>Optional.</td></tr>
+<tr class="document-area"><th scope="rowgroup" colspan="5">Foundation</th></tr>
+<tr data-area="Foundation" data-scope="Project" data-evolution="Living"><th scope="row"><code>README.md</code></th><td>Project</td><td class="evolution">Living</td><td>Introduce the project and first steps.</td><td>Always.</td></tr>
+<tr data-area="Foundation" data-scope="Project" data-evolution="Living"><th scope="row"><code>AGENTS.md</code></th><td>Project</td><td class="evolution">Living</td><td>Guide agents to rules and context.</td><td>When agents contribute.</td></tr>
+<tr data-area="Foundation" data-scope="Project" data-evolution="Living"><th scope="row"><code>product.brief.md</code></th><td>Project</td><td class="evolution">Living</td><td>Define product vision and scope.</td><td>Always.</td></tr>
+<tr data-area="Foundation" data-scope="Project" data-evolution="Living"><th scope="row"><code>tech.blueprint.md</code></th><td>Project</td><td class="evolution">Living</td><td>Define architecture and technology.</td><td>Always.</td></tr>
+<tr data-area="Foundation" data-scope="Project" data-evolution="Living"><th scope="row"><code>process.playbook.md</code></th><td>Project</td><td class="evolution">Living</td><td>Select and adapt working practices.</td><td>Always.</td></tr>
+</tbody>
+<tbody>
+<tr class="document-area"><th scope="rowgroup" colspan="5">Knowledge</th></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Living"><th scope="row"><code>DESIGN.md</code></th><td>Project</td><td class="evolution">Living</td><td>Define visual design rules.</td><td>When the project has a user interface.</td></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Cumulative"><th scope="row"><code>ADR.md</code></th><td>Project</td><td class="evolution">Cumulative</td><td>Record architecture decisions.</td><td>For significant decisions.</td></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Living"><th scope="row"><code>ROADMAP.md</code></th><td>Project</td><td class="evolution">Living</td><td>Show current and planned capabilities.</td><td>When plans need coordination.</td></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Cumulative"><th scope="row"><code>CHANGELOG.md</code></th><td>Project</td><td class="evolution">Cumulative</td><td>Record implemented changes.</td><td>When changes affect users.</td></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Living"><th scope="row"><code>*.diagram.md</code></th><td>Project</td><td class="evolution">Living</td><td>Show structure or behavior.</td><td>When a diagram helps.</td></tr>
+<tr data-area="Knowledge" data-scope="Project" data-evolution="Living"><th scope="row"><code>glossary.md</code></th><td>Project</td><td class="evolution">Living</td><td>Define project terms.</td><td>When terms need clarification.</td></tr>
+<tr data-area="Knowledge" data-scope="Change" data-evolution="Temporary Living"><th scope="row"><code>*.spec.md</code></th><td>Change</td><td class="evolution">Temporary / Living</td><td>Define expected behavior.</td><td>Spec-first or Spec-anchored.</td></tr>
+<tr data-area="Knowledge" data-scope="Change" data-evolution="Living"><th scope="row"><code>*.feature</code></th><td>Change</td><td class="evolution">Living</td><td>Describe Gherkin scenarios.</td><td>One per EARS requirement in a spec.</td></tr>
+</tbody>
+<tbody>
+<tr class="document-area"><th scope="rowgroup" colspan="5">Workflow</th></tr>
+<tr data-area="Workflow" data-scope="Project" data-evolution="Living"><th scope="row"><code>session.notes.txt</code></th><td>Project</td><td class="evolution">Living</td><td>Help resume work.</td><td>Optional by default.</td></tr>
+<tr data-area="Workflow" data-scope="Project" data-evolution="Cumulative"><th scope="row"><code>YYYY-MM-DD.log</code></th><td>Project</td><td class="evolution">Cumulative</td><td>Record work and checks.</td><td>Optional.</td></tr>
+<tr data-area="Workflow" data-scope="Change" data-evolution="Temporary"><th scope="row"><code>*.intent.md</code></th><td>Change</td><td class="evolution">Temporary</td><td>State why a change is needed.</td><td>Spec-anchored: archive at closure.</td></tr>
+<tr data-area="Workflow" data-scope="Change" data-evolution="Temporary"><th scope="row"><code>*.report.md</code></th><td>Change</td><td class="evolution">Temporary</td><td>Record verification failures.</td><td>If checks fail or cannot run.</td></tr>
 </tbody>
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>

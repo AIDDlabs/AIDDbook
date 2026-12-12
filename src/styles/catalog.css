@@ -112,16 +112,26 @@ thead th {
 tbody th {
   font-weight: 500;
 }
-.documents tbody th {
-  width: 20%;
+.documents th[scope="row"] {
+  width: 22%;
 }
-.documents td:first-child,
+.documents .document-area th {
+  padding: 11px 14px;
+  border-top: 1px solid var(--outline);
+  background: var(--canvas);
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.documents tr[data-area] td:nth-child(2) {
+  width: 10%;
+}
 .documents .evolution {
-  width: 12%;
+  width: 16%;
   white-space: nowrap;
 }
 .documents td:last-child {
-  width: 31%;
+  width: 27%;
 }
 tbody tr:last-child > * {
   border-bottom: 0;
@@ -135,12 +145,6 @@ tbody th small {
     400 0.8rem/1.5 Roboto,
     system-ui,
     sans-serif;
-}
-.scope {
-  font-size: 0.8rem;
-  border: 1px solid var(--outline);
-  border-radius: 5px;
-  padding: 3px 7px;
 }
 .evolution {
   font-weight: 500;

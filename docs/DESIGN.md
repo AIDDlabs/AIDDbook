@@ -108,7 +108,7 @@ Use the [working model](framework/foundation.md) for artifact responsibilities a
 | Project | Knowledge and Change. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared intent to verified code. |
 | Verification | Start with a tree of requirements and scenarios. Show the EARS rule and Gherkin steps in their cards. Follow the tree with the Markdown and Gherkin examples. Use a selector to show the feature file for each requirement. End with a report card. Show the resolution above the failed checks. |
-| Catalog | Scope, Document, Evolution, Purpose, Condition. Show scope and evolution filter buttons. |
+| Catalog | Show Area, Scope, and Evolution filters. Use Foundation, Knowledge, and Workflow headings. Use Document, Scope, Evolution, Purpose, and Condition columns. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
 - In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,

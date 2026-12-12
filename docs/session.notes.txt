@@ -3,6 +3,15 @@ Session notes
 
 LAST
 ----
+- Classify Catalog types by Area, Scope, and Evolution. Bun verification passed. Edge passed all 16 filter cases in both themes, independent filter resets, keyboard controls, and horizontal scrolling at 375 px.
+- Put Diagram and Glossary last in the Knowledge group, in that order. Bun verification passed.
+- Use one cumulative `ADR.md` file for architecture decisions in the Catalog.
+- Use Area for Foundation, Project, and Framework in the Catalog. Use green text on area headings and indent Knowledge and Change under Project.
+- Group the Catalog in one table. Show Spec under Project / Change. Hide empty groups when filters apply. Bun verification and filter logic checks passed.
+- List ADR, Roadmap, and Changelog as Project documents before Intent. Bun verification passed. The local Catalog returned all three rows.
+- List `glossary.md` and `DESIGN.md` before `*.diagram.md` in the Catalog. Bun verification passed. The local page returned the rows in order.
+- Put Diagram before Intent and Spec after Intent in the Catalog. Bun verification passed.
+- List `*.diagram.md` as a living Project document in the Catalog. Bun verification passed. The local page returned the new row.
 - Show the report resolution above the Markdown details in Verification.
 - Use the linked Intent or Spec resolution in verification reports at closure.
 - Add Report fields to the Catalog frontmatter table.
@@ -35,6 +44,8 @@ LAST
 
 NEXT
 ----
+- Review the Catalog change for the next release.
+- Develop the Knowledge page with examples of diagram views.
 - Review the Foundation overview and cards in the browser with the owner.
 - Check the new menu link in a browser before release.
 - Completar los checks públicos del primer Intent antes de cerrar S0001.

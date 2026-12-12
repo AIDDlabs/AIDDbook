@@ -13,30 +13,30 @@ defines procedures for the Spec-anchored path.
 
 Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
 
-- [Visual overview: Foundation → Project → Framework](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
+- [Visual overview: Foundation → Project → Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
 - [Requirements and verification: Spec → Feature](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html).
-- [Document catalog: purpose, condition, scope, and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
+- [Document catalog: area, scope, and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
 ## 1. General model
 
-**Reading order: Foundation → Project → Framework**
+**Reading order: Foundation → Project → Workflow**
 
 The visual overview puts Project above Foundation. Foundation provides the
-decisions that guide Project. Framework sits beside them and supports continuity.
+decisions that guide Project. Workflow sits beside them and supports continuity.
 
 | Group | Question | Content |
 |---|---|---|
 | Foundation | What guides this project? | README and AGENTS lead to Brief, Blueprint, and Playbook. |
 | Project | What do we use and change? | Living knowledge and change management. |
-| Framework | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
+| Workflow | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
 
 ```mermaid
 graph TD
     Foundation[Foundation] -->|guides| Project[Project]
-    Project -->|uses continuity practices from| Framework[Framework]
-    Framework -.->|guides| Foundation
+    Project -->|uses continuity practices from| Workflow[Workflow]
+    Workflow -.->|guides| Foundation
     Project -->|maintains| Knowledge[Knowledge]
     Project -->|provides| Automation[Automation]
     Project -->|evolves through| Change[Change]
@@ -48,18 +48,26 @@ graph TD
 
 Start with README and AGENTS in Foundation. They guide readers to project decisions.
 Project uses these decisions and current knowledge to guide changes. Each change can update that knowledge. Automation supports execution and verification.
-Framework provides working principles and keeps work going across sessions with shared notes and a log.
+Workflow provides working principles and keeps work going across sessions with shared notes and a log.
 These groups do not prescribe a directory structure.
 
 ### Document catalog
 
 The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) contains two tables. The first describes
-document types with five columns:
+document types by function. The general model uses Foundation, Project, and Workflow
+to describe how work is organized. The catalog uses Foundation, Knowledge, and
+Workflow to show where to find each type.
+
+| Area | Main function |
+|---|---|
+| Foundation | Provide project entry points and guiding decisions. |
+| Knowledge | Describe the product, the system, and expected behavior. |
+| Workflow | Support change management, verification records, and continuity. |
 
 | Attribute | Meaning |
 |---|---|
-| Scope | Foundation, Project, or Framework. |
 | Document | Name or filename pattern, including its extension. |
+| Scope | Project serves the project across changes. Change directly supports a change. |
 | Evolution | Living, Temporary, or Cumulative. |
 | Purpose | Main responsibility. |
 | Condition | Always required, required under a stated condition, or optional. |
@@ -74,11 +82,11 @@ Resolution records its outcome at closure. Use the fields that apply to each doc
 | Temporary | Use for an intervention, then close; retain as history when useful. |
 | Cumulative | Add records and preserve previous entries. |
 
-Scope describes the document's role in the model, not its storage location.
-Change records belong within Project. Continuity documents belong within Framework.
-Knowledge, Automation, and Change are responsibilities within Project, not
-additional Scope values. Work continuity does not add a separate Scope.
-Evolution is separate from document status: a living spec can have a closed cycle.
+Area, Scope, and Evolution apply to the file type. A subsystem diagram, an ADR
+file, and a daily log have Project scope, even when some details apply to one change.
+Specs and feature files have Change scope in the Knowledge area. A living Spec
+can support more than one change cycle. Evolution and status describe different
+properties. A living Spec can have a closed cycle.
 
 Condition includes required and optional use. Follow the Catalog baseline:
 README, Brief, Blueprint, and Playbook are always present; AGENTS is required
@@ -155,7 +163,7 @@ describe scenarios for Spec requirements. A report records the checks and result
 
 Spec-less · Spec-first · Spec-anchored
 
-## 4. Framework
+## 4. Workflow
 
 | Role | Responsibility |
 |---|---|
@@ -200,7 +208,7 @@ Log storage and retention rules remain open.
 
 Prefer deterministic tools when a task does not require interpretation.
 A skill can combine instructions, references, and scripts.
-Framework defines their use. Project Automation contains the concrete resources.
+Workflow defines their use. Project Automation contains the concrete resources.
 
 ## 5. Reference documents
 
@@ -281,7 +289,7 @@ shared spec report.
 
 | Area | Responsibility |
 |---|---|
-| Framework | Establish the principle: check results against expected behavior. |
+| Workflow | Establish the principle: check results against expected behavior. |
 | Playbook | Set project quality policies and select procedures. |
 | Knowledge | Describe expected behavior through requirements and scenarios. |
 | Automation | Check behavior through tests, evals, and linters. |
@@ -303,7 +311,7 @@ feature example.
 ## 8. Session notes
 
 `session.notes.txt` is lightweight working state shared by humans and agents.
-It supports Framework continuity across project work.
+It supports Workflow continuity across project work.
 
 ```text
 Session notes

@@ -10,10 +10,10 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 
 | Explainer | Subject |
 |---|---|
-| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Foundation → Project → Framework. |
+| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Foundation → Project → Workflow. |
 | [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Spec-less · Spec-first · Spec-anchored. |
 | [Verification](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) | Spec and feature files; EARS, Gherkin, and traceability. |
-| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Document, Purpose, Condition, Scope, and Evolution. |
+| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Area, Document, Scope, Evolution, Purpose, and Condition. |
 
 <a id="1-entidades"></a>
 
@@ -31,7 +31,7 @@ Evolution is separate from state. A Living spec can have a `closed` cycle.
 A Temporary cycle report can remain as history. This SDLC stores cycle reports
 in a shared file per spec; section 6 defines that storage convention.
 
-### Foundation → Project → Framework
+### Foundation → Project → Workflow
 
 | Group | Application in this SDLC |
 |---|---|
@@ -43,8 +43,9 @@ in a shared file per spec; section 6 defines that storage convention.
 - Executable tests, evals, skills, scripts, and workflows belong in Automation.
 - Intents, execution plans, and cycle reports belong in Change, including reports stored beside a Living spec.
 
-These are responsibilities within Project, not additional Catalog scopes.
-The Catalog uses Framework, Foundation, and Project as Scope values.
+These are responsibilities within Project in the general model. The Catalog uses
+Foundation, Knowledge, and Workflow. Living Specs and maintained scenarios
+serve Knowledge and have Change scope in the Catalog.
 
 This document details Spec-anchored. One Intent can affect several specs,
 and specs remain aligned with code. The `low` impact path uses no spec for
