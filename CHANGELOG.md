@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Compare 17 document types in the Catalog. Filter by Role and Evolution.
+
 - Group Catalog documents under Foundation, Knowledge, and Workflow. Filter by area, scope, and evolution.
 
 - Group the Catalog by area. Show Knowledge and Change under Project.

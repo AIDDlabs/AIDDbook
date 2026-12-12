@@ -16,7 +16,7 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 - [Visual overview: Foundation → Project → Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
 - [Requirements and verification: Spec → Feature](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html).
-- [Document catalog: area, scope, and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
+- [Document catalog by role and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
 ## 1. General model
@@ -53,45 +53,27 @@ These groups do not prescribe a directory structure.
 
 ### Document catalog
 
-The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) contains two tables. The first describes
-document types by function. The general model uses Foundation, Project, and Workflow
-to describe how work is organized. The catalog uses Foundation, Knowledge, and
-Workflow to show where to find each type.
+The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) lists document names and filename patterns with their Role and Evolution. Role describes what a document does. The general model above describes how the project organizes work.
 
-| Area | Main function |
+| Role | Function |
 |---|---|
-| Foundation | Provide project entry points and guiding decisions. |
-| Knowledge | Describe the product, the system, and expected behavior. |
-| Workflow | Support change management, verification records, and continuity. |
+| Foundation | Provide the five documents necessary to start a project. README and AGENTS guide readers. Brief, Blueprint, and Playbook define the product, technology, and process. |
+| Project | Describe the project across changes. Roadmap shows planned work. Changelog records product changes. |
+| Change | Support an intervention. Reuse Specs and Feature files across changes to detect regressions and identify updates to code, tests, or requirements. |
+| Workflow | Record activity in a log. Use session notes for the current context and the next step. |
 
-| Attribute | Meaning |
+The other documents are optional in the general model. Follow the specific requirements of the selected Playbook and SDLC.
+
+| Evolution | How to maintain the content |
 |---|---|
-| Document | Name or filename pattern, including its extension. |
-| Scope | Project serves the project across changes. Change directly supports a change. |
-| Evolution | Living, Temporary, or Cumulative. |
-| Purpose | Main responsibility. |
-| Condition | Always required, required under a stated condition, or optional. |
+| Living | Update content to keep it current. |
+| Cumulative | Add entries and keep earlier entries. |
+| Temporary | End active use when the intervention ends. Keep the record when useful. |
+
+The catalog lists Spec as Living. Spec-first archives the Spec at closure. Spec-anchored keeps the same Spec current across cycles.
 
 The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Intents, Specs, and standalone verification reports.
-The cards below the table explain the allowed values. Status tracks work.
-Resolution records its outcome at closure. Use the fields that apply to each document. Keep document names in their titles.
-
-| Evolution | Behavior |
-|---|---|
-| Living | Update content to keep it useful and current. This includes Session notes. |
-| Temporary | Use for an intervention, then close; retain as history when useful. |
-| Cumulative | Add records and preserve previous entries. |
-
-Area, Scope, and Evolution apply to the file type. A subsystem diagram, an ADR
-file, and a daily log have Project scope, even when some details apply to one change.
-Specs and feature files have Change scope in the Knowledge area. A living Spec
-can support more than one change cycle. Evolution and status describe different
-properties. A living Spec can have a closed cycle.
-
-Condition includes required and optional use. Follow the Catalog baseline:
-README, Brief, Blueprint, and Playbook are always present; AGENTS is required
-when agents work on the project. Apply the selected SDLC to conditional change
-documents. Keep example names distinct from prescribed filename patterns.
+Status tracks work. Resolution records its outcome at closure. A Living Spec can have a closed cycle.
 
 ## 2. Foundation
 
@@ -230,9 +212,9 @@ Both belong within Project.
 
 | Dimension | Knowledge and Automation | Change artifacts |
 |---|---|---|
-| Purpose | Reusable context and capabilities. | Work and evidence for one intervention. |
+| Purpose | Reusable context and capabilities. | Requirements, work, and evidence for an intervention. |
 | Lifetime | As long as they remain useful. | Associated with a work cycle. |
-| Typical evolution | Living or Cumulative; retained decision records can be Temporary. | Temporary: create, execute, and close. |
+| Typical evolution | Living or Cumulative for project knowledge. | Living for Specs and Feature files. Temporary for Intents and reports. |
 
 A closed change artifact can remain as a historical record.
 Classification does not prescribe storage: a change report can sit beside a living spec.
@@ -245,7 +227,7 @@ closed cycle records when adding a later report.
 | Path | Spec role | After implementation and verification |
 |---|---|---|
 | Spec-less | Implement from the agreed purpose. Check the result, adjust, and check again as needed. | Keep code and useful regression tests. |
-| Spec-first | One spec describes one change. | Archive the spec as a record of the change. Maintain current behavior in project resources. |
+| Spec-first | One spec describes one change. | Archive the spec as a record of the change. Keep applicable scenarios and tests. |
 | Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Archive the final Intent and preserve its links to affected specs. |
 
 All paths start from a written purpose or an idea refined in chat. Choose one path to implement
@@ -256,7 +238,7 @@ and verify the change. All three paths produce verified code.
 | Artifact | Spec-first | Spec-anchored |
 |---|---|---|
 | Intent or issue, when used | Change | Change |
-| Spec | Change: one intervention. | Knowledge: current system behavior. |
+| Spec | Define one intervention. Archive at closure. | Describe current system behavior. Update the same Spec across cycles. |
 | EARS requirements, when used | In the change spec. | In the living spec. |
 | Maintained behavior scenarios, when used | Knowledge | Knowledge |
 | Executable tests and evals | Automation | Automation |
@@ -371,7 +353,7 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 - [ ] Define how Spec-first maintains current knowledge.
 - [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
 
-The Catalog defines general document conditions and evolution. The selected
+The Catalog defines document roles and evolution. The selected
 Playbook and SDLC define conditional requirements and detailed procedures.
 Templates, storage, and retention remain open where no convention is specified.
 Session notes use the convention in section 8; the Spec-anchored SDLC defines its own identifiers,

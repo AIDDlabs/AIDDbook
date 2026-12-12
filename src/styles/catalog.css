@@ -112,26 +112,24 @@ thead th {
 tbody th {
   font-weight: 500;
 }
-.documents th[scope="row"] {
-  width: 22%;
+.documents {
+  min-width: 0;
 }
-.documents .document-area th {
-  padding: 11px 14px;
-  border-top: 1px solid var(--outline);
-  background: var(--canvas);
+.documents th,
+.documents td {
+  overflow-wrap: anywhere;
+}
+.catalog-definitions {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 14px;
+}
+.catalog-definitions dt {
   color: var(--accent);
-  font-size: 1rem;
-  font-weight: 700;
+  font-weight: 600;
 }
-.documents tr[data-area] td:nth-child(2) {
-  width: 10%;
-}
-.documents .evolution {
-  width: 16%;
-  white-space: nowrap;
-}
-.documents td:last-child {
-  width: 27%;
+.catalog-definitions dd {
+  margin: 0;
 }
 tbody tr:last-child > * {
   border-bottom: 0;

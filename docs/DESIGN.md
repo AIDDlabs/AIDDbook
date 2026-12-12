@@ -102,26 +102,24 @@ Use the [working model](framework/foundation.md) for artifact responsibilities a
 
 | View | Order and content |
 |---|---|
-| Overview | Use the same label and card columns as the sections below. Stack Project on Foundation. Put Framework beside the stack. Use the same card style for all three groups. Summarize Project with living knowledge and change management. |
-| Framework | `session.notes.txt` and `YYYY-MM-DD.log`. |
+| Overview | Use the same label and card columns as the sections below. Stack Project on Foundation. Put Workflow beside the stack. Use the same card style for all three groups. Summarize Project with living knowledge and change management. |
+| Workflow | `session.notes.txt` and `YYYY-MM-DD.log`. |
 | Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
 | Project | Knowledge and Change. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared intent to verified code. |
 | Verification | Start with a tree of requirements and scenarios. Show the EARS rule and Gherkin steps in their cards. Follow the tree with the Markdown and Gherkin examples. Use a selector to show the feature file for each requirement. End with a report card. Show the resolution above the failed checks. |
-| Catalog | Show Area, Scope, and Evolution filters. Use Foundation, Knowledge, and Workflow headings. Use Document, Scope, Evolution, Purpose, and Condition columns. |
+| Catalog | Show Role and Evolution filters. Include an All button for each. Use Document, Role, and Evolution columns. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
-- In the model overview, start with a compact title and the Framework diagram. Avoid a separate menu,
+- In the model overview, start with a compact title and the working model diagram. Avoid a separate menu,
   overview, or introductory role summary that repeats the main sections.
 - Put additional detail behind selection controls. Reserve enough space for the
   detail card so the layout stays steady when the selection changes.
 - Keep principles compact. Avoid introductory text cards with long paragraphs.
 - Use the shared header to navigate between explainers. Link the AIDD brand to the home page.
-- Group catalog entries by Foundation, Project, and Framework, in that order.
-  List Project entries from Intent to Spec. Include filename extensions and
-  show required or optional use in Condition. Use Living, Temporary, and
-  Cumulative for Evolution. Use one row per filename or pattern. Show both
-  evolution values when a document can be Temporary or Living.
+- List Foundation, Project, Change, and Workflow documents in that order.
+  Use one row per filename or pattern. Include the extension.
+  Give each row one Evolution value: Living, Cumulative, or Temporary.
 - Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
   Its rows are independent of the document-type filters. Distinguish status from
   resolution. List enumerated values in the table and link each list to its

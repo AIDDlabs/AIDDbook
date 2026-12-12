@@ -3,6 +3,8 @@ Session notes
 
 LAST
 ----
+- Update the Catalog to 17 document types with Role and Evolution filters. Update the written guide and keep the Spec-first archive rule. Use Spec-less for this change because S0001 still applies.
+- Bun verification passed. All six local routes returned HTTP 200. The served and built Catalog match the plan. Script checks passed for all 20 filter combinations, counts, empty results, selected states, and independent resets.
 - Classify Catalog types by Area, Scope, and Evolution. Bun verification passed. Edge passed all 16 filter cases in both themes, independent filter resets, keyboard controls, and horizontal scrolling at 375 px.
 - Put Diagram and Glossary last in the Knowledge group, in that order. Bun verification passed.
 - Use one cumulative `ADR.md` file for architecture decisions in the Catalog.
@@ -44,7 +46,7 @@ LAST
 
 NEXT
 ----
-- Review the Catalog change for the next release.
+- Check the Catalog in a browser in both themes. Check theme persistence, keyboard controls, focus, and both tables at 375 px and desktop width. Then review the change with the owner.
 - Develop the Knowledge page with examples of diagram views.
 - Review the Foundation overview and cards in the browser with the owner.
 - Check the new menu link in a browser before release.
@@ -52,8 +54,8 @@ NEXT
 
 BLOCK
 -----
-- No hay bloqueos pendientes.
+- Edge did not open the automation port. Browser checks are pending.
 
 QUESTION
 --------
-- Ninguna.
+- Spec-first archives the Spec at closure. Any change to that rule requires owner approval. How Spec-first maintains current knowledge remains open.

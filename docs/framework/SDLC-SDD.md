@@ -13,7 +13,7 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 | [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Foundation → Project → Workflow. |
 | [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Spec-less · Spec-first · Spec-anchored. |
 | [Verification](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) | Spec and feature files; EARS, Gherkin, and traceability. |
-| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Area, Document, Scope, Evolution, Purpose, and Condition. |
+| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Document, Role, and Evolution. |
 
 <a id="1-entidades"></a>
 
@@ -28,8 +28,8 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 | **Scenario** | Describe one concrete case with Given / When / Then. | Living, within a .feature file. |
 
 Evolution is separate from state. A Living spec can have a `closed` cycle.
-A Temporary cycle report can remain as history. This SDLC stores cycle reports
-in a shared file per spec; section 6 defines that storage convention.
+A Temporary cycle report can be an entry in a shared file per Spec. Keep
+earlier reports when you add a new entry. See section 6 for the storage rules.
 
 ### Foundation → Project → Workflow
 
@@ -37,15 +37,18 @@ in a shared file per spec; section 6 defines that storage convention.
 |---|---|
 | Foundation | The project Playbook selects and adapts this SDLC. Brief and Blueprint guide product and technology decisions. |
 | Project | Living Knowledge guides each Change. Each Change can update Knowledge. Automation supports execution and verification. |
-| Framework | Humans set direction. Agents act within scope. Checks verify results. |
+| Workflow | Humans set direction. Agents act within scope. Checks verify results. |
 
 - Living specs, EARS requirements, and maintained `.feature` scenarios belong in Knowledge.
 - Executable tests, evals, skills, scripts, and workflows belong in Automation.
 - Intents, execution plans, and cycle reports belong in Change, including reports stored beside a Living spec.
 
-These are responsibilities within Project in the general model. The Catalog uses
-Foundation, Knowledge, and Workflow. Living Specs and maintained scenarios
-serve Knowledge and have Change scope in the Catalog.
+Knowledge and Automation are responsibilities in the general model. The Catalog
+uses four document roles. Foundation provides the five documents necessary to
+start a project. Project describes the project across changes. Intents, Specs,
+Feature files, and reports have the Change role. Session notes and logs have
+the Workflow role. Follow this SDLC for the document requirements of the
+Spec-anchored path.
 
 This document details Spec-anchored. One Intent can affect several specs,
 and specs remain aligned with code. The `low` impact path uses no spec for
@@ -385,10 +388,10 @@ Only the product has a SemVer version. Intent IDs identify spec cycles.
 Follow the [Framework mechanisms](foundation.md#4-framework).
 The Playbook selects their use for the project.
 
-| Mechanism | Use | Scope | Evolution |
+| Mechanism | Use | Role | Evolution |
 |---|---|---|---|
-| Session notes | Last completed work, next actions, blockers, and open questions. | Framework | Living |
-| Log | Relevant actions, checks, results, and handovers. | Framework | Cumulative |
+| Session notes | Last completed work, next actions, blockers, and open questions. | Workflow | Living |
+| Log | Relevant actions, checks, results, and handovers. | Workflow | Cumulative |
 
 When the project uses `session.notes.txt`, read it at session start and update it
 at session end with LAST, NEXT, BLOCK, and QUESTION. Follow the
