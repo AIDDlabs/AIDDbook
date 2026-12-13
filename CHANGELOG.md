@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-## 2026-12-13 · Guide update
+## 0.2.0 · 2026-12-13
 
 - Give Foundation, Project, Change, and Workflow their own linked guides. Put verification for all three change paths in Change.
 - Link to the four guides from the home page diagram. Add an expandable repository tree with the same suggested paths as the Catalog.
 - Filter 17 document types by Area and Evolution. List Project paths from the root to nested folders. Show `/.aidd/` as an example location for Workflow files.
 - Use `related` for Spec and Report document links. Remove the Report timestamp field and shorten the frontmatter reference.
 - Add a link to the AIDDbook repository in the shared footer.
+- Keep AIDDbook session notes and daily work logs under `/.aidd/`.
 
 ## Earlier changes
 

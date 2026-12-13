@@ -12,6 +12,7 @@ A practical guide to AI-driven development. Learn how to give people and AI agen
 - [Design system](docs/DESIGN.md) defines the visual identity of the guide.
 
 AIDDbook uses its own process. See the [Playbook](docs/process.playbook.md) and the [first Intent](docs/intents/archive/I0001.publish-aiddbook.intent.md).
+The [session notes](.aidd/session.notes.txt) and daily logs live under `.aidd/`.
 
 Start with Foundation, Project, Change, and Workflow. In Change, compare the
 Spec-less, Spec-first, and Spec-anchored paths and see how to verify the result.
@@ -24,8 +25,9 @@ Use Bun 1.4.5 and Node.js 24.
 2. Run `bun run dev`.
 3. Open [the local guide](http://localhost:4321/AIDDbook/). If Astro selects another port, use the address it shows.
 
-Run `bun run verify` to build the guide, check JavaScript types with Bun, and
-verify navigation in the generated site. Astro writes the output to `dist/`.
+Use `bun run verify` for the local release checks. It builds the guide, checks
+JavaScript types with Bun, and verifies navigation in the generated site. Astro
+writes the output to `dist/`.
 See the [Blueprint](docs/tech.blueprint.md) for the language and tool decisions.
 
 ## Publish

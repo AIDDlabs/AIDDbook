@@ -1,0 +1,3 @@
+12:22 INFO Set the product version to 0.2.0 and move the session notes to .aidd/.
+12:22 INFO Verify the frozen install and site build with Bun.
+12:24 INFO Limit mandatory Bun verification to publication. Keep this log as an example.

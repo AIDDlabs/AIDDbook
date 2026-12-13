@@ -14,15 +14,16 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 
 ## Verification and release
 
-- Run `bun run verify` after a change.
+- Run `bun run verify` before publication. Minor changes do not require this command.
 - This command builds the site with Astro, checks JavaScript types with
   `bun check --allowJs`, and checks the links in the generated HTML.
-- Check the affected interactions in a browser.
+- Check the affected interactions in a browser before publication.
 - Record the verification result before you close an Intent.
 - Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
 - Check the public URL after publication. Close the release cycle after the checks pass.
 
 ## Sessions
 
-- Read the [session notes](session.notes.txt) at the start of the session.
+- Read the [session notes](../.aidd/session.notes.txt) at the start of the session.
 - Update the notes with the result and the next step at the end of the session.
+- Record work and checks in `.aidd/logs/YYYY-MM-DD.log`. Use the local date in the filename and the local time at the start of each entry.
