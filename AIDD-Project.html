@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AIDD · Project</title>
+    <link rel="icon" type="image/png" href="https://albertobasalo.dev/logo_2.png">
+    <script>
+      (() => {
+        const isLocalFile = location.protocol === 'file:';
+        let theme;
+        try {
+          theme = localStorage.getItem('aidd-theme');
+        } catch {
+          // Storage can be unavailable for local files or blocked by the browser.
+        }
+        const linkedTheme = new URLSearchParams(location.search).get('theme');
+        const hasLinkedTheme = isLocalFile && (linkedTheme === 'dark' || linkedTheme === 'light');
+        if (hasLinkedTheme) {
+          theme = linkedTheme;
+        }
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+  <style>main h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif}.area-files{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;margin:0;display:grid}.area-files div{border:1px solid var(--outline);background:var(--surface);border-radius:8px;padding:12px 16px}.area-files code{overflow-wrap:anywhere;font:500 .9rem/1.6 Fira Code,ui-monospace,monospace}.area-files dd{color:var(--muted);margin:4px 0 0}.area-connector{text-align:center;color:var(--accent);margin:12px 0}.area-next{margin-top:16px}.area-example{border:1px solid var(--outline);background:var(--surface);text-align:center;border-radius:12px;padding:16px}.area-example :is(h2,h3){margin:0 0 8px}.area-example p{max-width:62ch;margin:0 auto}
+.project-hero[data-astro-cid-x6u6tcmg]{margin-bottom:32px}.project-hero[data-astro-cid-x6u6tcmg] p[data-astro-cid-x6u6tcmg]{color:var(--muted)}.knowledge-groups[data-astro-cid-x6u6tcmg]{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:16px;display:grid}.knowledge-group[data-astro-cid-x6u6tcmg]{border:1px solid var(--outline);background:var(--surface);border-radius:12px;padding:16px}.knowledge-group[data-astro-cid-x6u6tcmg] h3[data-astro-cid-x6u6tcmg]{color:var(--accent);margin:0 0 8px}.knowledge-group[data-astro-cid-x6u6tcmg] dl[data-astro-cid-x6u6tcmg]{gap:8px;margin:0;display:grid}.knowledge-group[data-astro-cid-x6u6tcmg] dl[data-astro-cid-x6u6tcmg]>div[data-astro-cid-x6u6tcmg]{border:1px solid var(--outline);background:var(--canvas);border-radius:8px;padding:8px 10px}.knowledge-group[data-astro-cid-x6u6tcmg] code[data-astro-cid-x6u6tcmg]{font:500 .9rem/1.6 Fira Code,ui-monospace,monospace}.knowledge-group[data-astro-cid-x6u6tcmg] dd[data-astro-cid-x6u6tcmg]{color:var(--muted);margin:0;font-size:.875rem}.knowledge-flow[data-astro-cid-x6u6tcmg]{color:var(--accent);flex-wrap:wrap;justify-content:center;gap:0 24px;padding:10px 0;font-size:.875rem;display:flex}.knowledge-flow[data-astro-cid-x6u6tcmg] b[data-astro-cid-x6u6tcmg]{font-size:1.2rem}
+:root{--canvas:#040711;--surface:#111a31;--outline:#334166;--ink:#e8ecf8;--muted:#9aa5c4;--primary:#60a5fa;--accent:#4ade80;--on:#040711;color-scheme:dark}[data-theme=light]{--canvas:#f8fafc;--surface:#fff;--outline:#cbd5e1;--ink:#0f172a;--muted:#475569;--primary:#1d4ed8;--accent:#15803d;--on:#fff;color-scheme:light}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);margin:0;font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif;text-decoration:none;display:flex}.brand span{color:var(--accent)}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}
+</style></head>
+  <body>
+    <header>
+      <div class="brand-group">
+        <a class="brand" href="/AIDDbook/" aria-label="AIDDbook home">
+          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <span>AIDDbook</span>
+        </a>
+        <a class="labs-link" href="AIDDlabs.html">by AIDDlabs</a>
+      </div>
+      <nav class="explainer-nav" aria-label="Main navigation">
+        <a href="AIDD-Foundation.html">
+            Foundation
+          </a><a href="AIDD-Project.html" aria-current="page">
+            Project
+          </a><a href="AIDD-Change.html">
+            Change
+          </a><a href="AIDD-Workflow.html">
+            Workflow
+          </a><a href="AIDD-Catalog.html">
+            Catalog
+          </a>
+      </nav>
+      <button id="theme" type="button" aria-pressed="false">Dark theme</button>
+<script>
+  (() => {
+    const themeButton = document.getElementById('theme');
+    const root = document.documentElement;
+    const localLinks = location.protocol === 'file:' ? document.querySelectorAll('a[href^="AIDD-"]') : [];
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = theme;
+      themeButton.textContent = isDark ? 'Light theme' : 'Dark theme';
+      themeButton.setAttribute('aria-pressed', String(isDark));
+
+      for (const link of localLinks) {
+        const destination = new URL(link.href);
+        destination.searchParams.set('theme', theme);
+        link.href = destination.href;
+      }
+    }
+
+    applyTheme(root.dataset.theme);
+    themeButton.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('aidd-theme', theme);
+      } catch {
+        // The current page and local navigation still use the chosen theme.
+      }
+    });
+  })();
+</script>
+    </header>
+    <main>
+  <div class="project-hero" data-astro-cid-x6u6tcmg>
+    <h1 data-astro-cid-x6u6tcmg>Project</h1>
+    <p data-astro-cid-x6u6tcmg>Keep shared knowledge current across changes.</p>
+  </div>
+
+  <section aria-labelledby="knowledge-title" data-astro-cid-x6u6tcmg>
+    <h2 id="knowledge-title" data-astro-cid-x6u6tcmg>Project knowledge</h2>
+    <div class="knowledge-groups" data-astro-cid-x6u6tcmg>
+      <article class="knowledge-group" data-astro-cid-x6u6tcmg>
+        <h3 data-astro-cid-x6u6tcmg>Conventions</h3>
+        <dl data-astro-cid-x6u6tcmg>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>DESIGN.md</code></dt><dd data-astro-cid-x6u6tcmg>Design rules and patterns</dd></div>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>glossary.md</code></dt><dd data-astro-cid-x6u6tcmg>Terms people and agents use</dd></div>
+        </dl>
+      </article>
+      <article class="knowledge-group" data-astro-cid-x6u6tcmg>
+        <h3 data-astro-cid-x6u6tcmg>Technology</h3>
+        <dl data-astro-cid-x6u6tcmg>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>*.diagram.md</code></dt><dd data-astro-cid-x6u6tcmg>System structure, data, and flows</dd></div>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>ADR.md</code></dt><dd data-astro-cid-x6u6tcmg>Architecture decisions and their reasons</dd></div>
+        </dl>
+      </article>
+      <article class="knowledge-group" data-astro-cid-x6u6tcmg>
+        <h3 data-astro-cid-x6u6tcmg>Product</h3>
+        <dl data-astro-cid-x6u6tcmg>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>ROADMAP.md</code></dt><dd data-astro-cid-x6u6tcmg>Product direction and planned work</dd></div>
+          <div data-astro-cid-x6u6tcmg><dt data-astro-cid-x6u6tcmg><code data-astro-cid-x6u6tcmg>CHANGELOG.md</code></dt><dd data-astro-cid-x6u6tcmg>Delivered changes that affect users</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="knowledge-flow" role="img" aria-label="Project knowledge guides each change. Each change can update the affected project documents." data-astro-cid-x6u6tcmg>
+      <span aria-hidden="true" data-astro-cid-x6u6tcmg><b data-astro-cid-x6u6tcmg>↓</b> Guides the change</span>
+      <span aria-hidden="true" data-astro-cid-x6u6tcmg><b data-astro-cid-x6u6tcmg>↑</b> Update affected documents</span>
+    </div>
+    <div class="area-example" data-astro-cid-x6u6tcmg>
+      <h3 data-astro-cid-x6u6tcmg><a href="AIDD-Change.html" data-astro-cid-x6u6tcmg>Change</a></h3>
+      <p data-astro-cid-x6u6tcmg>When you add a CSV export, use the design rules for the export control. Record the format decision in the ADR if it affects the architecture. Add the feature to the changelog.</p>
+    </div>
+    <p class="area-next" data-astro-cid-x6u6tcmg><a href="AIDD-Catalog.html#document-types" data-astro-cid-x6u6tcmg>See the document catalog</a></p>
+  </section>
+</main>
+    <footer class="site-footer">
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
+      <nav aria-label="Contact and projects">
+        <ul>
+          <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
+          <li><a href="https://github.com/AIDDlabs" target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
+          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
+          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
+        </ul>
+      </nav>
+    </footer>
+    
+  </body>
+</html>
