@@ -11,7 +11,7 @@ layout. Change compares the three paths and shows how to verify the result.
 Catalog lists document types and paths. The SDLC below defines procedures for
 the Spec-anchored path.
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process.playbook.md#run-locally).
 
 - [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Project](https://aiddlabs.github.io/AIDDbook/AIDD-Project.html), and [Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Workflow.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
@@ -166,14 +166,16 @@ Log records agent work; Changelog records product changes.
 
 Session notes are Living. Log is Cumulative. Use the local date in the
 filename (`YYYY-MM-DD.log`). Write one entry per line with the local time
-(`HH:mm`), level (`INFO`, `WARN`, or `ERROR`), and message. Use a space
-between fields.
+(`HH:mm`), level (`INFO`, `WARN`, or `ERROR`), and message. Use one space
+between fields. Add a trailing space to `INFO` and `WARN` to make the level
+field five characters wide.
 
 Example entries for `2026-12-12.log`:
 
 ```text
-11:29 INFO Foundation links verified.
-11:30 WARN Browser preview unavailable.
+11:29 INFO  Foundation links verified.
+11:30 WARN  Browser preview unavailable.
+11:31 ERROR The site build failed.
 ```
 
 Log storage and retention rules remain open.

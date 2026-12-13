@@ -4,13 +4,21 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 
 ## Changes
 
-- Use the terms in the [AIDD working model](framework/foundation.md).
-- Follow the [Spec-anchored SDLC](framework/SDLC-SDD.md) when a change affects a living Spec.
+- Use the terms in the [AIDD working model](aiddbot/foundation.md).
+- Follow the [Spec-anchored SDLC](aiddbot/SDLC-SDD.md) when a change affects a living Spec.
 - Use the Spec-less path when a change needs no Spec update.
 - Keep active Intents in `docs/intents/` and Specs in `docs/specs/`.
 - Move closed Intents to `docs/intents/archive/`.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
 - Record changes that affect readers in [CHANGELOG.md](../CHANGELOG.md).
+
+## Run locally
+
+Use Bun 1.4.5 and Node.js 24.
+
+1. Run `bun install --frozen-lockfile`.
+2. Run `bun run dev`.
+3. Open the local URL that Astro shows.
 
 ## Verification and release
 
@@ -19,7 +27,8 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
   `bun check --allowJs`, and checks the links in the generated HTML.
 - Check the affected interactions in a browser before publication.
 - Record the verification result before you close an Intent.
-- Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
+- Push the approved source changes to `main`. Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
+- For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
 - Check the public URL after publication. Close the release cycle after the checks pass.
 
 ## Sessions

@@ -88,9 +88,9 @@ the theme colors below. Blue marks actions. Green marks important context.
 
 ## Working model presentation
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../README.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](process.playbook.md#run-locally).
 
-Use the [working model](framework/foundation.md) for artifact responsibilities and the
+Use the [working model](aiddbot/foundation.md) for artifact responsibilities and the
 [home page map](https://aiddlabs.github.io/AIDDbook/) for the presentation pattern.
 
 | Explainer | Visual responsibility |

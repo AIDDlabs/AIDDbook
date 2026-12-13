@@ -1,3 +1,6 @@
-12:22 INFO Set the product version to 0.2.0 and move the session notes to .aidd/.
-12:22 INFO Verify the frozen install and site build with Bun.
-12:24 INFO Limit mandatory Bun verification to publication. Keep this log as an example.
+12:22 INFO  Set the product version to 0.2.0 and move the session notes to .aidd/.
+12:22 INFO  Verify the frozen install and site build with Bun.
+12:24 INFO  Limit mandatory Bun verification to publication. Keep this log as an example.
+12:34 INFO  Move the AIDDbot references and shorten the project README.
+12:34 WARN  Example: Browser preview unavailable.
+12:34 ERROR Example: The site build failed.

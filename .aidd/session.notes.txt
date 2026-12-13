@@ -3,6 +3,8 @@ Session notes
 
 LAST
 ----
+- Add sample WARN and ERROR entries to the daily log. Pad levels to five characters.
+- Move the working model and Spec-anchored SDLC to docs/aiddbot/. Add a README for their future use in AIDDbot. Shorten the root README and keep local setup and release instructions in the Playbook.
 - Require Bun verification before publication. Keep the daily log in Git as an example.
 - Set the product version to 0.2.0. Move the session notes to .aidd/ and start the daily log in .aidd/logs/. The frozen install and Bun verification passed.
 - Push source commit 2082096 to main and publish Pages commit 719464b. The public routes matched the release build. Chrome passed the navigation, theme, footer, redirects, folder tree, filters, and verification checks. Close S0001 and archive the completed Intents.

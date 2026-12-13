@@ -14,6 +14,6 @@ Use the [Design system](DESIGN.md) for the visual identity of the site.
 - Use the shared layout for the home page, area guides, catalog, and AIDDlabs directory. Keep the menu and footer in that layout.
 - Use `src/catalog-documents.mjs` as the source for both the Catalog rows and the home page repository tree. The paths in these views are examples.
 - Redirect the former Documentation and Verification paths to the current guides.
-- Keep the written framework in `docs/framework/`.
+- Keep the working model and Spec-anchored SDLC in `docs/aiddbot/` for future use in AIDDbot.
 - Keep the generated site in `dist/`.
 - Serve the compiled files from the root of `gh-pages` on GitHub Pages.

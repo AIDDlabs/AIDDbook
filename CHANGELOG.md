@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Move the working model and Spec-anchored SDLC to `docs/aiddbot/` and shorten the project README.
+
 ## 0.2.0 · 2026-12-13
 
 - Give Foundation, Project, Change, and Workflow their own linked guides. Put verification for all three change paths in Change.

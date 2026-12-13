@@ -6,7 +6,7 @@
 > **This document takes precedence within this SDLC.** If another procedure for this SDLC conflicts with it, use this document.
 > Items marked 🧪 remain experimental. Detailed templates remain open.
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process.playbook.md#run-locally).
 
 | Explainer | Subject |
 |---|---|

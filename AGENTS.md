@@ -8,7 +8,7 @@ Use this directory to find the documents that apply to your task.
 - [Blueprint](docs/tech.blueprint.md). Site architecture, tools, and deployment.
 - [Design system](docs/DESIGN.md). Visual identity, typography, and colors.
 - [Playbook](docs/process.playbook.md). How to make, verify, and publish changes.
-- [AIDD working model](docs/framework/foundation.md). Framework terms and documentation areas.
+- [AIDDbot references](docs/aiddbot/README.md). Working model and Spec-anchored SDLC.
 - [Session notes](.aidd/session.notes.txt). Current work, next step, and open issues.
 - [README](README.md). Local setup and publication commands.
 
