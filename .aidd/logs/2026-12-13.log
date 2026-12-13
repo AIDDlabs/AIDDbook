@@ -4,3 +4,6 @@
 12:34 INFO  Move the AIDDbot references and shorten the project README.
 12:34 WARN  Example: Browser preview unavailable.
 12:34 ERROR Example: The site build failed.
+12:40 INFO  Close the session after pushing 7bc7a41 to main. Record the next publication check and change example.
+12:42 INFO  Keep session notes brief. After publication, compare the three change paths with one CSV export. Use the same checks and record which documents each path keeps at closure.
+12:43 WARN  Prepare release 0.2.1 for GitHub Pages.

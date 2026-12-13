@@ -34,5 +34,6 @@ Use Bun 1.4.5 and Node.js 24.
 ## Sessions
 
 - Read the [session notes](../.aidd/session.notes.txt) at the start of the session.
-- Update the notes with the result and the next step at the end of the session.
+- At the end of the session, keep one short entry each for LAST, NEXT, and BLOCK. Use `None` when there is no blocker. Keep at most two open questions.
 - Record work and checks in `.aidd/logs/YYYY-MM-DD.log`. Use the local date in the filename and the local time at the start of each entry.
+- Use `WARN` for release entries in the daily log.

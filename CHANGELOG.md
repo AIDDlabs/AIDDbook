@@ -2,7 +2,10 @@
 
 ## Unreleased
 
+## 0.2.1 · 2026-12-13
+
 - Move the working model and Spec-anchored SDLC to `docs/aiddbot/` and shorten the project README.
+- Update the Catalog link to the new SDLC path.
 
 ## 0.2.0 · 2026-12-13
 
