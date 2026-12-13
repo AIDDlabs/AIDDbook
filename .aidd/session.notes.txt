@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Prepare version 0.2.1.
+- Publish 0.2.1 and verify the public Catalog link.
 
 NEXT
 ----
-- Publish and check the public Catalog link to the SDLC.
+- Compare the three change paths with a CSV export example.
 
 BLOCK
 -----
