@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2026-12-13 · Guide update
+
 - Give Foundation, Project, Change, and Workflow their own linked guides. Put verification for all three change paths in Change.
 - Link to the four guides from the home page diagram. Add an expandable repository tree with the same suggested paths as the Catalog.
 - Filter 17 document types by Area and Evolution. List Project paths from the root to nested folders. Show `/.aidd/` as an example location for Workflow files.

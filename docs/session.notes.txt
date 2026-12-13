@@ -3,6 +3,7 @@ Session notes
 
 LAST
 ----
+- Push source commit 2082096 to main and publish Pages commit 719464b. The public routes matched the release build. Chrome passed the navigation, theme, footer, redirects, folder tree, filters, and verification checks. Close S0001 and archive the completed Intents.
 - Organize the guide by Area. Link the four guides from the home page and use the Catalog paths in the repository tree.
 - Keep verification in Change for all three paths. Use the Spec-anchored example to show traceability.
 - Use seven frontmatter fields. Use related for document links and retain Intent order in a Spec.
@@ -10,7 +11,7 @@ LAST
 
 NEXT
 ----
-- Publish the site and check the public URLs for I0003.
+- Review reader feedback on the published guide.
 
 BLOCK
 -----

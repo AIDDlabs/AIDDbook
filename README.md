@@ -11,7 +11,7 @@ A practical guide to AI-driven development. Learn how to give people and AI agen
 - [Spec-anchored SDLC](docs/framework/SDLC-SDD.md) describes how to manage and verify a change against a living Spec.
 - [Design system](docs/DESIGN.md) defines the visual identity of the guide.
 
-AIDDbook uses its own process. See the [Playbook](docs/process.playbook.md) and the [first Intent](docs/intents/I0001.publish-aiddbook.intent.md).
+AIDDbook uses its own process. See the [Playbook](docs/process.playbook.md) and the [first Intent](docs/intents/archive/I0001.publish-aiddbook.intent.md).
 
 Start with Foundation, Project, Change, and Workflow. In Change, compare the
 Spec-less, Spec-first, and Spec-anchored paths and see how to verify the result.

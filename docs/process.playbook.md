@@ -8,6 +8,7 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 - Follow the [Spec-anchored SDLC](framework/SDLC-SDD.md) when a change affects a living Spec.
 - Use the Spec-less path when a change needs no Spec update.
 - Keep active Intents in `docs/intents/` and Specs in `docs/specs/`.
+- Move closed Intents to `docs/intents/archive/`.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
 - Record changes that affect readers in [CHANGELOG.md](../CHANGELOG.md).
 
