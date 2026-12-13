@@ -6,25 +6,23 @@
 This document defines working principles and project artifact responsibilities.
 The project Playbook selects and adapts these practices.
 
-The four explainers provide complementary views of this model. Foundation
-introduces the groups, Change compares intervention paths, Verification shows
-traceability and syntax, and Catalog describes document types. The SDLC below
-defines procedures for the Spec-anchored path.
+The home page links the four area guides and shows a suggested repository
+layout. Change compares the three paths and shows how to verify the result.
+Catalog lists document types and paths. The SDLC below defines procedures for
+the Spec-anchored path.
 
 Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../../README.md#run-locally).
 
-- [Visual overview: Foundation → Project → Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html).
+- [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Project](https://aiddlabs.github.io/AIDDbook/AIDD-Project.html), and [Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Workflow.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
-- [Requirements and verification: Spec → Feature](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html).
-- [Document catalog by role and evolution](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
+- [Verification in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification) and the [document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
 
 ## 1. General model
 
-**Reading order: Foundation → Project → Workflow**
-
-The visual overview puts Project above Foundation. Foundation provides the
-decisions that guide Project. Workflow sits beside them and supports continuity.
+Foundation provides the decisions that guide Project. Project knowledge guides
+Change, and each change can update that knowledge. Workflow helps the team
+continue changes across sessions.
 
 | Group | Question | Content |
 |---|---|---|
@@ -35,11 +33,10 @@ decisions that guide Project. Workflow sits beside them and supports continuity.
 ```mermaid
 graph TD
     Foundation[Foundation] -->|guides| Project[Project]
-    Project -->|uses continuity practices from| Workflow[Workflow]
-    Workflow -.->|guides| Foundation
+    Workflow[Workflow] -->|supports continuity during| Change[Change]
     Project -->|maintains| Knowledge[Knowledge]
     Project -->|provides| Automation[Automation]
-    Project -->|evolves through| Change[Change]
+    Project -->|evolves through| Change
     Knowledge -->|context| Change
     Automation -->|capabilities| Change
     Change -->|updates| Knowledge
@@ -53,9 +50,9 @@ These groups do not prescribe a directory structure.
 
 ### Document catalog
 
-The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) lists document names and filename patterns with their Role and Evolution. Role describes what a document does. The general model above describes how the project organizes work.
+The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) lists suggested paths from the repository root with each document's Area and Evolution. Area groups documents by purpose. Use the paths as examples. Follow the project Playbook and the selected SDLC for storage rules.
 
-| Role | Function |
+| Area | Function |
 |---|---|
 | Foundation | Provide the five documents necessary to start a project. README and AGENTS guide readers. Brief, Blueprint, and Playbook define the product, technology, and process. |
 | Project | Describe the project across changes. Roadmap shows planned work. Changelog records product changes. |
@@ -72,7 +69,7 @@ The other documents are optional in the general model. Follow the specific requi
 
 The catalog lists Spec as Living. Spec-first archives the Spec at closure. Spec-anchored keeps the same Spec current across cycles.
 
-The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Intents, Specs, and standalone verification reports.
+The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Intents, Specs, and standalone verification reports. Use `related` to link a Spec or Report to other documents.
 Status tracks work. Resolution records its outcome at closure. A Living Spec can have a closed cycle.
 
 ## 2. Foundation
@@ -253,12 +250,12 @@ them through successive Intents. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
 Verification applies across the model.
 
-Use a [verification report](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html#verification-report)
-to record failed or unavailable checks for a change. Put the local date and time in `timestamp`. At closure, use the linked
+Use a [verification report](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification-report)
+to record failed or unavailable checks for a change. In a standalone report,
+list available Intent and Spec IDs in `related`. At closure, use the linked
 Intent or Spec value in `resolution`.
-List failed or unavailable
-checks and the next actions in the report body. One report can cover several
-checks. Add `intent_id` and `spec_id` to the frontmatter when they exist.
+List failed or unavailable checks and the next actions in the report body.
+One report can cover several checks.
 For each failure, record the full requirement ID, feature filename, and local
 scenario ID when available. Include the test run or code revision if it helps
 to find the evidence. If a check
@@ -284,7 +281,7 @@ In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated test
 it is not executed directly.
 
 A Spec contains requirements. Scenarios show concrete examples of a requirement.
-See the [traceability and syntax explainer](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) for a linked
+See [traceability in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#behavior-hierarchy) for a linked
 example of spec sections, EARS requirements, and Gherkin scenarios. Inside
 the spec, a criterion such as R1 has a local ID. Outside it, S0001R1 combines
 the spec and requirement IDs. Scenario labels such as SC1 are local to the
@@ -353,7 +350,7 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 - [ ] Define how Spec-first maintains current knowledge.
 - [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
 
-The Catalog defines document roles and evolution. The selected
+The Catalog defines document areas and evolution. The selected
 Playbook and SDLC define conditional requirements and detailed procedures.
 Templates, storage, and retention remain open where no convention is specified.
 Session notes use the convention in section 8; the Spec-anchored SDLC defines its own identifiers,

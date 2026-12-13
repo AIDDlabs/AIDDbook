@@ -1,34 +1,30 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import '../styles/framework.css';
-import behavior from '../scripts/framework.js?raw';
+import '../styles/areas.css';
 ---
 
-<Explainer title="AIDD · AI-driven development framework" section="framework">
-<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Project documentation for AI-driven development</h1>
-<p class="lead">Organize project documentation so people and AI agents can find decisions, make changes, and check the results.</p></div>
-<section id="overview" class="section" aria-labelledby="overview-title">
-  <h2 id="overview-title">00 / Overview</h2>
-  <div class="lane">
-    <div class="label">Working model</div>
-    <div class="overview">
-      <div class="overview-stack">
-        <a class="card" href="#project"><strong>Project</strong><small>Living knowledge · Change management</small></a>
-        <a class="card" href="#foundation"><strong>Foundation</strong><small>README · AGENTS · Project decisions</small></a>
-      </div>
-      <a class="card" href="#framework"><strong>Workflow</strong><small>Session notes · Activity log</small></a>
-    </div>
-  </div>
-</section>
-<section id="foundation" class="section" data-panel="detail" aria-labelledby="foundation-title"><h2 id="foundation-title">01 / Foundation</h2><p class="muted">Start with these five Foundation documents. README and AGENTS guide readers to Brief, Blueprint, and Playbook.</p>
-<div class="lane"><div class="label">Entry points</div><div class="grid"><button class="node" data-key="readme" aria-pressed="true"><strong>README.md</strong><small>For humans</small></button><button class="node" data-key="agents" aria-pressed="false"><strong>AGENTS.md</strong><small>For agents</small></button></div></div><div class="connector">guide readers to</div>
-<div class="lane"><div class="label">Project decisions</div><div class="grid three"><button class="node" data-key="brief" aria-pressed="false"><strong>product.brief.md</strong><small>Product · What and why</small></button><button class="node" data-key="blueprint" aria-pressed="false"><strong>tech.blueprint.md</strong><small>Technology · What we build with</small></button><button class="node" data-key="playbook" aria-pressed="false"><strong>process.playbook.md</strong><small>Process · How we work</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="detailTitle">README.md — Humans</h3><p id="detailText">Project introduction, purpose, and first steps. Guides readers to the relevant documentation.</p></div></section>
-<section id="project" class="section" data-panel="project" aria-labelledby="project-title"><h2 id="project-title">02 / Project</h2><p class="muted">Use current project knowledge to guide each change. Update that knowledge when the change affects it.</p>
-<div class="lane"><div class="label">Project work</div><div class="grid"><button class="node" data-key="knowledge" aria-pressed="true"><strong>Living knowledge</strong><small>What we know</small></button><button class="node" data-key="change" aria-pressed="false"><strong>Change management</strong><small>How we make changes</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="projectTitle">Living knowledge — What we know</h3><p id="projectText">Keep the glossary, models, rules, and diagrams current as the project changes.</p></div></section>
-<section id="framework" class="section" data-panel="framework" aria-labelledby="framework-title"><h2 id="framework-title">03 / Workflow</h2><p class="muted">Use session notes to resume work. Use a log to record actions, checks, and results.</p>
-<div class="lane"><div class="label">Continuity</div><div class="grid"><button class="node" data-key="sessionNotes" aria-pressed="true"><strong>session.notes.txt</strong><small>Resume work</small></button><button class="node" data-key="log" aria-pressed="false"><strong>YYYY-MM-DD.log</strong><small>Work performed</small></button></div></div>
-<div class="card detail" aria-live="polite"><h3 id="frameworkTitle">session.notes.txt — Resume work</h3><p id="frameworkText">Read the notes at session start and update them at session end.</p></div></section>
-<script slot="script" is:inline set:html={behavior}></script>
+<Explainer title="AIDD · Foundation" section="foundation">
+  <h1 id="foundation">Foundation</h1>
+  <section id="overview" aria-labelledby="entry-title">
+    <h2 id="entry-title">Entry points</h2>
+    <dl class="area-files">
+      <div><dt><code>README.md</code></dt><dd>First steps for people</dd></div>
+      <div><dt><code>AGENTS.md</code></dt><dd>Working rules for agents</dd></div>
+    </dl>
+    <p class="area-connector"><span aria-hidden="true">↓</span> Guide readers to project decisions</p>
+    <dl class="area-files">
+      <div><dt><code>product.brief.md</code></dt><dd>Purpose and scope</dd></div>
+      <div><dt><code>tech.blueprint.md</code></dt><dd>Architecture and tools</dd></div>
+      <div><dt><code>process.playbook.md</code></dt><dd>Work, checks, and releases</dd></div>
+    </dl>
+  </section>
+  <p class="area-connector"><span aria-hidden="true">↓</span> Guide the documents the team maintains</p>
+  <section class="area-example" aria-labelledby="project-next-title">
+    <h2 id="project-next-title"><a href="AIDD-Project.html">Project</a></h2>
+    <p>The Brief sets CSV export as a product goal. The Roadmap lists it as planned work, and the system diagram shows how data reaches the export.</p>
+  </section>
+  <script is:inline>
+    const earlierPage = { '#project': 'AIDD-Project.html', '#framework': 'AIDD-Workflow.html' }[location.hash];
+    if (earlierPage) location.replace(earlierPage);
+  </script>
 </Explainer>

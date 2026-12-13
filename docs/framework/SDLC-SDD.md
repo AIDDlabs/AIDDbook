@@ -10,10 +10,10 @@ Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run th
 
 | Explainer | Subject |
 |---|---|
-| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Foundation → Project → Workflow. |
+| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Set up project decisions and entry points. |
 | [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Spec-less · Spec-first · Spec-anchored. |
-| [Verification](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) | Spec and feature files; EARS, Gherkin, and traceability. |
-| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Document, Role, and Evolution. |
+| [Verification in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification) | Spec and feature files, EARS, Gherkin, and traceability. |
+| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Find document types by Area and Evolution. |
 
 <a id="1-entidades"></a>
 
@@ -44,10 +44,10 @@ earlier reports when you add a new entry. See section 6 for the storage rules.
 - Intents, execution plans, and cycle reports belong in Change, including reports stored beside a Living spec.
 
 Knowledge and Automation are responsibilities in the general model. The Catalog
-uses four document roles. Foundation provides the five documents necessary to
+uses four documentation areas. Foundation provides the five documents necessary to
 start a project. Project describes the project across changes. Intents, Specs,
-Feature files, and reports have the Change role. Session notes and logs have
-the Workflow role. Follow this SDLC for the document requirements of the
+Feature files, and reports belong in the Change area. Session notes and logs belong in
+the Workflow area. Follow this SDLC for the document requirements of the
 Spec-anchored path.
 
 This document details Spec-anchored. One Intent can affect several specs,
@@ -147,7 +147,7 @@ Only a `feat` Intent with `medium` or `high` impact creates `.feature` files.
 
 - Use lowercase kebab-case slugs: `^[a-z0-9]+(?:-[a-z0-9]+)*$`. Example: `login-user`.
 - Separate the ID and slug with a dot.
-- **Specs have no version number.** The opening Intent identifies a cycle. The order of `intent_ids` records cycle order. Git preserves revisions. Do not add a `version` field to spec frontmatter.
+- **Specs have no version number.** The opening Intent identifies a cycle. The order of `related` records cycle order. Git preserves revisions. Do not add a `version` field to spec frontmatter.
 
 <a id="5-estados"></a>
 
@@ -177,7 +177,7 @@ remains the reference for the behavior it describes. This is its normal state.
 When a new Intent changes the same spec:
 
 1. Retain the spec ID.
-2. Append the new Intent to `intent_ids`. The last entry identifies the current cycle.
+2. Append the new Intent to `related`. The last entry identifies the current cycle.
 3. Copy the new Intent's `type` to the spec.
 4. Set `status` to `draft` and remove the previous `resolution`.
 5. Set `status` to `active` when implementation or verification starts.
@@ -214,11 +214,12 @@ slug: login-user
 type: feat               # feat | fix | refactor | test | chore; from the current Intent
 status: draft            # draft | active | closed
 resolution:              # only when closed: completed | failed | dropped | superseded
-intent_ids: [I0001]      # in cycle order; last entry identifies the current cycle
+related: [I0001]         # in cycle order; last Intent identifies the current cycle
 ---
 ```
 
-The spec's `type` matches the Intent that opens its current cycle.
+In a Spec, `related` contains the IDs of the Intents that opened its cycles.
+The spec's `type` matches the last Intent in that list.
 After frontmatter, use these three sections in this order:
 
 | Section | Content |
@@ -227,7 +228,7 @@ After frontmatter, use these three sections in this order:
 | `## Solution` | Use numbered level-three headings and short action lists. Identify components and responsibilities. Include paths when useful. Use scripts for deterministic tasks. |
 | `## Verification` | Define up to nine EARS criteria. Give each criterion a unique local ID from R1 to R9. |
 
-See the [traceability and syntax explainer](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html).
+See [traceability in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#behavior-hierarchy).
 Use the local requirement ID inside the spec, and the full ID outside it:
 `S0001` + `R1` → `S0001R1`.
 
@@ -261,7 +262,7 @@ Create or extend the report when:
 Record general technical decisions in Blueprint or an ADR.
 
 **Keep one report file per spec.** Add one section per reported cycle,
-identified by its Intent ID, in `intent_ids` order. Include only subsections
+identified by its Intent ID, in `related` order. Include only subsections
 with content. Retain the existing report subsection labels:
 
 ```markdown
@@ -293,7 +294,7 @@ event, system, and required response. An always-active requirement has no condit
 - Mark the checkbox when required verification confirms the behavior.
 - Clear it when the criterion changes.
 - Each criterion belongs to one spec.
-- Record Intents in the spec's `intent_ids`, not in individual criteria.
+- Record Intents in the spec's `related`, not in individual criteria.
 
 ```markdown
 - [ ] `R1.valid-login` WHEN a user submits valid credentials, the access service SHALL grant access.
@@ -362,10 +363,10 @@ layout makes understanding difficult. Preserve scenario-to-requirement traceabil
 
 ## 9. Close a spec change
 
-1. **Review the pair's diff.** Check agreement between code, spec, requirement IDs, and .feature files. Confirm that the opening Intent is last in `intent_ids`. Resolve findings. Record unresolved findings, deviations, and limitations in the cycle report. Record general technical decisions in Blueprint or an ADR.
+1. **Review the pair's diff.** Check agreement between code, spec, requirement IDs, and .feature files. Confirm that the opening Intent is last in `related`. Resolve findings. Record unresolved findings, deviations, and limitations in the cycle report. Record general technical decisions in Blueprint or an ADR.
 2. **Verify the final spec state.** Run applicable tests, type checks, and builds. For a skill, evaluate the complete workflow in the target harness. Also test in the repository when it is a suitable target. Check preservation of original data. Keep local test data out of integration.
 3. **Record exceptions.** When all checks pass, the checkboxes are sufficient. Record failed or unavailable checks by full requirement ID, including harness and revision when relevant. Link the report from `Verification`. Preserve earlier cycle sections. Keep the change pending while work continues on a failed or unavailable mandatory check.
-4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. Use `failed` when the work ends with unmet required criteria. Record the evidence in the cycle report and retain the last verified behavior on the integration branch, when one exists. Use the resolution rules in section 5 for dropped or superseded specs. Link replacements for superseded specs. Close the Intent with `completed` only after all affected specs are implemented and verified. Archive the final Intent at closure. Retain the links from affected specs through `intent_ids`.
+4. **Close the cycle.** Set a verified spec cycle to `closed` with `completed` on its implementation branch. Use `failed` when the work ends with unmet required criteria. Record the evidence in the cycle report and retain the last verified behavior on the integration branch, when one exists. Use the resolution rules in section 5 for dropped or superseded specs. Link replacements for superseded specs. Close the Intent with `completed` only after all affected specs are implemented and verified. Archive the final Intent at closure. Retain the links from affected specs through `related`.
 5. **Update CHANGELOG** when the change affects users. Add a short entry under `Unreleased` in the root CHANGELOG.md, or create it for the first entry. Describe the user effect. Keep evidence in specs, tests, and reports.
 6. **Integrate.** Review the integration diff and report evidence and remaining work. Include code, optional report, final spec state, and Changelog entry in the same change. Follow repository authorization rules for commit, push, and merge. After merge, check that the changes are on the integration branch.
 
@@ -385,10 +386,10 @@ Only the product has a SemVer version. Intent IDs identify spec cycles.
 
 ## 11. Work continuity
 
-Follow the [Framework mechanisms](foundation.md#4-framework).
+Follow the [Workflow mechanisms](foundation.md#4-workflow).
 The Playbook selects their use for the project.
 
-| Mechanism | Use | Role | Evolution |
+| Mechanism | Use | Area | Evolution |
 |---|---|---|---|
 | Session notes | Last completed work, next actions, blockers, and open questions. | Workflow | Living |
 | Log | Relevant actions, checks, results, and handovers. | Workflow | Cumulative |

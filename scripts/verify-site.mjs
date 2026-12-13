@@ -70,4 +70,4 @@ for (const name of routeNames) {
   expectLinks(page.organization, [aiddlabs.organizationUrl], `${name} organization link`);
 }
 
-console.log('Verified the home directory, navigation, and footer on all six pages.');
+console.log(`Verified the home directory, navigation, and footer on ${routeNames.length + 1} pages.`);

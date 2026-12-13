@@ -1,0 +1,285 @@
+---
+import { catalogDocuments } from '../catalog-documents.mjs';
+
+const branches = [
+  { directory: '/', label: 'Root files', description: 'Entry points and product direction' },
+  { directory: '/docs/', label: 'docs/', description: 'Project knowledge and change records' },
+  { directory: '/.aidd/', label: '.aidd/', description: 'Session continuity' },
+];
+const filesAt = directory => catalogDocuments.filter(file => file.directory === directory);
+const directoriesBelow = directory => directory === '/' ? [] :
+  [...new Set(catalogDocuments.map(file => file.directory))]
+    .filter(path => path !== directory && path.startsWith(directory));
+---
+
+<section class="repository-map" id="repository-layout" aria-labelledby="repository-title">
+  <div class="repository-heading">
+    <h2 id="repository-title">Repository layout</h2>
+    <p>Suggested paths from the repository root.</p>
+  </div>
+
+  <div class="tree-panel">
+    <div class="root-node"><span class="folder-icon" aria-hidden="true"></span><code>/</code><span>Repository root</span></div>
+    <ul class="root-branches" aria-label="Repository folders and files">
+      {branches.map(({ directory, label, description }) => (
+        <li class="tree-branch">
+          <div class="branch-panel">
+            <h3><span class={directory === '/' ? 'file-icon' : 'folder-icon'} aria-hidden="true"></span>{label}</h3>
+            <p>{description}</p>
+            <ul class="file-tree">
+              {filesAt(directory).map(({ name }) => (
+                <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
+              ))}
+              {directoriesBelow(directory).map(path => (
+                <li class="folder-row">
+                  <details open>
+                    <summary>
+                      <span class="folder-icon" aria-hidden="true"></span>
+                      <code>{path.slice(directory.length)}</code>
+                    </summary>
+                    {path.startsWith('/docs/specs/') && <small class="path-note">Spec-anchored example</small>}
+                    <ul class="file-tree">
+                      {filesAt(path).map(({ name }) => (
+                        <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
+                      ))}
+                    </ul>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .repository-map {
+    margin-block-start: clamp(32px, 6vw, 64px);
+    scroll-margin-top: 20px;
+  }
+
+  .repository-heading h2 {
+    margin: 0;
+    font: 400 clamp(1.35rem, 3vw, 2rem)/1.2 Audiowide, system-ui, sans-serif;
+  }
+
+  .repository-heading p {
+    margin: 8px 0 16px;
+    color: var(--muted);
+  }
+
+  .tree-panel {
+    --branch-line: 1px solid var(--outline);
+    padding: clamp(12px, 3vw, 28px);
+    border: var(--branch-line);
+    border-radius: 16px;
+    background: var(--canvas);
+  }
+
+  .tree-panel code {
+    font: 500 0.875rem/1.5 "Fira Code", ui-monospace, monospace;
+    overflow-wrap: anywhere;
+  }
+
+  .root-node {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  .root-node::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    height: 20px;
+    border-inline-start: var(--branch-line);
+    content: "";
+  }
+
+  .root-branches,
+  .file-tree {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .root-branches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    margin-top: 20px;
+  }
+
+  .tree-branch {
+    position: relative;
+    padding: 20px 6px 0;
+  }
+
+  .tree-branch::before {
+    position: absolute;
+    inset: 0 0 auto;
+    border-block-start: var(--branch-line);
+    content: "";
+  }
+
+  .tree-branch:first-child::before { left: 50%; }
+  .tree-branch:last-child::before { right: 50%; }
+
+  .tree-branch::after {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 20px;
+    border-inline-start: var(--branch-line);
+    content: "";
+  }
+
+  .branch-panel {
+    min-width: 0;
+    padding: 12px;
+    border: var(--branch-line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+
+  .branch-panel h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--accent);
+    font-size: 1rem;
+  }
+
+  .branch-panel p,
+  .path-note {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  .branch-panel p {
+    margin: 3px 0 10px;
+  }
+
+  .file-tree {
+    margin-inline-start: 5px;
+    padding-inline-start: 12px;
+    border-inline-start: var(--branch-line);
+  }
+
+  .file-row,
+  .folder-row {
+    position: relative;
+    padding-block: 4px;
+  }
+
+  .file-row::before,
+  .folder-row::before {
+    position: absolute;
+    top: 14px;
+    left: -12px;
+    width: 8px;
+    border-block-start: var(--branch-line);
+    content: "";
+  }
+
+  .file-row,
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  summary {
+    color: var(--primary);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary:hover code { text-decoration: underline; }
+
+  summary::after {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-inline-start: auto;
+    margin-inline-end: 4px;
+    border: solid currentColor;
+    border-width: 0 1px 1px 0;
+    transform: rotate(-45deg);
+    content: "";
+  }
+
+  details[open] > summary::after { transform: rotate(45deg); }
+
+  .path-note {
+    display: block;
+    padding-inline-start: 22px;
+  }
+
+  .folder-icon,
+  .file-icon {
+    position: relative;
+    flex: none;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+  }
+
+  .folder-icon {
+    width: 15px;
+    height: 10px;
+    margin-top: 3px;
+  }
+
+  .folder-icon::before {
+    position: absolute;
+    top: -4px;
+    left: -1px;
+    width: 7px;
+    height: 3px;
+    border: 1px solid currentColor;
+    border-radius: 2px 2px 0 0;
+    content: "";
+  }
+
+  .file-icon {
+    width: 10px;
+    height: 13px;
+    margin-inline: 2px 3px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 740px) {
+    .root-node { margin-inline: 0; }
+    .root-node::after { left: 15px; }
+
+    .root-branches {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 20px 0 0 15px;
+      padding-inline-start: 14px;
+      border-inline-start: var(--branch-line);
+    }
+
+    .tree-branch { padding: 0; }
+    .tree-branch::after { content: none; }
+    .tree-branch:first-child::before,
+    .tree-branch::before,
+    .tree-branch:last-child::before {
+      inset: 20px auto auto -14px;
+      width: 14px;
+    }
+  }
+</style>

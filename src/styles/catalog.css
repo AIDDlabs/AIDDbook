@@ -31,9 +31,6 @@ h1 {
 p {
   margin: 0 0 12px;
 }
-.hero {
-  padding: 18px 0 8px;
-}
 .eyebrow {
   font-size: 0.78rem;
   text-transform: uppercase;
@@ -119,10 +116,33 @@ tbody th {
 .documents td {
   overflow-wrap: anywhere;
 }
+.path-directory {
+  color: var(--muted);
+}
+.catalog-help {
+  margin-bottom: 12px;
+  font-size: 0.875rem;
+}
+.catalog-help summary {
+  width: fit-content;
+  color: var(--primary);
+  cursor: pointer;
+}
+.catalog-help-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.catalog-help h3 {
+  margin: 0 0 4px;
+  font-size: inherit;
+}
 .catalog-definitions {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 8px 14px;
+  gap: 2px 12px;
+  margin: 0;
 }
 .catalog-definitions dt {
   color: var(--accent);
@@ -151,11 +171,6 @@ tbody th small {
   padding: 24px;
   text-align: center;
   color: var(--muted);
-}
-.note {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin: 14px 0;
 }
 .mobile-hint {
   display: none;

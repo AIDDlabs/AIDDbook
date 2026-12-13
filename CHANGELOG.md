@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Compare 17 document types in the Catalog. Filter by Role and Evolution.
+- Give Foundation, Project, Change, and Workflow their own linked guides. Put verification for all three change paths in Change.
+- Link to the four guides from the home page diagram. Add an expandable repository tree with the same suggested paths as the Catalog.
+- Filter 17 document types by Area and Evolution. List Project paths from the root to nested folders. Show `/.aidd/` as an example location for Workflow files.
+- Use `related` for Spec and Report document links. Remove the Report timestamp field and shorten the frontmatter reference.
+- Add a link to the AIDDbook repository in the shared footer.
+
+## Earlier changes
 
 - Group Catalog documents under Foundation, Knowledge, and Workflow. Filter by area, scope, and evolution.
 

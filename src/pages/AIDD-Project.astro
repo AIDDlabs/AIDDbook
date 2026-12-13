@@ -1,0 +1,114 @@
+---
+import Explainer from '../layouts/Explainer.astro';
+import '../styles/areas.css';
+---
+
+<Explainer title="AIDD · Project" section="project">
+  <div class="project-hero">
+    <h1>Project</h1>
+    <p>Keep shared knowledge current across changes.</p>
+  </div>
+
+  <section aria-labelledby="knowledge-title">
+    <h2 id="knowledge-title">Project knowledge</h2>
+    <div class="knowledge-groups">
+      <article class="knowledge-group">
+        <h3>Conventions</h3>
+        <dl>
+          <div><dt><code>DESIGN.md</code></dt><dd>Design rules and patterns</dd></div>
+          <div><dt><code>glossary.md</code></dt><dd>Terms people and agents use</dd></div>
+        </dl>
+      </article>
+      <article class="knowledge-group">
+        <h3>Technology</h3>
+        <dl>
+          <div><dt><code>*.diagram.md</code></dt><dd>System structure, data, and flows</dd></div>
+          <div><dt><code>ADR.md</code></dt><dd>Architecture decisions and their reasons</dd></div>
+        </dl>
+      </article>
+      <article class="knowledge-group">
+        <h3>Product</h3>
+        <dl>
+          <div><dt><code>ROADMAP.md</code></dt><dd>Product direction and planned work</dd></div>
+          <div><dt><code>CHANGELOG.md</code></dt><dd>Delivered changes that affect users</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <div class="knowledge-flow" role="img" aria-label="Project knowledge guides each change. Each change can update the affected project documents.">
+      <span aria-hidden="true"><b>↓</b> Guides the change</span>
+      <span aria-hidden="true"><b>↑</b> Update affected documents</span>
+    </div>
+    <div class="area-example">
+      <h3><a href="AIDD-Change.html">Change</a></h3>
+      <p>When you add a CSV export, use the design rules for the export control. Record the format decision in the ADR if it affects the architecture. Add the feature to the changelog.</p>
+    </div>
+    <p class="area-next"><a href="AIDD-Catalog.html#document-types">See the document catalog</a></p>
+  </section>
+</Explainer>
+
+<style>
+  .project-hero {
+    margin-bottom: 32px;
+  }
+
+  .project-hero p {
+    color: var(--muted);
+  }
+
+  .knowledge-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 16px;
+  }
+
+  .knowledge-group {
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .knowledge-group h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+  }
+
+  .knowledge-group dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .knowledge-group dl > div {
+    padding: 8px 10px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--canvas);
+  }
+
+  .knowledge-group code {
+    font: 500 0.9rem/1.6 "Fira Code", ui-monospace, monospace;
+  }
+
+  .knowledge-group dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .knowledge-flow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+    padding: 10px 0;
+    color: var(--accent);
+    font-size: 0.875rem;
+  }
+
+  .knowledge-flow b {
+    font-size: 1.2rem;
+  }
+
+</style>

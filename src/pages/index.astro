@@ -1,6 +1,9 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
+import RepositoryMap from '../components/RepositoryMap.astro';
 import { explainers } from '../explainers.mjs';
+
+const [foundation, project, change, workflow, catalog] = explainers;
 ---
 
 <Explainer title="AIDDbook · AI-driven development" section="home">
@@ -8,52 +11,52 @@ import { explainers } from '../explainers.mjs';
     <div class="hero-copy">
       <h1 id="home-title">AI-driven<br>development</h1>
       <p class="intro">
-        AIDD gives people and AI agents a shared way to work. Use project documents
-        to agree on a change, carry it out, and record the evidence that it works.
+        Give people and AI agents the same project context. Agree on changes,
+        check the results, and pick up where you left off.
       </p>
+      <a class="repository-jump" href="#repository-layout">Explore the repository layout <span aria-hidden="true">↓</span></a>
     </div>
 
-    <figure class="workflow">
-      <figcaption>A spec-anchored change</figcaption>
-      <ol>
-        <li><strong>Project context</strong><span>Brief, Blueprint, and Playbook</span></li>
-        <li><strong>Change</strong><span>Intent and living Spec</span></li>
-        <li><strong>Verification</strong><span>Scenarios, checks, and evidence</span></li>
-      </ol>
-    </figure>
+    <nav class="document-map" aria-labelledby="map-title" aria-describedby="map-description">
+      <h2 id="map-title">Four documentation areas</h2>
+      <p class="visually-hidden" id="map-description">Foundation guides Project. Project knowledge informs Change, and changes update that knowledge. Workflow supports Change across sessions.</p>
+      <div class="area-graph">
+        <a class="graph-node foundation" href={foundation.href}><strong>{foundation.label}</strong><span>Project rules</span></a>
+        <a class="graph-node project" href={project.href}><strong>{project.label}</strong><span>Shared knowledge</span></a>
+        <a class="graph-node change" href={change.href}><strong>{change.label}</strong><span>Work and checks</span></a>
+        <a class="graph-node workflow" href={workflow.href}><strong>{workflow.label}</strong><span>Notes and logs</span></a>
+        <div class="graph-down guides" aria-hidden="true"><i></i><span>guides</span></div>
+        <div class="graph-down supports" aria-hidden="true"><i></i><span>supports</span></div>
+        <div class="graph-loop" aria-hidden="true">
+          <span class="informs">informs</span>
+          <span class="updates">updates</span>
+        </div>
+      </div>
+      <a class="catalog-link" href={catalog.href}>Open the document catalog <span aria-hidden="true">→</span></a>
+    </nav>
   </section>
 
-  <nav aria-labelledby="directory-title">
-    <h2 id="directory-title">Explore the framework</h2>
-    <ul class="directory">
-      {explainers.map(({ label, href, description }) => (
-        <li>
-          <a href={href}>
-            <strong>{label}<span aria-hidden="true">→</span></strong>
-            <span class="description">{description}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
+  <RepositoryMap />
 
 </Explainer>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: clamp(24px, 5vw, 64px);
     align-items: center;
     padding: clamp(20px, 4vw, 48px);
     border: 1px solid var(--outline);
     border-radius: 16px;
-    background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--surface), var(--primary) 8%));
+    background:
+      radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--primary) 12%, transparent), transparent 60%),
+      var(--surface);
   }
 
   h1 {
     margin: 0 0 16px;
-    font: 400 clamp(1.75rem, 3.8vw, 3.25rem)/1.15 Audiowide, system-ui, sans-serif;
+    font: 400 clamp(1.85rem, 4vw, 3.4rem)/1.15 Audiowide, system-ui, sans-serif;
   }
 
   .intro {
@@ -63,104 +66,143 @@ import { explainers } from '../explainers.mjs';
     font-size: 1.125rem;
   }
 
-  .workflow {
-    margin: 0;
-    padding: 16px;
+  .document-map {
+    padding: clamp(12px, 2vw, 24px);
     border: 1px solid var(--outline);
     border-radius: 12px;
-    background: var(--canvas);
+    background: color-mix(in srgb, var(--canvas) 82%, transparent);
   }
 
-  figcaption {
-    margin-bottom: 12px;
-    color: var(--muted);
-    font-size: 0.875rem;
-    font-weight: 600;
+  .document-map h2 {
+    margin: 0 0 14px;
+    font-size: 1rem;
   }
 
-  .workflow ol {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .workflow li {
-    position: relative;
-    display: grid;
-    padding: 8px 12px;
-    border: 1px solid var(--outline);
-    border-inline-start: 3px solid var(--primary);
-    border-radius: 6px;
-    background: var(--surface);
-  }
-
-  .workflow li + li::before {
+  .visually-hidden {
     position: absolute;
-    top: -13px;
-    left: 18px;
-    height: 12px;
-    border-inline-start: 2px solid var(--primary);
-    content: "";
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .workflow li:last-child {
-    border-inline-start-color: var(--accent);
-  }
-
-  .workflow span {
-    color: var(--muted);
-    font-size: 0.875rem;
-  }
-
-  nav {
-    margin-top: 32px;
-  }
-
-  h2 {
-    margin: 0 0 12px;
-  }
-
-  .directory {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .directory a {
-    display: block;
-    height: 100%;
-    padding: 16px;
-    border: 1px solid var(--outline);
+  .repository-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 24px;
+    padding: 8px 12px;
+    border: 1px solid var(--primary);
     border-radius: 8px;
-    background: var(--surface);
     text-decoration: none;
   }
 
-  .directory strong {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 12px;
-    font-size: 1.125rem;
+  .repository-jump:hover {
+    background: var(--primary);
+    color: var(--on);
   }
 
-  .directory a:hover {
+  .area-graph {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(52px, 7vw, 84px) minmax(0, 1fr);
+    grid-template-areas:
+      "foundation . workflow"
+      "guides . supports"
+      "project loop change";
+  }
+
+  .foundation { grid-area: foundation; }
+  .workflow { grid-area: workflow; }
+  .guides { grid-area: guides; }
+  .supports { grid-area: supports; }
+  .project { grid-area: project; }
+  .change { grid-area: change; }
+
+  .graph-node {
+    display: grid;
+    align-content: center;
+    min-height: 76px;
+    padding: 8px 4px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--surface);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .graph-node:hover {
     border-color: var(--primary);
-  }
-
-  .directory a:hover strong {
     text-decoration: underline;
   }
 
-  .description {
-    display: block;
-    margin-top: 4px;
+  .graph-node strong {
+    color: var(--primary);
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+  }
+
+  .graph-node span {
     color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .graph-down,
+  .graph-loop {
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .graph-down {
+    display: grid;
+    grid-template-columns: 1fr 2px 1fr;
+    align-items: center;
+    height: 46px;
+  }
+
+  .graph-down i {
+    position: relative;
+    grid-column: 2;
+    height: calc(100% - 8px);
+    border-inline-start: 2px solid currentColor;
+  }
+
+  .graph-down span {
+    padding-inline-start: 6px;
+  }
+
+  .graph-loop {
+    grid-area: loop;
+    display: grid;
+    align-content: center;
+    gap: 6px;
+    padding-inline: 5px;
+    text-align: center;
+  }
+
+  .graph-loop span {
+    position: relative;
+    border-bottom: 2px solid currentColor;
+  }
+
+  .graph-down i::after,
+  .graph-loop span::after {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    content: "";
+  }
+
+  .graph-down i::after { bottom: 0; left: -5.5px; transform: rotate(45deg); }
+  .informs::after { bottom: -5.5px; right: 0; transform: rotate(-45deg); }
+  .updates::after { bottom: -5.5px; left: 0; transform: rotate(135deg); }
+
+  .catalog-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.875rem;
   }
 
   @media (max-width: 700px) {
@@ -169,9 +211,4 @@ import { explainers } from '../explainers.mjs';
     }
   }
 
-  @media (max-width: 500px) {
-    .directory {
-      grid-template-columns: 1fr;
-    }
-  }
 </style>

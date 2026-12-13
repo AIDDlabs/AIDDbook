@@ -91,28 +91,26 @@ the theme colors below. Blue marks actions. Green marks important context.
 Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../README.md#run-locally).
 
 Use the [working model](framework/foundation.md) for artifact responsibilities and the
-[visual overview](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) for the presentation pattern.
+[home page map](https://aiddlabs.github.io/AIDDbook/) for the presentation pattern.
 
 | Explainer | Visual responsibility |
 |---|---|
-| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Introduce the working model groups. |
-| [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Compare three change paths. |
-| [Verification](https://aiddlabs.github.io/AIDDbook/AIDD-Verification.html) | Explore traceability and syntax. |
-| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Compare document types and essential frontmatter in two tables. |
+| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Show the entry points and project decisions. |
+| [Project](https://aiddlabs.github.io/AIDDbook/AIDD-Project.html) | Group project knowledge under Conventions, Technology, and Product. Show how knowledge guides changes and how changes update it. |
+| [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Compare change paths and show how to verify the result. |
+| [Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Workflow.html) | Show how session notes and logs support continuity. |
+| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Show the document types, filters, and frontmatter. |
 
 | View | Order and content |
 |---|---|
-| Overview | Use the same label and card columns as the sections below. Stack Project on Foundation. Put Workflow beside the stack. Use the same card style for all three groups. Summarize Project with living knowledge and change management. |
-| Workflow | `session.notes.txt` and `YYYY-MM-DD.log`. |
+| Home | Link the four areas from their nodes in the working model diagram. Follow the diagram with a folder tree that uses the catalog paths. Show root files, `docs/`, and `.aidd/` as branches. Label the Spec-anchored folder as an example. |
 | Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
-| Project | Knowledge and Change. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared intent to verified code. |
-| Verification | Start with a tree of requirements and scenarios. Show the EARS rule and Gherkin steps in their cards. Follow the tree with the Markdown and Gherkin examples. Use a selector to show the feature file for each requirement. End with a report card. Show the resolution above the failed checks. |
-| Catalog | Show Role and Evolution filters. Include an All button for each. Use Document, Role, and Evolution columns. |
+| Verification | Start with an expected result, a check, and observed evidence. Follow with the Spec-anchored tree, EARS and Gherkin examples, and the report. Show the resolution above the failed checks. |
+| Catalog | Show Area and Evolution filters. Include an All button for each. Use Document, Area, and Evolution columns. Show a suggested path from the repository root in each Document cell. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
-- In the model overview, start with a compact title and the working model diagram. Avoid a separate menu,
-  overview, or introductory role summary that repeats the main sections.
+- Put the working model diagram on the home page.
 - Put additional detail behind selection controls. Reserve enough space for the
   detail card so the layout stays steady when the selection changes.
 - Keep principles compact. Avoid introductory text cards with long paragraphs.

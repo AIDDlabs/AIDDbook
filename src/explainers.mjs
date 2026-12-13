@@ -1,27 +1,33 @@
 export const explainers = [
   {
-    section: 'framework',
+    section: 'foundation',
     label: 'Foundation',
     href: 'AIDD-Foundation.html',
-    description: 'Set up the project context that people and agents use to work together.',
+    description: 'Set the project purpose, technology, and working rules.',
   },
   {
-    section: 'catalog',
-    label: 'Catalog',
-    href: 'AIDD-Catalog.html',
-    description: 'Find each document, see what it records, and learn when to use it.',
+    section: 'project',
+    label: 'Project',
+    href: 'AIDD-Project.html',
+    description: 'Keep project knowledge, decisions, and plans available across changes.',
   },
   {
     section: 'change',
     label: 'Change',
     href: 'AIDD-Change.html',
-    description: 'Choose a way to manage a change and follow it from intent to completion.',
+    description: 'Choose a change path, check the result, and record the evidence.',
   },
   {
-    section: 'verification',
-    label: 'Verification',
-    href: 'AIDD-Verification.html',
-    description: 'Write requirements and trace them to scenarios, checks, and evidence.',
+    section: 'workflow',
+    label: 'Workflow',
+    href: 'AIDD-Workflow.html',
+    description: 'Resume work with session notes and record activity in a log.',
+  },
+  {
+    section: 'catalog',
+    label: 'Catalog',
+    href: 'AIDD-Catalog.html',
+    description: 'Find document types by area and evolution.',
   },
 ];
 

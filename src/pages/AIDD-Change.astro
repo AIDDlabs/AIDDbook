@@ -1,10 +1,11 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
+import Verification from '../components/Verification.astro';
 import '../styles/change.css';
 ---
 
 <Explainer title="AIDD · Change management" section="change">
-<div class="hero"><div class="eyebrow">AIDD · Alpha · Working model</div><h1>Change.</h1><p class="muted">Changes use and update project knowledge and automation.</p></div>
+<div class="hero"><h1>Change</h1><p><a href="#verification">Go to verification</a></p></div>
 <section class="shared">
 <h2>Vibe / Intent</h2>
 <p>Start with a written purpose or refine an idea in chat until the change is clear.</p>
@@ -37,7 +38,7 @@ import '../styles/change.css';
 </section>
 <section class="document-flow" id="change-documents" aria-labelledby="change-documents-title">
   <h2 id="change-documents-title">Change documents</h2>
-  <p class="muted">The change path determines which documents to use. See the <a href="AIDD-Catalog.html#document-types">Catalog</a> for the Change role and Evolution values.</p>
+  <p class="muted">Use the documents your change path requires. Find suggested paths in the <a href="AIDD-Catalog.html#document-types">Catalog</a>.</p>
   <ol class="document-steps">
     <li class="flow-step"><strong>Intent</strong><small>State why the change is needed.</small></li>
     <li class="flow-step"><strong>Spec</strong><small>Define the expected behavior.</small></li>
@@ -45,4 +46,5 @@ import '../styles/change.css';
     <li class="flow-step"><strong>Report</strong><small>Record the checks and their results.</small></li>
   </ol>
 </section>
+<Verification />
 </Explainer>

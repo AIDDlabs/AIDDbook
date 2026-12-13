@@ -6,3 +6,4 @@ Feature: Find AIDDlabs projects
     Then the lab directory opens
     And the AIDDlabs menu link identifies the current page
     And the shared footer links to the AIDDlabs GitHub organization
+    And the shared footer links to the AIDDbook GitHub repository
