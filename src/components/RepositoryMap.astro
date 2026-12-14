@@ -3,7 +3,8 @@ import { catalogDocuments } from '../catalog-documents.mjs';
 
 const branches = [
   { directory: '/', label: 'Root files', description: 'Entry points and product direction' },
-  { directory: '/docs/', label: 'docs/', description: 'Project knowledge and change records' },
+  { directory: '/docs/', label: 'docs/', description: 'Project knowledge' },
+  { directory: '/changes/', label: 'changes/', description: 'Change records and behavior examples' },
   { directory: '/.aidd/', label: '.aidd/', description: 'Session continuity' },
 ];
 const filesAt = directory => catalogDocuments.filter(file => file.directory === directory);
@@ -37,7 +38,6 @@ const directoriesBelow = directory => directory === '/' ? [] :
                       <span class="folder-icon" aria-hidden="true"></span>
                       <code>{path.slice(directory.length)}</code>
                     </summary>
-                    {path.startsWith('/docs/specs/') && <small class="path-note">Spec-anchored example</small>}
                     <ul class="file-tree">
                       {filesAt(path).map(({ name }) => (
                         <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
@@ -116,7 +116,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
 
   .root-branches {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     align-items: start;
     margin-top: 20px;
   }
@@ -162,8 +162,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
     font-size: 1rem;
   }
 
-  .branch-panel p,
-  .path-note {
+  .branch-panel p {
     color: var(--muted);
     font-size: 0.8rem;
   }
@@ -223,11 +222,6 @@ const directoriesBelow = directory => directory === '/' ? [] :
   }
 
   details[open] > summary::after { transform: rotate(45deg); }
-
-  .path-note {
-    display: block;
-    padding-inline-start: 22px;
-  }
 
   .folder-icon,
   .file-icon {

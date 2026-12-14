@@ -13,7 +13,7 @@ A guide to project documentation, change, and verification for people and AI age
 
 - [AIDDbot references](docs/aiddbot/README.md) · [Working model](docs/aiddbot/foundation.md) · [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md)
 - [Playbook](docs/process.playbook.md) · [Local setup](docs/process.playbook.md#run-locally) · [Design system](docs/DESIGN.md)
-- [First Request](docs/requests/archive/R0001.publish-aiddbook.request.md) · [Session notes](.aidd/session.notes.txt) · [Changelog](CHANGELOG.md)
+- [First Request](changes/requests/archive/R0001.publish-aiddbook.request.md) · [Session notes](.aidd/session.notes.txt) · [Changelog](CHANGELOG.md)
 
 ## Links
 

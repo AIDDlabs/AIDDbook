@@ -195,16 +195,6 @@
   color: var(--muted);
   overflow-wrap: anywhere;
 }
-.report-resolution {
-  margin: 12px 0 0;
-  padding: 8px 12px;
-  border-inline-start: 3px solid currentColor;
-  background: var(--canvas);
-  color: #f87171;
-}
-[data-theme="light"] .report-resolution {
-  color: #b91c1c;
-}
 .syntax-heading,
 .syntax-word {
   color: var(--accent);

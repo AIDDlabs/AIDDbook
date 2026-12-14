@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 · 2026-12-14
 
-- Add a design draft for change documents and verification links to the AIDDbot references.
+- Define change paths, lifecycle states, and traceability in the working model.
+- Move Requests, Specs, and Features to `changes/`. Preserve verification evidence in Request Reports.
+- Compare the three paths with successive CSV export changes and show how to verify Scenarios.
 
 - Explain how to investigate a possible regression after a Spec-first change.
 - Explain how to choose between updating, creating, and splitting Specs.

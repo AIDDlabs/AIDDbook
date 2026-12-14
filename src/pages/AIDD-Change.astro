@@ -20,13 +20,13 @@ import '../styles/change.css';
 </article>
 <article class="card lane" id="spec-first">
 <h2>Spec-first</h2>
-<div class="flow-step"><strong>Write the spec</strong><small>Write a new Spec for each change.</small></div>
+<div class="flow-step"><strong>Write the spec</strong><small>Write a new Spec for each change. It can serve as the Request.</small></div>
 <div class="flow-step"><strong>Implement + verify</strong><small>Check the solution against the Spec.</small></div>
 <div class="flow-step"><strong>Archive the spec</strong><small>Use the code to find current behavior. Keep applicable scenarios and tests.</small></div>
 </article>
 <article class="card lane" id="spec-anchored">
 <h2>Spec-anchored</h2>
-<div class="flow-step"><strong>Write or update specs</strong><small>Describe each change in expected behavior.</small></div>
+<div class="flow-step"><strong>Write or update specs</strong><small>Use a Request to open a cycle for each affected Spec.</small></div>
 <div class="flow-step"><strong>Implement + verify</strong><small>Check that the code behaves as the Specs require.</small></div>
 <div class="flow-step"><strong>Keep the specs current</strong><small>Maintain the same Specs across cycles. Archive the Request.</small></div>
 </article>
@@ -42,9 +42,18 @@ import '../styles/change.css';
   <ol class="document-steps">
     <li class="flow-step"><strong>Change Request</strong><small>Describe what needs to change, why, and the expected outcome.</small></li>
     <li class="flow-step"><strong>Spec</strong><small>Define the expected behavior.</small></li>
-    <li class="flow-step"><strong>Feature file</strong><small>Describe scenarios for a requirement.</small></li>
-    <li class="flow-step"><strong>Report</strong><small>Record the checks and their results.</small></li>
+    <li class="flow-step"><strong>Feature file</strong><small>Group Scenarios by function. Each Scenario can cover several requirements.</small></li>
+    <li class="flow-step"><strong>Report</strong><small>Record exceptions for a Request. Archive useful evidence with it.</small></li>
   </ol>
+</section>
+<section id="csv-export" aria-labelledby="csv-export-title">
+  <h2 id="csv-export-title">CSV export across three changes</h2>
+  <p>First add CSV export for filtered records. Then let users select columns. Finally add scheduled exports.</p>
+  <ul>
+    <li><strong>Spec-less.</strong> Agree on each change in chat or in a Request. Keep useful Scenarios and tests for filters, column selection, and scheduling.</li>
+    <li><strong>Spec-first.</strong> Write and archive a separate Spec for each change. Check the code and tests for current behavior. Use archived Specs when you investigate a possible regression.</li>
+    <li><strong>Spec-anchored.</strong> Create a living CSV export Spec. Reopen it for column selection. Create a separate scheduling Spec and link both Specs to the scheduling Request if it also changes CSV behavior.</li>
+  </ul>
 </section>
 <Verification />
 </Explainer>

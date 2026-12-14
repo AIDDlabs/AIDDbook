@@ -8,34 +8,34 @@ import { requirements } from '../scripts/verification-example.js';
 <section aria-labelledby="direct-check-title">
   <h3 id="direct-check-title">Check the result</h3>
   <ol>
-    <li><strong>Expected result.</strong> The sign-in page rejects a wrong password.</li>
-    <li><strong>Check.</strong> Enter a known user name and a wrong password. Submit the form.</li>
-    <li><strong>Evidence.</strong> The page shows an error, and the user remains signed out.</li>
+    <li><strong>Expected result.</strong> The CSV file includes only the selected columns.</li>
+    <li><strong>Check.</strong> Select Name and Date. Export the CSV file.</li>
+    <li><strong>Evidence.</strong> The CSV header contains only Name and Date.</li>
   </ol>
   <p>If the check fails, correct the behavior and run the check again.</p>
 </section>
 <section id="behavior-hierarchy" aria-labelledby="hierarchy-title">
   <h3 id="hierarchy-title">Traceability in Spec-anchored</h3>
-  <p>This example links the sign-in check to a requirement and a scenario.</p>
+  <p>Scenarios in F0001 cover these requirements. A person or an agent can follow the steps. An automated test can reference the Scenario ID or check a requirement directly.</p>
   <div class="behavior-tree">
     <div class="card tree-spec">
       <span class="label">Spec · S0001</span>
-      <strong>User access</strong>
+      <strong>CSV export</strong>
     </div>
     <ul class="tree-requirements">
       {Object.entries(requirements).map(([id, requirement]) => (
         <li>
           <div class="card tree-requirement">
-            <span class="label">Requirement · {id}</span>
+            <span class="label">Requirement · S0001{id}</span>
             <strong>{requirement.title}</strong>
             <p class="tree-example"><code>{requirement.rule.split(/\b(WHEN|IF|THEN|SHALL)\b/).map((part, index) =>
               index % 2 ? <span class="syntax-word">{part}</span> : part
             )}</code></p>
           </div>
           <ul class="tree-scenarios">
-            {requirement.scenarios.map((scenario, index) => (
+            {requirement.scenarios.map(scenario => (
               <li class="card">
-                <span class="label">Scenario · SC{index + 1}</span>
+                <span class="label">Scenario · {scenario.id}</span>
                 <strong>{scenario.name}</strong>
                 <p class="tree-example"><code>
                   <span><span class="syntax-word">Given</span> {scenario.given}</span>
@@ -52,16 +52,16 @@ import { requirements } from '../scripts/verification-example.js';
 </section>
 <section aria-labelledby="syntax-title">
 <h3 id="syntax-title">Spec and feature examples</h3>
-<p>In the Spec-anchored SDLC, a requirement can have one <code>.feature</code> file with one or more scenarios. See the <a href="https://alistairmavin.com/ears/" target="_blank" rel="noopener">EARS syntax</a> for requirements and the <a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener">Gherkin reference</a> for scenarios.</p>
+<p>Select a requirement to see the matching Scenario in the same Feature. In a Spec-less change, the Feature and Scenario IDs work without Spec and requirement tags. See the <a href="https://alistairmavin.com/ears/" target="_blank" rel="noopener">EARS syntax</a> for requirements and the <a href="https://cucumber.io/docs/gherkin/reference/" target="_blank" rel="noopener">Gherkin reference</a> for scenarios.</p>
 <div class="syntax-examples">
 <article class="code-card">
 <h4>Spec · Markdown</h4>
-<code class="file">S0001.user-access.spec.md</code>
+<code class="file">S0001.csv-export.spec.md</code>
 <pre><code id="spec-example"></code></pre>
 </article>
 <article class="code-card">
 <h4>Feature · Gherkin</h4>
-<div class="trace-options" role="group" aria-label="Select a requirement to see its feature file">
+<div class="trace-options" role="group" aria-label="Select a requirement to see its Scenario">
   {Object.entries(requirements).map(([id, requirement]) => (
     <button data-requirement={id} aria-pressed={id === 'R1'}><code>{id}</code> {requirement.title}</button>
   ))}
@@ -77,24 +77,19 @@ import { requirements } from '../scripts/verification-example.js';
   <h3 id="report-title">Verification report</h3>
   <p>Record failed checks and the next action for the change.</p>
   <article class="code-card">
-    <h4>Standalone report · Markdown</h4>
-    <code class="file">user-access.report.md</code>
-    <p class="report-resolution">Resolution: <strong>Failed</strong></p>
-    <pre><code>{`---
-related: [R0003, S0001]
-resolution: failed
----
+    <h4>Request Report · Markdown</h4>
+    <code class="file">changes/requests/R0042.report.md</code>
+    <pre><code>{`# Check CSV columns
 
-`}<span class="syntax-heading"># Verify user access</span>{`
+Request: R0042
+Requirement: S0001R2
+Scenario: SC0002
 
-`}<span class="syntax-heading">## Failed checks</span>{`
-`}<span class="syntax-id">S0001R2.deny-access.feature</span>{`
-- `}<span class="syntax-id">SC1</span>{` · Wrong password: The service granted access.
-- `}<span class="syntax-id">SC2</span>{` · Unknown user: The service granted access.
-
-`}<span class="syntax-heading">## Next action</span>{`
-Reject invalid credentials and run both checks again.`}</code></pre>
+Expected: Name and Date.
+Observed: The CSV file also contains Email.
+Next action: Apply the column selection and repeat SC0002.`}</code></pre>
   </article>
+  <p>Keep the Request active while you correct the failure. Archive the Report with the Request if the evidence needs to remain.</p>
 </section>
 </section>
 <script>

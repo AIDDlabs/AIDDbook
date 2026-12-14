@@ -67,10 +67,7 @@ The other documents are optional in the general model. Follow the specific requi
 | Cumulative | Add entries and keep earlier entries. |
 | Temporary | End active use when the intervention ends. Keep the record when useful. |
 
-The catalog lists Spec as Living. Spec-first archives the Spec at closure. Spec-anchored keeps the same Spec current across cycles.
-
-The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Requests, Specs, and standalone verification reports. Use `related` to link a Spec or Report to other documents.
-Status tracks work. Resolution records its outcome at closure. A Living Spec can have a closed cycle.
+Spec-first Specs are temporary. Spec-anchored Specs are living. See the [change model](#6-change-artifacts-and-paths) for metadata and lifecycle rules.
 
 ## 2. Foundation
 
@@ -137,8 +134,7 @@ The [change document flow](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#
 shows the relationships when these documents are used.
 
 A Change Request describes what needs to change, why the change is necessary, and the expected outcome.
-Use Request as the short name. The Spec defines the expected behavior. Feature files
-describe scenarios for Spec requirements. A report records the checks and results.
+Use Request as the short name. The Spec defines the expected behavior. Features group Scenarios by function. A Report records exceptions for a Request.
 
 **[Explore change management →](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)**
 
@@ -208,120 +204,257 @@ issues, reports, or the agent Log.
 
 ## 6. Change artifacts and paths
 
-Reusable resources and intervention records have different lifecycles.
-Both belong within Project.
+### Choose a change path
 
-| Dimension | Knowledge and Automation | Change artifacts |
+| Path | During the change | After verification |
 |---|---|---|
-| Purpose | Reusable context and capabilities. | Requirements, work, and evidence for an intervention. |
-| Lifetime | As long as they remain useful. | Associated with a work cycle. |
-| Typical evolution | Living or Cumulative for project knowledge. | Living for Specs and Feature files. Temporary for Requests and reports. |
+| Spec-less | Use a Request or agree on the change in conversation. You can write Scenarios without a Spec. | Keep useful Scenarios and tests. |
+| Spec-first | Write a new Spec for each change. Include Problem, Solution, and Verification. The Spec can serve as the Request. | Archive the Spec. Never reopen it. Keep applicable Scenarios and tests. |
+| Spec-anchored | Use a Request to open a cycle for each affected Spec. Create or update Specs before you change behavior. | Keep the verified Specs current. Archive the Request at closure. |
 
-A closed change artifact can remain as a historical record.
-Classification does not prescribe storage: a change report can sit beside a living spec.
-In the Spec-anchored SDLC, each cycle report is Temporary, while one physical
-report file per spec accumulates records from successive cycles. Preserve the
-closed cycle records when adding a later report.
+In Spec-first, the code is the source of truth for current behavior.
+Use tests, diagrams, models, and architecture decision records to recover
+context. This reduces maintenance work, but developers can miss past decisions.
+If a test fails, compare the archived evidence with later changes.
+Check whether the change was intentional. Keep a valid test. Update or
+remove an obsolete test. Write a new Spec if a change is necessary.
 
-### Three paths
+In Spec-anchored, the Spec describes expected behavior. The code determines
+actual behavior. Verify that they agree. A change outside this process can
+make a Spec obsolete. Check the agreed requirements before you correct a
+discrepancy. An internal refactoring can leave the Specs unchanged. Verify
+that the code still meets them.
 
-| Path | Spec role | After implementation and verification |
+Reopen the same Spec for a modification or a related extension, such as
+column selection for CSV export. Create a Spec for a separate function,
+such as scheduled exports. A Request can do both. Before you add a tenth
+requirement, split the Spec by function. Update affected references in
+Features, Scenarios, and tests. Keep historical evidence interpretable.
+
+### Store the documents
+
+Keep three flat directories under `changes/` at the project root.
+Use `archive/` for historical documents. Do not create a directory for
+each Spec or each status.
+
+```text
+changes/
+├── requests/
+│   ├── R0042.secure-export.request.md
+│   ├── R0042.report.md
+│   └── archive/
+│       └── R0001.initial-export.request.md
+├── specs/
+│   ├── S0001.csv-export.spec.md
+│   ├── S0002.authorization.spec.md
+│   └── archive/
+└── features/
+    ├── F0001.csv-export.feature
+    └── F0002.authorization.feature
+```
+
+Archive each Request and each Spec-first Spec when its cycle ends.
+A completed Spec-anchored Spec stays in place while it describes current
+behavior. Archive it when it ceases to apply. Keep its cycle result.
+A replacement can refer to the old ID. Keep applicable Features in place
+even if you archive a related Spec.
+
+#### Temporary verification Report
+
+A Request can have one Report. Its filename identifies the Request.
+Use it for failed or unavailable checks, open discrepancies, and integration
+problems across Specs. Identify affected items and record the next actions.
+
+Update the Report while issues remain open. Omit it if all checks pass
+and no exceptions remain. Remove it after successful verification if no
+evidence needs to remain. Otherwise, archive it with the Request. Keep
+accepted exceptions and useful evidence. Record permanent decisions in an
+ADR and current functional limits in the applicable living Spec.
+
+### Identify entities and links
+
+Use four independent ID sequences across the project. Each EARS
+requirement has a local ID. Include its Spec ID in external references.
+
+| Entity | Example | Scope |
 |---|---|---|
-| Spec-less | Implement from the agreed purpose. Check the result, adjust, and check again as needed. | Keep code and useful regression tests. |
-| Spec-first | One spec describes one change. | Archive the spec as a record of the change. Keep applicable scenarios and tests. |
-| Spec-anchored | Living specs describe current capabilities. One Request can affect several specs. | Keep specs aligned with code. Archive the final Request and preserve its links to affected specs. |
+| Request | `R0042` | Project |
+| Spec | `S0001` | Project |
+| Requirement | `R1` in the Spec, `S0001R1` elsewhere | R1 to R9 within one Spec |
+| Feature | `F0001` | Project |
+| Scenario | `SC0001` | Project, even if it moves to another Feature |
+| Test | Framework identifier | Test implementation |
+| Report | `R0042.report.md` | Request |
 
-All paths start from a written purpose or an idea refined in chat. Choose one path to implement
-and verify the change. All three paths produce verified code.
+```mermaid
+erDiagram
+    REQUEST }o--o{ SPEC : affects
+    REQUEST ||--o| REPORT : has
+    SPEC ||--|{ REQUIREMENT : defines
+    FEATURE }o--o| SPEC : references
+    FEATURE ||--|{ SCENARIO : contains
+    SCENARIO }o--o{ REQUIREMENT : illustrates
+    TEST }o--o{ REQUIREMENT : checks
+    TEST }o--o{ SCENARIO : automates
+```
 
-### Artifact responsibilities in SDD
+| A | B | B per A | A per B |
+|---|---|---|---|
+| Request | Spec | 0..N | 0..N |
+| Request | Report | 0..1 | 1 |
+| Spec | Requirement | 1..9 | 1 |
+| Spec | Feature | 0..N | 0..1 |
+| Feature | Scenario | 1..N | 1 |
+| Requirement | Scenario | 0..N | 0..N |
+| Requirement | Test | 0..N | 0..N |
+| Scenario | Test | 0..N | 0..N |
 
-| Artifact | Spec-first | Spec-anchored |
+These ranges cover all paths. Each Spec-anchored cycle has a Request.
+A Feature must reference its primary Spec if one applies. Its Scenarios
+can cover requirements from other Specs, even across Requests. This does
+not give the Feature a second primary Spec.
+
+### Use common Request and Spec metadata
+
+| YAML field | Request | Spec-first | Spec-anchored |
+|---|---|---|---|
+| `id` | Required | Required | Required |
+| `slug` | Required | Required | Required |
+| `type` | Required | Required | Optional |
+| `impact` | Required | Required | Optional |
+| `status` | Required | Required | Required |
+| `related` | Optional | Optional | Optional |
+
+Omit unused optional fields. In a living Spec, type and impact refer to
+the current or most recent cycle. Keep the slug stable. Use the same slug
+in the filename and frontmatter. Use lowercase ASCII letters, digits,
+and single hyphens between groups. This makes the slug usable in Git paths.
+
+```regex
+^[a-z0-9]+(?:-[a-z0-9]+)*$
+```
+
+Example Request and living Spec frontmatter, respectively.
+
+```yaml
+---
+id: R0042
+slug: secure-export
+type: feat
+impact: high
+status: active
+related: [S0001, S0002]
+---
+```
+
+```yaml
+---
+id: S0001
+slug: csv-export
+status: active
+related: [R0001, R0042, F0001]
+---
+```
+
+A Spec-first Spec can carry the change details on its own.
+
+```yaml
+---
+id: S0010
+slug: select-columns
+type: feat
+impact: medium
+status: draft
+---
+```
+
+| Type | Purpose |
+|---|---|
+| `feat` | Add or extend a function. |
+| `fix` | Correct a defect. |
+| `refactor` | Change the implementation and preserve behavior. |
+| `test` | Add or change tests. |
+| `docs` | Add or change documentation. |
+| `chore` | Perform maintenance. |
+
+Estimate impact from the expected number of affected Specs. Use `low`
+for zero, `medium` for one, and `high` for two or more. Use the estimate
+to plan the work, review effort, and AI model selection. Revise it if
+the scope changes. The estimate can differ from the final link count.
+
+| Status | Cycle | Meaning |
 |---|---|---|
-| Request or issue, when used | Change | Change |
-| Spec | Define one intervention. Archive at closure. | Describe current system behavior. Update the same Spec across cycles. |
-| EARS requirements, when used | In the change spec. | In the living spec. |
-| Maintained behavior scenarios, when used | Knowledge | Knowledge |
-| Executable tests and evals | Automation | Automation |
-| Execution plans and reports | Change | Change |
+| `draft` | Open | Define the change. |
+| `active` | Open | Implement or verify the change. |
+| `done` | Closed | The result meets the agreed criteria. Verification passed. |
+| `failed` | Closed | Work ended without the intended result. |
 
-In Spec-first, archive the spec at closure. Keep scenarios and tests that
-still cover current behavior. In Spec-less, verify against the agreed purpose
-with tests or direct checks. In Spec-anchored, retain spec identities and update
-them through successive Requests. See the [Spec-anchored SDLC](SDLC-SDD.md).
+Only Requests and Specs have these states. Use a single status field. A failed check can leave a cycle active while the team corrects the problem.
 
-### What happens at the next change?
+### Trace the change
 
-**Spec-first.** Write a new Spec for each change. Describe the problem,
-the solution, and how to verify the result. After verification, the code
-is the source of truth for current behavior. The archived Spec is a
-historical record. Developers do not need to read or update it.
+Use `related` for a list of typed IDs. A declaration at either end
+establishes a link. Both ends can declare it. Combine the declarations
+and count each link once. Check the full ID pattern to distinguish
+`S0001`, `S0001R1`, and `SC0001`. Include archives in historical lookups.
 
-On small and medium projects, developers can often recover the context
-from the code, diagrams, models, and architecture decision records.
-This reduces the work to maintain Specs. If a decision exists only in
-an archived Spec, the next developer can miss it.
+Keep Request references in cycle order when a Spec records them.
+The last Request ID identifies the last recorded Request in that list.
+A mixed or incomplete list cannot establish the full cycle history.
+A generic link alone does not identify which document replaced another.
 
-**If a test fails after you archive a Spec**, check the code, tests,
-and current project documents. You can use the archived Spec to check
-what the team expected at the time. Check later changes to see if the
-team intended the new behavior. This helps you distinguish a regression
-from an obsolete test.
+Use one Gherkin Feature per file. Group Scenarios by function. Give the
+Feature one ID tag and each Scenario one ID tag. Put the primary Spec tag
+on the Feature when applicable. Put coverage tags on individual Scenarios.
 
-Never reopen an archived Spec-first Spec. If a change is necessary,
-write a new Spec. Keep the test if it still checks the expected behavior.
-Otherwise, update or remove it.
+```gherkin
+@F0001 @S0001
+Feature: CSV export
 
-**Spec-anchored.** For each change in behavior, update the applicable
-Specs or create new ones before you change the code. The Specs describe
-expected behavior. The code determines actual behavior. Verify that they
-agree. If they differ, check the agreed requirements to identify which
-one to correct.
+  @SC0001 @S0001R1 @S0001R2
+  Scenario: Export filtered records
+    Given a filter selects 20 of 100 records
+    When I export the records
+    Then the CSV file contains exactly the 20 selected records
 
-The team must keep the Specs current. A code change outside this process
-can make a Spec obsolete. For an internal refactoring that preserves
-behavior, keep the Specs unchanged and verify the code against them.
+  @SC0002 @S0001R3 @S0002R3
+  Scenario: Deny an unauthorized export
+    Given I do not have permission to export records
+    When I request a CSV export
+    Then the system denies access
+    And I receive no CSV file
+```
+
+In Spec-less, keep the Feature and Scenario IDs. Omit Spec and requirement
+tags when there is no corresponding document. A Scenario inherits Feature
+tags. For full coverage of S0002, also find its requirement tags across
+all Features. A filter for `@S0002` alone misses SC0002.
+
+Describe observable behavior independently of the verification tool.
+A person or an agent can follow a Scenario in a browser. A test can
+automate it. Reference the Scenario ID in the implementation so that
+tools can select it when the runner supports ID filters. A test can
+also check a requirement directly. Use its full ID. Internal tests can
+have neither link. Keep Scenario definition, automation, and evidence
+of a successful run separate.
+
+### Resolve cycle ownership
+
+If a Spec-first change already has a Request, link it to the Spec and close
+both at the end of the change. Create a Request if you need a Report.
+Otherwise, keep verification evidence with the Spec or test run.
+
+Allocate IDs from the next free number, including archives. Check for
+collisions at integration. Renumber the new entity and its references if
+another change took the ID first.
 
 ## 7. Verification
 
-Verification applies across the model.
+Verify each change against its agreed outcome. A person or an agent can
+follow a Scenario and record what they observe. Automated tests can use
+Scenario IDs, requirement IDs, or both. Compare the observed result with
+the expected result before you close a cycle.
 
-Use a [verification report](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification-report)
-to record failed or unavailable checks for a change. In a standalone report,
-list available Request and Spec IDs in `related`. At closure, use the linked
-Request or Spec value in `resolution`.
-List failed or unavailable checks and the next actions in the report body.
-One report can cover several checks.
-For each failure, record the full requirement ID, feature filename, and local
-scenario ID when available. Include the test run or code revision if it helps
-to find the evidence. If a check
-passes after a correction in the same iteration, continue with the change.
-Follow the selected SDLC for any additional reporting rules.
-
-For a Spec-less change that starts in chat, identify the change by its
-purpose. In the Spec-anchored SDLC, record results by change cycle in the
-shared spec report.
-
-| Area | Responsibility |
-|---|---|
-| Workflow | Establish the principle: check results against expected behavior. |
-| Playbook | Set project quality policies and select procedures. |
-| Knowledge | Describe expected behavior through requirements and scenarios. |
-| Automation | Check behavior through tests, evals, and linters. |
-| Change | Record results and exceptions for an intervention. |
-
-Each `.feature` file describes scenarios for one EARS requirement in a spec.
-The selected SDLC determines whether behavior scenarios use `.feature` files,
-their granularity, location, and relation to executable tests.
-In the AIDD Spec-anchored variant, Gherkin supplies scenarios for generated tests;
-it is not executed directly.
-
-A Spec contains requirements. Scenarios show concrete examples of a requirement.
-See [traceability in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#behavior-hierarchy) for a linked
-example of spec sections, EARS requirements, and Gherkin scenarios. Inside
-the spec, a criterion such as R1 has a local ID. Outside it, S0001R1 combines
-the spec and requirement IDs. Scenario labels such as SC1 are local to the
-feature example.
 
 ## 8. Session notes
 
@@ -380,15 +513,6 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 
 ## Open decisions
 
-- [ ] Define artifact templates, names, storage, and detailed lifecycle conventions.
-- [ ] Define Log storage, retention, and maintenance.
-- [ ] Validate the model with different methodologies and harnesses.
-- [x] Explain where to find current behavior after a Spec-first change.
-- [x] Explain how to investigate a failed test after Spec archival.
-- [ ] Define a Spec-first SDLC.
-
-The Catalog defines document areas and evolution. The selected
-Playbook and SDLC define conditional requirements and detailed procedures.
-Templates, storage, and retention remain open where no convention is specified.
-Session notes use the convention in section 8; the Spec-anchored SDLC defines its own identifiers,
-frontmatter, filename patterns, and cycle records.
+- Define Log storage and retention.
+- Validate the model with different methodologies and harnesses.
+- Define a complete Spec-first procedure if a project needs one.

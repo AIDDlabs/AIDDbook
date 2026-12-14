@@ -6,3 +6,5 @@
 19:21 INFO Close R0007 locally. Check regression guidance against the Spec-first lifecycle.
 20:23 INFO Record the change model draft. Check local links, YAML, and slugs. Close R0008 locally.
 20:26 INFO Verify the design changes before push. Build, types, and links passed. Defer Git branch design.
+20:37 INFO  Migrate the Change documents for R0009. Preserve previous verification evidence.
+20:37 INFO  Check the guide in Chrome at 390 and 1440 pixels.

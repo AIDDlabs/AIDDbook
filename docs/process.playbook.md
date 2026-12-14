@@ -7,9 +7,10 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 - Use the terms in the [AIDD working model](aiddbot/foundation.md).
 - Follow the [Spec-anchored SDLC](aiddbot/SDLC-SDD.md) when a change affects a living Spec.
 - Use the Spec-less path when a change needs no Spec update.
-- Create a Change Request with the next available ID. Record what needs to change, why, and the expected outcome. Follow the SDLC for frontmatter and file names.
-- Keep open Requests in `docs/requests/` and Specs in `docs/specs/`.
-- Move closed Requests to `docs/requests/archive/`.
+- Create a Change Request with the next available ID. Record what needs to change, why, and the expected outcome. Follow the working model for frontmatter and file names.
+- Keep Requests in `changes/requests/`, Specs in `changes/specs/`, and Features in `changes/features/`.
+- Archive closed Requests with their retained Reports. Keep living Specs in place while they apply.
+- Run the identity and link checks in `bun run verify` before integration.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
 - Record changes that affect readers in [CHANGELOG.md](../CHANGELOG.md).
 
@@ -25,12 +26,12 @@ Use Bun 1.4.5 and Node.js 24.
 
 - Run `bun run verify` before publication. Minor changes do not require this command.
 - This command builds the site with Astro, checks JavaScript types with
-  `bun check --allowJs`, and checks the links in the generated HTML.
+  `bun check --allowJs`, and checks site links and Change document relationships.
 - Check the affected interactions in a browser before publication.
 - Record the verification result before you close a Request.
 - Push the approved source changes to `main`. Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
 - For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
-- Check the public URL after publication. Close the release cycle after the checks pass.
+- Check the public URL after publication. Close the Request after the checks pass. Record the result, archive the Request and any retained Report, then commit and push those records to `main`.
 
 ## Sessions
 

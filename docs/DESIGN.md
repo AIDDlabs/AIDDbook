@@ -106,7 +106,7 @@ Use the [working model](aiddbot/foundation.md) for artifact responsibilities and
 | Home | Link the four areas from their nodes in the working model diagram. Follow the diagram with a folder tree that uses the catalog paths. Show root files, `docs/`, and `.aidd/` as branches. Label the Spec-anchored folder as an example. |
 | Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared starting point to verified code. |
-| Verification | Start with an expected result, a check, and observed evidence. Follow with the Spec-anchored tree, EARS and Gherkin examples, and the report. Show the resolution above the failed checks. |
+| Verification | Start with an expected result, a check, and observed evidence. Follow with the Spec-anchored tree, EARS and Gherkin examples, and the report. Show the Request ID with the failed checks. |
 | Catalog | Show Area and Evolution filters. Include an All button for each. Use Document, Area, and Evolution columns. Show a suggested path from the repository root in each Document cell. |
 
 - Prefer diagrams, short labels, and one-line descriptions.
@@ -119,12 +119,11 @@ Use the [working model](aiddbot/foundation.md) for artifact responsibilities and
   Use one row per filename or pattern. Include the extension.
   Give each row one Evolution value: Living, Cumulative, or Temporary.
 - Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
-  Its rows are independent of the document-type filters. Distinguish status from
-  resolution. List enumerated values in the table and link each list to its
+  Its rows are independent of the document-type filters. List enumerated values in the table and link each list to its
   definitions below.
 - In Verification, show the filename in each panel. Use matching buttons
-  for requirements and scenarios. Show the full requirement ID and local
-  scenario ID in the trace. Keep execution and evidence procedures in the SDLC.
+  for requirements and scenarios. Show the full requirement ID and project-wide
+  Scenario ID in the trace. Keep execution and evidence procedures in the SDLC.
 - Keep the reading order on mobile. Show keyboard focus and support both themes.
 
 ## Brand mark

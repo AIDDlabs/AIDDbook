@@ -3,16 +3,12 @@ Session notes
 
 LAST
 ----
-- Record the design in docs/aiddbot/change-model.draft.md. Close R0008 locally.
+- Apply the Change Management model and verify the 0.4.0 guide locally.
 
 NEXT
 ----
-- Apply the change model draft and verify CSV export examples for 0.4.0. Defer Git branch design.
+- Publish 0.4.0, check GitHub Pages, and close R0009.
 
 BLOCK
 -----
 - None.
-
-QUESTION
---------
-- How do we identify the current cycle if only the Request declares the link?
