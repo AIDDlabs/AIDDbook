@@ -178,7 +178,7 @@
     <td>Project</td>
     <td class="evolution">Living</td>
   </tr><tr data-area="Change" data-evolution="Temporary">
-    <th scope="row"><code><span class="path-directory">/docs/intents/</span><wbr>*.intent.md</code></th>
+    <th scope="row"><code><span class="path-directory">/docs/requests/</span><wbr>*.request.md</code></th>
     <td>Change</td>
     <td class="evolution">Temporary</td>
   </tr><tr data-area="Change" data-evolution="Living">
@@ -215,13 +215,13 @@
 <caption><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/SDLC-SDD.md#6-frontmatter-and-document-bodies">Spec-anchored SDLC examples →</a> · <a href="AIDD-Change.html#verification-report">Report example →</a></caption>
 <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th><th scope="col">Applies to</th><th scope="col">Values / rule</th></tr></thead>
 <tbody>
-<tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Intent, Spec</td><td><code>I0001</code> · <code>S0001</code></td></tr>
-<tr><th scope="row"><code>slug</code></th><td>Give the document a short name.</td><td>Intent, Spec</td><td><code>user-access</code></td></tr>
-<tr><th scope="row"><code>type</code></th><td>Classify the change. Spec follows Intent.</td><td>Intent, Spec</td><td><a href="#values-type"><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>test</code> · <code>chore</code></a></td></tr>
-<tr><th scope="row"><code>impact</code></th><td>Count affected specs.</td><td>Intent</td><td><a href="#values-impact"><code>low</code> · <code>medium</code> · <code>high</code></a></td></tr>
-<tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Intent, Spec</td><td><a href="#values-status"><code>draft</code> · <code>active</code> · <code>closed</code></a></td></tr>
-<tr><th scope="row"><code>resolution</code></th><td>Record the outcome at closure.</td><td>Intent, Spec, Report</td><td><a href="#values-resolution"><code>completed</code> · <code>failed</code> · <code>dropped</code> · <code>superseded</code></a></td></tr>
-<tr><th scope="row"><code>related</code></th><td>Link related documents.</td><td>Spec, Report</td><td><code>[I0003, S0001]</code></td></tr>
+<tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Request, Spec</td><td><code>R0001</code> · <code>S0001</code></td></tr>
+<tr><th scope="row"><code>slug</code></th><td>Give the document a short name.</td><td>Request, Spec</td><td><code>user-access</code></td></tr>
+<tr><th scope="row"><code>type</code></th><td>Classify the change. Use the current Request type in the Spec.</td><td>Request, Spec</td><td><a href="#values-type"><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>test</code> · <code>chore</code></a></td></tr>
+<tr><th scope="row"><code>impact</code></th><td>Count affected specs.</td><td>Request</td><td><a href="#values-impact"><code>low</code> · <code>medium</code> · <code>high</code></a></td></tr>
+<tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Request, Spec</td><td><a href="#values-status"><code>draft</code> · <code>active</code> · <code>closed</code></a></td></tr>
+<tr><th scope="row"><code>resolution</code></th><td>Record the outcome at closure.</td><td>Request, Spec, Report</td><td><a href="#values-resolution"><code>completed</code> · <code>failed</code> · <code>dropped</code> · <code>superseded</code></a></td></tr>
+<tr><th scope="row"><code>related</code></th><td>Link related documents.</td><td>Spec, Report</td><td><code>[R0003, S0001]</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -250,7 +250,7 @@
 <dl>
 <dt><code>draft</code></dt><dd>Define the work.</dd>
 <dt><code>active</code></dt><dd>Implement or verify the change.</dd>
-<dt><code>closed</code></dt><dd>End the Intent or Spec cycle.</dd>
+<dt><code>closed</code></dt><dd>End the Request or Spec cycle.</dd>
 </dl>
 </article>
 <article class="enum-card" id="values-resolution">
