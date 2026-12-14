@@ -161,14 +161,14 @@
     <th scope="row"><code><span class="path-directory">/</span><wbr>ROADMAP.md</code></th>
     <td>Project</td>
     <td class="evolution">Living</td>
-  </tr><tr data-area="Project" data-evolution="Cumulative">
-    <th scope="row"><code><span class="path-directory">/docs/</span><wbr>ADR.md</code></th>
-    <td>Project</td>
-    <td class="evolution">Cumulative</td>
   </tr><tr data-area="Project" data-evolution="Living">
     <th scope="row"><code><span class="path-directory">/docs/</span><wbr>glossary.md</code></th>
     <td>Project</td>
     <td class="evolution">Living</td>
+  </tr><tr data-area="Project" data-evolution="Cumulative">
+    <th scope="row"><code><span class="path-directory">/docs/</span><wbr>ADR.md</code></th>
+    <td>Project</td>
+    <td class="evolution">Cumulative</td>
   </tr><tr data-area="Project" data-evolution="Living">
     <th scope="row"><code><span class="path-directory">/docs/</span><wbr>DESIGN.md</code></th>
     <td>Project</td>
@@ -178,27 +178,31 @@
     <td>Project</td>
     <td class="evolution">Living</td>
   </tr><tr data-area="Change" data-evolution="Temporary">
-    <th scope="row"><code><span class="path-directory">/changes/requests/</span><wbr>*.request.md</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/requests/</span><wbr>&lt;request-id&gt;.&lt;slug&gt;.request.md</code></th>
     <td>Change</td>
     <td class="evolution">Temporary</td>
   </tr><tr data-area="Change" data-evolution="Living">
-    <th scope="row"><code><span class="path-directory">/changes/specs/</span><wbr>*.spec.md</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/specs/</span><wbr>&lt;spec-id&gt;.&lt;slug&gt;.spec.md</code></th>
     <td>Change</td>
     <td class="evolution">Living</td>
   </tr><tr data-area="Change" data-evolution="Living">
-    <th scope="row"><code><span class="path-directory">/changes/features/</span><wbr>F*.feature</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/features/</span><wbr>&lt;feature-id&gt;.&lt;slug&gt;.feature</code></th>
     <td>Change</td>
     <td class="evolution">Living</td>
   </tr><tr data-area="Change" data-evolution="Temporary">
-    <th scope="row"><code><span class="path-directory">/changes/requests/</span><wbr>R*.report.md</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/requests/</span><wbr>&lt;request-id&gt;.report.md</code></th>
     <td>Change</td>
     <td class="evolution">Temporary</td>
   </tr><tr data-area="Change" data-evolution="Temporary">
-    <th scope="row"><code><span class="path-directory">/changes/requests/archive/</span><wbr>*.request.md, R*.report.md</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/requests/archive/</span><wbr>&lt;request-id&gt;.&lt;slug&gt;.request.md</code></th>
     <td>Change</td>
     <td class="evolution">Temporary</td>
   </tr><tr data-area="Change" data-evolution="Temporary">
-    <th scope="row"><code><span class="path-directory">/changes/specs/archive/</span><wbr>*.spec.md</code></th>
+    <th scope="row"><code><span class="path-directory">/changes/requests/archive/</span><wbr>&lt;request-id&gt;.report.md</code></th>
+    <td>Change</td>
+    <td class="evolution">Temporary</td>
+  </tr><tr data-area="Change" data-evolution="Temporary">
+    <th scope="row"><code><span class="path-directory">/changes/specs/archive/</span><wbr>&lt;spec-id&gt;.&lt;slug&gt;.spec.md</code></th>
     <td>Change</td>
     <td class="evolution">Temporary</td>
   </tr><tr data-area="Workflow" data-evolution="Living">
@@ -220,7 +224,7 @@
 <p class="mobile-hint" id="frontmatter-scroll">Scroll the frontmatter table to see all columns.</p>
 <div class="table-wrap" role="region" aria-label="Essential frontmatter" aria-describedby="frontmatter-scroll" tabindex="0">
 <table class="metadata">
-<caption><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/foundation.md#use-common-request-and-spec-metadata">Request and Spec examples →</a> · <a href="AIDD-Change.html#verification-report">Report example →</a></caption>
+<caption><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/foundation.md#use-common-request-and-spec-metadata">Request and Spec examples →</a> · <a href="AIDD-Change.html#verification-report">Verification reports →</a></caption>
 <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th><th scope="col">Applies to</th><th scope="col">Values / rule</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Request, Spec</td><td><code>R0001</code> · <code>S0001</code></td></tr>
