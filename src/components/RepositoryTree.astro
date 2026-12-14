@@ -1,0 +1,28 @@
+---
+import RepositoryTree from './RepositoryTree.astro';
+
+interface Tree {
+  files: string[];
+  folders: Map<string, Tree>;
+}
+
+interface Props {
+  tree: Tree;
+}
+
+const { tree } = Astro.props;
+---
+
+<ul class="file-tree">
+  {tree.files.map(name => (
+    <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
+  ))}
+  {[...tree.folders].map(([name, folder]) => (
+    <li class="folder-row">
+      <details open>
+        <summary><span class="folder-icon" aria-hidden="true"></span><code>{name}/</code></summary>
+        <RepositoryTree tree={folder} />
+      </details>
+    </li>
+  ))}
+</ul>

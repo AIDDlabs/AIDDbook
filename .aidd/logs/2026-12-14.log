@@ -9,3 +9,5 @@
 20:37 INFO  Migrate the Change documents for R0009. Preserve previous verification evidence.
 20:37 INFO  Check the guide in Chrome at 390 and 1440 pixels.
 20:39 WARN  Publish 0.4.0 from Pages commit 41475cd. Verify nine public routes and close R0009.
+22:24 INFO  Check the repository tree and Catalog on mobile and desktop. Close R0010.
+22:25 INFO  Remove CSV examples from Change. Verify the site and close R0011.

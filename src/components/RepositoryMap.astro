@@ -1,16 +1,31 @@
 ---
+import RepositoryTree from './RepositoryTree.astro';
 import { catalogDocuments } from '../catalog-documents.mjs';
 
 const branches = [
-  { directory: '/', label: 'Root files', description: 'Entry points and product direction' },
-  { directory: '/docs/', label: 'docs/', description: 'Project knowledge' },
-  { directory: '/changes/', label: 'changes/', description: 'Change records and behavior examples' },
-  { directory: '/.aidd/', label: '.aidd/', description: 'Session continuity' },
+  { directory: '', label: 'Root files', description: 'Entry points and product direction' },
+  { directory: 'docs', label: 'docs/', description: 'Project knowledge' },
+  { directory: 'changes', label: 'changes/', description: 'Change documents' },
+  { directory: '.aidd', label: '.aidd/', description: 'Session continuity' },
 ];
-const filesAt = directory => catalogDocuments.filter(file => file.directory === directory);
-const directoriesBelow = directory => directory === '/' ? [] :
-  [...new Set(catalogDocuments.map(file => file.directory))]
-    .filter(path => path !== directory && path.startsWith(directory));
+interface Tree {
+  files: string[];
+  folders: Map<string, Tree>;
+}
+
+function emptyTree(): Tree {
+  return { files: [], folders: new Map() };
+}
+
+const root = emptyTree();
+for (const { directory, name } of catalogDocuments) {
+  let tree = root;
+  for (const segment of directory.split('/').filter(Boolean)) {
+    if (!tree.folders.has(segment)) tree.folders.set(segment, emptyTree());
+    tree = tree.folders.get(segment)!;
+  }
+  tree.files.push(name);
+}
 ---
 
 <section class="repository-map" id="repository-layout" aria-labelledby="repository-title">
@@ -25,28 +40,9 @@ const directoriesBelow = directory => directory === '/' ? [] :
       {branches.map(({ directory, label, description }) => (
         <li class="tree-branch">
           <div class="branch-panel">
-            <h3><span class={directory === '/' ? 'file-icon' : 'folder-icon'} aria-hidden="true"></span>{label}</h3>
+            <h3><span class={directory === '' ? 'file-icon' : 'folder-icon'} aria-hidden="true"></span>{label}</h3>
             <p>{description}</p>
-            <ul class="file-tree">
-              {filesAt(directory).map(({ name }) => (
-                <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
-              ))}
-              {directoriesBelow(directory).map(path => (
-                <li class="folder-row">
-                  <details open>
-                    <summary>
-                      <span class="folder-icon" aria-hidden="true"></span>
-                      <code>{path.slice(directory.length)}</code>
-                    </summary>
-                    <ul class="file-tree">
-                      {filesAt(path).map(({ name }) => (
-                        <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
-                      ))}
-                    </ul>
-                  </details>
-                </li>
-              ))}
-            </ul>
+            <RepositoryTree tree={directory ? root.folders.get(directory)! : { files: root.files, folders: new Map() }} />
           </div>
         </li>
       ))}
@@ -78,7 +74,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
     background: var(--canvas);
   }
 
-  .tree-panel code {
+  .tree-panel :global(code) {
     font: 500 0.875rem/1.5 "Fira Code", ui-monospace, monospace;
     overflow-wrap: anywhere;
   }
@@ -108,7 +104,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
   }
 
   .root-branches,
-  .file-tree {
+  .repository-map :global(.file-tree) {
     margin: 0;
     padding: 0;
     list-style: none;
@@ -116,7 +112,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
 
   .root-branches {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
     align-items: start;
     margin-top: 20px;
   }
@@ -171,20 +167,20 @@ const directoriesBelow = directory => directory === '/' ? [] :
     margin: 3px 0 10px;
   }
 
-  .file-tree {
+  .repository-map :global(.file-tree) {
     margin-inline-start: 5px;
     padding-inline-start: 12px;
     border-inline-start: var(--branch-line);
   }
 
-  .file-row,
-  .folder-row {
+  .repository-map :global(.file-row),
+  .repository-map :global(.folder-row) {
     position: relative;
     padding-block: 4px;
   }
 
-  .file-row::before,
-  .folder-row::before {
+  .repository-map :global(.file-row::before),
+  .repository-map :global(.folder-row::before) {
     position: absolute;
     top: 14px;
     left: -12px;
@@ -193,23 +189,23 @@ const directoriesBelow = directory => directory === '/' ? [] :
     content: "";
   }
 
-  .file-row,
-  summary {
+  .repository-map :global(.file-row),
+  .repository-map :global(summary) {
     display: flex;
     align-items: center;
     gap: 7px;
   }
 
-  summary {
+  .repository-map :global(summary) {
     color: var(--primary);
     cursor: pointer;
     list-style: none;
   }
 
-  summary::-webkit-details-marker { display: none; }
-  summary:hover code { text-decoration: underline; }
+  .repository-map :global(summary::-webkit-details-marker) { display: none; }
+  .repository-map :global(summary:hover code) { text-decoration: underline; }
 
-  summary::after {
+  .repository-map :global(summary::after) {
     flex: none;
     width: 6px;
     height: 6px;
@@ -221,23 +217,23 @@ const directoriesBelow = directory => directory === '/' ? [] :
     content: "";
   }
 
-  details[open] > summary::after { transform: rotate(45deg); }
+  .repository-map :global(details[open] > summary::after) { transform: rotate(45deg); }
 
-  .folder-icon,
-  .file-icon {
+  .repository-map :global(.folder-icon),
+  .repository-map :global(.file-icon) {
     position: relative;
     flex: none;
     border: 1px solid currentColor;
     border-radius: 2px;
   }
 
-  .folder-icon {
+  .repository-map :global(.folder-icon) {
     width: 15px;
     height: 10px;
     margin-top: 3px;
   }
 
-  .folder-icon::before {
+  .repository-map :global(.folder-icon::before) {
     position: absolute;
     top: -4px;
     left: -1px;
@@ -248,7 +244,7 @@ const directoriesBelow = directory => directory === '/' ? [] :
     content: "";
   }
 
-  .file-icon {
+  .repository-map :global(.file-icon) {
     width: 10px;
     height: 13px;
     margin-inline: 2px 3px;

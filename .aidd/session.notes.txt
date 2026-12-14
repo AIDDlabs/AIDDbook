@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Publish AIDDbook 0.4.0, verify GitHub Pages, and close R0009.
+- Shorten the Change guide and close R0011.
 
 NEXT
 ----
-- None.
+- Publish AIDDbook 0.4.1 and close R0012.
 
 BLOCK
 -----

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 · 2026-12-14
+
+- Show archives inside their parent folders on the home page. Use the same
+  file name patterns in the tree and the Catalog.
+- Shorten the changes folder label. List the glossary before the ADR.
+- Shorten the Change guide and keep its verification guidance.
+
 ## 0.4.0 · 2026-12-14
 
 - Define change paths, lifecycle states, and traceability in the working model.
