@@ -1,3 +1,8 @@
 18:56 INFO Migrate AIDDbook to Change Request in R0004. Pass bun run verify and the Chrome checks in both themes at 390 and 1440 pixels. Publication needs owner approval.
 19:00 WARN Prepare 0.3.0 for publication after owner approval.
 19:02 WARN Publish 0.3.0 from Pages commit c9b7be9. Verify Home, Catalog, and Change on GitHub Pages. Close R0004.
+19:13 INFO Clarify Spec lifetimes and close R0005 locally. Build, types, and links passed.
+19:16 INFO Close R0006 locally. Check Spec scope guidance against cycle rules and R1 to R9.
+19:21 INFO Close R0007 locally. Check regression guidance against the Spec-first lifecycle.
+20:23 INFO Record the change model draft. Check local links, YAML, and slugs. Close R0008 locally.
+20:26 INFO Verify the design changes before push. Build, types, and links passed. Defer Git branch design.

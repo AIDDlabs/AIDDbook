@@ -9,6 +9,8 @@ are maintained here while AIDDbook explains the model and its use.
 - [Spec-anchored SDLC](SDLC-SDD.md). Defines how to update living Specs, trace
   requirements to scenarios, verify changes, and close a cycle. Use it when
   the project selects Spec-anchored.
+- [Change model draft](change-model.draft.md). Review the proposed layout,
+  IDs, metadata, and verification links before migration.
 
 Use the working model for general guidance in AIDDbot. Use the SDLC for
 Spec-anchored procedures. Each project selects its process in its Playbook.

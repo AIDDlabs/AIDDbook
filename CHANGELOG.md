@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Add a design draft for change documents and verification links to the AIDDbot references.
+
+- Explain how to investigate a possible regression after a Spec-first change.
+- Explain how to choose between updating, creating, and splitting Specs.
+
+- Explain when to write a new Spec and when to keep existing Specs current in the Change guide.
+
 ## 0.3.0 · 2026-12-14
 
 - Use Change Request (Request) in the working model, guide, and Catalog. Move the archive to `docs/requests/archive/`.

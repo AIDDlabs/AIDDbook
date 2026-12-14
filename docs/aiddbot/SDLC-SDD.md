@@ -174,6 +174,23 @@ When an entity becomes `closed`, set `resolution`:
 **For a spec, closed refers to its cycle.** A spec closed with `completed`
 remains the reference for the behavior it describes. This is its normal state.
 
+### Decide which Specs a Request affects
+
+Start with the behavior that the Request changes. One Request can
+reopen an existing Spec and create a new one.
+
+- **Modify existing behavior.** Reopen the Spec that describes it.
+  For example, change the CSV separator in the CSV export Spec.
+- **Extend a function.** Keep the change in the same Spec if it belongs
+  to that function. For example, let users select columns for CSV export.
+- **Add a separate function.** Create a new Spec if the function has
+  its own purpose and verification criteria. Examples include Excel
+  export and scheduled exports.
+
+Each Spec can have up to nine requirements. If a change would add a
+tenth requirement, split the Spec by function. Keep related requirements
+together.
+
 When a new Request changes the same spec:
 
 1. Retain the spec ID.

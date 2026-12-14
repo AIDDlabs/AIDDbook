@@ -250,6 +250,38 @@ still cover current behavior. In Spec-less, verify against the agreed purpose
 with tests or direct checks. In Spec-anchored, retain spec identities and update
 them through successive Requests. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
+### What happens at the next change?
+
+**Spec-first.** Write a new Spec for each change. Describe the problem,
+the solution, and how to verify the result. After verification, the code
+is the source of truth for current behavior. The archived Spec is a
+historical record. Developers do not need to read or update it.
+
+On small and medium projects, developers can often recover the context
+from the code, diagrams, models, and architecture decision records.
+This reduces the work to maintain Specs. If a decision exists only in
+an archived Spec, the next developer can miss it.
+
+**If a test fails after you archive a Spec**, check the code, tests,
+and current project documents. You can use the archived Spec to check
+what the team expected at the time. Check later changes to see if the
+team intended the new behavior. This helps you distinguish a regression
+from an obsolete test.
+
+Never reopen an archived Spec-first Spec. If a change is necessary,
+write a new Spec. Keep the test if it still checks the expected behavior.
+Otherwise, update or remove it.
+
+**Spec-anchored.** For each change in behavior, update the applicable
+Specs or create new ones before you change the code. The Specs describe
+expected behavior. The code determines actual behavior. Verify that they
+agree. If they differ, check the agreed requirements to identify which
+one to correct.
+
+The team must keep the Specs current. A code change outside this process
+can make a Spec obsolete. For an internal refactoring that preserves
+behavior, keep the Specs unchanged and verify the code against them.
+
 ## 7. Verification
 
 Verification applies across the model.
@@ -351,8 +383,9 @@ Roadmap can include current capabilities. Changelog can include unreleased chang
 - [ ] Define artifact templates, names, storage, and detailed lifecycle conventions.
 - [ ] Define Log storage, retention, and maintenance.
 - [ ] Validate the model with different methodologies and harnesses.
-- [ ] Define how Spec-first maintains current knowledge.
-- [ ] Define a Spec-first SDLC, including a failed test after its spec is archived.
+- [x] Explain where to find current behavior after a Spec-first change.
+- [x] Explain how to investigate a failed test after Spec archival.
+- [ ] Define a Spec-first SDLC.
 
 The Catalog defines document areas and evolution. The selected
 Playbook and SDLC define conditional requirements and detailed procedures.
