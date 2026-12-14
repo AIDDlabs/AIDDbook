@@ -69,7 +69,7 @@ The other documents are optional in the general model. Follow the specific requi
 
 The catalog lists Spec as Living. Spec-first archives the Spec at closure. Spec-anchored keeps the same Spec current across cycles.
 
-The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Intents, Specs, and standalone verification reports. Use `related` to link a Spec or Report to other documents.
+The [frontmatter table](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#frontmatter) describes fields for Requests, Specs, and standalone verification reports. Use `related` to link a Spec or Report to other documents.
 Status tracks work. Resolution records its outcome at closure. A Living Spec can have a closed cycle.
 
 ## 2. Foundation
@@ -112,7 +112,7 @@ Use current Knowledge to guide each Change. Update Knowledge when the Change aff
 |---|---|---|
 | Knowledge | Describe the system and working practices. | Glossary, models, rules, diagrams, ADRs, SDLC, Roadmap, and Changelog. |
 | Automation | Provide reusable execution and checks. | Skills, scripts, linters, workflows, executable tests, and executable evals. |
-| Change | Organize one intervention and its evidence. | Intents, issues, plans, change specs, and reports, as required by the SDLC. |
+| Change | Organize one intervention and its evidence. | Requests, issues, plans, change specs, and reports, as required by the SDLC. |
 
 ### Knowledge
 
@@ -134,8 +134,10 @@ Declarative rules belong in Knowledge.
 A feature, fix, refactoring, test change, or maintenance task uses project context and resources.
 The selected SDLC defines verification, closure, and which documents to use.
 The [change document flow](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#change-documents)
-shows the relationships when these documents are used. The Intent states why
-the change is needed. The Spec defines the expected behavior. Feature files
+shows the relationships when these documents are used.
+
+A Change Request describes what needs to change, why the change is necessary, and the expected outcome.
+Use Request as the short name. The Spec defines the expected behavior. Feature files
 describe scenarios for Spec requirements. A report records the checks and results.
 
 **[Explore change management →](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)**
@@ -201,7 +203,7 @@ These artifacts belong in Knowledge. They do not add a Foundation perspective.
 | ROADMAP | Show current and planned capabilities and product direction. |
 | CHANGELOG | Record implemented changes that affect users; distinguish released and unreleased changes. |
 
-Roadmap does not plan each intervention. Changelog does not replace intents,
+Roadmap does not plan each intervention. Changelog does not replace Requests,
 issues, reports, or the agent Log.
 
 ## 6. Change artifacts and paths
@@ -213,7 +215,7 @@ Both belong within Project.
 |---|---|---|
 | Purpose | Reusable context and capabilities. | Requirements, work, and evidence for an intervention. |
 | Lifetime | As long as they remain useful. | Associated with a work cycle. |
-| Typical evolution | Living or Cumulative for project knowledge. | Living for Specs and Feature files. Temporary for Intents and reports. |
+| Typical evolution | Living or Cumulative for project knowledge. | Living for Specs and Feature files. Temporary for Requests and reports. |
 
 A closed change artifact can remain as a historical record.
 Classification does not prescribe storage: a change report can sit beside a living spec.
@@ -227,7 +229,7 @@ closed cycle records when adding a later report.
 |---|---|---|
 | Spec-less | Implement from the agreed purpose. Check the result, adjust, and check again as needed. | Keep code and useful regression tests. |
 | Spec-first | One spec describes one change. | Archive the spec as a record of the change. Keep applicable scenarios and tests. |
-| Spec-anchored | Living specs describe current capabilities. One Intent can affect several specs. | Keep specs aligned with code. Archive the final Intent and preserve its links to affected specs. |
+| Spec-anchored | Living specs describe current capabilities. One Request can affect several specs. | Keep specs aligned with code. Archive the final Request and preserve its links to affected specs. |
 
 All paths start from a written purpose or an idea refined in chat. Choose one path to implement
 and verify the change. All three paths produce verified code.
@@ -236,7 +238,7 @@ and verify the change. All three paths produce verified code.
 
 | Artifact | Spec-first | Spec-anchored |
 |---|---|---|
-| Intent or issue, when used | Change | Change |
+| Request or issue, when used | Change | Change |
 | Spec | Define one intervention. Archive at closure. | Describe current system behavior. Update the same Spec across cycles. |
 | EARS requirements, when used | In the change spec. | In the living spec. |
 | Maintained behavior scenarios, when used | Knowledge | Knowledge |
@@ -246,7 +248,7 @@ and verify the change. All three paths produce verified code.
 In Spec-first, archive the spec at closure. Keep scenarios and tests that
 still cover current behavior. In Spec-less, verify against the agreed purpose
 with tests or direct checks. In Spec-anchored, retain spec identities and update
-them through successive Intents. See the [Spec-anchored SDLC](SDLC-SDD.md).
+them through successive Requests. See the [Spec-anchored SDLC](SDLC-SDD.md).
 
 ## 7. Verification
 
@@ -254,8 +256,8 @@ Verification applies across the model.
 
 Use a [verification report](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification-report)
 to record failed or unavailable checks for a change. In a standalone report,
-list available Intent and Spec IDs in `related`. At closure, use the linked
-Intent or Spec value in `resolution`.
+list available Request and Spec IDs in `related`. At closure, use the linked
+Request or Spec value in `resolution`.
 List failed or unavailable checks and the next actions in the report body.
 One report can cover several checks.
 For each failure, record the full requirement ID, feature filename, and local

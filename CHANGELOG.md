@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.3.0 · 2026-12-14
+
+- Use Change Request (Request) in the working model, guide, and Catalog. Move the archive to `docs/requests/archive/`.
+- Migrate historical IDs from `I0001` to `R0001`, `I0002` to `R0002`, and `I0003` to `R0003`.
+
 ## 0.2.1 · 2026-12-13
 
 - Move the working model and Spec-anchored SDLC to `docs/aiddbot/` and shorten the project README.

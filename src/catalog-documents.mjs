@@ -10,7 +10,7 @@ export const catalogDocuments = [
   { directory: "/docs/", name: "glossary.md", area: "Project", evolution: "Living" },
   { directory: "/docs/", name: "DESIGN.md", area: "Project", evolution: "Living" },
   { directory: "/docs/diagrams/", name: "*.diagram.md", area: "Project", evolution: "Living" },
-  { directory: "/docs/intents/", name: "*.intent.md", area: "Change", evolution: "Temporary" },
+  { directory: "/docs/requests/", name: "*.request.md", area: "Change", evolution: "Temporary" },
   { directory: "/docs/specs/<id>.<slug>/", name: "*.spec.md", area: "Change", evolution: "Living" },
   { directory: "/docs/specs/<id>.<slug>/", name: "*.feature", area: "Change", evolution: "Living" },
   { directory: "/docs/specs/<id>.<slug>/", name: "*.report.md", area: "Change", evolution: "Temporary" },

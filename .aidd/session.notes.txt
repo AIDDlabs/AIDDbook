@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Publish 0.2.1 and verify the public Catalog link.
+- Migrate AIDDbook to Change Request and verify the R0004 cycle locally.
 
 NEXT
 ----
-- Compare the three change paths with a CSV export example.
+- Publish 0.3.0 and check the public guide.
 
 BLOCK
 -----
@@ -15,5 +15,5 @@ BLOCK
 
 QUESTION
 --------
-- Do Intents and Specs need a common parent directory?
+- Do Requests and Specs need a common parent directory?
 - How does Spec-first keep knowledge current after it archives a Spec?
