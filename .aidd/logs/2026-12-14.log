@@ -8,3 +8,4 @@
 20:26 INFO Verify the design changes before push. Build, types, and links passed. Defer Git branch design.
 20:37 INFO  Migrate the Change documents for R0009. Preserve previous verification evidence.
 20:37 INFO  Check the guide in Chrome at 390 and 1440 pixels.
+20:39 WARN  Publish 0.4.0 from Pages commit 41475cd. Verify nine public routes and close R0009.

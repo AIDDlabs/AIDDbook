@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Apply the Change Management model and verify the 0.4.0 guide locally.
+- Publish AIDDbook 0.4.0, verify GitHub Pages, and close R0009.
 
 NEXT
 ----
-- Publish 0.4.0, check GitHub Pages, and close R0009.
+- None.
 
 BLOCK
 -----
