@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Publish AIDDbook 0.4.1, verify GitHub Pages, and close R0012.
+- Publish AIDDbook 0.4.2, verify GitHub Pages, and close R0013.
 
 NEXT
 ----
-- Publish AIDDbook 0.4.2 and close R0013.
+- None.
 
 BLOCK
 -----
