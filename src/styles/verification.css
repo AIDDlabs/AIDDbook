@@ -6,6 +6,136 @@
 .verification > h2 {
   font: 400 clamp(1.65rem, 3.5vw, 2.5rem)/1.2 Audiowide, system-ui, sans-serif;
 }
+.trace-options button:hover {
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.trace-options button {
+  border-color: var(--outline);
+}
+.trace-options button[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+.verification h4 {
+  font-size: 1.12rem;
+  margin: 0 0 8px;
+}
 .verification section {
   margin: 24px 0 36px;
+}
+.behavior-tree {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.behavior-tree .card {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+}
+.behavior-tree small {
+  color: var(--muted);
+}
+.trace-children {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 0 12px;
+  padding: 0 0 0 14px;
+  border-inline-start: 1px solid var(--outline);
+  list-style: none;
+}
+.trace-children > li {
+  position: relative;
+}
+.trace-children > li::before {
+  position: absolute;
+  inset: 50% auto auto -15px;
+  width: 14px;
+  border-block-start: 1px solid var(--outline);
+  content: "";
+}
+.behavior-tree .is-covered,
+.scenario-example.is-covered {
+  border-color: var(--primary);
+}
+.scenario-example {
+  display: inline-block;
+  max-width: 100%;
+  border-inline-start: 2px solid transparent;
+}
+.trace-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.trace-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 20px;
+  padding: 5px 12px;
+  text-align: left;
+}
+.trace-options code {
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+.syntax-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.code-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--outline);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.verification code,
+.verification pre {
+  font-family: "Fira Code", ui-monospace, Consolas, monospace;
+  font-variant-ligatures: none;
+  font-size: 0.88rem;
+}
+.verification pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+  margin: 12px 0 0;
+}
+.file {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.syntax-heading,
+.syntax-word {
+  color: var(--accent);
+  font-weight: 500;
+}
+.syntax-heading {
+  font-weight: 700;
+}
+.syntax-id {
+  font-weight: 700;
+}
+@media (max-width: 720px) {
+  .behavior-tree,
+  .syntax-examples {
+    grid-template-columns: 1fr;
+  }
+  .code-card {
+    padding: 14px;
+  }
+}
+@media print {
+  .code-card {
+    break-inside: avoid;
+  }
 }

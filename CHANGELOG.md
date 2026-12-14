@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 · 2026-12-14
+
+- Shorten file name patterns in the home page tree. Keep full patterns in the Catalog.
+- Shorten the Change document cards and restore the Spec, Feature, and Report examples.
+- Show Requirements under their Spec and Scenarios under their Feature. Highlight
+  coverage without hiding any part of the Feature example.
+
 ## 0.4.1 · 2026-12-14
 
 - Show archives inside their parent folders on the home page. Use the same
