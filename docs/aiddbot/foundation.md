@@ -377,10 +377,12 @@ status: draft
 | `docs` | Add or change documentation. |
 | `chore` | Perform maintenance. |
 
-Estimate impact from the expected number of affected Specs. Use `low`
-for zero, `medium` for one, and `high` for two or more. Use the estimate
-to plan the work, review effort, and AI model selection. Revise it if
-the scope changes. The estimate can differ from the final link count.
+Estimate the size of the change. Use `low` for a small change, `medium`
+for a medium change, and `high` for a large change. In Spec-first, use
+your judgment. In Spec-anchored, estimate the number of affected Specs.
+Use `low` for zero, `medium` for one, and `high` for two or more.
+Use the estimate to plan the work, review effort, and AI model selection.
+Revise the estimate if the scope changes.
 
 | Status | Cycle | Meaning |
 |---|---|---|

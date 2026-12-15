@@ -1,0 +1,13 @@
+09:05 INFO R0014. Replace the CSV example in Project with a three-step sign-in flow. The site build, type check, link checks, and Change document checks passed.
+09:13 INFO R0014. Show input documents, change development, and updated documents. Verification passed. The local server returned the updated Project page.
+09:14 INFO R0015. Show how Foundation documents guide the sign-in change. Verification passed. The local server returned the updated Foundation page.
+09:18 INFO R0016. Shorten the Change Request card. The Change document check passed. The local server returned the new text.
+09:23 INFO R0017. Show the sign-in document tree, remove the verification procedure, and add syntax colors to the Report. Verification passed. The local server returned the updated Change page.
+09:26 INFO R0017. Draw branches from the Spec to the Requirements and Feature. Remove the selection controls. Verification passed.
+09:29 INFO R0017. Connect Requirements directly to the Spec. Use a dashed branch for the linked Feature. Verification passed.
+09:31 INFO  R0018. Add sign-in examples for the session notes and daily log. Verification passed.
+09:37 INFO  R0018. Add QUESTION to the session notes example. Show INFO, WARN, and ERROR in the daily log example. Verification passed.
+09:40 INFO  R0018 Use Feature, Scenario, Request, and Requirement IDs in the log example and remove periods
+09:42 INFO  R0019 Remove angle brackets from Catalog file name patterns and verify the site
+09:45 INFO  R0020 Define impact as change size and clarify how each Spec path estimates it
+09:46 INFO  R0020 Use three columns for the allowed value cards on wide screens and verify the site

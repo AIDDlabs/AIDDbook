@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Publish AIDDbook 0.4.2, verify GitHub Pages, and close R0013.
+- Prepare the visual updates for release 0.4.3.
 
 NEXT
 ----
-- None.
+- Verify the public guides after publication.
 
 BLOCK
 -----

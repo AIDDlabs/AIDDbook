@@ -29,8 +29,6 @@ const feature = element('feature-example');
 highlightCode(feature, '@F0001 @S0001\nFeature: Sign-in');
 for (const scenario of scenarios) {
   const block = document.createElement('span');
-  block.className = 'scenario-example';
-  block.dataset.coverage = scenario.requirements.join(' ');
   const tags = [scenario.id, ...scenario.requirements.map(id => 'S0001' + id)];
   highlightCode(block, [
     '  ' + tags.map(id => '@' + id).join(' '),
@@ -41,16 +39,3 @@ for (const scenario of scenarios) {
   ].join('\n'));
   feature.append('\n\n', block);
 }
-
-const requirementButtons = document.querySelectorAll('[data-requirement]');
-const coverageItems = document.querySelectorAll('[data-coverage]');
-
-function highlightCoverage(id) {
-  requirementButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.requirement === id)));
-  coverageItems.forEach(item => {
-    item.classList.toggle('is-covered', item.dataset.coverage.split(' ').includes(id));
-  });
-}
-
-requirementButtons.forEach(button => button.onclick = () => highlightCoverage(button.dataset.requirement));
-highlightCoverage('R1');

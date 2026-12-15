@@ -18,13 +18,51 @@ import '../styles/areas.css';
       <div><dt><code>process.playbook.md</code></dt><dd>Change path, checks, and releases</dd></div>
     </dl>
   </section>
-  <p class="area-connector"><span aria-hidden="true">↓</span> Guide the documents the team maintains</p>
-  <section class="area-example" aria-labelledby="project-next-title">
-    <h2 id="project-next-title"><a href="AIDD-Project.html">Project</a></h2>
-    <p>The Brief sets CSV export as a product goal. The Roadmap lists it as planned work, and the system diagram shows how data reaches the export.</p>
+  <section class="sign-in-example" aria-labelledby="sign-in-title">
+    <h2 id="sign-in-title">Example · Sign-in</h2>
+    <dl class="area-files">
+      <div>
+        <dt><code>product.brief.md</code></dt>
+        <dd>Require sign-in to access the account.</dd>
+        <dd class="example-result"><span aria-hidden="true">↓</span> Plan sign-in work in <code>ROADMAP.md</code>.</dd>
+      </div>
+      <div>
+        <dt><code>tech.blueprint.md</code></dt>
+        <dd>Choose how to check credentials.</dd>
+        <dd class="example-result"><span aria-hidden="true">↓</span> Show the sign-in flow in a system diagram.</dd>
+      </div>
+      <div>
+        <dt><code>process.playbook.md</code></dt>
+        <dd>Define which checks to run before release.</dd>
+        <dd class="example-result"><span aria-hidden="true">↓</span> Verify that sign-in rejects an incorrect password.</dd>
+      </div>
+    </dl>
+    <p class="area-next"><a href="AIDD-Project.html">See how Project uses and updates these documents <span aria-hidden="true">→</span></a></p>
   </section>
   <script is:inline>
     const earlierPage = { '#project': 'AIDD-Project.html', '#framework': 'AIDD-Workflow.html' }[location.hash];
     if (earlierPage) location.replace(earlierPage);
   </script>
 </Explainer>
+
+<style>
+  .sign-in-example {
+    margin-top: 32px;
+  }
+
+  .sign-in-example .area-files > div {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .sign-in-example .example-result {
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--outline);
+    color: var(--on-surface);
+  }
+
+  .example-result span {
+    color: var(--accent);
+  }
+</style>

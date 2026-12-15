@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.3 · 2026-12-15
+
+- Shorten the Project guide and show how a sign-in change uses and updates project documents.
+- Show how the Brief, Blueprint, and Playbook guide the same sign-in change in Foundation.
+- Shorten the Change Request card in the Change guide.
+- Show the sign-in Spec, Requirements, Feature, and Scenarios in one tree. Add syntax colors to the Report.
+- Add session notes and daily log examples to Workflow.
+- Remove angle brackets from Change file name patterns in the Catalog.
+- Define impact as an estimate of change size. Explain how each Spec path estimates it.
+- Use the full row for the three allowed value cards on wide screens.
+
 ## 0.4.2 · 2026-12-14
 
 - Shorten file name patterns in the home page tree. Keep full patterns in the Catalog.

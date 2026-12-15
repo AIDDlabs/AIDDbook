@@ -25,10 +25,9 @@ for (const { directory, name } of catalogDocuments) {
     tree = tree.folders.get(segment)!;
   }
   const shortName = name
-    .replace('<request-id>', 'Rid')
-    .replace('<spec-id>', 'Sid')
-    .replace('<feature-id>', 'Fid')
-    .replace('<slug>', 'slug');
+    .replace(/^request-id\./, 'Rid.')
+    .replace(/^spec-id\./, 'Sid.')
+    .replace(/^feature-id\./, 'Fid.');
   tree.files.push(shortName);
 }
 ---

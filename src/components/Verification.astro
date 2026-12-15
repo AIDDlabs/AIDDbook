@@ -4,48 +4,28 @@ import { requirements, scenarios } from '../scripts/verification-example.js';
 ---
 
 <section class="verification" id="verification" aria-labelledby="verification-title">
-<h2 id="verification-title">Verification</h2>
-<section aria-labelledby="direct-check-title">
-  <h3 id="direct-check-title">Check the result</h3>
-  <ol>
-    <li><strong>Expected result.</strong> Define what should happen.</li>
-    <li><strong>Check.</strong> Run the check.</li>
-    <li><strong>Evidence.</strong> Record what happened and compare it with the expected result.</li>
-  </ol>
-  <p>If the check fails, correct the behavior and run the check again.</p>
-</section>
+<h2 id="verification-title">Sign-in example</h2>
 <section id="behavior-hierarchy" aria-labelledby="hierarchy-title">
-  <h3 id="hierarchy-title">Traceability in Spec-anchored</h3>
-  <p>A Spec defines requirements. A Feature groups Scenarios by function. Each Scenario can cover several requirements.</p>
-  <div class="trace-options" role="group" aria-label="Highlight Scenarios by requirement">
-    {Object.entries(requirements).map(([id, requirement]) => (
-      <button type="button" data-requirement={id} aria-pressed={id === 'R1'}><code>{id}</code> {requirement.title}</button>
-    ))}
-  </div>
+  <h3 id="hierarchy-title">Spec-anchored document tree</h3>
   <div class="behavior-tree">
-    <article aria-labelledby="trace-spec-title">
-      <h4 class="card" id="trace-spec-title">Spec · S0001 · Sign-in</h4>
-      <ul class="trace-children">
-        {Object.entries(requirements).map(([id, requirement]) => (
-          <li class="card" data-coverage={id}>
-            <strong><code>S0001{id}</code> · {requirement.title}</strong>
-          </li>
-        ))}
-      </ul>
-    </article>
-    <article aria-labelledby="trace-feature-title">
-      <h4 class="card" id="trace-feature-title">Feature · F0001 · Sign-in</h4>
-      <ul class="trace-children">
-        {scenarios.map(scenario => (
-          <li class="card" data-coverage={scenario.requirements.join(' ')}>
-            <strong><code>{scenario.id}</code> · {scenario.name}</strong>
-            <small>Covers {scenario.requirements.map(id => 'S0001' + id).join(', ')}</small>
-          </li>
-        ))}
-      </ul>
-    </article>
+    <h4 class="card"><span>Spec</span><code>changes/specs/S0001.sign-in.spec.md</code></h4>
+    <ul class="trace-branches spec-branches">
+      {Object.entries(requirements).map(([id, requirement]) => (
+        <li><div class="card"><code>S0001{id}</code><strong>{requirement.title}</strong></div></li>
+      ))}
+      <li class="linked-feature">
+        <h4 class="card"><span>Linked Feature</span><code>changes/features/F0001.sign-in.feature</code></h4>
+        <ul class="trace-branches" aria-label="Scenarios">
+          {scenarios.map(scenario => (
+            <li><div class="card">
+              <strong><code>{scenario.id}</code> · {scenario.name}</strong>
+              <small>Covers {scenario.requirements.map(id => 'S0001' + id).join(', ')}</small>
+            </div></li>
+          ))}
+        </ul>
+      </li>
+    </ul>
   </div>
-  <p>A Feature can reference one primary Spec. Scenario tags can reference requirements in other Specs.</p>
 </section>
 <section aria-labelledby="syntax-title">
 <h3 id="syntax-title">Spec and Feature examples</h3>
@@ -64,21 +44,14 @@ import { requirements, scenarios } from '../scripts/verification-example.js';
 </section>
 <section id="verification-report" aria-labelledby="report-title">
   <h3 id="report-title">Verification report</h3>
-  <p>Record failed checks and the next action for the change.</p>
   <article class="code-card">
     <h4>Request Report · Markdown</h4>
     <code class="file">changes/requests/R0042.report.md</code>
-    <pre><code>{`# Check sign-in
+    <pre><code><span class="syntax-heading"># Check sign-in</span>{`
 
-Request: R0042
-Requirement: S0001R2
-Scenario: SC0002
+`}<span class="syntax-word">Request:</span> <span class="syntax-id">R0042</span>{'\n'}<span class="syntax-word">Requirement:</span> <span class="syntax-id">S0001R2</span>{'\n'}<span class="syntax-word">Scenario:</span> <span class="syntax-id">SC0002</span>{'\n\n'}<span class="syntax-word">Expected:</span> Sign-in rejects the incorrect password.{'\n'}<span class="syntax-word">Observed:</span> Sign-in granted access.{'\n'}<span class="syntax-word">Next action:</span> Correct the password check and repeat <span class="syntax-id">SC0002</span>.</code></pre>
 
-Expected: Sign-in rejects the incorrect password.
-Observed: Sign-in granted access.
-Next action: Correct the password check and repeat SC0002.`}</code></pre>
   </article>
-  <p>Keep the Request active while you correct the failure. Archive the Report with the Request if the evidence needs to remain.</p>
 </section>
 </section>
 <script>

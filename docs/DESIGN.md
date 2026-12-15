@@ -106,7 +106,7 @@ Use the [working model](aiddbot/foundation.md) for artifact responsibilities and
 | Home | Link the four areas from their nodes in the working model diagram. Follow the diagram with a folder tree that uses the catalog paths. Show root files, `docs/`, and `.aidd/` as branches. Label the Spec-anchored folder as an example. |
 | Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared starting point to verified code. |
-| Verification | Show the expected result, check, and observed evidence. Use the same example in the trace, Spec, Feature, and Request Report. |
+| Change examples | Show the file paths and the tree from the Spec to its Requirements and linked Feature. Put Scenarios under the Feature. Use the same example in the tree, Spec, Feature, and Request Report. |
 | Catalog | Show Area and Evolution filters. Include an All button for each. Use Document, Area, and Evolution columns. Show a suggested path from the repository root in each Document cell. |
 
 - Prefer diagrams, short labels, and one-line descriptions.

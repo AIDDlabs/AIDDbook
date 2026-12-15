@@ -78,7 +78,7 @@ import behavior from '../scripts/catalog.js?raw';
 <tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Request, Spec</td><td><code>R0001</code> · <code>S0001</code></td></tr>
 <tr><th scope="row"><code>slug</code></th><td>Give the document a short name.</td><td>Request, Spec</td><td><code>user-access</code></td></tr>
 <tr><th scope="row"><code>type</code></th><td>Classify the change.</td><td>Request, Spec</td><td><a href="#values-type"><code>feat</code> · <code>fix</code> · <code>refactor</code> · <code>test</code> · <code>docs</code> · <code>chore</code></a></td></tr>
-<tr><th scope="row"><code>impact</code></th><td>Estimate the number of affected Specs.</td><td>Request, Spec</td><td><a href="#values-impact"><code>low</code> · <code>medium</code> · <code>high</code></a></td></tr>
+<tr><th scope="row"><code>impact</code></th><td>Estimate the size of the change.</td><td>Request, Spec</td><td><a href="#values-impact"><code>low</code> · <code>medium</code> · <code>high</code></a></td></tr>
 <tr><th scope="row"><code>status</code></th><td>Track the current cycle.</td><td>Request, Spec</td><td><a href="#values-status"><code>draft</code> · <code>active</code> · <code>done</code> · <code>failed</code></a></td></tr>
 <tr><th scope="row"><code>related</code></th><td>Link related documents.</td><td>Request, Spec</td><td><code>[S0001, S0002]</code></td></tr>
 </tbody>
@@ -99,10 +99,11 @@ import behavior from '../scripts/catalog.js?raw';
 </article>
 <article class="enum-card" id="values-impact">
 <h4><code>impact</code></h4>
+<p>In Spec-first, use your judgment about the size of the change. In Spec-anchored, use the expected number of affected Specs.</p>
 <dl>
-<dt><code>low</code></dt><dd>0 affected specs.</dd>
-<dt><code>medium</code></dt><dd>1 affected spec.</dd>
-<dt><code>high</code></dt><dd>2 or more affected specs.</dd>
+<dt><code>low</code></dt><dd>Small change. In Spec-anchored, 0 affected Specs.</dd>
+<dt><code>medium</code></dt><dd>Medium change. In Spec-anchored, 1 affected Spec.</dd>
+<dt><code>high</code></dt><dd>Large change. In Spec-anchored, 2 or more affected Specs.</dd>
 </dl>
 </article>
 <article class="enum-card" id="values-status">
