@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Prepare the visual updates for release 0.4.3.
+- Publish AIDDbook 0.4.3 and verify the updated public pages.
 
 NEXT
 ----
-- Verify the public guides after publication.
+- None.
 
 BLOCK
 -----
