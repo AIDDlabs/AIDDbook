@@ -12,3 +12,6 @@
 09:45 INFO  R0020 Define impact as change size and clarify how each Spec path estimates it
 09:46 INFO  R0020 Use three columns for the allowed value cards on wide screens and verify the site
 09:50 WARN  R0021 Publish AIDDbook 0.4.3 and verify the five updated public pages
+09:57 INFO  R0022 Show canonical paths in the Catalog and verify that the repository tree includes the archives
+09:58 INFO  R0022 Use the same canonical paths in the Catalog and home page tree
+09:58 INFO  Shorten the impact description in the Catalog and verify the site

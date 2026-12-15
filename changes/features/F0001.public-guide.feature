@@ -68,4 +68,5 @@ Feature: Public guide
   Scenario: Find Change documents
     When a reader opens the Catalog
     Then the Catalog lists Requests, Specs, and Features under changes
-    And the home page tree shows the same paths
+    And the Catalog shows one canonical path per Change document type
+    And the home page tree shows the same canonical paths

@@ -3,6 +3,7 @@ import Explainer from '../layouts/Explainer.astro';
 import { catalogDocuments } from '../catalog-documents.mjs';
 import '../styles/catalog.css';
 import behavior from '../scripts/catalog.js?raw';
+
 ---
 
 <Explainer title="AIDD · Catalog" section="catalog" wide>
@@ -99,7 +100,7 @@ import behavior from '../scripts/catalog.js?raw';
 </article>
 <article class="enum-card" id="values-impact">
 <h4><code>impact</code></h4>
-<p>In Spec-first, use your judgment about the size of the change. In Spec-anchored, use the expected number of affected Specs.</p>
+<p>Spec-first estimates change size. Spec-anchored counts affected Specs.</p>
 <dl>
 <dt><code>low</code></dt><dd>Small change. In Spec-anchored, 0 affected Specs.</dd>
 <dt><code>medium</code></dt><dd>Medium change. In Spec-anchored, 1 affected Spec.</dd>

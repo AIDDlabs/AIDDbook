@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4 · 2026-12-15
+
+- Show one canonical path per Change document type in the Catalog and repository tree.
+- Shorten the impact description in the Catalog.
+
 ## 0.4.3 · 2026-12-15
 
 - Shorten the Project guide and show how a sign-in change uses and updates project documents.

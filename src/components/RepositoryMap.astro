@@ -24,11 +24,7 @@ for (const { directory, name } of catalogDocuments) {
     if (!tree.folders.has(segment)) tree.folders.set(segment, emptyTree());
     tree = tree.folders.get(segment)!;
   }
-  const shortName = name
-    .replace(/^request-id\./, 'Rid.')
-    .replace(/^spec-id\./, 'Sid.')
-    .replace(/^feature-id\./, 'Fid.');
-  tree.files.push(shortName);
+  tree.files.push(name);
 }
 ---
 
