@@ -15,3 +15,4 @@
 09:57 INFO  R0022 Show canonical paths in the Catalog and verify that the repository tree includes the archives
 09:58 INFO  R0022 Use the same canonical paths in the Catalog and home page tree
 09:58 INFO  Shorten the impact description in the Catalog and verify the site
+10:00 WARN  R0022 Publish AIDDbook 0.4.4 and verify the public home page and Catalog

@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Show canonical paths in the Catalog and home page tree for R0022. Local checks passed.
+- Publish AIDDbook 0.4.4, verify Home and Catalog, and stop the local server.
 
 NEXT
 ----
