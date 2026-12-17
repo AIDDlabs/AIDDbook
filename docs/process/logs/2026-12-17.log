@@ -44,3 +44,5 @@
 19:51 INFO  Checked the changelog example in local HTML. bun run verify passed.
 19:52 INFO  Checked the completed Request example in local HTML. bun run verify passed.
 19:53 INFO  Checked Change intent in the Request example. bun run verify passed.
+19:56 WARN  Released AIDDbook 0.6.0. Source: 843cf19. GitHub Pages: dc057cb.
+19:56 INFO  Local checks passed. GitHub Pages deployed the site. All three public guides match the build.

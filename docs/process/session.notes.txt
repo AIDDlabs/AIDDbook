@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Updated the completed Request example for R0042. Local checks passed.
+- Released 0.6.0. All three public guides match the local build.
 
 NEXT
 ----
