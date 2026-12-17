@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Released 0.5.0. Verified all three area pages and Catalog on GitHub Pages.
+- Updated the completed Request example for R0042. Local checks passed.
 
 NEXT
 ----

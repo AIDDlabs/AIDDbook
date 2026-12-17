@@ -162,8 +162,13 @@
   font: 400 .9rem/1.65 "Fira Code", ui-monospace, monospace;
 }
 
+.roadmap-sources { margin: 0; padding: 1rem; color: var(--muted); font-size: .875rem; }
+.roadmap-sources a { color: var(--primary); }
 .document-preview pre:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
 .document-preview .syntax-heading { color: var(--accent); font-weight: 600; }
+.document-preview .syntax-title { font-size: 1.2em; }
+.document-preview .syntax-note,
+.document-preview .syntax-subheading { color: var(--primary); font-weight: 500; }
 .document-preview .syntax-keyword { color: var(--primary); font-weight: 600; }
 .document-preview .syntax-record { color: var(--muted); }
 .document-preview .syntax-metadata { color: var(--primary); }

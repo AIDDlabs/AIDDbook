@@ -5,3 +5,42 @@
 10:38 INFO  Committed the R0023 migration as a7494a7. Added area cards and sign-in examples. Verified the site and tested selection and fragment handling for 17 generated panels.
 11:17 WARN  Released AIDDbook 0.5.0. Source: 304fac4. GitHub Pages: 99558a9.
 11:17 INFO  Verified the updated Product, Programming, Process, and Catalog pages on the public site.
+18:57 INFO  Revised the Product Brief example. Verified the local HTML. bun run verify passed.
+19:00 INFO  Added the library example to the Brief. Checked the local HTML. bun run verify passed.
+19:01 INFO  Grouped Brief sections and styled Markdown headings. bun run verify passed.
+19:02 INFO  Added a subtitle to the Brief example. Verified the local HTML.
+19:05 INFO  Used AstroBookings in the Brief and added a GitHub note. bun run verify passed.
+19:06 INFO  Added the AstroBookings domain diagram. Checked local HTML. bun run verify passed.
+19:07 INFO  Added the AstroBookings glossary example. Checked local HTML. bun run verify passed.
+19:08 INFO  Added the AstroBookings design example. Checked local HTML. bun run verify passed.
+19:10 INFO  Applied the AIDD color rules to the AstroBookings example. Checked local HTML. bun run verify passed.
+19:10 INFO  Added the AstroBookings roadmap example. Checked local HTML. bun run verify passed.
+19:12 INFO  Revised the roadmap goals and linked both methods. bun run verify passed.
+19:14 INFO  Updated the passenger sign-in Feature example. Checked local HTML. bun run verify passed.
+19:17 INFO  Aligned the Gherkin scenario and EARS examples. Checked both local pages. bun run verify passed.
+19:18 INFO  Updated the Blueprint example. Checked local HTML. bun run verify passed.
+19:19 INFO  Added Bun, Hono, Astro, and Vite+ to the Blueprint example. Checked local HTML. bun run verify passed.
+19:20 INFO  Updated the architecture diagram example. Checked local HTML. bun run verify passed.
+19:21 INFO  Updated the AstroBookings ADR example. Checked local HTML. bun run verify passed.
+19:22 INFO  Shortened the ADR format and verified three decisions in the local HTML. bun run verify passed.
+19:23 INFO  Updated the Spec-first example. Checked local HTML. bun run verify passed.
+19:25 INFO  Updated the living sign-in Spec. Checked local HTML. bun run verify passed.
+19:27 INFO  Verified three EARS checkboxes in the two Spec examples. bun run verify passed.
+19:30 INFO  Checked both Solution sections and the three EARS requirements in local HTML. bun run verify passed.
+19:32 INFO  Checked business rules and scope exclusions in both local Spec examples. bun run verify passed.
+19:33 INFO  Updated the Playbook example. Checked local HTML. bun run verify passed.
+19:37 INFO  Added Git conventions and session procedures to the Playbook example. Checked local HTML. bun run verify passed.
+19:38 INFO  Checked the language rules in the Playbook example. bun run verify passed.
+19:39 ERROR The build failed because the branch example contained unescaped line breaks.
+19:39 INFO  Fixed the line breaks and checked both branch names. bun run verify passed.
+19:40 INFO  Checked both workflow examples in local HTML. bun run verify passed.
+19:41 INFO  Checked the session notes example in local HTML. bun run verify passed.
+19:42 INFO  Checked QUESTION in the session notes and Playbook examples. bun run verify passed.
+19:43 INFO  Checked the daily log example in local HTML. bun run verify passed.
+19:44 INFO  Checked both issue log entries in local HTML. bun run verify passed.
+19:45 INFO  Checked the two issue sections in local HTML. bun run verify passed.
+19:48 INFO  Checked timestamps and YAML references in the issue log example. bun run verify passed.
+19:49 INFO  Verified the shared YAML header and pending finding in the AstroBookings example. bun run verify passed.
+19:51 INFO  Checked the changelog example in local HTML. bun run verify passed.
+19:52 INFO  Checked the completed Request example in local HTML. bun run verify passed.
+19:53 INFO  Checked Change intent in the Request example. bun run verify passed.

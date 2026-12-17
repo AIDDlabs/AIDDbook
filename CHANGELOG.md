@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 · 2026-12-17
+
+- Use AstroBookings examples across the Product, Programming, and Process guides.
+- Show product intent, business rules, technical decisions, and the scope of each change.
+- Show how Gherkin scenarios verify EARS requirements in a living Spec.
+- Follow a sign-in fix from the Request to the release. Show how to record open issues.
+- Highlight Markdown headings and notes. Link to the two roadmap methods.
+
 ## 0.5.0 · 2026-12-17
 
 - Add document cards and sign-in examples to the Product, Programming, and Process guides.

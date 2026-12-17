@@ -10,6 +10,7 @@ interface DocumentExample {
   description: string;
   source: string;
   format: string;
+  context?: string;
   example: string;
 }
 
@@ -32,8 +33,11 @@ function sourceUrl(source: string) {
 
 function lineStyle(line: string, metadata: boolean) {
   if (metadata || /^\s*@/.test(line)) return 'syntax-metadata';
+  if (line.startsWith('> ')) return 'syntax-note';
+  if (line.startsWith('# ')) return 'syntax-heading syntax-title';
+  if (line.startsWith('### ')) return 'syntax-subheading';
   if (/^(#|Feature:|\s*Scenario:|flowchart|erDiagram)/.test(line)) return 'syntax-heading';
-  if (/^\s*(Given|When|Then|And)\b|^R\d+\.|^(LAST|NEXT|BLOCK)$/.test(line)) return 'syntax-keyword';
+  if (/^\s*(Given|When|Then|And)\b|^- \[[ x]\] `R\d+`|^(LAST|NEXT|BLOCK|QUESTION)$/.test(line)) return 'syntax-keyword';
   if (/^\||^\d{2}:\d{2}/.test(line)) return 'syntax-record';
   return '';
 }
@@ -72,20 +76,29 @@ function lineStyle(line: string, metadata: boolean) {
     </div>
 
     <div class="document-previews">
-      {documents.map(({ id, file, title, format, source, example, pattern }) => {
+      {documents.map(({ id, file, title, format, source, example, context, pattern }) => {
         const lines = example.split('\n');
         const metadataEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
         return (
           <section class="document-preview" id={id} tabindex="-1" data-preview aria-labelledby={'preview-' + id}>
             <div class="preview-header">
               <div>
-                <p class="preview-context">Sign-in example</p>
+                <p class="preview-context">{context ?? "Sign-in example"}</p>
                 <h2 id={'preview-' + id}>{title}</h2>
               </div>
               {source && <a href={sourceUrl(source)}>View in repository <span aria-hidden="true">↗</span></a>}
             </div>
             <div class="preview-file"><code>{pattern ? file + pattern : file}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
             <pre tabindex="0" aria-label={'Example for ' + file}><code>{lines.map((line, index) => <>{index > 0 && '\n'}<span class={lineStyle(line, index <= metadataEnd)}>{line}</span></>)}</code></pre>
+            {id === 'roadmap' && (
+              <p class="roadmap-sources">
+                This example combines the time horizons from
+                <a href="https://www.prodpad.com/glossary/now-next-later-roadmap/">Janna Bastow’s Now, Next, Later</a>
+                with the goals and measures from
+                <a href="https://www.romanpichler.com/downloads/tools/GO-Product-Roadmap-with-Checklist.pdf">Roman Pichler’s GO Product Roadmap (PDF)</a>.
+              </p>
+            )}
+
           </section>
         );
       })}
