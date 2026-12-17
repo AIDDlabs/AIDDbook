@@ -1,18 +1,8 @@
 ---
-import Explainer from '../layouts/Explainer.astro';
+import AreaGuide from '../components/AreaGuide.astro';
+import { areas } from '../area-documents.mjs';
 ---
 
-<Explainer title="AIDD · Programming" section="programming">
-  <h1>Programming</h1>
-  <ul>
-    <li><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/programming/programming.blueprint.md"><code>programming.blueprint.md</code></a></li>
-    <li><a href="#diagram"><code>architecture.diagram.md</code></a></li>
-    <li><a href="https://github.com/AIDDlabs/AIDDbook/tree/main/docs/programming/specs"><code>specs/</code></a></li>
-  </ul>
-  <section id="diagram">
-    <h2>architecture.diagram.md</h2>
-    <p>Show the system components and their interfaces.</p>
-    <p><code>docs/programming/architecture.diagram.md</code></p>
-  </section>
+<AreaGuide name="Programming" {...areas.Programming}>
   
-</Explainer>
+</AreaGuide>

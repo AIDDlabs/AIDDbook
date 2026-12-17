@@ -1,26 +1,16 @@
 ---
-import Explainer from '../layouts/Explainer.astro';
+import AreaGuide from '../components/AreaGuide.astro';
+import { areas } from '../area-documents.mjs';
 ---
 
-<Explainer title="AIDD · Process" section="process">
-  <h1>Process</h1>
-  <ul>
-    <li><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/process/process.playbook.md"><code>process.playbook.md</code></a></li>
-    <li><a href="#diagram"><code>workflow.diagram.md</code></a></li>
-    <li><a href="https://github.com/AIDDlabs/AIDDbook/tree/main/docs/process/requests"><code>requests/</code></a></li>
-  </ul>
-  <section id="diagram">
-    <h2>workflow.diagram.md</h2>
-    <p>Show how work moves from definition to verification.</p>
-    <p><code>docs/process/workflow.diagram.md</code></p>
-  </section>
+<AreaGuide name="Process" {...areas.Process}>
   <section id="workflow">
     <h2>Change paths</h2>
-    <ul>
-      <li><a href="AIDD-Change.html#spec-less">Spec-less</a>. Agree on the change. Keep applicable Features.</li>
-      <li><a href="AIDD-Change.html#spec-first">Spec-first</a>. Write a Spec for the change. Archive it when work ends.</li>
-      <li><a href="AIDD-Change.html#spec-anchored">Spec-anchored</a>. Open a Request and keep the living Spec current.</li>
+    <ul class="change-paths">
+      <li><a href="AIDD-Change.html#spec-less">Spec-less</a>. Agree on the change. Keep applicable <a href="AIDD-Product.html#features">Features</a>.</li>
+      <li><a href="AIDD-Change.html#spec-first">Spec-first</a>. Write a <a href="AIDD-Programming.html#spec-first">Spec</a> for the change. Archive it when work ends. Keep applicable <a href="AIDD-Product.html#features">Features</a>.</li>
+      <li><a href="AIDD-Change.html#spec-anchored">Spec-anchored</a>. Open a <a href="#requests">Request</a> and keep the <a href="AIDD-Programming.html#specs">living Spec</a> current. Keep applicable <a href="AIDD-Product.html#features">Features</a>.</li>
     </ul>
     <p><a href="AIDD-Change.html#verification">Check the change</a> and <a href="AIDD-Change.html#verification-report">record findings</a>.</p>
   </section>
-</Explainer>
+</AreaGuide>

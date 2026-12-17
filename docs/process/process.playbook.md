@@ -39,4 +39,5 @@ Use Bun 1.4.5 and Node.js 24.
 - Read the [session notes](session.notes.txt) at the start of the session.
 - At the end of the session, keep one short entry each for LAST, NEXT, and BLOCK. Use `None` when there is no blocker. Keep at most two open questions.
 - Record work and checks in `docs/process/logs/YYYY-MM-DD.log`. Use the local date in the filename and the local time at the start of each entry.
-- Use `WARN` for release entries in the daily log.
+- Use `INFO` for actions and successful checks. Use `WARN` for release entries.
+- Use `ERROR` for process failures, review findings, and failed verification checks or tests.

@@ -76,8 +76,12 @@ Feature: Public guide
   Scenario: Find the document for a change
     When a reader opens the Catalog
     And selects Change as the scope
-    Then the only result is docs/process/requests/id.slug.request.md
-    And its area is Process and its evolution is Temporary
+    Then the results are the Request, Spec, and Feature paths
+    When the reader selects Temporary as the evolution
+    Then the Request and Spec paths remain
+    And the Spec shows only the Temporary Spec-first variant
+    When the reader selects Process as the area
+    Then only the Temporary Request remains
 
   @SC0010 @S0001R1 @S0001R8
   Scenario Outline: Open an area
@@ -99,12 +103,16 @@ Feature: Public guide
 
     Examples:
       | area        | scope      | evolution  | count | times |
-      | Product     | Project    | Temporary  | 1     | 1     |
-      | Programming | Project    | Living     | 2     | 1     |
-      | Product     | Project    | Living     | 6     | 1     |
-      | Programming | Project    | Temporary  | 1     | 1     |
+      | Product     | Project    | Temporary  | 0     | 0     |
+      | Programming | Project    | Living     | 1     | 0     |
+      | Product     | Project    | Living     | 4     | 0     |
+      | Programming | Project    | Temporary  | 0     | 0     |
       | Process     | Project    | Cumulative | 3     | 0     |
-      | Product     | Change     | Temporary  | 0     | 0     |
+      | Product     | Change     | Temporary  | 1     | 1     |
+      | Programming | Change     | Temporary  | 1     | 1     |
+      | Programming | Change     | Living     | 1     | 1     |
+      | Product     | Change     | Living     | 2     | 1     |
+      | Process     | Change     | Temporary  | 1     | 0     |
 
   @SC0012 @S0001R9
   Scenario: Reset the area filter

@@ -52,20 +52,20 @@ import behavior from '../scripts/catalog.js?raw';
     </div>
   </div>
   <p>See <a href="AIDD-Change.html">Change</a> for which documents to use and when to archive a Spec.</p>
-  <p>A Spec-first Spec is Temporary. A Spec-anchored Spec is Living while it applies.</p>
+  <p>Requests, Specs, and Features have Change scope. A Spec-first Spec is Temporary. A Spec-anchored Spec is Living while it applies.</p>
 </details>
 <div class="table-wrap" role="region" aria-label="Document types by area, scope, and evolution" tabindex="0">
 <table class="documents">
 <caption>Suggested paths from the repository root</caption>
 <thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Scope</th><th scope="col">Evolution</th></tr></thead>
 <tbody>
-{catalogDocuments.map(({ directory, name, areas, scope, evolutions }) => (
-  <tr data-area={areas.join(" ")} data-scope={scope} data-evolution={evolutions.join(" ")}>
+{catalogDocuments.map(({ directory, name, areas, variants }) => (
+  <tr data-area={areas.join(" ")} data-variants={JSON.stringify(variants)}>
     <th scope="row"><code><span class="path-directory">{directory}</span><wbr />{name}</code></th>
     <td>{areas.join(", ") || "—"}</td>
-    <td>{scope}</td>
-    <td class="evolution">{evolutions.map(value => (
-      <div data-variant={value}>{value}{evolutions.length > 1 && (value === 'Temporary' ? ' (Spec-first)' : ' (Spec-anchored)')}</div>
+    <td>{variants.map(({ scope }, index) => <div data-variant-index={index}>{scope}</div>)}</td>
+    <td class="evolution">{variants.map(({ evolution, label }, index) => (
+      <div data-variant-index={index}>{evolution}{label && ' (' + label + ')'}</div>
     ))}</td>
   </tr>
 ))}

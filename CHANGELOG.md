@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 · 2026-12-17
 
+- Add document cards and sign-in examples to the Product, Programming, and Process guides.
 - Organize the guide and repository by Product, Programming, and Process.
-- Filter the 19 catalog entries by area, scope, and evolution.
+- Filter the 19 catalog entries by area, scope, and evolution. Use Change scope for Requests, Specs, and Features. Show one Spec entry with Temporary and Living variants.
 - Record findings in the issue log and keep retained Reports in the archive.
 
 ## 0.4.4 · 2026-12-15

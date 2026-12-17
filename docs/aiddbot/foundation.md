@@ -56,7 +56,7 @@ The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-typ
 |---|---|
 | Foundation | Provide entry points and define the product, technology, and process. |
 | Project | Keep knowledge and records across changes. |
-| Change | Define one change in a Request. |
+| Change | Describe a change and its expected behavior in Requests, Specs, and Features. |
 
 | Evolution | How to maintain the content |
 |---|---|
@@ -64,7 +64,7 @@ The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-typ
 | Cumulative | Add entries and keep earlier entries. |
 | Temporary | End active use when the intervention ends. Keep the record when useful. |
 
-Spec-first Specs are temporary. Spec-anchored Specs are living. See the [change model](#6-change-artifacts-and-paths) for metadata and lifecycle rules.
+Requests, Specs, and Features have Change scope. Spec-first Specs are Temporary. Spec-anchored Specs and Features are Living. See the [change model](#6-change-artifacts-and-paths) for metadata and lifecycle rules.
 
 ## 2. Foundation
 
@@ -168,9 +168,12 @@ field five characters wide.
 Example entries for `2026-12-12.log`:
 
 ```text
-11:29 INFO  Foundation links verified.
-11:30 WARN  Browser preview unavailable.
-11:31 ERROR The site build failed.
+11:29 INFO  Checked the Foundation links.
+11:30 ERROR The site build failed.
+11:34 ERROR Review found a broken link.
+11:38 ERROR A browser check failed.
+11:46 INFO  Repeated the build, review, and checks. All passed.
+11:55 WARN  Released version 1.2.0.
 ```
 
 Log storage and retention rules remain open.
@@ -256,9 +259,9 @@ requirement has a local ID. Include its Spec ID in external references.
 | Entity | Example | Scope |
 |---|---|---|
 | Request | `R0042` | Change |
-| Spec | `S0001` | Project |
+| Spec | `S0001` | Change |
 | Requirement | `R1` in the Spec, `S0001R1` elsewhere | R1 to R9 within one Spec |
-| Feature | `F0001` | Project |
+| Feature | `F0001` | Change |
 | Scenario | `SC0001` | Project, even if it moves to another Feature |
 | Test | Framework identifier | Test implementation |
 | Finding | `I0001` | Project |

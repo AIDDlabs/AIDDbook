@@ -2,3 +2,4 @@
 10:18 INFO  Record R0023 acceptance. Update S0001 and F0001. Check 47 IDs, 32 links, and 5 Reports.
 10:29 INFO  Migrated the guide, catalog, and documents for R0023. bun run verify passed before and after the move. Verified 19 catalog paths, ten filter combinations, and unchanged archives.
 10:29 WARN  Desktop and mobile browser checks remain open. Local browser automation did not complete.
+10:38 INFO  Committed the R0023 migration as a7494a7. Added area cards and sign-in examples. Verified the site and tested selection and fragment handling for 17 generated panels.
