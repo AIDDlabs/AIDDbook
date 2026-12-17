@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AIDD · Product</title>
+    <link rel="icon" type="image/png" href="https://albertobasalo.dev/logo_2.png">
+    <script>
+      (() => {
+        const isLocalFile = location.protocol === 'file:';
+        let theme;
+        try {
+          theme = localStorage.getItem('aidd-theme');
+        } catch {
+          // Storage can be unavailable for local files or blocked by the browser.
+        }
+        const linkedTheme = new URLSearchParams(location.search).get('theme');
+        const hasLinkedTheme = isLocalFile && (linkedTheme === 'dark' || linkedTheme === 'light');
+        if (hasLinkedTheme) {
+          theme = linkedTheme;
+        }
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+  <style>.area-hero{border:1px solid var(--outline);background:radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 64%), var(--surface);border-radius:16px;margin-bottom:20px;padding:clamp(24px,5vw,52px)}.area-hero h1{overflow-wrap:anywhere;margin:0 0 8px;font:400 clamp(1.7rem,5vw,3.2rem)/1.2 Audiowide,system-ui,sans-serif}.area-hero p{color:var(--muted);margin:0}.document-groups{gap:16px;margin-bottom:24px;display:grid}.document-group{border-top:1px solid var(--outline);padding:14px 0 0}.document-group h2{color:var(--muted);margin:0 0 8px;font-size:.9rem;font-weight:600}.area-documents{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;display:grid}.document-card{border:1px solid var(--outline);border-inline-start:4px solid var(--outline);background:var(--surface);border-radius:10px;align-content:start;gap:2px;min-width:0;height:100%;padding:9px 12px;line-height:1.3;text-decoration:none;display:grid}.document-card:hover,.document-card[aria-current=true]{border-color:var(--primary)}.document-card:hover strong{text-decoration:underline}.document-card[aria-current=true]{background:color-mix(in srgb, var(--primary) 9%, var(--surface))}.document-card code,.preview-file code{color:var(--ink);overflow-wrap:anywhere;font:500 .875rem/1.5 Fira Code,ui-monospace,monospace}.document-path{align-items:baseline;gap:7px;min-width:0;display:flex}.document-card .document-path code{color:var(--muted);font-size:.8rem;line-height:1.35}.document-folder-icon{width:14px;height:9px;color:var(--primary);border:1px solid;border-radius:2px;flex:none;align-self:center;margin-top:2px;position:relative}.document-folder-icon:before{content:"";border:1px solid;border-radius:2px 2px 0 0;width:6px;height:4px;position:absolute;top:-4px;left:-1px}.document-description{color:var(--muted);font-size:.8125rem}.document-collection .document-path code{color:var(--ink);font-weight:600}.document-preview{border:1px solid var(--outline);background:var(--surface);border-radius:14px;margin-block-end:20px;scroll-margin-block:16px;overflow:hidden}.preview-header,.preview-file{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:12px clamp(14px,3vw,24px);display:flex}.preview-header h2{margin:0;font-size:1.4rem}.preview-header a{font-size:.875rem}.preview-context{color:var(--accent);margin:0;font-size:.875rem;font-weight:500}.preview-file{border-block:1px solid var(--outline);color:var(--muted);font-size:.8125rem}.document-preview pre{background:var(--canvas);max-width:100%;min-height:16rem;margin:0;padding:clamp(14px,3vw,24px);font:400 .9rem/1.65 Fira Code,ui-monospace,monospace;overflow:auto}.document-preview pre:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}.document-preview .syntax-heading{color:var(--accent);font-weight:600}.document-preview .syntax-keyword{color:var(--primary);font-weight:600}.document-preview .syntax-record{color:var(--muted)}.document-preview .syntax-metadata{color:var(--primary)}.change-paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;padding:0;list-style:none;display:grid}.change-paths li{border:1px solid var(--outline);background:var(--surface);border-radius:10px;padding:14px}.change-paths a{font-weight:600;display:block}@media (width<=600px){.area-documents{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.document-card{padding:8px}}.example-route{border:1px solid var(--outline);background:var(--surface);border-radius:12px;margin-block:24px;padding:14px 18px}.example-route h2{margin:0 0 8px;font-size:1.125rem}.example-route ol{flex-wrap:wrap;gap:6px 32px;margin:0;padding-inline-start:1.4rem;display:flex}.example-route li::marker{color:var(--accent)}@media (width<=360px){.area-documents{grid-template-columns:minmax(0,1fr)}}
+:root{--canvas:#040711;--surface:#111a31;--outline:#334166;--ink:#e8ecf8;--muted:#9aa5c4;--primary:#60a5fa;--accent:#4ade80;--on:#040711;color-scheme:dark}[data-theme=light]{--canvas:#f8fafc;--surface:#fff;--outline:#cbd5e1;--ink:#0f172a;--muted:#475569;--primary:#1d4ed8;--accent:#15803d;--on:#fff;color-scheme:light}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);margin:0;font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif;text-decoration:none;display:flex}.brand span{color:var(--accent)}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}
+</style></head>
+  <body>
+    <header>
+      <div class="brand-group">
+        <a class="brand" href="/AIDDbook/" aria-label="AIDDbook home">
+          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <span>AIDDbook</span>
+        </a>
+        <a class="labs-link" href="AIDDlabs.html">by AIDDlabs</a>
+      </div>
+      <nav class="explainer-nav" aria-label="Main navigation">
+        <a href="AIDD-Product.html" aria-current="page">
+            Product
+          </a><a href="AIDD-Programming.html">
+            Programming
+          </a><a href="AIDD-Process.html">
+            Process
+          </a><a href="AIDD-Catalog.html">
+            Catalog
+          </a>
+      </nav>
+      <button id="theme" type="button" aria-pressed="false">Dark theme</button>
+<script>
+  (() => {
+    const themeButton = document.getElementById('theme');
+    const root = document.documentElement;
+    const localLinks = location.protocol === 'file:' ? document.querySelectorAll('a[href^="AIDD-"]') : [];
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = theme;
+      themeButton.textContent = isDark ? 'Light theme' : 'Dark theme';
+      themeButton.setAttribute('aria-pressed', String(isDark));
+
+      for (const link of localLinks) {
+        const destination = new URL(link.href);
+        destination.searchParams.set('theme', theme);
+        link.href = destination.href;
+      }
+    }
+
+    applyTheme(root.dataset.theme);
+    themeButton.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('aidd-theme', theme);
+      } catch {
+        // The current page and local navigation still use the chosen theme.
+      }
+    });
+  })();
+</script>
+    </header>
+    <main>
+  <div class="area-guide" data-area-guide>
+    <div class="area-hero">
+      <h1>Product</h1>
+      <p>Define who needs the product and what it must do.</p>
+    </div>
+
+    <div class="document-groups">
+      <section class="document-group" aria-labelledby="document-group-0">
+          <h2 id="document-group-0">Foundation</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card" href="#brief" data-document="brief" aria-current="true">
+                    <strong>Brief</strong>
+                    <span class="document-path">
+                      
+                      <code>product.brief.md</code>
+                    </span>
+                    <span class="document-description">Set product intent</span>
+                  </a>
+                </li>
+          </ul>
+        </section><section class="document-group" aria-labelledby="document-group-1">
+          <h2 id="document-group-1">Project</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card" href="#diagram" data-document="diagram">
+                    <strong>Domain diagram</strong>
+                    <span class="document-path">
+                      
+                      <code>domain.diagram.md</code>
+                    </span>
+                    <span class="document-description">Map domain concepts</span>
+                  </a>
+                </li><li>
+                  <a class="document-card" href="#glossary" data-document="glossary">
+                    <strong>Glossary</strong>
+                    <span class="document-path">
+                      
+                      <code>glossary.md</code>
+                    </span>
+                    <span class="document-description">Define shared terms</span>
+                  </a>
+                </li><li>
+                  <a class="document-card" href="#design" data-document="design">
+                    <strong>Design system</strong>
+                    <span class="document-path">
+                      
+                      <code>DESIGN.md</code>
+                    </span>
+                    <span class="document-description">Set visual rules</span>
+                  </a>
+                </li><li>
+                  <a class="document-card" href="#roadmap" data-document="roadmap">
+                    <strong>Roadmap</strong>
+                    <span class="document-path">
+                      
+                      <code>ROADMAP.md</code>
+                    </span>
+                    <span class="document-description">Plan product work</span>
+                  </a>
+                </li>
+          </ul>
+        </section><section class="document-group" aria-labelledby="document-group-2">
+          <h2 id="document-group-2">Change</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card document-collection" href="#features" data-document="features">
+                    <strong>Features</strong>
+                    <span class="document-path">
+                      <span class="document-folder-icon" role="img" aria-label="Folder"></span>
+                      <code>features/<wbr>id.slug.feature</code>
+                    </span>
+                    <span class="document-description">Describe scenarios</span>
+                  </a>
+                </li>
+          </ul>
+        </section>
+    </div>
+
+    <div class="document-previews">
+      <section class="document-preview" id="brief" tabindex="-1" data-preview aria-labelledby="preview-brief">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-brief">Brief</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/product/product.brief.md">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>product.brief.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for product.brief.md"><code><span class="syntax-heading"># Sign-in</span>
+<span class></span>
+<span class="syntax-heading">## Users</span>
+<span class>People with an account.</span>
+<span class></span>
+<span class="syntax-heading">## Problem</span>
+<span class>A person needs to open their own account securely.</span>
+<span class></span>
+<span class="syntax-heading">## Outcome</span>
+<span class>A person with valid credentials can open their account.</span></code></pre>
+          </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-diagram">Domain diagram</h2>
+              </div>
+              
+            </div>
+            <div class="preview-file"><code>domain.diagram.md</code><span>Mermaid</span></div>
+            <pre tabindex="0" aria-label="Example for domain.diagram.md"><code><span class="syntax-heading">erDiagram</span>
+<span class>  ACCOUNT ||--o{ SIGN_IN_ATTEMPT : receives</span>
+<span class>  ACCOUNT ||--o{ SESSION : has</span></code></pre>
+          </section><section class="document-preview" id="features" tabindex="-1" data-preview aria-labelledby="preview-features">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-features">Features</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/docs/product/features/">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>features/id.slug.feature</code><span>Gherkin</span></div>
+            <pre tabindex="0" aria-label="Example for features/"><code><span class="syntax-metadata">@F0001 @S0001</span>
+<span class="syntax-heading">Feature: Sign-in</span>
+<span class></span>
+<span class="syntax-metadata">  @SC0001 @S0001R1</span>
+<span class="syntax-heading">  Scenario: Reject an incorrect password</span>
+<span class="syntax-keyword">    Given a person has an account</span>
+<span class="syntax-keyword">    When they enter an incorrect password</span>
+<span class="syntax-keyword">    Then the system rejects the sign-in</span>
+<span class="syntax-keyword">    And the system creates no session</span></code></pre>
+          </section><section class="document-preview" id="glossary" tabindex="-1" data-preview aria-labelledby="preview-glossary">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-glossary">Glossary</h2>
+              </div>
+              
+            </div>
+            <div class="preview-file"><code>glossary.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for glossary.md"><code><span class="syntax-heading"># Glossary</span>
+<span class></span>
+<span class="syntax-heading">## Account</span>
+<span class>A record that identifies a person in the system.</span>
+<span class></span>
+<span class="syntax-heading">## Session</span>
+<span class>A record of access after a successful sign-in.</span></code></pre>
+          </section><section class="document-preview" id="design" tabindex="-1" data-preview aria-labelledby="preview-design">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-design">Design system</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/product/DESIGN.md">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>DESIGN.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for DESIGN.md"><code><span class="syntax-metadata">---</span>
+<span class="syntax-metadata">version: alpha</span>
+<span class="syntax-metadata">name: Sign-in design</span>
+<span class="syntax-metadata">description: Visual rules for the sign-in form.</span>
+<span class="syntax-metadata">aiddbot:</span>
+<span class="syntax-metadata">  id: design-system</span>
+<span class="syntax-metadata">  type: design-system</span>
+<span class="syntax-metadata">  title: Sign-in design</span>
+<span class="syntax-metadata">  status: draft</span>
+<span class="syntax-metadata">---</span>
+<span class></span>
+<span class="syntax-heading"># Sign-in form</span>
+<span class></span>
+<span class="syntax-heading">## Labels</span>
+<span class>Use visible labels for email and password.</span>
+<span class></span>
+<span class="syntax-heading">## Error message</span>
+<span class>Show the message near the form. Keep it visible when the person tries again.</span></code></pre>
+          </section><section class="document-preview" id="roadmap" tabindex="-1" data-preview aria-labelledby="preview-roadmap">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-roadmap">Roadmap</h2>
+              </div>
+              
+            </div>
+            <div class="preview-file"><code>ROADMAP.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for ROADMAP.md"><code><span class="syntax-heading"># Roadmap</span>
+<span class></span>
+<span class="syntax-heading">## Now</span>
+<span class>Let people sign in with an email address and password.</span>
+<span class></span>
+<span class="syntax-heading">## Next</span>
+<span class>Let people recover access to their account.</span></code></pre>
+          </section>
+    </div>
+
+    <section class="example-route" aria-labelledby="example-route-title">
+      <h2 id="example-route-title">Follow the sign-in example</h2>
+      <ol>
+        <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
+        <li><a href="AIDD-Programming.html#specs">Specify the checks</a></li>
+        <li><a href="AIDD-Process.html#requests">Record the change</a></li>
+      </ol>
+    </section>
+
+    
+  </div>
+</main>
+    <footer class="site-footer">
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
+      <nav aria-label="Contact and projects">
+        <ul>
+          <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
+          <li><a href="https://github.com/AIDDlabs" target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
+          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
+          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
+        </ul>
+      </nav>
+    </footer>
+    
+  </body>
+</html>
+
+<script type="module">var e=document.querySelector(`[data-area-guide]`),t=[...e.querySelectorAll(`[data-document]`)],n=[...e.querySelectorAll(`[data-preview]`)];function r(e){for(let n of t)n.dataset.document===e?n.setAttribute(`aria-current`,`true`):n.removeAttribute(`aria-current`);for(let t of n)t.hidden=t.id!==e}function i(){let e=location.hash.slice(1);r(n.find(t=>t.id===e)?.id??n[0].id)}for(let e of t)e.addEventListener(`click`,t=>{if(t.ctrlKey||t.metaKey||t.shiftKey||t.altKey)return;t.preventDefault();let n=e.hash.slice(1);location.hash!==e.hash&&history.pushState(null,``,e.hash),r(n);let i=document.getElementById(n);i.getBoundingClientRect().top+80>window.innerHeight&&i.focus()});window.addEventListener(`hashchange`,i),i();</script>

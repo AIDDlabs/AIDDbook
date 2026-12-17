@@ -1,147 +1,24 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>AIDD · Workflow</title>
-    <link rel="icon" type="image/png" href="https://albertobasalo.dev/logo_2.png">
-    <script>
-      (() => {
-        const isLocalFile = location.protocol === 'file:';
-        let theme;
-        try {
-          theme = localStorage.getItem('aidd-theme');
-        } catch {
-          // Storage can be unavailable for local files or blocked by the browser.
-        }
-        const linkedTheme = new URLSearchParams(location.search).get('theme');
-        const hasLinkedTheme = isLocalFile && (linkedTheme === 'dark' || linkedTheme === 'light');
-        if (hasLinkedTheme) {
-          theme = linkedTheme;
-        }
-        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
-      })();
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
-  <style>main h1{font:400 clamp(1.8rem,4vw,2.8rem)/1.2 Audiowide,system-ui,sans-serif}.area-files{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:12px;margin:0;display:grid}.area-files div{border:1px solid var(--outline);background:var(--surface);border-radius:8px;padding:12px 16px}.area-files code{overflow-wrap:anywhere;font:500 .9rem/1.6 Fira Code,ui-monospace,monospace}.area-files dd{color:var(--muted);margin:4px 0 0}.area-connector{text-align:center;color:var(--accent);margin:12px 0}.area-next{margin-top:16px}.area-example{border:1px solid var(--outline);background:var(--surface);text-align:center;border-radius:12px;padding:16px}.area-example :is(h2,h3){margin:0 0 8px}.area-example p{max-width:62ch;margin:0 auto}
-.workflow-examples[data-astro-cid-nrx4rf7f]{grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));gap:14px;display:grid}.workflow-examples[data-astro-cid-nrx4rf7f] article[data-astro-cid-nrx4rf7f]{border:1px solid var(--outline);background:var(--surface);border-radius:12px;min-width:0;padding:16px}.workflow-examples[data-astro-cid-nrx4rf7f] h3[data-astro-cid-nrx4rf7f]{margin:0 0 4px}.workflow-examples[data-astro-cid-nrx4rf7f] article[data-astro-cid-nrx4rf7f]>code[data-astro-cid-nrx4rf7f],.workflow-examples[data-astro-cid-nrx4rf7f] p[data-astro-cid-nrx4rf7f]{color:var(--muted)}.workflow-examples[data-astro-cid-nrx4rf7f] code[data-astro-cid-nrx4rf7f]{overflow-wrap:anywhere;font:500 .875rem/1.6 Fira Code,ui-monospace,monospace}.workflow-examples[data-astro-cid-nrx4rf7f] pre[data-astro-cid-nrx4rf7f]{border:1px solid var(--outline);background:var(--canvas);white-space:pre-wrap;border-radius:8px;margin:12px 0 0;padding:12px}.workflow-examples[data-astro-cid-nrx4rf7f] p[data-astro-cid-nrx4rf7f]{margin:8px 0 0;font-size:.875rem}
-:root{--canvas:#040711;--surface:#111a31;--outline:#334166;--ink:#e8ecf8;--muted:#9aa5c4;--primary:#60a5fa;--accent:#4ade80;--on:#040711;color-scheme:dark}[data-theme=light]{--canvas:#f8fafc;--surface:#fff;--outline:#cbd5e1;--ink:#0f172a;--muted:#475569;--primary:#1d4ed8;--accent:#15803d;--on:#fff;color-scheme:light}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);margin:0;font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif;text-decoration:none;display:flex}.brand span{color:var(--accent)}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}
-</style></head>
-  <body>
-    <header>
-      <div class="brand-group">
-        <a class="brand" href="/AIDDbook/" aria-label="AIDDbook home">
-          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
-          <span>AIDDbook</span>
-        </a>
-        <a class="labs-link" href="AIDDlabs.html">by AIDDlabs</a>
-      </div>
-      <nav class="explainer-nav" aria-label="Main navigation">
-        <a href="AIDD-Foundation.html">
-            Foundation
-          </a><a href="AIDD-Project.html">
-            Project
-          </a><a href="AIDD-Change.html">
-            Change
-          </a><a href="AIDD-Workflow.html" aria-current="page">
-            Workflow
-          </a><a href="AIDD-Catalog.html">
-            Catalog
-          </a>
-      </nav>
-      <button id="theme" type="button" aria-pressed="false">Dark theme</button>
-<script>
-  (() => {
-    const themeButton = document.getElementById('theme');
-    const root = document.documentElement;
-    const localLinks = location.protocol === 'file:' ? document.querySelectorAll('a[href^="AIDD-"]') : [];
+    <title>This page has moved</title>
+    <link rel="canonical" href="https://aiddlabs.github.io/AIDDbook/AIDD-Process.html">
+    <script>(function(){const destination = "AIDD-Process.html#workflow";
+const page = "AIDD-Process.html";
 
-    function applyTheme(theme) {
-      const isDark = theme === 'dark';
-      root.dataset.theme = theme;
-      themeButton.textContent = isDark ? 'Light theme' : 'Dark theme';
-      themeButton.setAttribute('aria-pressed', String(isDark));
-
-      for (const link of localLinks) {
-        const destination = new URL(link.href);
-        destination.searchParams.set('theme', theme);
-        link.href = destination.href;
-      }
-    }
-
-    applyTheme(root.dataset.theme);
-    themeButton.addEventListener('click', () => {
-      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-      applyTheme(theme);
-      try {
-        localStorage.setItem('aidd-theme', theme);
-      } catch {
-        // The current page and local navigation still use the chosen theme.
-      }
-    });
-  })();
-</script>
-    </header>
-    <main>
-  <h1 data-astro-cid-nrx4rf7f>Workflow</h1>
-  <section aria-labelledby="continuity-title" data-astro-cid-nrx4rf7f>
-    <h2 id="continuity-title" data-astro-cid-nrx4rf7f>Keep work going across sessions</h2>
-    <div class="workflow-examples" data-astro-cid-nrx4rf7f>
-      <article data-astro-cid-nrx4rf7f>
-        <h3 data-astro-cid-nrx4rf7f>Session notes</h3>
-        <code data-astro-cid-nrx4rf7f>.aidd/session.notes.txt</code>
-        <pre data-astro-cid-nrx4rf7f><code data-astro-cid-nrx4rf7f>Session notes
-=============
-
-LAST
-----
-- Corrected the sign-in check.
-
-NEXT
-----
-- Check sign-in in a browser.
-
-BLOCK
------
-- None.
-
-QUESTION
---------
-- What text should the sign-in error show?</code></pre>
-      </article>
-      <article data-astro-cid-nrx4rf7f>
-        <h3 data-astro-cid-nrx4rf7f>Daily log</h3>
-        <code data-astro-cid-nrx4rf7f>.aidd/logs/2026-12-15.log</code>
-        <pre data-astro-cid-nrx4rf7f><code data-astro-cid-nrx4rf7f>09:00 INFO  F0001 Started sign-in checks
-09:02 INFO  SC0001 Passed
-09:04 ERROR SC0002 Failed
-09:05 INFO  R0042 Recorded the failure
-09:10 INFO  S0001R2 Corrected the sign-in check
-09:14 INFO  SC0002 Passed
-09:16 INFO  The site build passed
-09:18 WARN  Release approval pending</code></pre>
-        <p data-astro-cid-nrx4rf7f>Use the local date in the file name and the local time at the start of each entry.</p>
-      </article>
-    </div>
-    <p class="area-next" data-astro-cid-nrx4rf7f>Record failed or unavailable checks in the <a href="AIDD-Change.html#verification-report" data-astro-cid-nrx4rf7f>Request Report</a>. Keep useful evidence with the archived Request.</p>
-    <p data-astro-cid-nrx4rf7f>Record changes that affect users in the <a href="AIDD-Project.html" data-astro-cid-nrx4rf7f>project changelog</a>.</p>
-  </section>
-</main>
-    <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
-      <nav aria-label="Contact and projects">
-        <ul>
-          <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
-          <li><a href="https://github.com/AIDDlabs" target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
-          <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
-          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
-          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
-        </ul>
-      </nav>
-    </footer>
-    
-  </body>
+      const oldSection = location.hash;
+      const foundation = page === 'AIDD-Catalog.html' && oldSection === '#foundation';
+      const target = new URL(foundation ? 'AIDD-Foundation.html' : destination, location.href);
+      const sectionAliases = {
+        '#knowledge-title': '#document-types',
+        '#project-change-title': '#document-types',
+        '#continuity-title': '#workflow',
+      };
+      target.hash = sectionAliases[oldSection] || oldSection || target.hash;
+      location.replace(target);
+    })();</script>
+    <noscript><meta http-equiv="refresh" content="0; url=AIDD-Process.html#workflow"></noscript>
+  </head>
+  <body><p><a href="AIDD-Process.html#workflow">Open the new page</a></p></body>
 </html>

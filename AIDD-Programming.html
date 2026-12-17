@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AIDD · Programming</title>
+    <link rel="icon" type="image/png" href="https://albertobasalo.dev/logo_2.png">
+    <script>
+      (() => {
+        const isLocalFile = location.protocol === 'file:';
+        let theme;
+        try {
+          theme = localStorage.getItem('aidd-theme');
+        } catch {
+          // Storage can be unavailable for local files or blocked by the browser.
+        }
+        const linkedTheme = new URLSearchParams(location.search).get('theme');
+        const hasLinkedTheme = isLocalFile && (linkedTheme === 'dark' || linkedTheme === 'light');
+        if (hasLinkedTheme) {
+          theme = linkedTheme;
+        }
+        document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
+  <style>.area-hero{border:1px solid var(--outline);background:radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 64%), var(--surface);border-radius:16px;margin-bottom:20px;padding:clamp(24px,5vw,52px)}.area-hero h1{overflow-wrap:anywhere;margin:0 0 8px;font:400 clamp(1.7rem,5vw,3.2rem)/1.2 Audiowide,system-ui,sans-serif}.area-hero p{color:var(--muted);margin:0}.document-groups{gap:16px;margin-bottom:24px;display:grid}.document-group{border-top:1px solid var(--outline);padding:14px 0 0}.document-group h2{color:var(--muted);margin:0 0 8px;font-size:.9rem;font-weight:600}.area-documents{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;display:grid}.document-card{border:1px solid var(--outline);border-inline-start:4px solid var(--outline);background:var(--surface);border-radius:10px;align-content:start;gap:2px;min-width:0;height:100%;padding:9px 12px;line-height:1.3;text-decoration:none;display:grid}.document-card:hover,.document-card[aria-current=true]{border-color:var(--primary)}.document-card:hover strong{text-decoration:underline}.document-card[aria-current=true]{background:color-mix(in srgb, var(--primary) 9%, var(--surface))}.document-card code,.preview-file code{color:var(--ink);overflow-wrap:anywhere;font:500 .875rem/1.5 Fira Code,ui-monospace,monospace}.document-path{align-items:baseline;gap:7px;min-width:0;display:flex}.document-card .document-path code{color:var(--muted);font-size:.8rem;line-height:1.35}.document-folder-icon{width:14px;height:9px;color:var(--primary);border:1px solid;border-radius:2px;flex:none;align-self:center;margin-top:2px;position:relative}.document-folder-icon:before{content:"";border:1px solid;border-radius:2px 2px 0 0;width:6px;height:4px;position:absolute;top:-4px;left:-1px}.document-description{color:var(--muted);font-size:.8125rem}.document-collection .document-path code{color:var(--ink);font-weight:600}.document-preview{border:1px solid var(--outline);background:var(--surface);border-radius:14px;margin-block-end:20px;scroll-margin-block:16px;overflow:hidden}.preview-header,.preview-file{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:12px clamp(14px,3vw,24px);display:flex}.preview-header h2{margin:0;font-size:1.4rem}.preview-header a{font-size:.875rem}.preview-context{color:var(--accent);margin:0;font-size:.875rem;font-weight:500}.preview-file{border-block:1px solid var(--outline);color:var(--muted);font-size:.8125rem}.document-preview pre{background:var(--canvas);max-width:100%;min-height:16rem;margin:0;padding:clamp(14px,3vw,24px);font:400 .9rem/1.65 Fira Code,ui-monospace,monospace;overflow:auto}.document-preview pre:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}.document-preview .syntax-heading{color:var(--accent);font-weight:600}.document-preview .syntax-keyword{color:var(--primary);font-weight:600}.document-preview .syntax-record{color:var(--muted)}.document-preview .syntax-metadata{color:var(--primary)}.change-paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;padding:0;list-style:none;display:grid}.change-paths li{border:1px solid var(--outline);background:var(--surface);border-radius:10px;padding:14px}.change-paths a{font-weight:600;display:block}@media (width<=600px){.area-documents{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.document-card{padding:8px}}.example-route{border:1px solid var(--outline);background:var(--surface);border-radius:12px;margin-block:24px;padding:14px 18px}.example-route h2{margin:0 0 8px;font-size:1.125rem}.example-route ol{flex-wrap:wrap;gap:6px 32px;margin:0;padding-inline-start:1.4rem;display:flex}.example-route li::marker{color:var(--accent)}@media (width<=360px){.area-documents{grid-template-columns:minmax(0,1fr)}}
+:root{--canvas:#040711;--surface:#111a31;--outline:#334166;--ink:#e8ecf8;--muted:#9aa5c4;--primary:#60a5fa;--accent:#4ade80;--on:#040711;color-scheme:dark}[data-theme=light]{--canvas:#f8fafc;--surface:#fff;--outline:#cbd5e1;--ink:#0f172a;--muted:#475569;--primary:#1d4ed8;--accent:#15803d;--on:#fff;color-scheme:light}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);margin:0;font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif;text-decoration:none;display:flex}.brand span{color:var(--accent)}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}
+</style></head>
+  <body>
+    <header>
+      <div class="brand-group">
+        <a class="brand" href="/AIDDbook/" aria-label="AIDDbook home">
+          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <span>AIDDbook</span>
+        </a>
+        <a class="labs-link" href="AIDDlabs.html">by AIDDlabs</a>
+      </div>
+      <nav class="explainer-nav" aria-label="Main navigation">
+        <a href="AIDD-Product.html">
+            Product
+          </a><a href="AIDD-Programming.html" aria-current="page">
+            Programming
+          </a><a href="AIDD-Process.html">
+            Process
+          </a><a href="AIDD-Catalog.html">
+            Catalog
+          </a>
+      </nav>
+      <button id="theme" type="button" aria-pressed="false">Dark theme</button>
+<script>
+  (() => {
+    const themeButton = document.getElementById('theme');
+    const root = document.documentElement;
+    const localLinks = location.protocol === 'file:' ? document.querySelectorAll('a[href^="AIDD-"]') : [];
+
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = theme;
+      themeButton.textContent = isDark ? 'Light theme' : 'Dark theme';
+      themeButton.setAttribute('aria-pressed', String(isDark));
+
+      for (const link of localLinks) {
+        const destination = new URL(link.href);
+        destination.searchParams.set('theme', theme);
+        link.href = destination.href;
+      }
+    }
+
+    applyTheme(root.dataset.theme);
+    themeButton.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(theme);
+      try {
+        localStorage.setItem('aidd-theme', theme);
+      } catch {
+        // The current page and local navigation still use the chosen theme.
+      }
+    });
+  })();
+</script>
+    </header>
+    <main>
+  <div class="area-guide" data-area-guide>
+    <div class="area-hero">
+      <h1>Programming</h1>
+      <p>Describe the system, its decisions, and how to verify its behavior.</p>
+    </div>
+
+    <div class="document-groups">
+      <section class="document-group" aria-labelledby="document-group-0">
+          <h2 id="document-group-0">Foundation</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card" href="#blueprint" data-document="blueprint" aria-current="true">
+                    <strong>Blueprint</strong>
+                    <span class="document-path">
+                      
+                      <code>programming.blueprint.md</code>
+                    </span>
+                    <span class="document-description">Set technical rules</span>
+                  </a>
+                </li>
+          </ul>
+        </section><section class="document-group" aria-labelledby="document-group-1">
+          <h2 id="document-group-1">Project</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card" href="#diagram" data-document="diagram">
+                    <strong>Architecture diagram</strong>
+                    <span class="document-path">
+                      
+                      <code>architecture.diagram.md</code>
+                    </span>
+                    <span class="document-description">Map components</span>
+                  </a>
+                </li><li>
+                  <a class="document-card" href="#adr" data-document="adr">
+                    <strong>Architecture decisions</strong>
+                    <span class="document-path">
+                      
+                      <code>ADR.md</code>
+                    </span>
+                    <span class="document-description">Record decisions</span>
+                  </a>
+                </li>
+          </ul>
+        </section><section class="document-group" aria-labelledby="document-group-2">
+          <h2 id="document-group-2">Change</h2>
+          <ul class="area-documents">
+            <li>
+                  <a class="document-card document-collection" href="#spec-first" data-document="spec-first">
+                    <strong>Spec-first Spec</strong>
+                    <span class="document-path">
+                      <span class="document-folder-icon" role="img" aria-label="Folder"></span>
+                      <code>specs/<wbr>id.slug.spec.md</code>
+                    </span>
+                    <span class="document-description">Define one change</span>
+                  </a>
+                </li><li>
+                  <a class="document-card document-collection" href="#specs" data-document="specs">
+                    <strong>Spec-anchored Spec</strong>
+                    <span class="document-path">
+                      <span class="document-folder-icon" role="img" aria-label="Folder"></span>
+                      <code>specs/<wbr>id.slug.spec.md</code>
+                    </span>
+                    <span class="document-description">Keep behavior current</span>
+                  </a>
+                </li>
+          </ul>
+        </section>
+    </div>
+
+    <div class="document-previews">
+      <section class="document-preview" id="blueprint" tabindex="-1" data-preview aria-labelledby="preview-blueprint">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-blueprint">Blueprint</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/programming/programming.blueprint.md">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>programming.blueprint.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for programming.blueprint.md"><code><span class="syntax-heading"># Sign-in blueprint</span>
+<span class></span>
+<span class="syntax-heading">## Components</span>
+<span class>The web form sends credentials to the sign-in service.</span>
+<span class></span>
+<span class="syntax-heading">## Data</span>
+<span class>Store password hashes in the account store.</span>
+<span class></span>
+<span class="syntax-heading">## Verification</span>
+<span class>Check valid and invalid sign-in attempts.</span></code></pre>
+          </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-diagram">Architecture diagram</h2>
+              </div>
+              
+            </div>
+            <div class="preview-file"><code>architecture.diagram.md</code><span>Mermaid</span></div>
+            <pre tabindex="0" aria-label="Example for architecture.diagram.md"><code><span class="syntax-heading">flowchart LR</span>
+<span class>  Form[Sign-in form] --&gt; Service[Sign-in service]</span>
+<span class>  Service --&gt; Accounts[Account store]</span>
+<span class>  Service --&gt; Sessions[Session store]</span></code></pre>
+          </section><section class="document-preview" id="specs" tabindex="-1" data-preview aria-labelledby="preview-specs">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-specs">Spec-anchored Spec</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/docs/programming/specs/">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>specs/id.slug.spec.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for specs/"><code><span class="syntax-metadata">---</span>
+<span class="syntax-metadata">id: S0001</span>
+<span class="syntax-metadata">slug: sign-in</span>
+<span class="syntax-metadata">status: active</span>
+<span class="syntax-metadata">related: [R0042, F0001]</span>
+<span class="syntax-metadata">---</span>
+<span class></span>
+<span class="syntax-heading"># Sign-in</span>
+<span class></span>
+<span class="syntax-heading">## Problem</span>
+<span class>Only an account holder can open an account session.</span>
+<span class></span>
+<span class="syntax-heading">## Solution</span>
+<span class="syntax-keyword">R1. When a password is incorrect, the system shall reject sign-in.</span>
+<span class></span>
+<span class="syntax-heading">## Verification</span>
+<span class>Submit an incorrect password. Check that the system creates no session.</span></code></pre>
+          </section><section class="document-preview" id="spec-first" tabindex="-1" data-preview aria-labelledby="preview-spec-first">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-spec-first">Spec-first Spec</h2>
+              </div>
+              <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/docs/programming/specs/">View in repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="preview-file"><code>specs/id.slug.spec.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for specs/"><code><span class="syntax-metadata">---</span>
+<span class="syntax-metadata">id: S0010</span>
+<span class="syntax-metadata">slug: reject-incorrect-credentials</span>
+<span class="syntax-metadata">type: fix</span>
+<span class="syntax-metadata">impact: low</span>
+<span class="syntax-metadata">status: active</span>
+<span class="syntax-metadata">---</span>
+<span class></span>
+<span class="syntax-heading"># Reject incorrect credentials</span>
+<span class></span>
+<span class="syntax-heading">## Problem</span>
+<span class>Only an account holder can open an account session.</span>
+<span class></span>
+<span class="syntax-heading">## Solution</span>
+<span class="syntax-keyword">R1. When a password is incorrect, the system shall reject sign-in.</span>
+<span class></span>
+<span class="syntax-heading">## Verification</span>
+<span class>Submit an incorrect password. Check that the system creates no session.</span></code></pre>
+          </section><section class="document-preview" id="adr" tabindex="-1" data-preview aria-labelledby="preview-adr">
+            <div class="preview-header">
+              <div>
+                <p class="preview-context">Sign-in example</p>
+                <h2 id="preview-adr">Architecture decisions</h2>
+              </div>
+              
+            </div>
+            <div class="preview-file"><code>ADR.md</code><span>Markdown</span></div>
+            <pre tabindex="0" aria-label="Example for ADR.md"><code><span class="syntax-heading"># ADR 001 · Store sessions on the server</span>
+<span class></span>
+<span class="syntax-heading">## Context</span>
+<span class>The system must end a session when a person signs out.</span>
+<span class></span>
+<span class="syntax-heading">## Decision</span>
+<span class>Store the session on the server. Send only its ID to the browser.</span>
+<span class></span>
+<span class="syntax-heading">## Consequence</span>
+<span class>Each authenticated request reads the session store.</span></code></pre>
+          </section>
+    </div>
+
+    <section class="example-route" aria-labelledby="example-route-title">
+      <h2 id="example-route-title">Follow the sign-in example</h2>
+      <ol>
+        <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
+        <li><a href="AIDD-Programming.html#specs">Specify the checks</a></li>
+        <li><a href="AIDD-Process.html#requests">Record the change</a></li>
+      </ol>
+    </section>
+
+    
+  </div>
+</main>
+    <footer class="site-footer">
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
+      <nav aria-label="Contact and projects">
+        <ul>
+          <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
+          <li><a href="https://github.com/AIDDlabs" target="_blank" rel="noopener">AIDDlabs on GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/albertobasalo/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/albertobasalo" target="_blank" rel="noopener">X/Twitter</a></li>
+          <li><a href="https://aicode.academy" target="_blank" rel="noopener">AI Code Academy</a></li>
+          <li><a href="https://aiddbot.com" target="_blank" rel="noopener">AIDDbot</a></li>
+        </ul>
+      </nav>
+    </footer>
+    
+  </body>
+</html>
+
+<script type="module">var e=document.querySelector(`[data-area-guide]`),t=[...e.querySelectorAll(`[data-document]`)],n=[...e.querySelectorAll(`[data-preview]`)];function r(e){for(let n of t)n.dataset.document===e?n.setAttribute(`aria-current`,`true`):n.removeAttribute(`aria-current`);for(let t of n)t.hidden=t.id!==e}function i(){let e=location.hash.slice(1);r(n.find(t=>t.id===e)?.id??n[0].id)}for(let e of t)e.addEventListener(`click`,t=>{if(t.ctrlKey||t.metaKey||t.shiftKey||t.altKey)return;t.preventDefault();let n=e.hash.slice(1);location.hash!==e.hash&&history.pushState(null,``,e.hash),r(n);let i=document.getElementById(n);i.getBoundingClientRect().top+80>window.innerHeight&&i.focus()});window.addEventListener(`hashchange`,i),i();</script>
