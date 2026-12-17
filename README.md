@@ -7,13 +7,15 @@ A guide to project documentation, change, and verification for people and AI age
 - [Read AIDDbook](https://aiddlabs.github.io/AIDDbook/)
 - [Repository layout](https://aiddlabs.github.io/AIDDbook/#repository-layout)
 - [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html)
-- [Change paths and verification](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)
+- [Process](https://aiddlabs.github.io/AIDDbook/AIDD-Process.html)
 
 ## Project references
 
+- [Brief](docs/product/product.brief.md) · [Blueprint](docs/programming/programming.blueprint.md) · [Playbook](docs/process/process.playbook.md)
+
 - [AIDDbot references](docs/aiddbot/README.md) · [Working model](docs/aiddbot/foundation.md) · [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md)
-- [Playbook](docs/process.playbook.md) · [Local setup](docs/process.playbook.md#run-locally) · [Design system](docs/DESIGN.md)
-- [First Request](changes/requests/archive/R0001.publish-aiddbook.request.md) · [Session notes](.aidd/session.notes.txt) · [Changelog](CHANGELOG.md)
+- [Local setup](docs/process/process.playbook.md#run-locally) · [Design system](docs/product/DESIGN.md)
+- [First Request](docs/process/requests/archive/R0001.publish-aiddbook.request.md) · [Session notes](docs/process/session.notes.txt) · [Changelog](CHANGELOG.md)
 
 ## Links
 

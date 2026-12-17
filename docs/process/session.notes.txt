@@ -1,0 +1,14 @@
+Session notes
+=============
+
+LAST
+----
+- Implemented R0023. The build, catalog filters, and archive checks passed.
+
+NEXT
+----
+- Complete desktop and mobile browser checks before release.
+
+BLOCK
+-----
+- Local browser automation did not complete.

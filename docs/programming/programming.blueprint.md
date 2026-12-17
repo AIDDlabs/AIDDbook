@@ -2,7 +2,7 @@
 
 AIDDbook is a static site. The source files and the written framework are in the same repository.
 
-Use the [Design system](DESIGN.md) for the visual identity of the site.
+Use the [Design system](../product/DESIGN.md) for the visual identity of the site.
 
 - Use Astro to build the site. Run Astro with Node.js.
 - Use Bun to install dependencies and run project commands.

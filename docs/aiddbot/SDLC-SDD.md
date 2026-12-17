@@ -52,8 +52,8 @@ run the complete workflow in the target harness. Retain the setup and
 results when they help someone repeat the check. Cover failures and
 applicable edge cases. Verify data preservation if work can fail midway.
 
-1. Run the required checks and record the results. Use one Request Report
-   for unresolved checks or evidence that needs to remain.
+1. Run the required checks and record the results. Record findings in [ISSUELOG.md](../../ISSUELOG.md). Include the ID, type,
+   status, and applicable references. Keep resolved entries.
 2. Set the Request and verified Spec cycles to done when the agreed
    criteria pass. Append the Request ID to each affected Spec's cycle history.
 3. If work ends with unmet criteria, set the Request and the affected
@@ -62,7 +62,7 @@ applicable edge cases. Verify data preservation if work can fail midway.
    revision before integration. Keep the failed cycle status and Request
    link on the restored Spec. Archive a failed new Spec if no verified
    behavior exists.
-4. Archive the Request and any retained Report together. Keep each living
+4. Archive the Request. Keep retained historical Reports with their Requests. Keep each living
    Spec in place while it applies. Archive it when it ceases to apply and
    preserve its final cycle result. Describe a replacement explicitly.
 5. Keep applicable Features and tests. Include archived records in

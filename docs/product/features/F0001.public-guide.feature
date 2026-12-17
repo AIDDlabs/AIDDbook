@@ -1,0 +1,125 @@
+@F0001 @S0001
+Feature: Public guide
+
+  @SC0001 @S0001R1
+  Scenario: The project URL shows the home directory
+    When a reader opens the AIDDbook project URL
+    Then Home and the shared menu link to Product, Programming, Process, and Catalog
+    And Process explains Spec-less, Spec-first, and Spec-anchored
+
+  @SC0002 @S0001R2
+  Scenario: Open an explainer and return home
+    Given a reader is on the home page
+    When the reader opens an explainer from the menu
+    Then the explainer opens under the AIDDbook base path
+    When the reader selects the AIDDbook brand
+    Then the home page opens
+
+  @SC0003 @S0001R3
+  Scenario: A dark theme selection carries to the next page
+    Given the home page uses the light theme
+    When a reader selects the dark theme and opens Catalog
+    Then Catalog uses the dark theme
+
+  @SC0004 @S0001R4
+  Scenario: Follow the README references
+    Given a reader opens the AIDDbook repository README
+    Then the public guide link opens the site
+    And the written framework links open their documents in GitHub
+    And README.md and AGENTS.md link to the Brief, Blueprint, and Playbook
+
+  @SC0005 @S0001R5
+  Scenario: The release command publishes the Pages branch
+    Given the site passes verification locally
+    When the maintainer runs the release command
+    Then the remote gh-pages branch contains the static site
+    And the source branch stays checked out
+    And the remote main branch stays unchanged
+
+  @SC0006 @S0001R6
+  Scenario: The shared menu opens the lab directory
+    Given a reader is on an AIDDbook page
+    When the reader selects AIDDlabs in the menu
+    Then the lab directory opens
+    And the AIDDlabs menu link identifies the current page
+    And the shared footer links to the AIDDlabs GitHub organization
+    And the shared footer links to the AIDDbook GitHub repository
+
+  @SC0007 @S0001R7
+  Scenario Outline: The earlier URL opens the related section
+    When a reader opens <earlier_url>
+    Then <page> opens at <section>
+
+    Examples:
+      | earlier_url                                | page       | section              |
+      | AIDD-Documentation.html                    | Catalog    | #document-types      |
+      | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
+      | AIDD-Documentation.html#frontmatter        | Catalog    | #frontmatter         |
+      | AIDD-Verification.html                     | Change     | #verification        |
+      | AIDD-Verification.html#verification-report | Change     | #verification-report |
+      | AIDD-Foundation.html#foundation            | Foundation | #foundation          |
+      | AIDD-Project.html                          | Catalog    | #document-types      |
+      | AIDD-Change.html#verification              | Change     | #verification        |
+      | AIDD-Workflow.html                         | Process    | #workflow            |
+
+  @SC0008 @S0001R8
+  Scenario: The home page tree shows the catalog paths
+    Given a reader is on the home page
+    When the reader opens the repository layout
+    Then the tree shows the 19 distinct paths from the Catalog
+    And the root contains README.md, AGENTS.md, ROADMAP.md, ISSUELOG.md, CHANGELOG.md, and docs/
+    And the tree has no changes/, .aidd/, or diagrams/ folder
+    When the reader collapses a folder
+    Then the tree hides that folder's contents
+
+  @SC0009 @S0001R9
+  Scenario: Find the document for a change
+    When a reader opens the Catalog
+    And selects Change as the scope
+    Then the only result is docs/process/requests/id.slug.request.md
+    And its area is Process and its evolution is Temporary
+
+  @SC0010 @S0001R1 @S0001R8
+  Scenario Outline: Open an area
+    When a reader opens <area> from Home
+    Then the first document is <foundation>
+    And the area links to <diagram> and <collection>
+
+    Examples:
+      | area        | foundation               | diagram                 | collection |
+      | Product     | product.brief.md         | domain.diagram.md       | features/  |
+      | Programming | programming.blueprint.md | architecture.diagram.md | specs/     |
+      | Process     | process.playbook.md      | workflow.diagram.md     | requests/  |
+
+  @SC0011 @S0001R9
+  Scenario Outline: Combine three filters
+    When a reader selects <area>, <scope>, and <evolution> in the Catalog
+    Then the Catalog shows <count> entries
+    And the Spec appears <times> times
+
+    Examples:
+      | area        | scope      | evolution  | count | times |
+      | Product     | Project    | Temporary  | 1     | 1     |
+      | Programming | Project    | Living     | 2     | 1     |
+      | Product     | Project    | Living     | 6     | 1     |
+      | Programming | Project    | Temporary  | 1     | 1     |
+      | Process     | Project    | Cumulative | 3     | 0     |
+      | Product     | Change     | Temporary  | 0     | 0     |
+
+  @SC0012 @S0001R9
+  Scenario: Reset the area filter
+    Given the reader filters by Foundation and Product
+    Then only product.brief.md appears
+    When the reader clears the area filter
+    Then the three foundation documents and two entry points appear
+    And neither entry point has an area
+    When the reader clears all filters
+    Then all 19 entries appear once each
+
+  @SC0013 @S0001R1 @S0001R9
+  Scenario: Record a finding outside a change
+    Given a code review finds a defect without a Request
+    When a maintainer follows the Process guide
+    Then ISSUELOG.md accepts the finding with an ID, type, status, and applicable references
+    And the entry remains in the log after resolution
+    And the procedure requires no Report

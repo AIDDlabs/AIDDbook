@@ -13,4 +13,4 @@ are maintained here while AIDDbook explains the model and its use.
 
 Use the working model for general guidance in AIDDbot. Use the SDLC for
 Spec-anchored procedures. Each project selects its process in its Playbook.
-The [AIDDbook Playbook](../process.playbook.md) shows how this repository does it.
+The [AIDDbook Playbook](../process/process.playbook.md) shows how this repository does it.

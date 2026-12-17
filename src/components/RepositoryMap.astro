@@ -2,12 +2,6 @@
 import RepositoryTree from './RepositoryTree.astro';
 import { catalogDocuments } from '../catalog-documents.mjs';
 
-const branches = [
-  { directory: '', label: 'Root files', description: 'Entry points and product direction' },
-  { directory: 'docs', label: 'docs/', description: 'Project knowledge' },
-  { directory: 'changes', label: 'changes/', description: 'Change documents' },
-  { directory: '.aidd', label: '.aidd/', description: 'Session continuity' },
-];
 interface Tree {
   files: string[];
   folders: Map<string, Tree>;
@@ -35,18 +29,7 @@ for (const { directory, name } of catalogDocuments) {
   </div>
 
   <div class="tree-panel">
-    <div class="root-node"><span class="folder-icon" aria-hidden="true"></span><code>/</code><span>Repository root</span></div>
-    <ul class="root-branches" aria-label="Repository folders and files">
-      {branches.map(({ directory, label, description }) => (
-        <li class="tree-branch">
-          <div class="branch-panel">
-            <h3><span class={directory === '' ? 'file-icon' : 'folder-icon'} aria-hidden="true"></span>{label}</h3>
-            <p>{description}</p>
-            <RepositoryTree tree={directory ? root.folders.get(directory)! : { files: root.files, folders: new Map() }} />
-          </div>
-        </li>
-      ))}
-    </ul>
+    <RepositoryTree tree={root} />
   </div>
 </section>
 
@@ -79,92 +62,10 @@ for (const { directory, name } of catalogDocuments) {
     overflow-wrap: anywhere;
   }
 
-  .root-node {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: fit-content;
-    margin: 0 auto;
-    padding: 8px 14px;
-    border: 1px solid var(--accent);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--accent);
-    font-size: 0.875rem;
-  }
-
-  .root-node::after {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    height: 20px;
-    border-inline-start: var(--branch-line);
-    content: "";
-  }
-
-  .root-branches,
   .repository-map :global(.file-tree) {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .root-branches {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: start;
-    margin-top: 20px;
-  }
-
-  .tree-branch {
-    position: relative;
-    padding: 20px 6px 0;
-  }
-
-  .tree-branch::before {
-    position: absolute;
-    inset: 0 0 auto;
-    border-block-start: var(--branch-line);
-    content: "";
-  }
-
-  .tree-branch:first-child::before { left: 50%; }
-  .tree-branch:last-child::before { right: 50%; }
-
-  .tree-branch::after {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    height: 20px;
-    border-inline-start: var(--branch-line);
-    content: "";
-  }
-
-  .branch-panel {
-    min-width: 0;
-    padding: 12px;
-    border: var(--branch-line);
-    border-radius: 10px;
-    background: var(--surface);
-  }
-
-  .branch-panel h3 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    color: var(--accent);
-    font-size: 1rem;
-  }
-
-  .branch-panel p {
-    color: var(--muted);
-    font-size: 0.8rem;
-  }
-
-  .branch-panel p {
-    margin: 3px 0 10px;
   }
 
   .repository-map :global(.file-tree) {
@@ -251,25 +152,4 @@ for (const { directory, name } of catalogDocuments) {
     color: var(--muted);
   }
 
-  @media (max-width: 740px) {
-    .root-node { margin-inline: 0; }
-    .root-node::after { left: 15px; }
-
-    .root-branches {
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin: 20px 0 0 15px;
-      padding-inline-start: 14px;
-      border-inline-start: var(--branch-line);
-    }
-
-    .tree-branch { padding: 0; }
-    .tree-branch::after { content: none; }
-    .tree-branch:first-child::before,
-    .tree-branch::before,
-    .tree-branch:last-child::before {
-      inset: 20px auto auto -14px;
-      width: 14px;
-    }
-  }
 </style>

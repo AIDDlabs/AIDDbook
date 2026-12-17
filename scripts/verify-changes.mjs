@@ -1,6 +1,6 @@
 import { readdir, readFile } from 'node:fs/promises';
 
-const root = new URL('../changes/', import.meta.url);
+const root = new URL('../docs/', import.meta.url);
 const entities = new Map();
 const reports = [];
 const links = [];
@@ -17,7 +17,7 @@ function register(id, path) {
   entities.set(id, path);
 }
 
-for (const [kind, prefix] of [['requests', 'R'], ['specs', 'S']]) {
+for (const [kind, prefix] of [['process/requests', 'R'], ['programming/specs', 'S']]) {
   for (const archive of ['', 'archive/']) {
     const directory = kind + '/' + archive;
     for (const name of await readdir(new URL(directory, root))) {
@@ -63,9 +63,9 @@ for (const [kind, prefix] of [['requests', 'R'], ['specs', 'S']]) {
   }
 }
 
-for (const name of await readdir(new URL('features/', root))) {
+for (const name of await readdir(new URL('product/features/', root))) {
   if (!name.endsWith('.feature')) continue;
-  const path = 'features/' + name;
+  const path = 'product/features/' + name;
   const match = new RegExp(`^(F\\d{4})\\.${slug}\\.feature$`).exec(name);
   check(match, `Invalid Feature name ${path}`);
   const content = await readFile(new URL(path, root), 'utf8');

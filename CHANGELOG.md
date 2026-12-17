@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Organize the guide and repository by Product, Programming, and Process.
+- Filter the 19 catalog entries by area, scope, and evolution.
+- Record findings in the issue log and keep retained Reports in the archive.
+
 ## 0.4.4 · 2026-12-15
 
 - Show one canonical path per Change document type in the Catalog and repository tree.

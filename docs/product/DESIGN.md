@@ -88,9 +88,9 @@ the theme colors below. Blue marks actions. Green marks important context.
 
 ## Working model presentation
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](process.playbook.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process/process.playbook.md#run-locally).
 
-Use the [working model](aiddbot/foundation.md) for artifact responsibilities and the
+Use the [working model](../aiddbot/foundation.md) for artifact responsibilities and the
 [home page map](https://aiddlabs.github.io/AIDDbook/) for the presentation pattern.
 
 | Explainer | Visual responsibility |
@@ -103,8 +103,8 @@ Use the [working model](aiddbot/foundation.md) for artifact responsibilities and
 
 | View | Order and content |
 |---|---|
-| Home | Link the four areas from their nodes in the working model diagram. Follow the diagram with a folder tree that uses the catalog paths. Show root files, `docs/`, and `.aidd/` as branches. Label the Spec-anchored folder as an example. |
-| Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `tech.blueprint.md`, `process.playbook.md`. |
+| Home | Link to Product, Programming, Process, and Catalog. Show the catalog paths in an expandable folder tree. |
+| Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `programming.blueprint.md`, `process.playbook.md`. |
 | Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared starting point to verified code. |
 | Change examples | Show the file paths and the tree from the Spec to its Requirements and linked Feature. Put Scenarios under the Feature. Use the same example in the tree, Spec, Feature, and Request Report. |
 | Catalog | Show Area and Evolution filters. Include an All button for each. Use Document, Area, and Evolution columns. Show a suggested path from the repository root in each Document cell. |

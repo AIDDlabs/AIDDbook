@@ -6,14 +6,14 @@
 This document defines working principles and project artifact responsibilities.
 The project Playbook selects and adapts these practices.
 
-The home page links the four area guides and shows a suggested repository
+The home page links the three area guides and shows a suggested repository
 layout. Change compares the three paths and shows how to verify the result.
 Catalog lists document types and paths. The SDLC below defines procedures for
 the Spec-anchored path.
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process.playbook.md#run-locally).
+Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process/process.playbook.md#run-locally).
 
-- [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Project](https://aiddlabs.github.io/AIDDbook/AIDD-Project.html), and [Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Workflow.html).
+- [Product](https://aiddlabs.github.io/AIDDbook/AIDD-Product.html), [Programming](https://aiddlabs.github.io/AIDDbook/AIDD-Programming.html), and [Process](https://aiddlabs.github.io/AIDDbook/AIDD-Process.html).
 - [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
 - [Verification in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification) and the [document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
@@ -50,16 +50,13 @@ These groups do not prescribe a directory structure.
 
 ### Document catalog
 
-The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) lists suggested paths from the repository root with each document's Area and Evolution. Area groups documents by purpose. Use the paths as examples. Follow the project Playbook and the selected SDLC for storage rules.
+The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) lists suggested paths from the repository root. Area identifies Product, Programming, or Process. README and AGENTS have no area. A Spec applies to Product and Programming.
 
-| Area | Function |
+| Scope | Function |
 |---|---|
-| Foundation | Provide the five documents necessary to start a project. README and AGENTS guide readers. Brief, Blueprint, and Playbook define the product, technology, and process. |
-| Project | Describe the project across changes. Roadmap shows planned work. Changelog records product changes. |
-| Change | Support an intervention. Reuse Specs and Feature files across changes to detect regressions and identify updates to code, tests, or requirements. |
-| Workflow | Record activity in a log. Use session notes for the current context and the next step. |
-
-The other documents are optional in the general model. Follow the specific requirements of the selected Playbook and SDLC.
+| Foundation | Provide entry points and define the product, technology, and process. |
+| Project | Keep knowledge and records across changes. |
+| Change | Define one change in a Request. |
 
 | Evolution | How to maintain the content |
 |---|---|
@@ -87,7 +84,7 @@ Entry points guide readers to project documents. They do not duplicate them.
 | Document | Perspective | Question | References |
 |---|---|---|---|
 | `product.brief.md` | Product | What do we build, and why? | Domain models, business rules, Glossary, and Roadmap. |
-| `tech.blueprint.md` | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
+| `programming.blueprint.md` | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
 | `process.playbook.md` | Process | How do we work on this project? | Selected SDLC, quality policies, procedures, integration, and releases. |
 
 Brief defines vision, objectives, scope, and product capabilities.
@@ -97,8 +94,8 @@ Playbook selects and adapts framework practices, including continuity and automa
 Keep these documents current. Record stable project decisions in them.
 Link to project resources for details.
 
-For an example, see the [AIDDbook Blueprint](../tech.blueprint.md) for the
-project's language and tools. See the [AIDDbook Playbook](../process.playbook.md)
+For an example, see the [AIDDbook Blueprint](../programming/programming.blueprint.md) for the
+project's language and tools. See the [AIDDbook Playbook](../process/process.playbook.md)
 for the procedure to verify a change.
 
 ## 3. Project
@@ -109,7 +106,7 @@ Use current Knowledge to guide each Change. Update Knowledge when the Change aff
 |---|---|---|
 | Knowledge | Describe the system and working practices. | Glossary, models, rules, diagrams, ADRs, SDLC, Roadmap, and Changelog. |
 | Automation | Provide reusable execution and checks. | Skills, scripts, linters, workflows, executable tests, and executable evals. |
-| Change | Organize one intervention and its evidence. | Requests, issues, plans, change specs, and reports, as required by the SDLC. |
+| Change | Organize one intervention and its evidence. | Requests, Specs, Features, and findings, as applicable. |
 
 ### Knowledge
 
@@ -134,7 +131,7 @@ The [change document flow](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#
 shows the relationships when these documents are used.
 
 A Change Request describes what needs to change, why the change is necessary, and the expected outcome.
-Use Request as the short name. The Spec defines the expected behavior. Features group Scenarios by function. A Report records exceptions for a Request.
+Use Request as the short name. The Spec defines the expected behavior. Features group Scenarios by function. Record findings in ISSUELOG.md.
 
 **[Explore change management →](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)**
 
@@ -200,7 +197,7 @@ These artifacts belong in Knowledge. They do not add a Foundation perspective.
 | CHANGELOG | Record implemented changes that affect users; distinguish released and unreleased changes. |
 
 Roadmap does not plan each intervention. Changelog does not replace Requests,
-issues, reports, or the agent Log.
+findings or the agent Log.
 
 ## 6. Change artifacts and paths
 
@@ -208,8 +205,8 @@ issues, reports, or the agent Log.
 
 | Path | During the change | After verification |
 |---|---|---|
-| Spec-less | Use a Request or agree on the change in conversation. You can write Scenarios without a Spec. | Keep useful Scenarios and tests. |
-| Spec-first | Write a new Spec for each change. Include Problem, Solution, and Verification. The Spec can serve as the Request. | Archive the Spec. Never reopen it. Keep applicable Scenarios and tests. |
+| Spec-less | Agree on the change. Use a Feature if it helps verify behavior. | Keep useful Scenarios and tests. |
+| Spec-first | Write a new Spec for each change. Include Problem, Solution, and Verification. Use a Feature if it helps verify behavior. | Archive the Spec. Never reopen it. Keep applicable Scenarios and tests. |
 | Spec-anchored | Use a Request to open a cycle for each affected Spec. Create or update Specs before you change behavior. | Keep the verified Specs current. Archive the Request at closure. |
 
 In Spec-first, the code is the source of truth for current behavior.
@@ -233,25 +230,10 @@ Features, Scenarios, and tests. Keep historical evidence interpretable.
 
 ### Store the documents
 
-Keep three flat directories under `changes/` at the project root.
-Use `archive/` for historical documents. Do not create a directory for
-each Spec or each status.
-
-```text
-changes/
-├── requests/
-│   ├── R0042.secure-export.request.md
-│   ├── R0042.report.md
-│   └── archive/
-│       └── R0001.initial-export.request.md
-├── specs/
-│   ├── S0001.csv-export.spec.md
-│   ├── S0002.authorization.spec.md
-│   └── archive/
-└── features/
-    ├── F0001.csv-export.feature
-    └── F0002.authorization.feature
-```
+Keep Requests in `docs/process/requests/`, Specs in
+`docs/programming/specs/`, and Features in `docs/product/features/`.
+Use a flat collection for each document type. Use its `archive/` directory
+for closed Requests or archived Specs.
 
 Archive each Request and each Spec-first Spec when its cycle ends.
 A completed Spec-anchored Spec stays in place while it describes current
@@ -259,17 +241,12 @@ behavior. Archive it when it ceases to apply. Keep its cycle result.
 A replacement can refer to the old ID. Keep applicable Features in place
 even if you archive a related Spec.
 
-#### Temporary verification Report
+#### Issue log
 
-A Request can have one Report. Its filename identifies the Request.
-Use it for failed or unavailable checks, open discrepancies, and integration
-problems across Specs. Identify affected items and record the next actions.
-
-Update the Report while issues remain open. Omit it if all checks pass
-and no exceptions remain. Remove it after successful verification if no
-evidence needs to remain. Otherwise, archive it with the Request. Keep
-accepted exceptions and useful evidence. Record permanent decisions in an
-ADR and current functional limits in the applicable living Spec.
+Record functional and implementation findings in `ISSUELOG.md`.
+Assign each finding an ID, type, status, and applicable references.
+A finding can exist without a Request. Keep resolved entries.
+Keep retained Reports with their archived Requests.
 
 ### Identify entities and links
 
@@ -278,18 +255,17 @@ requirement has a local ID. Include its Spec ID in external references.
 
 | Entity | Example | Scope |
 |---|---|---|
-| Request | `R0042` | Project |
+| Request | `R0042` | Change |
 | Spec | `S0001` | Project |
 | Requirement | `R1` in the Spec, `S0001R1` elsewhere | R1 to R9 within one Spec |
 | Feature | `F0001` | Project |
 | Scenario | `SC0001` | Project, even if it moves to another Feature |
 | Test | Framework identifier | Test implementation |
-| Report | `R0042.report.md` | Request |
+| Finding | `I0001` | Project |
 
 ```mermaid
 erDiagram
     REQUEST }o--o{ SPEC : affects
-    REQUEST ||--o| REPORT : has
     SPEC ||--|{ REQUIREMENT : defines
     FEATURE }o--o| SPEC : references
     FEATURE ||--|{ SCENARIO : contains
@@ -301,7 +277,6 @@ erDiagram
 | A | B | B per A | A per B |
 |---|---|---|---|
 | Request | Spec | 0..N | 0..N |
-| Request | Report | 0..1 | 1 |
 | Spec | Requirement | 1..9 | 1 |
 | Spec | Feature | 0..N | 0..1 |
 | Feature | Scenario | 1..N | 1 |
@@ -442,8 +417,7 @@ of a successful run separate.
 
 ### Resolve cycle ownership
 
-If a Spec-first change already has a Request, link it to the Spec and close
-both at the end of the change. Create a Request if you need a Report.
+Use Requests only for Spec-anchored changes. Record findings from any path in ISSUELOG.md.
 Otherwise, keep verification evidence with the Spec or test run.
 
 Allocate IDs from the next free number, including archives. Check for

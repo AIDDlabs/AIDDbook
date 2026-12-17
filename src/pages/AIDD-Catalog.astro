@@ -13,10 +13,12 @@ import behavior from '../scripts/catalog.js?raw';
 <div class="filter-options" role="group" id="area" aria-labelledby="area-label">
 <span class="filter-label" id="area-label">Area</span>
 <button type="button" value="all" aria-pressed="true">All</button>
-<button type="button" value="Foundation" aria-pressed="false">Foundation</button>
-<button type="button" value="Project" aria-pressed="false">Project</button>
-<button type="button" value="Change" aria-pressed="false">Change</button>
-<button type="button" value="Workflow" aria-pressed="false">Workflow</button>
+{['Product', 'Programming', 'Process'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
+</div>
+<div class="filter-options" role="group" id="scope" aria-labelledby="scope-label">
+<span class="filter-label" id="scope-label">Scope</span>
+<button type="button" value="all" aria-pressed="true">All</button>
+{['Foundation', 'Project', 'Change'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
 </div>
 <div class="filter-options" role="group" id="evolution" aria-labelledby="evolution-label">
 <span class="filter-label" id="evolution-label">Evolution</span>
@@ -28,15 +30,16 @@ import behavior from '../scripts/catalog.js?raw';
 <span class="count" id="count" role="status" aria-live="polite"></span>
 </div>
 <details class="catalog-help">
-  <summary>What do Area and Evolution mean?</summary>
+  <summary>What do Area, Scope, and Evolution mean?</summary>
   <div class="catalog-help-groups">
     <div>
-      <h3>Area · Document group</h3>
+      <h3>Area and Scope</h3>
+      <p>Area identifies Product, Programming, or Process. Scope shows where the document applies.</p>
       <dl class="catalog-definitions">
         <dt>Foundation</dt><dd>Set up the project.</dd>
         <dt>Project</dt><dd>Keep shared knowledge.</dd>
         <dt>Change</dt><dd>Describe and check a change.</dd>
-        <dt>Workflow</dt><dd>Track work across sessions.</dd>
+
       </dl>
     </div>
     <div>
@@ -51,16 +54,19 @@ import behavior from '../scripts/catalog.js?raw';
   <p>See <a href="AIDD-Change.html">Change</a> for which documents to use and when to archive a Spec.</p>
   <p>A Spec-first Spec is Temporary. A Spec-anchored Spec is Living while it applies.</p>
 </details>
-<div class="table-wrap" role="region" aria-label="Document types by area and evolution" tabindex="0">
+<div class="table-wrap" role="region" aria-label="Document types by area, scope, and evolution" tabindex="0">
 <table class="documents">
 <caption>Suggested paths from the repository root</caption>
-<thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Evolution</th></tr></thead>
+<thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Scope</th><th scope="col">Evolution</th></tr></thead>
 <tbody>
-{catalogDocuments.map(({ directory, name, area, evolution }) => (
-  <tr data-area={area} data-evolution={evolution}>
+{catalogDocuments.map(({ directory, name, areas, scope, evolutions }) => (
+  <tr data-area={areas.join(" ")} data-scope={scope} data-evolution={evolutions.join(" ")}>
     <th scope="row"><code><span class="path-directory">{directory}</span><wbr />{name}</code></th>
-    <td>{area}</td>
-    <td class="evolution">{evolution}</td>
+    <td>{areas.join(", ") || "—"}</td>
+    <td>{scope}</td>
+    <td class="evolution">{evolutions.map(value => (
+      <div data-variant={value}>{value}{evolutions.length > 1 && (value === 'Temporary' ? ' (Spec-first)' : ' (Spec-anchored)')}</div>
+    ))}</td>
   </tr>
 ))}
 </tbody>
@@ -73,7 +79,7 @@ import behavior from '../scripts/catalog.js?raw';
 <p class="mobile-hint" id="frontmatter-scroll">Scroll the frontmatter table to see all columns.</p>
 <div class="table-wrap" role="region" aria-label="Essential frontmatter" aria-describedby="frontmatter-scroll" tabindex="0">
 <table class="metadata">
-<caption><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/foundation.md#use-common-request-and-spec-metadata">Request and Spec examples →</a> · <a href="AIDD-Change.html#verification-report">Verification reports →</a></caption>
+<caption><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/docs/aiddbot/foundation.md#use-common-request-and-spec-metadata">Request and Spec examples →</a> · <a href="AIDD-Change.html#verification-report">Verification findings →</a></caption>
 <thead><tr><th scope="col">Attribute</th><th scope="col">Purpose</th><th scope="col">Applies to</th><th scope="col">Values / rule</th></tr></thead>
 <tbody>
 <tr><th scope="row"><code>id</code></th><td>Keep a stable identity.</td><td>Request, Spec</td><td><code>R0001</code> · <code>S0001</code></td></tr>

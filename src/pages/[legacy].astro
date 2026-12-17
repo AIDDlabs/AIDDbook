@@ -3,6 +3,8 @@ export function getStaticPaths() {
   return [
     { params: { legacy: 'AIDD-Documentation' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
     { params: { legacy: 'AIDD-Verification' }, props: { page: 'AIDD-Change.html', section: '#verification' } },
+    { params: { legacy: 'AIDD-Project' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
+    { params: { legacy: 'AIDD-Workflow' }, props: { page: 'AIDD-Process.html', section: '#workflow' } },
   ];
 }
 
@@ -19,7 +21,12 @@ const destination = `${page}${section}`;
       const oldSection = location.hash;
       const foundation = page === 'AIDD-Catalog.html' && oldSection === '#foundation';
       const target = new URL(foundation ? 'AIDD-Foundation.html' : destination, location.href);
-      target.hash = oldSection || target.hash;
+      const sectionAliases = {
+        '#knowledge-title': '#document-types',
+        '#project-change-title': '#document-types',
+        '#continuity-title': '#workflow',
+      };
+      target.hash = sectionAliases[oldSection] || oldSection || target.hash;
       location.replace(target);
     </script>
     <noscript><meta http-equiv="refresh" content={`0; url=${destination}`}></noscript>

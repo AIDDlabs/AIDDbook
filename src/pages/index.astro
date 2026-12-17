@@ -3,7 +3,6 @@ import Explainer from '../layouts/Explainer.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
 import { explainers } from '../explainers.mjs';
 
-const [foundation, project, change, workflow, catalog] = explainers;
 ---
 
 <Explainer title="AIDDbook · AI-driven development" section="home">
@@ -17,22 +16,13 @@ const [foundation, project, change, workflow, catalog] = explainers;
       <a class="repository-jump" href="#repository-layout">Explore the repository layout <span aria-hidden="true">↓</span></a>
     </div>
 
-    <nav class="document-map" aria-labelledby="map-title" aria-describedby="map-description">
-      <h2 id="map-title">Four documentation areas</h2>
-      <p class="visually-hidden" id="map-description">Foundation guides Project. Project knowledge informs Change, and changes update that knowledge. Workflow supports Change across sessions.</p>
+    <nav class="document-map" aria-labelledby="map-title">
+      <h2 id="map-title">Guide</h2>
       <div class="area-graph">
-        <a class="graph-node foundation" href={foundation.href}><strong>{foundation.label}</strong><span>Project rules</span></a>
-        <a class="graph-node project" href={project.href}><strong>{project.label}</strong><span>Shared knowledge</span></a>
-        <a class="graph-node change" href={change.href}><strong>{change.label}</strong><span>Work and checks</span></a>
-        <a class="graph-node workflow" href={workflow.href}><strong>{workflow.label}</strong><span>Notes and logs</span></a>
-        <div class="graph-down guides" aria-hidden="true"><i></i><span>guides</span></div>
-        <div class="graph-down supports" aria-hidden="true"><i></i><span>supports</span></div>
-        <div class="graph-loop" aria-hidden="true">
-          <span class="informs">informs</span>
-          <span class="updates">updates</span>
-        </div>
+        {explainers.map(({ href, label, description }) => (
+          <a class="graph-node" href={href}><strong>{label}</strong><span>{description}</span></a>
+        ))}
       </div>
-      <a class="catalog-link" href={catalog.href}>Open the document catalog <span aria-hidden="true">→</span></a>
     </nav>
   </section>
 
@@ -78,15 +68,6 @@ const [foundation, project, change, workflow, catalog] = explainers;
     font-size: 1rem;
   }
 
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
 
   .repository-jump {
     display: inline-flex;
@@ -106,19 +87,9 @@ const [foundation, project, change, workflow, catalog] = explainers;
 
   .area-graph {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(52px, 7vw, 84px) minmax(0, 1fr);
-    grid-template-areas:
-      "foundation . workflow"
-      "guides . supports"
-      "project loop change";
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 8px;
   }
-
-  .foundation { grid-area: foundation; }
-  .workflow { grid-area: workflow; }
-  .guides { grid-area: guides; }
-  .supports { grid-area: supports; }
-  .project { grid-area: project; }
-  .change { grid-area: change; }
 
   .graph-node {
     display: grid;
@@ -144,64 +115,6 @@ const [foundation, project, change, workflow, catalog] = explainers;
 
   .graph-node span {
     color: var(--muted);
-    font-size: 0.875rem;
-  }
-
-  .graph-down,
-  .graph-loop {
-    color: var(--accent);
-    font-size: 0.75rem;
-  }
-
-  .graph-down {
-    display: grid;
-    grid-template-columns: 1fr 2px 1fr;
-    align-items: center;
-    height: 46px;
-  }
-
-  .graph-down i {
-    position: relative;
-    grid-column: 2;
-    height: calc(100% - 8px);
-    border-inline-start: 2px solid currentColor;
-  }
-
-  .graph-down span {
-    padding-inline-start: 6px;
-  }
-
-  .graph-loop {
-    grid-area: loop;
-    display: grid;
-    align-content: center;
-    gap: 6px;
-    padding-inline: 5px;
-    text-align: center;
-  }
-
-  .graph-loop span {
-    position: relative;
-    border-bottom: 2px solid currentColor;
-  }
-
-  .graph-down i::after,
-  .graph-loop span::after {
-    position: absolute;
-    width: 7px;
-    height: 7px;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    content: "";
-  }
-
-  .graph-down i::after { bottom: 0; left: -5.5px; transform: rotate(45deg); }
-  .informs::after { bottom: -5.5px; right: 0; transform: rotate(-45deg); }
-  .updates::after { bottom: -5.5px; left: 0; transform: rotate(135deg); }
-
-  .catalog-link {
-    display: inline-block;
-    margin-top: 14px;
     font-size: 0.875rem;
   }
 

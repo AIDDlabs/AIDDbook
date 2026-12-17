@@ -8,13 +8,13 @@ import { requirements, scenarios } from '../scripts/verification-example.js';
 <section id="behavior-hierarchy" aria-labelledby="hierarchy-title">
   <h3 id="hierarchy-title">Spec-anchored document tree</h3>
   <div class="behavior-tree">
-    <h4 class="card"><span>Spec</span><code>changes/specs/S0001.sign-in.spec.md</code></h4>
+    <h4 class="card"><span>Spec</span><code>docs/programming/specs/S0001.sign-in.spec.md</code></h4>
     <ul class="trace-branches spec-branches">
       {Object.entries(requirements).map(([id, requirement]) => (
         <li><div class="card"><code>S0001{id}</code><strong>{requirement.title}</strong></div></li>
       ))}
       <li class="linked-feature">
-        <h4 class="card"><span>Linked Feature</span><code>changes/features/F0001.sign-in.feature</code></h4>
+        <h4 class="card"><span>Linked Feature</span><code>docs/product/features/F0001.sign-in.feature</code></h4>
         <ul class="trace-branches" aria-label="Scenarios">
           {scenarios.map(scenario => (
             <li><div class="card">
@@ -43,15 +43,9 @@ import { requirements, scenarios } from '../scripts/verification-example.js';
 </div>
 </section>
 <section id="verification-report" aria-labelledby="report-title">
-  <h3 id="report-title">Verification report</h3>
-  <article class="code-card">
-    <h4>Request Report · Markdown</h4>
-    <code class="file">changes/requests/R0042.report.md</code>
-    <pre><code><span class="syntax-heading"># Check sign-in</span>{`
-
-`}<span class="syntax-word">Request:</span> <span class="syntax-id">R0042</span>{'\n'}<span class="syntax-word">Requirement:</span> <span class="syntax-id">S0001R2</span>{'\n'}<span class="syntax-word">Scenario:</span> <span class="syntax-id">SC0002</span>{'\n\n'}<span class="syntax-word">Expected:</span> Sign-in rejects the incorrect password.{'\n'}<span class="syntax-word">Observed:</span> Sign-in granted access.{'\n'}<span class="syntax-word">Next action:</span> Correct the password check and repeat <span class="syntax-id">SC0002</span>.</code></pre>
-
-  </article>
+  <h3 id="report-title">Verification findings</h3>
+  <p>Record functional and implementation findings in <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/ISSUELOG.md"><code>ISSUELOG.md</code></a>. Include an ID, type, status, and applicable references. Keep resolved entries. A finding can exist without a Request.</p>
+  <p>Find retained Reports with their archived Requests.</p>
 </section>
 </section>
 <script>
