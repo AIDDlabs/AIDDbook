@@ -6,7 +6,7 @@
 
 - Check the [product scope](docs/product/product.brief.md#scope) in the Brief.
 - Review the [architecture](docs/programming/programming.blueprint.md#architecture) in the Blueprint.
-- Select a [change path](docs/process/process.playbook.md#change-paths) in the Playbook.
+- Follow the user’s instructions for the [change path](docs/process/process.playbook.md#change-paths).
 
 ## Project rules
 

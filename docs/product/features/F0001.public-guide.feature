@@ -5,8 +5,12 @@ Feature: Public guide
   @SC0001 @S0001R1
   Scenario: The project URL shows the home directory
     When a reader opens the AIDDbook project URL
-    Then Home and the shared menu link to Product, Programming, Process, and Catalog
-    And Process explains Spec-less, Spec-first, and Spec-anchored
+    Then Home and the shared menu link to Context, Product, Programming, Process, Changes, and Catalog in this order
+    And Home shows Changes and Catalog below the three areas and above the repository tree
+    And Get started opens Context with the README.md and AGENTS.md previews
+    And the next links lead through Product, Programming, Process, and Changes to Catalog
+    And Changes compares the documents for Spec-less, Spec-first, and Spec-anchored
+    And the diagram assigns no path by change type
 
   @SC0002 @S0001R2
   Scenario: Open an explainer and return home
@@ -58,13 +62,13 @@ Feature: Public guide
     Examples:
       | earlier_url                                | page       | section              |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
-      | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
+      | AIDD-Documentation.html#foundation         | Context    | #foundation          |
       | AIDD-Documentation.html#frontmatter        | Catalog    | #frontmatter         |
-      | AIDD-Verification.html                     | Change     | #verification        |
-      | AIDD-Verification.html#verification-report | Change     | #verification-report |
-      | AIDD-Foundation.html#foundation            | Foundation | #foundation          |
+      | AIDD-Verification.html                     | Changes    | #verification        |
+      | AIDD-Verification.html#verification-report | Changes    | #verification-report |
+      | AIDD-Foundation.html#foundation            | Context    | #foundation          |
       | AIDD-Project.html                          | Catalog    | #document-types      |
-      | AIDD-Change.html#verification              | Change     | #verification        |
+      | AIDD-Change.html#verification              | Changes    | #verification        |
       | AIDD-Workflow.html                         | Process    | #workflow            |
 
   @SC0008 @S0001R8
@@ -139,7 +143,7 @@ Feature: Public guide
 
   @SC0014 @S0001R1
   Scenario: Open an example on GitHub
-    Given a reader selects a document on Home or in an area guide
+    Given a reader selects a document in Context or an area guide
     When the reader selects "Example"
     Then the browser opens a new tab or window
     And the original guide stays open
@@ -151,3 +155,12 @@ Feature: Public guide
     When the reader selects "Template" for each Spec variant
     Then both links open examples/templates/docs/programming/specs/id.slug.spec.md on GitHub
     And the guide stays open
+
+  @SC0016 @S0001R1
+  Scenario: Trace requirements to scenarios
+    Given a reader opens Changes from the menu
+    Then the Request and Feature diagrams each show zero, one, and multiple Specs
+    And the Request examples show low, medium, and high impact in that order
+    And the verification diagrams show only Spec and Feature files
+    And the verification steps link to the daily log
+    And findings from Features, Requests, and Specs lead to one project issue log

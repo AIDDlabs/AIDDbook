@@ -1,15 +1,19 @@
 # {project-name} workflow
 
-> Use this diagram to select a change path for {project-name}.
+> Compare the documents for each change path in {project-name}.
 
-## Select a change path
+## Change documents
 
 ```mermaid
 flowchart TD
-  A{Does a living Spec cover the change?} -->|Yes| B[Open a Request and update the Spec]
-  A -->|No| C{Will behavior change?}
-  C -->|Yes| D[Write a temporary Spec]
-  C -->|No| E[Agree on a check]
+  A[New change] --> B[Spec-less]
+  A --> C[Spec-first]
+  A --> D[Spec-anchored]
+  B --> E[No Request or Spec]
+  C --> F[Write a temporary Spec]
+  D --> G[Open one Request]
+  G --> H[No affected Spec]
+  G --> I[Create or update one or more living Specs]
 ```
 
 ## Implement and verify

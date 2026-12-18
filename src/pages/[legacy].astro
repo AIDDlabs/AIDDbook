@@ -1,6 +1,7 @@
 ---
 export function getStaticPaths() {
   return [
+    { params: { legacy: 'AIDD-Foundation' }, props: { page: 'AIDD-Context.html', section: '' } },
     { params: { legacy: 'AIDD-Documentation' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
     { params: { legacy: 'AIDD-Verification' }, props: { page: 'AIDD-Change.html', section: '#verification' } },
     { params: { legacy: 'AIDD-Project' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
@@ -20,7 +21,7 @@ const destination = `${page}${section}`;
     <script is:inline define:vars={{ destination, page }}>
       const oldSection = location.hash;
       const foundation = page === 'AIDD-Catalog.html' && oldSection === '#foundation';
-      const target = new URL(foundation ? 'AIDD-Foundation.html' : destination, location.href);
+      const target = new URL(foundation ? 'AIDD-Context.html' : destination, location.href);
       const sectionAliases = {
         '#knowledge-title': '#document-types',
         '#project-change-title': '#document-types',

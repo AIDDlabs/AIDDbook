@@ -17,22 +17,15 @@ Check the latest results in `docs/process/logs/YYYY-MM-DD.log`.
 
 ## Change paths
 
-Use the [workflow](workflow.diagram.md) to select a path.
+The user can specify one path for all changes or set conditions for each path.
+Follow those instructions. See the [workflow](workflow.diagram.md) for the documents.
 
-### Spec-anchored
-If a living Spec covers the change, open a Request.
-Add the Spec ID to `related` in the Request.
-Update the Spec and the applicable scenarios.
-Keep the existing IDs.
+- Spec-less: No Request or Spec is necessary.
+- Spec-first: Write a temporary Spec. Archive it after verification.
+- Spec-anchored: Open one Request. Create or update living Specs only if necessary. Archive the Request at closure.
 
-### Spec-first
-For new behavior outside a living Spec, write a temporary Spec
-before you change the code.
-
-### Spec-less
-Use this path if the behavior stays the same.
-For example, correct a spelling error.
-Agree on a check before you start.
+Keep applicable Features on all paths.
+For Spec-anchored changes, list the affected Spec IDs in `related` in the Request. Keep existing IDs.
 
 ## Git workflow
 

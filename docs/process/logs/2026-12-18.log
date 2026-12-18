@@ -50,3 +50,25 @@
 12:41 INFO  The owner approved R0025. Public checks remain open.
 12:43 WARN  Released 0.9.3 from 412cd57 to gh-pages at 95b2636.
 12:44 INFO  All 12 public pages matched the build. Four GitHub links returned HTTP 200. Closed R0025.
+12:53 INFO  R0026: Checked menu order, section links, local HTTP response, build and types. No browser was available for visual checks.
+12:56 INFO  R0026: Replaced the sign-in example with a separate Markdown sample. Local HTML, build, and types passed.
+12:57 INFO  R0026: Checked Context first and Catalog last on Home and in all eight menus. Build and types passed.
+13:02 INFO  R0026: Build and types passed. Checked guide order, anchors, and 20 previews in local and built HTML. Browser checks remain open.
+13:13 INFO  R0027: Checked navigation, anchors, AstroBookings criteria, scenario, and both runs. Build and types passed. Browser checks remain open.
+13:16 INFO  R0027: Shortened the three change paths. Checked local HTML, build, and types.
+13:19 INFO  R0027: Added a shared change diagram. Local HTML shows 1, 3, and 4 steps. Build and types passed.
+13:24 INFO  R0027: Removed automatic path selection from Changes and both example workflows. Checked build, types, and local HTML.
+13:25 INFO  R0027: Clarified that one Request can affect multiple living Specs. Checked the diagram text, build, and types.
+13:26 INFO  R0027: Updated the New change introduction. Checked the build and types.
+13:29 INFO  R0027: Checked the three Feature relationships and scenario steps before the retained example. Local HTML, build, and types passed.
+13:34 INFO  R0027: Checked both diagrams for zero, one, and multiple Specs in the build and local HTML. Build and types passed.
+13:34 INFO  R0027: Checked all three Request impact values in local and built HTML. Build and types passed.
+13:37 INFO  R0027: Checked impact labels, scenario branches, and the EARS example in local and built HTML. Build and types passed.
+13:39 INFO  R0027: Checked the order of nodes from Specs to Features in all three trees in local and built HTML. Build and types passed.
+13:40 INFO  R0027: Removed project cases from Changes. Checked local and built HTML, five section IDs, build, and types.
+13:42 INFO  R0027: Added EARS and Gherkin sections. Checked syntax blocks and tags in built and local HTML. Build and types passed.
+13:44 INFO  R0027: Checked one project issue log and links to all three sources in built and local HTML. Build and types passed.
+13:47 INFO  R0027: Removed step numbers and syntax details. Checked file links in all three diagrams, build, and types.
+13:49 INFO  R0027: Removed duplicate path labels. Verified the three branches in local and built HTML. Build and types passed.
+13:51 INFO  R0027: Checked that both archive actions follow the shared verification step in built and local HTML. Build and types passed.
+13:53 INFO  R0027: Adjusted diagram widths and removed negative margins. Build, types and local HTTP passed. Visual checks remain open.

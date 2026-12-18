@@ -23,7 +23,7 @@ Use the [Design system](../product/DESIGN.md) for the visual identity of the sit
 ### Document sources
 
 Edit the [templates](../../examples/templates/) and the [AstroBookings files](../../examples/AstroBookings/) together.
-Use [Foundation](../../src/pages/AIDD-Foundation.astro) to explain how readers find these files.
+Use [Context](../../src/pages/AIDD-Context.astro) to explain how readers find these files.
 
 ## Deployment
 

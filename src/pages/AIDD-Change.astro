@@ -1,50 +1,77 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import Verification from '../components/Verification.astro';
+import SpecLinks from '../components/SpecLinks.astro';
+import '../styles/verification.css';
 import '../styles/change.css';
 ---
 
-<Explainer title="AIDD · Change management" section="change">
-<div class="hero"><h1>Change</h1><p><a href="#verification">See the sign-in example</a></p></div>
-<section class="shared">
-<h2>Choose a change path</h2>
-<p>Agree on the expected outcome before work starts.</p>
-</section>
-<div class="flow-connector">choose one path to implement and verify the change</div>
-<div class="lanes">
-<article class="card lane" id="spec-less">
-<h2>Spec-less <small>(vibe coding)</small></h2>
-<div class="flow-gap" aria-hidden="true"></div>
-<div class="flow-step"><strong>Implement + verify</strong><small>Loop and check the intended change.</small></div>
-<div class="flow-gap" aria-hidden="true"></div>
-</article>
-<article class="card lane" id="spec-first">
-<h2>Spec-first</h2>
-<div class="flow-step"><strong>Write the spec</strong><small>Write a new Spec for each change.</small></div>
-<div class="flow-step"><strong>Implement + verify</strong><small>Check the solution against the Spec.</small></div>
-<div class="flow-step"><strong>Archive the spec</strong><small>Use the code to find current behavior. Keep applicable scenarios and tests.</small></div>
-</article>
-<article class="card lane" id="spec-anchored">
-<h2>Spec-anchored</h2>
-<div class="flow-step"><strong>Write or update specs</strong><small>Use a Request to open a cycle for each affected Spec.</small></div>
-<div class="flow-step"><strong>Implement + verify</strong><small>Check that the code behaves as the Specs require.</small></div>
-<div class="flow-step"><strong>Keep the specs current</strong><small>Maintain the same Specs across cycles. Archive the Request.</small></div>
-</article>
-</div>
-<div class="flow-connector">all paths lead to</div>
-<section class="shared result">
-<h2>Verified code</h2>
-
+<Explainer title="AIDD · Changes" section="change">
+<div class="hero"><h1>Changes</h1></div>
+<section class="change-map" id="paths" aria-labelledby="paths-title">
+  <div class="shared">
+    <h2 id="paths-title">New change</h2>
+    <p>Start a chat to explore and clarify the problem.</p>
+  </div>
+  <div class="lanes">
+    <article class="card lane" id="spec-less">
+      <h3>Spec-less</h3>
+      <p class="no-documents">No Request or Spec</p>
+    </article>
+    <article class="card lane" id="spec-first">
+      <h3>Spec-first</h3>
+      <p>Write a temporary <a href="AIDD-Programming.html#spec-first">Spec</a>.</p>
+    </article>
+    <article class="card lane" id="spec-anchored">
+      <h3>Spec-anchored</h3>
+      <p>Open a <a href="AIDD-Process.html#requests">Request</a>.<br />Create or update living <a href="AIDD-Programming.html#specs">Specs</a> if needed.</p>
+    </article>
+  </div>
+  <div class="shared verify-band"><a href="#verification">Implement and verify</a></div>
+  <div class="lanes">
+    <div class="direct-close" aria-hidden="true"></div>
+    <p class="archive"><span>Spec-first</span> Archive the Spec.</p>
+    <p class="archive"><span>Spec-anchored</span> Archive the Request.</p>
+  </div>
+  <div class="shared result">
+    <h2>Change closed</h2>
+  </div>
 </section>
 <section class="document-flow" id="change-documents" aria-labelledby="change-documents-title">
   <h2 id="change-documents-title">Change documents</h2>
-  <p class="muted">Use the documents your change path requires. Find suggested paths in the <a href="AIDD-Catalog.html#document-types">Catalog</a>.</p>
+  <p class="muted">Keep applicable Features on all paths. Record findings even without a Request. Find suggested paths in the <a href="AIDD-Catalog.html#document-types">Catalog</a>.</p>
   <ol class="document-steps">
-    <li class="flow-step"><strong>Change Request</strong><small>State why and what to change.</small></li>
-    <li class="flow-step"><strong>Spec</strong><small>Define the expected behavior.</small></li>
-    <li class="flow-step"><strong>Feature file</strong><small>Group Scenarios by function.</small></li>
-    <li class="flow-step"><strong>Issue log</strong><small>Record verification findings.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Process.html#requests">Request</a></strong><small>State what must change and why.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Programming.html#specs">Spec</a></strong><small>Define the expected behavior.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Product.html#features">Feature</a></strong><small>Group Scenarios by function.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Process.html#issues">Issue log</a></strong><small>Record verification findings.</small></li>
   </ol>
+  <h3 class="request-links">Request <strong>impact</strong></h3>
+  <p>For Spec-anchored changes, estimate how many Specs you will create or update. Revise <code>impact</code> if the scope changes.</p>
+  <SpecLinks source="Request" />
 </section>
-<Verification />
+<section class="verification" id="verification-process" aria-labelledby="process-title">
+  <h2 id="process-title"><span id="verification">Verification</span></h2>
+  <h3 id="behavior-hierarchy">From Spec to Feature</h3>
+  <p>A <code>.feature</code> file can stand alone or cover several Specs. Only one Spec can be primary.</p>
+  <SpecLinks source="Feature" />
+  <p>Run each scenario by hand or with an automated test. Record the result in the <a href="AIDD-Process.html#logs">daily log</a>.</p>
+</section>
+<section class="verification findings" id="verification-report" aria-labelledby="findings-title">
+  <h2 id="findings-title">One project, one issue log</h2>
+  <p>Most findings come from Feature scenarios. Reviews of Requests and Specs can also reveal problems.</p>
+  <ul class="finding-sources">
+    <li><a href="AIDD-Process.html#requests">Requests</a><span>Review the expected outcome</span></li>
+    <li class="main-source"><a href="AIDD-Product.html#features">Feature files</a><span>Run the scenarios</span></li>
+    <li><a href="AIDD-Programming.html#specs">Specs</a><span>Check the requirements</span></li>
+  </ul>
+  <div class="issue-register">
+    <h3><a href="AIDD-Process.html#issues"><code>ISSUELOG.md</code></a></h3>
+    <p>Keep one file at the project root for all change paths.</p>
+    <ol>
+      <li><strong>Record</strong>Give each finding an ID, a type, and an open status.</li>
+      <li><strong>Link</strong>List all relevant IDs in the same entry. A Request is optional.</li>
+      <li><strong>Resolve</strong>Verify the fix, record the result, and mark the entry as resolved. Keep it in the log.</li>
+    </ol>
+  </div>
+</section>
 </Explainer>

@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Released 0.9.3 and closed R0025. All 12 public pages matched the build.
+- R0026 and R0027: Checked the six guide links and AstroBookings data in local and built HTML.
 
 NEXT
 ----
-- Select the next change with the owner.
+- Review Home, Context, Changes, and the old links on desktop and mobile.
 
 BLOCK
 -----

@@ -206,11 +206,13 @@ findings or the agent Log.
 
 ### Choose a change path
 
+The user specifies a path for all changes or sets conditions for each path. The table shows the documents for each path.
+
 | Path | During the change | After verification |
 |---|---|---|
 | Spec-less | Agree on the change. Use a Feature if it helps verify behavior. | Keep useful Scenarios and tests. |
 | Spec-first | Write a new Spec for each change. Include Problem, Solution, and Verification. Use a Feature if it helps verify behavior. | Archive the Spec. Never reopen it. Keep applicable Scenarios and tests. |
-| Spec-anchored | Use a Request to open a cycle for each affected Spec. Create or update Specs before you change behavior. | Keep the verified Specs current. Archive the Request at closure. |
+| Spec-anchored | Open one Request. It can affect zero, one, or several Specs. Open a cycle for each Spec. Create or update Specs before you change behavior. | Keep the verified Specs current. Archive the Request at closure. |
 
 In Spec-first, the code is the source of truth for current behavior.
 Use tests, diagrams, models, and architecture decision records to recover
@@ -246,7 +248,8 @@ even if you archive a related Spec.
 
 #### Issue log
 
-Record functional and implementation findings in `ISSUELOG.md`.
+Keep one `ISSUELOG.md` at the project root for all change paths.
+Record functional and implementation findings from scenarios, Request reviews, Spec checks, and other sources.
 Assign each finding an ID, type, status, and applicable references.
 A finding can exist without a Request. Keep resolved entries.
 Keep retained Reports with their archived Requests.

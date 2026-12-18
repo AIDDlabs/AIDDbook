@@ -8,14 +8,18 @@ Read [session notes](session.notes.txt). Check the working tree with `git status
 
 ## Change paths
 
-- Spec-anchored: Open a Request for a change to a living Spec. Update the Spec and applicable scenarios.
-- Spec-first: Write a temporary Spec for new behavior outside a living Spec.
-- Spec-less: Agree on a check when the behavior stays the same.
+The user can specify one path for all changes or set conditions for each path.
+Follow those instructions. See the [workflow](workflow.diagram.md) for the documents.
 
-See the [workflow](workflow.diagram.md).
+- Spec-less: No Request or Spec is necessary.
+- Spec-first: Write a temporary Spec. Archive it after verification.
+- Spec-anchored: Open one Request. Create or update living Specs only if necessary. Archive the Request at closure.
 
-Use the [Request template](requests/id.slug.request.md) to record a change.
-Use the [Spec template](../programming/specs/id.slug.spec.md) to record requirements.
+Keep applicable Features on all paths.
+
+
+For Spec-anchored changes, use the [Request template](requests/id.slug.request.md).
+For Spec-first and Spec-anchored changes, use the [Spec template](../programming/specs/id.slug.spec.md) to record requirements.
 Use the [Feature template](../product/features/id.slug.feature) to record scenarios.
 Use `related` to record the applicable document IDs. Include archived Requests when you look up an ID.
 

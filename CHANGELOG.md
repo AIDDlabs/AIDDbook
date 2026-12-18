@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook.
 
+## 0.9.4 · 2026-12-18
+
+- Open Changes to compare three paths and see how Specs, Features, and the issue log fit together.
+
+- Use Get started on Home to open the README.md and AGENTS.md examples.
+- Start with Context to see how project documents connect.
+
 ## 0.9.3 · 2026-12-18
 
 - Follow links from each foundation document to the related files. Each template now states its purpose below the title.

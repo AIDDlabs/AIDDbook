@@ -1,0 +1,101 @@
+---
+import Explainer from '../layouts/Explainer.astro';
+import '../styles/areas.css';
+import DocumentBrowser from '../components/DocumentBrowser.astro';
+
+const entryPoints = [
+  { id: 'readme', file: 'README.md', title: 'For people', description: 'Understand the project and get started.' },
+  { id: 'agents', file: 'AGENTS.md', title: 'For AI agents', description: 'Follow project rules and working instructions.' },
+].map(doc => ({ ...doc, source: doc.file, format: 'md', context: 'AstroBookings example' }));
+---
+
+<Explainer title="AIDD · Context" section="context">
+  <div class="area-hero" id="foundation">
+    <h1>Context</h1>
+    <p>People start with README.md. AI agents start with AGENTS.md. Both follow links to the same project decisions.</p>
+  </div>
+
+  <section id="overview" aria-labelledby="entry-title">
+    <h2 id="entry-title">Entry points</h2>
+    <div id="entry-points">
+      <DocumentBrowser documents={entryPoints} />
+    </div>
+  </section>
+
+  <section aria-labelledby="foundation-title">
+    <h2 id="foundation-title">Foundation documents</h2>
+    <p>Choose the document that answers your question.</p>
+    <dl class="area-files">
+      <div><dt><a href="AIDD-Product.html#brief"><code>product.brief.md</code></a></dt><dd>What do we build and why?</dd></div>
+      <div><dt><a href="AIDD-Programming.html#blueprint"><code>programming.blueprint.md</code></a></dt><dd>How do we build it?</dd></div>
+      <div><dt><a href="AIDD-Process.html#playbook"><code>process.playbook.md</code></a></dt><dd>How do we change and verify it?</dd></div>
+    </dl>
+  </section>
+
+  <section id="document-conventions" aria-labelledby="conventions-title">
+    <h2 id="conventions-title">Document conventions</h2>
+    <dl class="markdown-sample">
+      <div>
+        <dt>One title</dt>
+        <dd><code><b>#</b> AstroBookings — Brief</code></dd>
+      </div>
+      <div>
+        <dt>Purpose in one sentence</dt>
+        <dd><code><b>&gt;</b> This brief defines who can book a flight.</code></dd>
+      </div>
+      <div>
+        <dt>Section heading</dt>
+        <dd><code><b>##</b> Scope</code></dd>
+      </div>
+      <div>
+        <dt>Link to related details</dt>
+        <dd><code>See the <b>[roadmap]</b>(../../ROADMAP.md) for priorities.</code></dd>
+      </div>
+    </dl>
+  </section>
+  <script is:inline>
+    const earlierPage = { '#project': 'AIDD-Project.html', '#framework': 'AIDD-Workflow.html' }[location.hash];
+    if (earlierPage) location.replace(earlierPage);
+  </script>
+</Explainer>
+
+<style>
+  #entry-points :global(.area-documents) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  #entry-points :global(.document-preview pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+  #foundation-title { margin-top: clamp(32px, 5vw, 56px); }
+
+  #document-conventions {
+    margin-top: clamp(40px, 6vw, 72px);
+    padding-top: 28px;
+    border-top: 1px solid var(--outline);
+  }
+
+  #conventions-title { margin-top: 0; }
+
+  .markdown-sample {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+  }
+
+  .markdown-sample div {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    align-items: baseline;
+    gap: 6px;
+    padding: 16px 20px;
+  }
+
+  .markdown-sample div + div { border-top: 1px solid var(--outline); }
+  .markdown-sample dt { font-weight: 500; }
+  .markdown-sample dd { margin: 0; overflow-wrap: anywhere; }
+  .markdown-sample code { font: 400 0.95rem/1.6 "Fira Code", monospace; }
+  .markdown-sample b { color: var(--primary); }
+
+  @media (max-width: 720px) {
+    .markdown-sample div { grid-template-columns: 1fr; }
+  }
+</style>

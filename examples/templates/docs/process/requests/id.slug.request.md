@@ -6,7 +6,7 @@ type: "{type}" # feat | fix | refactor | test | docs | chore
 # Count affected Specs. Use low for zero, medium for one, and high for two or more.
 impact: "{impact}"
 status: draft # draft | active | done | failed
-related: [] # List affected Spec IDs, for example [S0001]. Omit if unused.
+related: [] # List all affected Spec IDs, for example [S0001, S0002]. Omit if unused.
 ---
 
 # {title}

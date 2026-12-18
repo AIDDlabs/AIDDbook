@@ -1,6 +1,6 @@
 # AIDD · Spec-anchored SDLC
 
-> Follow these steps when a change affects a living Spec.
+> Follow these steps for a Spec-anchored change.
 
 Use the [working model](foundation.md#6-change-artifacts-and-paths) for
 storage, metadata, IDs, and traceability. Use the project Playbook for
@@ -10,10 +10,10 @@ integration, verification, and release rules.
 
 1. Create a Request. Describe the change, its purpose, and the expected
    outcome. Estimate impact from the number of Specs that can change.
-2. Identify the affected Specs. Reuse a Spec for a related extension.
+2. Identify any affected Specs. If none apply, keep the Request without Spec links. Reuse a Spec for a related extension.
    Create a Spec for a separate function. Split a Spec before a tenth
    requirement. Update current links and retain historical evidence.
-3. Link the Request and Specs. Use one open Request per living Spec at a
+3. Link one Request to all affected Specs. Use one open Request per living Spec at a
    time. Find it from the union of links declared by Requests and Specs.
    Resolve overlapping open Requests before you start work.
 4. Save the verified revision before you reopen a Spec. Set the Request

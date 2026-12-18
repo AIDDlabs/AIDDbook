@@ -1,19 +1,19 @@
 # AstroBookings — Workflow diagram
 
-> Use this diagram to select a change path for AstroBookings.
+> Compare the documents for each change path in AstroBookings.
 
-## Select a change path
+## Change documents
 
 ```mermaid
 flowchart TD
-  A{Does a living Spec cover the change?}
-  A -->|Yes| B[Spec-anchored]
-  B --> C[Open a Request and update the Spec]
-  A -->|No| D{Will the behavior change?}
-  D -->|Yes| E[Spec-first]
-  E --> F[Write a temporary Spec]
-  D -->|No| G[Spec-less]
-  G --> H[Agree on a check]
+  A[New change] --> B[Spec-less]
+  A --> C[Spec-first]
+  A --> D[Spec-anchored]
+  B --> E[No Request or Spec]
+  C --> F[Write a temporary Spec]
+  D --> G[Open one Request]
+  G --> H[No affected Spec]
+  G --> I[Create or update one or more living Specs]
 ```
 
 ## Implement and verify

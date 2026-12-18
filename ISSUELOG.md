@@ -18,3 +18,4 @@ finding. Keep the entry.
 | I0004 | implementation | resolved | Line breaks in the branch example stopped the build. | [Build log](docs/process/logs/2026-12-17.log) at 19:39 | The team corrected the line breaks and checked both branch names. `bun run verify` passed. |
 | I0005 | implementation | resolved | The Request and Spec templates put the subtitle inside the YAML header. | R0025, SC0004 | Moved both subtitles below the title. Bun parsed all three template headers. |
 | I0006 | implementation | resolved | R0025 gave IDs without links. S0001 still had status done. | R0025, S0001 | Linked the Request to the requirements and scenario. Set the Spec to active. |
+| I0007 | functional | resolved | The Changes page used a different SC0001 from AstroBookings. | R0027, SC0016 | The page now uses the project files and shows the separate R2 check. |

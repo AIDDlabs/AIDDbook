@@ -1,13 +1,7 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import DocumentBrowser from '../components/DocumentBrowser.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
 import { explainers } from '../explainers.mjs';
-
-const entryPoints = [
-  { id: 'readme', file: 'README.md', title: 'For people', description: 'Understand the project and get started.' },
-  { id: 'agents', file: 'AGENTS.md', title: 'For AI agents', description: 'Follow project rules and working instructions.' },
-].map(doc => ({ ...doc, source: doc.file, format: 'md', context: 'AstroBookings example' }));
 ---
 
 <Explainer title="AIDDbook · AI-driven development" section="home">
@@ -18,7 +12,7 @@ const entryPoints = [
         Give people and AI agents the same project context. Agree on changes,
         check the results, and pick up where you left off.
       </p>
-      <a class="repository-jump" href="#repository-layout">Explore the repository layout <span aria-hidden="true">↓</span></a>
+      <a class="get-started" href="AIDD-Context.html">Get started <span aria-hidden="true">→</span></a>
     </div>
 
     <nav class="document-map" aria-labelledby="map-title">
@@ -31,32 +25,17 @@ const entryPoints = [
     </nav>
   </section>
 
-  <section class="entry-points" id="entry-points" aria-labelledby="entry-title">
-    <h2 id="entry-title">Entry points</h2>
-    <p>People and AI agents start here. Both files point to the
-      <a href="AIDD-Product.html#brief">Brief</a>,
-      <a href="AIDD-Programming.html#blueprint">Blueprint</a>, and
-      <a href="AIDD-Process.html#playbook">Playbook</a>.
-    </p>
-    <DocumentBrowser documents={entryPoints} />
-  </section>
+  <script is:inline>
+    if (['#entry-points', '#readme', '#agents'].includes(location.hash)) {
+      location.replace('AIDD-Context.html' + location.search + location.hash);
+    }
+  </script>
 
   <RepositoryMap />
 
 </Explainer>
 
 <style>
-  .entry-points { margin-block-start: clamp(32px, 6vw, 64px); }
-  .entry-points h2 {
-    margin: 0;
-    font: 400 clamp(1.35rem, 3vw, 2rem)/1.2 Audiowide, system-ui, sans-serif;
-  }
-  .entry-points p { margin: 8px 0 16px; }
-  .entry-points :global(.area-documents) {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  }
-  .entry-points :global(.document-preview pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
-
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -95,7 +74,7 @@ const entryPoints = [
   }
 
 
-  .repository-jump {
+  .get-started {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -106,21 +85,29 @@ const entryPoints = [
     text-decoration: none;
   }
 
-  .repository-jump:hover {
+  .get-started:hover {
     background: var(--primary);
     color: var(--on);
   }
 
   .area-graph {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
 
+  .graph-node:first-child { grid-column: 1 / -1; }
+  .graph-node:nth-last-child(-n + 2) { grid-column: span 3; }
+  .graph-node:is(:first-child, :nth-last-child(-n + 2)) {
+    border-color: var(--primary);
+  }
+
   .graph-node {
+    grid-column: span 2;
     display: grid;
     align-content: center;
     min-height: 76px;
+    overflow-wrap: anywhere;
     padding: 8px 4px;
     border: 1px solid var(--outline);
     border-radius: 8px;
@@ -142,6 +129,13 @@ const entryPoints = [
   .graph-node span {
     color: var(--muted);
     font-size: 0.875rem;
+  }
+
+  @media (min-width: 701px) and (max-width: 940px), (max-width: 500px) {
+    .area-graph { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .graph-node:nth-last-child(-n + 2) { grid-column: span 1; }
+    .graph-node { min-height: 60px; }
+    .graph-node:not(:first-child, :nth-last-child(-n + 2)) { margin-inline: 12px; }
   }
 
   @media (max-width: 700px) {

@@ -1,0 +1,125 @@
+---
+interface Props { source: 'Request' | 'Feature' }
+const { source } = Astro.props;
+const request = source === 'Request';
+const cases = [[], ['S0001'], ['S0001', 'S0002']];
+---
+<div class="cases">
+  {cases.map((ids) => (
+    <article>
+      {request && <code class="impact">impact: {ids.length === 0 ? 'low' : ids.length === 1 ? 'medium' : 'high'}</code>}
+      <h4>{['0 Specs', '1 Spec', '2+ Specs'][ids.length]}</h4>
+      {request ? (
+        <div class="diagram">
+          <code class="origin">R0001</code>
+          <div class:list={['targets', { multiple: ids.length > 1 }]}>
+            {ids.length ? ids.map(id => <code>{id}</code>) : <span>No Spec</span>}
+          </div>
+        </div>
+      ) : (
+        <div class="diagram coverage">
+          {ids.length > 0 && (
+            <div class:list={['sources', { pair: ids.length > 1 }]}>
+              {ids.map(id => <code class="branch">{id}</code>)}
+            </div>
+          )}
+          <code class="origin">F0001</code>
+        </div>
+      )}
+      {request && <code class="sample">related: [{ids.join(', ')}]</code>}
+    </article>
+  ))}
+</div>
+<style>
+  .cases {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  article {
+    padding: 18px 14px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    min-width: 0;
+    text-align: center;
+  }
+  .cases h4 { margin: 0; font-size: 1.1rem; }
+  .diagram { margin: 16px 0; }
+  .diagram code, .targets span {
+    display: inline-block;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 6px clamp(4px, 2vw, 12px);
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+  }
+  .diagram .origin {
+    background: var(--canvas);
+    color: var(--ink);
+    border-color: var(--outline);
+    font-weight: 600;
+  }
+  .coverage, .sources {
+    display: grid;
+    justify-items: center;
+  }
+  .coverage { align-content: end; }
+  @media (min-width: 930px) {
+    .cases article:has(.coverage) { display: grid; grid-template-rows: auto 1fr; }
+  }
+  .sources { width: 100%; position: relative; padding-bottom: 32px; }
+  .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .branch { position: relative; }
+  .branch::after, .pair::before, .sources::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+  }
+  .branch::after { top: 100%; height: 26px; border-left: 1px solid var(--accent); }
+  .pair .branch::after { height: 12px; }
+  .pair::before { left: 25%; width: 50%; bottom: 20px; border-top: 1px solid var(--accent); }
+  .pair::after { bottom: 6px; height: 14px; border-left: 1px solid var(--accent); }
+  .sources + .origin { position: relative; }
+  .sources + .origin::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-bottom: 0;
+    border-top: 7px solid var(--accent);
+  }
+  .targets {
+    display: grid;
+    justify-items: center;
+    position: relative;
+    padding-top: 32px;
+  }
+  .targets span { color: var(--muted); border: 1px dashed var(--outline); }
+  .targets code { position: relative; }
+  .targets code::before, .multiple::before, .multiple::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    height: 33px;
+    border-left: 1px solid var(--accent);
+  }
+  .multiple { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .multiple code::before { height: 17px; }
+  .multiple::before { top: 0; height: 16px; }
+  .multiple::after { top: 16px; left: 25%; width: 50%; height: 0; border-top: 1px solid var(--accent); }
+  .sample { display: grid; gap: 3px; border-top: 1px solid var(--outline); padding-top: 12px; }
+  .cases .sample { font-size: .82rem; overflow-wrap: anywhere; }
+  .cases .impact {
+    display: block;
+    font-size: 1.15rem;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .impact + h4 { font-size: .95rem; font-weight: 500; color: var(--muted); }
+</style>

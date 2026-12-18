@@ -10,6 +10,8 @@ interface Props {
 }
 
 const { title, section, wide = false } = Astro.props;
+const currentIndex = navigation.findIndex(page => page.section === section);
+const next = currentIndex >= 0 ? navigation[currentIndex + 1] : undefined;
 const logoUrl = 'https://albertobasalo.dev/logo_2.png';
 ---
 <!doctype html>
@@ -58,7 +60,10 @@ const logoUrl = 'https://albertobasalo.dev/logo_2.png';
       </nav>
       <ThemeToggle />
     </header>
-    <main><slot /></main>
+    <main>
+      <slot />
+      {next && <p class="guide-next"><a rel="next" href={next.href}>Next · {next.label} <span aria-hidden="true">→</span></a></p>}
+    </main>
     <footer class="site-footer">
       <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a></p>
       <nav aria-label="Contact and projects">

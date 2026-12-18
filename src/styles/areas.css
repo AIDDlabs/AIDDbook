@@ -21,14 +21,6 @@ main h1 {
   margin: 4px 0 0;
   color: var(--muted);
 }
-.area-connector {
-  margin: 12px 0;
-  text-align: center;
-  color: var(--accent);
-}
-.area-next {
-  margin-top: 16px;
-}
 .area-example {
   padding: 16px;
   border: 1px solid var(--outline);
