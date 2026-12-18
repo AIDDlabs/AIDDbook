@@ -259,15 +259,11 @@
 <span class>Use INFO for progress, ERROR for failures, and WARN for releases.</span>
 <span class></span>
 <span class="syntax-subheading">### Issue log</span>
-<span class>Use one YAML header for `ISSUELOG.md`.</span>
-<span class>- Use `draft` while the team reviews the first findings.</span>
-<span class>- Use `active` while confirmed findings need action.</span>
-<span class>- Use `closed` when no findings remain.</span>
-<span class></span>
-<span class>After you verify a fix, record the result in the daily log.</span>
-<span class>Remove the finding from `ISSUELOG.md`.</span>
-<span class>Keep only IDs for the remaining findings in `related`.</span>
-<span class>Use `related: []` when the log is empty.</span>
+<span class>Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.</span>
+<span class>Give each finding an ID, a type, a status, and applicable references.</span>
+<span class>Use functional or implementation for the type. Set the status to open.</span>
+<span class>After you verify a fix, set the status to resolved and record the result.</span>
+<span class>Keep resolved entries.</span>
 <span class></span>
 <span class="syntax-subheading">### Before you stop</span>
 <span class>Update `docs/process/session.notes.txt`.</span>
@@ -435,7 +431,7 @@
 <span class="syntax-record">09:27 INFO  Fixed the password check in POST /sessions.</span>
 <span class="syntax-record">09:31 INFO  SC0001 passed. The API rejected the request and created no session.</span>
 <span class="syntax-record">09:33 INFO  Checked S0001R2 again. A valid password opened a session.</span>
-<span class="syntax-record">09:35 INFO  Removed I0001 from ISSUELOG.md after verification.</span>
+<span class="syntax-record">09:35 INFO  Marked I0001 as resolved in ISSUELOG.md after verification.</span>
 <span class="syntax-record">09:45 WARN  Released version 1.2.0.</span></code></pre>
           
 
@@ -451,27 +447,12 @@
             </div>
           </div>
           <div class="preview-file"><code>ISSUELOG.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-metadata">---</span>
-<span class="syntax-metadata">status: active</span>
-<span class="syntax-metadata">related: [S0010R1]</span>
-<span class="syntax-metadata">---</span>
+          <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings issue log</span>
 <span class></span>
-<span class="syntax-heading syntax-title"># AstroBookings</span>
-<span class></span>
-<span class>Issue log for findings that still need action.</span>
-<span class></span>
-<span class="syntax-heading">## I0002 · Seat availability</span>
-<span class></span>
-<span class>2026-12-17 10:15 · Passengers can start a booking for a full launch.</span>
-<span class></span>
-<span class="syntax-subheading">### Source</span>
-<span class>A review of the launch card against</span>
-<span class>[S0010](docs/programming/specs/S0010.show-sold-out.spec.md)</span>
-<span class>showed that the card uses rocket capacity to display the button.</span>
-<span class></span>
-<span class="syntax-subheading">### Suggested fix</span>
-<span class>Use the available seat count from the launch API.</span>
-<span class>Show “Sold out” when the count is zero.</span></code></pre>
+<span class="syntax-record">| ID | Type | Status | Finding | References | Result |</span>
+<span class="syntax-record">|---|---|---|---|---|---|</span>
+<span class="syntax-record">| I0001 | implementation | resolved | An incorrect password opened a session. | R0042, SC0001, [test log](docs/process/logs/2026-12-17.log) | The API rejected the incorrect password. A valid password opened a session. |</span>
+<span class="syntax-record">| I0002 | functional | open | Passengers can start a booking for a full launch. The card uses rocket capacity instead of available seats. | [S0010R1](docs/programming/specs/S0010.show-sold-out.spec.md) | |</span></code></pre>
           
 
         </section><section class="document-preview" id="changelog" tabindex="-1" data-preview aria-labelledby="preview-changelog">
