@@ -36,3 +36,6 @@
 11:47 INFO  Removed unused empty directories and the local Windows cache directory in the project.
 11:47 WARN  Released 0.9.1. Source: a44d34d. GitHub Pages: 8d0dee8.
 11:48 INFO  Verified the three corrected GitHub examples. All 12 public pages matched the build. Closed R0023.
+11:54 INFO  Removed both custom validators. The release command now runs bun run check. Astro built 12 pages. Bun found no type errors in 8 files.
+11:59 INFO  R0024. Checked 19 copies, 13 template links, and 109 local links. Chromium passed at both widths.
+11:59 ERROR The initial check omitted three area links from the expected count. All 64 links resolved to 41 distinct paths.

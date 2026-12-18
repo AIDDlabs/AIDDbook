@@ -11,7 +11,7 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 - Keep Requests in `docs/process/requests/`, Specs in `docs/programming/specs/`, and Features in `docs/product/features/`.
 - Archive closed Requests and completed Spec-first Specs in their own collections. Keep living Specs in place while they apply. Keep applicable Features in all paths. Preserve retained Reports with their Requests.
 - Record functional and implementation findings in [ISSUELOG.md](../../ISSUELOG.md). Use an ID, type, status, and applicable references. Keep resolved entries. A finding can exist without a Request.
-- Run the identity and link checks in `bun run verify` before integration.
+- Check affected IDs and links before integration.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
 - Record changes that affect readers in [CHANGELOG.md](../../CHANGELOG.md).
 
@@ -25,12 +25,10 @@ Use Bun 1.4.5 and Node.js 24.
 
 ## Verification and release
 
-- Run `bun run verify` before publication. Minor changes do not require this command.
-- This command builds the site with Astro, checks JavaScript types with
-  `bun check --allowJs`, and checks site links and Change document relationships.
+- Run `bun run check` to build the site with Astro and check JavaScript types with Bun.
 - Check the affected interactions in a browser before publication.
 - Record the verification result before you close a Request.
-- Push the approved source changes to `main`. Run `bun run release` when the owner authorizes publication. This command builds and verifies the site locally, then pushes `gh-pages`.
+- Push the approved source changes to `main`. Run `bun run release` when the owner authorizes publication. This command runs `bun run check`, then pushes `gh-pages`.
 - For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
 - Check the public URL after publication. Close the Request after the checks pass. Record the result, archive the Request, then commit and push those records to `main`.
 

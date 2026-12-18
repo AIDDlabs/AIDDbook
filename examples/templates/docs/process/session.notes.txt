@@ -1,0 +1,18 @@
+Session notes
+=============
+
+LAST
+----
+- {last-result}
+
+NEXT
+----
+- {next-action}
+
+BLOCK
+-----
+- {blocker-or-none}
+
+QUESTION
+--------
+- {open-question}

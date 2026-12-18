@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 · 2026-12-18
+
+- Find all 19 [templates](examples/templates/) next to [AstroBookings](examples/AstroBookings/). Update bookmarks that point to the former root folder.
+
 ## 0.9.1 · 2026-12-18
 
 - The AstroBookings example now shows how to keep resolved findings and record test results.

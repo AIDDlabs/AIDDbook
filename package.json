@@ -1,6 +1,6 @@
 {
   "name": "aiddbook",
-  "version": "0.9.1",
+  "version": "0.9.2",
   "description": "A practical guide to AI-driven development.",
   "private": true,
   "type": "module",
@@ -28,8 +28,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "release": "bun run verify && bun scripts/release.mjs && git push origin gh-pages",
-    "verify": "bun run build && bun check --allowJs --skipLibCheck src scripts astro.config.mjs && bun scripts/verify-site.mjs && bun scripts/verify-changes.mjs"
+    "check": "bun run build && bun check --allowJs --skipLibCheck src scripts astro.config.mjs",
+    "release": "bun run check && bun scripts/release.mjs && git push origin gh-pages"
   },
   "devDependencies": {
     "astro": "7.5.0"

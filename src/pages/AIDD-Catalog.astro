@@ -61,7 +61,7 @@ import behavior from '../scripts/catalog.js?raw';
 <tbody>
 {catalogDocuments.map(({ directory, name, areas, variants }) => (
   <tr data-area={areas.join(" ")} data-variants={JSON.stringify(variants)}>
-    <th scope="row"><code><span class="path-directory">{directory}</span><wbr /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/templates/' + directory + name} target="_blank" rel="noopener">{name}<span aria-hidden="true"> ↗</span></a></code></th>
+    <th scope="row"><code><span class="path-directory">{directory}</span><wbr /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/' + directory + name} target="_blank" rel="noopener">{name}<span aria-hidden="true"> ↗</span></a></code></th>
     <td>{areas.join(", ") || "—"}</td>
     <td>{variants.map(({ scope }, index) => <div data-variant-index={index}>{scope}</div>)}</td>
     <td class="evolution">{variants.map(({ evolution, label }, index) => (

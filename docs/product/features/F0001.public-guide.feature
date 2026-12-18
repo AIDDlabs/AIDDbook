@@ -144,5 +144,5 @@ Feature: Public guide
   Scenario: Open a shared Spec template
     Given the reader opens the Programming guide
     When the reader selects "Template" for each Spec variant
-    Then both links open the same id.slug.spec.md file on GitHub
+    Then both links open examples/templates/docs/programming/specs/id.slug.spec.md on GitHub
     And the guide stays open

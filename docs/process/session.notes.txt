@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Released 0.9.1. Verified all 12 public pages and closed R0023.
+- Checked the new template links and the build for 0.9.2.
 
 NEXT
 ----
-- Select the next change with the owner.
+- Verify the public links before removing the old template folder.
 
 BLOCK
 -----
