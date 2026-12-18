@@ -11,4 +11,4 @@ This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Security
 
 - Fixed a sign-in error that allowed access to a passenger
-  account with an incorrect password.
+  account with an incorrect password. See [R0042](docs/process/requests/archive/R0042.reject-incorrect-password.request.md).

@@ -11,6 +11,8 @@ A guide to project documentation, change, and verification for people and AI age
 
 ## Project references
 
+- [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
+
 - [Brief](docs/product/product.brief.md) · [Blueprint](docs/programming/programming.blueprint.md) · [Playbook](docs/process/process.playbook.md)
 
 - [AIDDbot references](docs/aiddbot/README.md) · [Working model](docs/aiddbot/foundation.md) · [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md)

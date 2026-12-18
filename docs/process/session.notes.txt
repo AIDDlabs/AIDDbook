@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Released 0.9.2 and closed R0024. All 12 public pages matched the build.
+- Checked all links in the templates and AstroBookings. The site build and type check passed.
 
 NEXT
 ----
