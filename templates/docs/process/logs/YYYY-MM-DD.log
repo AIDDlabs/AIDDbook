@@ -1,3 +1,0 @@
-{time} INFO  {action-or-result}
-{time} ERROR {failure-and-effect}
-{time} WARN  {release-and-version}
