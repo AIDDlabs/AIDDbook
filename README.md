@@ -9,6 +9,16 @@
 - [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html)
 - [Process](https://aiddlabs.github.io/AIDDbook/AIDD-Process.html)
 
+## Adopt AIDD
+
+Give this prompt to your agent in a new or existing project. You do not need to install a tool.
+
+```text
+Read and follow https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/INSTALL.md
+```
+
+See the [installation steps](INSTALL.md).
+
 ## Project references
 
 - [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)

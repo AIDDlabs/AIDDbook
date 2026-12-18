@@ -79,3 +79,6 @@
 21:31 INFO  Resolved I0008. Closed and archived R0026 and R0027. Updated S0001 and the session notes.
 21:32 INFO  Repeated bun run check with Node.js v24.24.0 and Bun 1.4.5. All 13 pages still matched the public HTML.
 21:33 INFO  The owner approved the commit and push of the R0026 and R0027 closure records to main.
+21:44 INFO  R0028: Opened the Request. Added ADOPT.md with a manifest of 19 template paths. Linked the prompt from the README and added the scope to the Brief.
+21:46 INFO  R0028: All 19 manifest paths exist in examples/templates. All relative links have targets. bun run check passed: Astro built 13 pages, no type errors.
+21:49 INFO  R0028: The owner selected the name INSTALL.md. Renamed ADOPT.md and updated the README, the Request, and the session notes. No ADOPT.md references remain outside the log.

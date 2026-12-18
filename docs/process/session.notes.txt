@@ -3,12 +3,16 @@ Session notes
 
 LAST
 ----
-- Verified release 0.9.4. Closed and archived R0026 and R0027.
+- Opened R0028. Wrote a draft of INSTALL.md and linked it from the README and the Brief.
 
 NEXT
 ----
-- No open Requests. Wait for the next change.
+- Get owner review of INSTALL.md. Test the prompt with an agent on one new and one existing project.
 
 BLOCK
 -----
 - None.
+
+QUESTION
+--------
+- Add a release tag for each version so that INSTALL.md can use a fixed source? The latest tag is v0.3.0.
