@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- The owner approved R0025. The site build and type check passed.
+- Released 0.9.3 and closed R0025. All 12 public pages matched the build.
 
 NEXT
 ----
-- Wait for release approval. Check public links after release.
+- Select the next change with the owner.
 
 BLOCK
 -----
