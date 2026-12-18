@@ -72,3 +72,10 @@
 13:49 INFO  R0027: Removed duplicate path labels. Verified the three branches in local and built HTML. Build and types passed.
 13:51 INFO  R0027: Checked that both archive actions follow the shared verification step in built and local HTML. Build and types passed.
 13:53 INFO  R0027: Adjusted diagram widths and removed negative margins. Build, types and local HTTP passed. Visual checks remain open.
+21:28 ERROR I0008: Release 0.9.4 still had two open visual checks.
+21:29 INFO  R0026 and R0027: bun run check passed with Bun 1.4.5 and Node.js 26.10.0. Astro built 13 pages. Type checks passed.
+21:30 INFO  All 13 public HTML files matched the build after line ending normalization. The root URL matched index.html. The logo returned HTTP 200.
+21:30 INFO  Chromium at 390 and 1440 pixels: SC0001, SC0007 and SC0016 passed on the build. Checked both previews, six guides, nine earlier URLs and the diagrams. All internal HTML fragments have targets.
+21:31 INFO  Resolved I0008. Closed and archived R0026 and R0027. Updated S0001 and the session notes.
+21:32 INFO  Repeated bun run check with Node.js v24.24.0 and Bun 1.4.5. All 13 pages still matched the public HTML.
+21:33 INFO  The owner approved the commit and push of the R0026 and R0027 closure records to main.

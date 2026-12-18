@@ -19,3 +19,4 @@ finding. Keep the entry.
 | I0005 | implementation | resolved | The Request and Spec templates put the subtitle inside the YAML header. | R0025, SC0004 | Moved both subtitles below the title. Bun parsed all three template headers. |
 | I0006 | implementation | resolved | R0025 gave IDs without links. S0001 still had status done. | R0025, S0001 | Linked the Request to the requirements and scenario. Set the Spec to active. |
 | I0007 | functional | resolved | The Changes page used a different SC0001 from AstroBookings. | R0027, SC0016 | The page now uses the project files and shows the separate R2 check. |
+| I0008 | implementation | resolved | The visual checks were still open at release 0.9.4. | R0026, R0027, [daily log](docs/process/logs/2026-12-18.log) | Chromium checks passed at 390 and 1440 pixels after release. |

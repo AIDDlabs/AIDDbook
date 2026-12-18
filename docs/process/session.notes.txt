@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- R0026 and R0027: Checked the six guide links and AstroBookings data in local and built HTML.
+- Verified release 0.9.4. Closed and archived R0026 and R0027.
 
 NEXT
 ----
-- Review Home, Context, Changes, and the old links on desktop and mobile.
+- No open Requests. Wait for the next change.
 
 BLOCK
 -----
