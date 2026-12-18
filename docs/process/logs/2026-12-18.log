@@ -21,3 +21,13 @@
 10:27 INFO  Five Chrome checks passed for Home, Catalog, and both Spec variants.
 10:27 WARN  Released AIDDbook 0.9.0. Source: a156fdb. GitHub Pages: 258710c.
 10:28 INFO  All five public pages match the build. GitHub served all 19 templates and the folder.
+11:32 INFO  Reviewed the working model, SDLC, and R0023. bun run verify passed with Bun 1.4.5 and Node.js 26.10.0. Checked 109 local links in the generated HTML.
+11:32 ERROR I0001. Corrected the issue log table. Added the missing build defect and its result as I0004.
+11:32 ERROR I0002. The AstroBookings example conflicts with SC0013.
+11:32 ERROR I0003. Desktop and mobile checks remain open after release 0.9.0.
+11:35 INFO  Corrected the AstroBookings Playbook, issue log, and daily log. Added SC0013 checks to bun run verify.
+11:35 INFO  Chromium passed local checks at 1440 and 390 pixels. Recorded the results and limits in S0001.
+11:36 INFO  Checked eight internal fragment links from 4361dbd. All targets exist. The issue log checks passed.
+11:43 INFO  Checked 64 filter combinations at each width. All results matched S0001R9.
+11:44 INFO  All 41 GitHub links returned HTTP 200. Only the three corrected AstroBookings files differ from main.
+11:44 INFO  Added the S0001R9 Catalog comparison. bun run verify and git diff --check passed.

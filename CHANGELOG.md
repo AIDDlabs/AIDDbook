@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 · 2026-12-18
+
+- The AstroBookings example now shows how to keep resolved findings and record test results.
+
 ## 0.9.0 · 2026-12-18
 
 - Open a reusable template from each preview or Catalog file name. Get all 19 templates from Repository layout.

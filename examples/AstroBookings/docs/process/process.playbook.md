@@ -73,15 +73,11 @@ Record actions and check results in the daily log.
 Use INFO for progress, ERROR for failures, and WARN for releases.
 
 ### Issue log
-Use one YAML header for `ISSUELOG.md`.
-- Use `draft` while the team reviews the first findings.
-- Use `active` while confirmed findings need action.
-- Use `closed` when no findings remain.
-
-After you verify a fix, record the result in the daily log.
-Remove the finding from `ISSUELOG.md`.
-Keep only IDs for the remaining findings in `related`.
-Use `related: []` when the log is empty.
+Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.
+Give each finding an ID, a type, a status, and applicable references.
+Use functional or implementation for the type. Set the status to open.
+After you verify a fix, set the status to resolved and record the result.
+Keep resolved entries.
 
 ### Before you stop
 Update `docs/process/session.notes.txt`.

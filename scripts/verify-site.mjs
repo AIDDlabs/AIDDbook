@@ -73,6 +73,20 @@ for (const name of routeNames) {
 
 console.log(`Verified the home directory, navigation, and footer on ${routeNames.length + 1} pages.`);
 
+// S0001R9: compare the catalog with the approved paths and classifications.
+const spec = await Bun.file(new URL('../docs/programming/specs/S0001.public-guide.spec.md', import.meta.url)).text();
+const catalog = spec.split('### Catalog')[1]?.split('### Change paths')[0];
+const expectedRows = (catalog ?? '').split(/\r?\n/)
+  .filter(line => line.startsWith('| `'))
+  .map(line => line.split('|').slice(1, 5).map(cell => cell.trim().replaceAll('`', '')).join(' | '));
+const actualRows = catalogDocuments.map(({ directory, name, areas, variants }) => {
+  const scopes = [...new Set(variants.map(variant => variant.scope))];
+  const evolution = variants.map(({ evolution, label }) => label ? `${evolution} (${label})` : evolution);
+  return [directory + name, areas.join(', ') || '—', scopes.join(', '), evolution.join(', ')].join(' | ');
+});
+if (expectedRows.length !== 19) throw new Error('Expected 19 Catalog rows in S0001');
+expectLinks(actualRows.sort(), expectedRows.sort(), 'S0001R9 Catalog');
+
 const templatePaths = catalogDocuments.map(({ directory, name }) => directory + name);
 for (const path of templatePaths) {
   const file = Bun.file(new URL('../templates/' + path, import.meta.url));

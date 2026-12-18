@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Released 0.9.0. All 19 templates and five public pages passed the checks.
+- Verified S0001R9. Three corrected AstroBookings files still differ from main.
 
 NEXT
 ----
-- Complete the browser checks for R0023.
+- Check the three files for S0001R1 and verify release 0.9.1.
 
 BLOCK
 -----

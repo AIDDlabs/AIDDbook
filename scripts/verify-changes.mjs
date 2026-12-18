@@ -104,3 +104,27 @@ for (const [id, directory, path] of reports) {
 }
 
 console.log(`Verified ${entities.size} Change IDs, ${links.length} link declarations, and ${reports.length} Reports.`);
+
+// SC0013: findings can exist without a Request. Keep their results after resolution.
+async function verifyIssueLog(path) {
+  const content = await readFile(new URL('../' + path, import.meta.url), 'utf8');
+  const [header, separator, ...rows] = content.split(/\r?\n/)
+    .filter(line => line.startsWith('|'))
+    .map(line => line.trim().slice(1, -1).split(/(?<!\\)\|/).map(cell => cell.trim()));
+  check(header?.join('|') === 'ID|Type|Status|Finding|References|Result' &&
+    separator?.length === 6 && separator.every(cell => /^:?-{3,}:?$/.test(cell)), 'Invalid table in ' + path);
+  const findings = new Map();
+  for (const row of rows) {
+    const [id, type, status, finding, references, result] = row;
+    check(row.length === 6 && /^I\d{4}$/.test(id) && !findings.has(id), 'Invalid or duplicate ID in ' + path + ': ' + id);
+    check(['functional', 'implementation'].includes(type) && ['open', 'resolved'].includes(status) &&
+      finding && references && (status !== 'resolved' || result), 'Invalid finding in ' + path + ': ' + id);
+    findings.set(id, status);
+  }
+  return findings;
+}
+
+await verifyIssueLog('ISSUELOG.md');
+const exampleFindings = await verifyIssueLog('examples/AstroBookings/ISSUELOG.md');
+check(exampleFindings.get('I0001') === 'resolved' && exampleFindings.has('I0002'), 'Missing AstroBookings findings for SC0013');
+console.log('Verified the project and AstroBookings issue logs.');

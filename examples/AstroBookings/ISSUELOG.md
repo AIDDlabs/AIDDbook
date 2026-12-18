@@ -1,21 +1,6 @@
----
-status: active
-related: [S0010R1]
----
+# AstroBookings issue log
 
-# AstroBookings
-
-Issue log for findings that still need action.
-
-## I0002 · Seat availability
-
-2026-12-17 10:15 · Passengers can start a booking for a full launch.
-
-### Source
-A review of the launch card against
-[S0010](docs/programming/specs/S0010.show-sold-out.spec.md)
-showed that the card uses rocket capacity to display the button.
-
-### Suggested fix
-Use the available seat count from the launch API.
-Show “Sold out” when the count is zero.
+| ID | Type | Status | Finding | References | Result |
+|---|---|---|---|---|---|
+| I0001 | implementation | resolved | An incorrect password opened a session. | R0042, SC0001, [test log](docs/process/logs/2026-12-17.log) | The API rejected the incorrect password. A valid password opened a session. |
+| I0002 | functional | open | Passengers can start a booking for a full launch. The card uses rocket capacity instead of available seats. | [S0010R1](docs/programming/specs/S0010.show-sold-out.spec.md) | |
