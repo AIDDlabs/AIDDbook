@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Brief
 
-Product brief for a space travel booking service.
+> This brief defines who uses AstroBookings and what the product must do.
 
 > [!NOTE]
 > AstroBookings is a fictional company. The service simulates
@@ -27,6 +27,8 @@ who paid receives exactly one full refund.
 
 ## Scope
 
+See the [roadmap](../../ROADMAP.md) for product priorities.
+
 ### In scope
 - Register rockets and set their seat capacity.
 - Schedule launches and set the fare and minimum occupancy.
@@ -38,3 +40,16 @@ who paid receives exactly one full refund.
 ### Out of scope
 - Process real payments.
 - Control rockets during flight.
+
+## Domain
+
+Use the [glossary](glossary.md) for business terms.
+Check the [domain diagram](domain.diagram.md) before you change a business rule.
+
+## User interface
+
+Follow the [design system](DESIGN.md) when you change the launch card.
+
+## Behavior
+
+See the [sign-in scenarios](features/F0001.sign-in.feature) for passenger access.

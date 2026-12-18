@@ -1,5 +1,7 @@
 # {project-name} changelog
 
+> Each entry describes a change that affects users of {project-name}.
+
 ## Unreleased
 
 ### {change-category}

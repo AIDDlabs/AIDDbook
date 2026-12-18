@@ -1,4 +1,6 @@
-# AstroBookings issue log
+# AstroBookings — Issue log
+
+> Track each problem in AstroBookings from the first report to the final check.
 
 | ID | Type | Status | Finding | References | Result |
 |---|---|---|---|---|---|

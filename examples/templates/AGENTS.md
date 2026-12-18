@@ -1,13 +1,12 @@
 # {project-name} — Agent instructions
 
+> Follow these rules when you work on {project-name}.
+
 ## Before you start
 
-- Check the [Brief](docs/product/product.brief.md) for the user goal.
-- Follow the [Blueprint](docs/programming/programming.blueprint.md) for technical decisions.
-- Use the [Playbook](docs/process/process.playbook.md) to select a change path.
-- Use the terms in the [Glossary](docs/product/glossary.md).
-- Check the [domain diagram](docs/product/domain.diagram.md) before you change a business rule.
-- Use the [design system](docs/product/DESIGN.md) for user interface changes.
+- Check the [product scope](docs/product/product.brief.md#scope) in the Brief.
+- Review the [architecture](docs/programming/programming.blueprint.md#architecture) in the Blueprint.
+- Select a [change path](docs/process/process.playbook.md#change-paths) in the Playbook.
 
 ## Project rules
 

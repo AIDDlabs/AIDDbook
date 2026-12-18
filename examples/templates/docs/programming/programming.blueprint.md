@@ -1,5 +1,7 @@
 # {project-name} technical blueprint
 
+> This blueprint describes how the components of {project-name} work together.
+
 ## Architecture
 
 See the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md).
@@ -20,6 +22,10 @@ See the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md).
 
 - Start the system with `{start-command}`.
 - Build the project with `{build-command}`.
+
+## Requirements
+
+Use the [Spec template](specs/id.slug.spec.md) to define the required behavior and checks.
 
 ## Verification
 

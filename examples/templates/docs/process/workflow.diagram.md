@@ -1,5 +1,7 @@
 # {project-name} workflow
 
+> Use this diagram to select a change path for {project-name}.
+
 ## Select a change path
 
 ```mermaid

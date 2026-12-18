@@ -1,6 +1,6 @@
 # AIDDbook
 
-A guide to project documentation, change, and verification for people and AI agents.
+> A guide to project documentation, change, and verification for people and AI agents.
 
 ## Guide
 
@@ -13,11 +13,9 @@ A guide to project documentation, change, and verification for people and AI age
 
 - [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
 
-- [Brief](docs/product/product.brief.md) · [Blueprint](docs/programming/programming.blueprint.md) · [Playbook](docs/process/process.playbook.md)
-
-- [AIDDbot references](docs/aiddbot/README.md) · [Working model](docs/aiddbot/foundation.md) · [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md)
-- [Local setup](docs/process/process.playbook.md#run-locally) · [Design system](docs/product/DESIGN.md)
-- [First Request](docs/process/requests/archive/R0001.publish-aiddbook.request.md) · [Session notes](docs/process/session.notes.txt) · [Changelog](CHANGELOG.md)
+- [Brief](docs/product/product.brief.md) for product goals and the [written framework](docs/aiddbot/README.md).
+- [Blueprint](docs/programming/programming.blueprint.md) for site architecture.
+- [Playbook](docs/process/process.playbook.md) for [local setup](docs/process/process.playbook.md#run-locally) and verification.
 
 ## Links
 

@@ -1,4 +1,6 @@
-# {product-name}
+# {product-name} — Brief
+
+> This brief defines who uses {product-name} and what the product must do.
 
 {product-description}
 
@@ -22,6 +24,8 @@
 
 ## Scope
 
+See the [roadmap](../../ROADMAP.md) for product priorities.
+
 ### In scope
 
 - {included-capability}
@@ -29,3 +33,16 @@
 ### Out of scope
 
 - {excluded-capability}
+
+## Domain
+
+Use the [glossary](glossary.md) for business terms.
+Check the [domain diagram](domain.diagram.md) before you change a business rule.
+
+## User interface
+
+Follow the [design system](DESIGN.md) when you change {main-screen}.
+
+## Behavior
+
+See the [Feature template](features/id.slug.feature) for acceptance scenarios.

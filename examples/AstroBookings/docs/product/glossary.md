@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Glossary
 
-Glossary of terms for launch planning and passenger bookings.
+> Use these definitions for the terms in AstroBookings.
 
 ## Launch planning
 

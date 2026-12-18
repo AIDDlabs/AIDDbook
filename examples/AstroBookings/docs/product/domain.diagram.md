@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Domain diagram
 
-Domain diagram for space travel bookings and refunds.
+> This diagram shows how the parts of AstroBookings relate to each other.
 
 ## Reservations
 

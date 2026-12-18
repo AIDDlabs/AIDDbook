@@ -1,3 +1,4 @@
+# Product scope: [Brief](../product.brief.md#scope)
 @F0001 @S0001
 Feature: Public guide
 
@@ -25,8 +26,12 @@ Feature: Public guide
   Scenario: Follow the README references
     Given a reader opens the AIDDbook repository README
     Then the public guide link opens the site
-    And the written framework links open their documents in GitHub
+    And the written framework link opens the AIDDbot references on GitHub
     And README.md and AGENTS.md link to the Brief, Blueprint, and Playbook
+    And each Markdown template states its purpose in a block quote below the title
+    And the Scope section of the Brief links to the roadmap in both example folders
+    And each Spec links to its Blueprint from Technical context
+    And each Feature identifies its Brief scope in a comment
 
   @SC0005 @S0001R5
   Scenario: The release command publishes the Pages branch

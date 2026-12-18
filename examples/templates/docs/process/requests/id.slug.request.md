@@ -11,6 +11,8 @@ related: [] # List affected Spec IDs, for example [S0001]. Omit if unused.
 
 # {title}
 
+> We need to {requested-change} so that {expected-outcome}.
+
 ## Problem
 
 {current-behavior-and-effect}

@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Architecture decisions
 
-Architecture decisions for the booking system.
+> Each record explains a technical decision for AstroBookings.
 
 ## ADR 001 · Use Hono on Bun
 

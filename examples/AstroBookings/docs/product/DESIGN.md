@@ -17,9 +17,9 @@ colors:
   canceled: "#FDA4AF"
 ---
 
-# AstroBookings
+# AstroBookings — Design system
 
-Design system for launch schedules and passenger bookings.
+> Use these rules to design the user interface for AstroBookings.
 
 ## Overview
 

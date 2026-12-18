@@ -1,5 +1,7 @@
 # AIDD · Spec-anchored SDLC
 
+> Follow these steps when a change affects a living Spec.
+
 Use the [working model](foundation.md#6-change-artifacts-and-paths) for
 storage, metadata, IDs, and traceability. Use the project Playbook for
 integration, verification, and release rules.

@@ -1,5 +1,7 @@
 # {product-name} domain
 
+> This diagram shows how the parts of {product-name} relate to each other.
+
 ## {business-process}
 
 {relationship-description}

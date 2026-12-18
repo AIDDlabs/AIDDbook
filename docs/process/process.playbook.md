@@ -1,6 +1,11 @@
 # AIDDbook — Playbook
 
-This Playbook applies the AIDD working model to changes in AIDDbook. It defines what to record, what to verify, and how to release.
+> Follow these steps to change, verify, and release AIDDbook.
+
+## Document structure
+
+Use one level 1 heading in each Markdown document. Put a short purpose statement below it. Start the statement with `> `.
+Link both entry points to the Brief, Blueprint, and Playbook. Link to supporting files from the applicable sections.
 
 ## Changes
 
@@ -8,8 +13,8 @@ This Playbook applies the AIDD working model to changes in AIDDbook. It defines 
 - Follow the [Spec-anchored SDLC](../aiddbot/SDLC-SDD.md) when a change affects a living Spec.
 - Use the Spec-less path when a change needs no Spec update.
 - For Spec-anchored changes, create a Change Request with the next available ID. Record what needs to change, why, and the expected outcome. Follow the working model for frontmatter and file names.
-- Keep Requests in `docs/process/requests/`, Specs in `docs/programming/specs/`, and Features in `docs/product/features/`.
-- Archive closed Requests and completed Spec-first Specs in their own collections. Keep living Specs in place while they apply. Keep applicable Features in all paths. Preserve retained Reports with their Requests.
+- Keep Requests in [requests](requests/), Specs in [specs](../programming/specs/), and Features in [features](../product/features/).
+- See the [first Request](requests/archive/R0001.publish-aiddbook.request.md) for an example. Archive closed Requests and completed Spec-first Specs in their own collections. Keep living Specs in place while they apply. Keep applicable Features in all paths. Preserve retained Reports with their Requests.
 - Record functional and implementation findings in [ISSUELOG.md](../../ISSUELOG.md). Use an ID, type, status, and applicable references. Keep resolved entries. A finding can exist without a Request.
 - Check affected IDs and links before integration.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
@@ -36,6 +41,6 @@ Use Bun 1.4.5 and Node.js 24.
 
 - Read the [session notes](session.notes.txt) at the start of the session.
 - At the end of the session, keep one short entry each for LAST, NEXT, and BLOCK. Use `None` when there is no blocker. Keep at most two open questions.
-- Record work and checks in `docs/process/logs/YYYY-MM-DD.log`. Use the local date in the filename and the local time at the start of each entry.
+- Record work and checks in the [daily log](logs/). Use the local date in the filename and the local time at the start of each entry.
 - Use `INFO` for actions and successful checks. Use `WARN` for release entries.
 - Use `ERROR` for process failures, review findings, and failed verification checks or tests.

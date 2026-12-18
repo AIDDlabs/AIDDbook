@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Checked all links in the templates and AstroBookings. The site build and type check passed.
+- The owner approved R0025. The site build and type check passed.
 
 NEXT
 ----
-- Select the next change with the owner.
+- Wait for release approval. Check public links after release.
 
 BLOCK
 -----

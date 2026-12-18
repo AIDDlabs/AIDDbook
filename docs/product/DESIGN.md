@@ -80,6 +80,8 @@ typography:
 
 # AIDD Design System
 
+> Use these rules to design AIDD pages and diagrams.
+
 ## Overview
 
 Use this visual identity for AIDD documents and diagrams. Use clear labels and

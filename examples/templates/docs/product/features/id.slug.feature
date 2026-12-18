@@ -1,3 +1,4 @@
+# Product scope: [Brief](../product.brief.md#scope)
 # Use the Feature ID from the file name. Remove unused Spec and requirement tags.
 @{id} @{spec-id}
 Feature: {feature-name}

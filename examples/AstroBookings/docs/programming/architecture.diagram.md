@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Architecture diagram
 
-Architecture diagram for the web client and booking API.
+> This diagram shows how the components of AstroBookings exchange data.
 
 ## System components
 

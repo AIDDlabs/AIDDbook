@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Workflow diagram
 
-Workflow for a change from the first decision to release.
+> Use this diagram to select a change path for AstroBookings.
 
 ## Select a change path
 

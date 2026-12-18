@@ -1,5 +1,7 @@
 # {product-name} roadmap
 
+> See which goals the team plans to meet for {product-name}.
+
 ## Now
 
 ### {current-goal}

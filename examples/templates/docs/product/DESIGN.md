@@ -17,6 +17,8 @@ colors:
 
 # {product-name} design system
 
+> Use these rules to design the user interface for {product-name}.
+
 ## Overview
 
 {design-goal}

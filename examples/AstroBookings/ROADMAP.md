@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Roadmap
 
-Product roadmap for passenger bookings and launch operations.
+> See which goals the team plans to meet for AstroBookings.
 
 ## Now
 

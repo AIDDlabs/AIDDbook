@@ -1,5 +1,7 @@
 # {project-name} architecture
 
+> This diagram shows how the components of {project-name} exchange data.
+
 ## System components
 
 ```mermaid

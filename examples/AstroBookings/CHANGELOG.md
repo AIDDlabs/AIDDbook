@@ -1,6 +1,6 @@
-# AstroBookings
+# AstroBookings — Changelog
 
-Changelog for passengers and operators.
+> Each entry describes a change that affects users of AstroBookings.
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 

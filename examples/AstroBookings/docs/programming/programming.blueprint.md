@@ -1,8 +1,10 @@
-# AstroBookings
+# AstroBookings — Blueprint
 
-Technical blueprint for the booking system and its payment simulator.
+> This blueprint describes how the components of AstroBookings work together.
 
 ## Architecture
+
+Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.
 
 ### Web client
 Use Astro to build a static site.
@@ -35,6 +37,10 @@ Check capacity and save the booking in the same transaction.
 ### Refunds
 Use the payment ID as the refund key. If the API repeats a
 request, the simulator must return the original refund result.
+
+## Requirements
+
+Check the Specs for [sign-in](specs/S0001.sign-in.spec.md) and [full launches](specs/S0010.show-sold-out.spec.md).
 
 ## Verification
 

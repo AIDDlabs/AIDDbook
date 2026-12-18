@@ -1,5 +1,7 @@
 # {project-name} playbook
 
+> Follow these steps to change, verify, and release {project-name}.
+
 ## Session start
 
 Read [session notes](session.notes.txt). Check the working tree with `git status`.

@@ -1,6 +1,6 @@
 # {project-name}
 
-{project-description}
+> {project-name} helps {users} to {main-task}.
 
 ## Get started
 
@@ -12,7 +12,6 @@
 ## Project documents
 
 - Read the [Brief](docs/product/product.brief.md) for the product scope.
-- See the [Roadmap](ROADMAP.md) for product goals.
 - See the [Blueprint](docs/programming/programming.blueprint.md) for the system design.
 - Follow the [Playbook](docs/process/process.playbook.md) to make a change.
 - See [AGENTS.md](AGENTS.md) for agent instructions.

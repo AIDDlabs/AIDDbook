@@ -14,6 +14,8 @@ related: [] # Example: [R0001, R0042, F0001]
 
 # {title}
 
+> This Spec defines how {system} must respond to {event}.
+
 ## Problem
 
 {problem-and-effect}
@@ -27,6 +29,12 @@ related: [] # Example: [R0001, R0042, F0001]
 - {excluded-behavior}
 
 ## Solution
+
+### Technical context
+
+Follow the [Blueprint](../programming.blueprint.md#architecture) for implementation decisions.
+
+{spec-specific-technical-constraints}
 
 ### {component}
 

@@ -1,5 +1,7 @@
 # AIDDbot references
 
+> Start here to find the working model and the change process.
+
 These documents are the source references for future AIDDbot guidance. They
 are maintained here while AIDDbook explains the model and its use.
 
