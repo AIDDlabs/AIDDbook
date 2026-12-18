@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 · 2026-12-18
+
+- Open the AstroBookings folder on GitHub from Repository layout.
+- Make file names easier to find on document cards and in example headers.
+- Preview README.md and AGENTS.md on Home. Follow links to the Brief, Blueprint, and Playbook.
+- Open GitHub files in a new tab or window with the Example link.
+
 ## 0.7.0 · 2026-12-18
 
 - Open each AstroBookings example on GitHub from its preview in the three area guides.

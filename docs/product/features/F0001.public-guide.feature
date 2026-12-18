@@ -134,6 +134,8 @@ Feature: Public guide
 
   @SC0014 @S0001R1
   Scenario: Open an example on GitHub
-    Given a reader selects a document in an area guide
-    When the reader selects "View on GitHub"
-    Then GitHub opens the AstroBookings file with the same name and content as the preview
+    Given a reader selects a document on Home or in an area guide
+    When the reader selects "Example"
+    Then the browser opens a new tab or window
+    And the original guide stays open
+    And GitHub opens the AstroBookings file with the same name and content as the preview

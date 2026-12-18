@@ -5,3 +5,9 @@
 09:46 INFO  Chrome displayed the selected example in each local guide.
 09:47 WARN  Released AIDDbook 0.7.0. Source: 58c8957. GitHub Pages: c7a3fba.
 09:47 INFO  All three public guides match the build. The GitHub brief returned HTTP 200.
+09:52 INFO  Verified all 18 Example links in the build. Each uses target=_blank and rel=noopener. bun run verify passed.
+09:54 INFO  Added Entry points to Home. Found 20 distinct Example links. bun run verify passed.
+10:00 INFO  Increased file name size and contrast on document cards. bun run verify passed.
+10:01 INFO  Applied the same file name style to example headers. bun run verify passed.
+10:02 INFO  Used green for static file names and blue for links. bun run verify passed.
+10:04 INFO  Verified the AstroBookings folder link in Repository layout. bun run verify passed.

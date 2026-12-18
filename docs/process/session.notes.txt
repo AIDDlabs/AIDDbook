@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Released 0.7.0. All three public guides match the build.
+- Added both entry points to Home. All 20 previews link to GitHub.
 
 NEXT
 ----

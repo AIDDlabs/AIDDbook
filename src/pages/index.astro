@@ -1,8 +1,13 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
+import DocumentBrowser from '../components/DocumentBrowser.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
 import { explainers } from '../explainers.mjs';
 
+const entryPoints = [
+  { id: 'readme', file: 'README.md', title: 'For people', description: 'Understand the project and get started.' },
+  { id: 'agents', file: 'AGENTS.md', title: 'For AI agents', description: 'Follow project rules and working instructions.' },
+].map(doc => ({ ...doc, source: doc.file, format: 'md', context: 'AstroBookings example' }));
 ---
 
 <Explainer title="AIDDbook · AI-driven development" section="home">
@@ -26,11 +31,32 @@ import { explainers } from '../explainers.mjs';
     </nav>
   </section>
 
+  <section class="entry-points" id="entry-points" aria-labelledby="entry-title">
+    <h2 id="entry-title">Entry points</h2>
+    <p>People and AI agents start here. Both files point to the
+      <a href="AIDD-Product.html#brief">Brief</a>,
+      <a href="AIDD-Programming.html#blueprint">Blueprint</a>, and
+      <a href="AIDD-Process.html#playbook">Playbook</a>.
+    </p>
+    <DocumentBrowser documents={entryPoints} />
+  </section>
+
   <RepositoryMap />
 
 </Explainer>
 
 <style>
+  .entry-points { margin-block-start: clamp(32px, 6vw, 64px); }
+  .entry-points h2 {
+    margin: 0;
+    font: 400 clamp(1.35rem, 3vw, 2rem)/1.2 Audiowide, system-ui, sans-serif;
+  }
+  .entry-points p { margin: 8px 0 16px; }
+  .entry-points :global(.area-documents) {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .entry-points :global(.document-preview pre) { white-space: pre-wrap; overflow-wrap: anywhere; }
+
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);

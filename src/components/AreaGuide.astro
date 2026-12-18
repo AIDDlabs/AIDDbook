@@ -1,105 +1,25 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import '../styles/area-guide.css';
+import DocumentBrowser from './DocumentBrowser.astro';
+import type { ComponentProps } from 'astro/types';
 
-interface DocumentExample {
-  id: string;
-  file: string;
-  pattern?: string;
-  title: string;
-  description: string;
-  source: string;
-  format: string;
-  context?: string;
-}
-
-interface Props {
+type Props = Pick<ComponentProps<typeof DocumentBrowser>, 'documents' | 'groups'> & {
   name: string;
   intro: string;
-  documents: DocumentExample[];
-  groups: { label: string; ids: string[] }[];
-}
+};
 
 const { name, intro, documents, groups } = Astro.props;
 const area = name.toLowerCase();
-const documentsById = new Map(documents.map(document => [document.id, document]));
-const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/';
-
-const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
-
-function lineStyle(line: string, metadata: boolean) {
-  if (metadata || /^\s*@/.test(line)) return 'syntax-metadata';
-  if (line.startsWith('> ')) return 'syntax-note';
-  if (line.startsWith('# ')) return 'syntax-heading syntax-title';
-  if (line.startsWith('### ')) return 'syntax-subheading';
-  if (/^(#|Feature:|\s*Scenario:|flowchart|erDiagram)/.test(line)) return 'syntax-heading';
-  if (/^\s*(Given|When|Then|And)\b|^- \[[ x]\] `R\d+`|^(LAST|NEXT|BLOCK|QUESTION)$/.test(line)) return 'syntax-keyword';
-  if (/^\||^\d{2}:\d{2}/.test(line)) return 'syntax-record';
-  return '';
-}
 ---
 
 <Explainer title={'AIDD · ' + name} section={area}>
-  <div class="area-guide" data-area-guide>
+  <div class="area-guide">
     <div class="area-hero">
       <h1>{name}</h1>
       <p>{intro} <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/examples/AstroBookings">Browse AstroBookings on GitHub</a></p>
     </div>
 
-    <div class="document-groups">
-      {groups.map(({ label, ids }, index) => (
-        <section class="document-group" aria-labelledby={'document-group-' + index}>
-          <h2 id={'document-group-' + index}>{label}</h2>
-          <ul class="area-documents">
-            {ids.map(id => {
-              const { title, file, description, pattern } = documentsById.get(id)!;
-              return (
-                <li>
-                  <a class:list={['document-card', { 'document-collection': pattern }]} href={'#' + id} data-document={id} aria-current={id === documents[0].id ? 'true' : undefined}>
-                    <strong>{title}</strong>
-                    <span class="document-path">
-                      {pattern && <span class="document-folder-icon" role="img" aria-label="Folder"></span>}
-                      <code>{file}{pattern && <><wbr />{pattern}</>}</code>
-                    </span>
-                    <span class="document-description">{description}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
-    </div>
-
-    <div class="document-previews">
-      {documents.map(({ id, file, title, format, source, context }) => {
-        const example = examples['../../examples/AstroBookings/' + source];
-        const lines = example.trimEnd().split(/\r?\n/);
-        const metadataEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
-        return (
-          <section class="document-preview" id={id} tabindex="-1" data-preview aria-labelledby={'preview-' + id}>
-            <div class="preview-header">
-              <div>
-                <p class="preview-context">{context ?? "Sign-in example"}</p>
-                <h2 id={'preview-' + id}>{title}</h2>
-              </div>
-              <a href={repository + source}>View on GitHub <span aria-hidden="true">↗</span></a>
-            </div>
-            <div class="preview-file"><code>{source.split('/').pop()}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
-            <pre tabindex="0" aria-label={'Example for ' + file}><code>{lines.map((line, index) => <>{index > 0 && '\n'}<span class={lineStyle(line, index <= metadataEnd)}>{line}</span></>)}</code></pre>
-            {id === 'roadmap' && (
-              <p class="roadmap-sources">
-                This example combines the time horizons from
-                <a href="https://www.prodpad.com/glossary/now-next-later-roadmap/">Janna Bastow’s Now, Next, Later</a>
-                with the goals and measures from
-                <a href="https://www.romanpichler.com/downloads/tools/GO-Product-Roadmap-with-Checklist.pdf">Roman Pichler’s GO Product Roadmap (PDF)</a>.
-              </p>
-            )}
-
-          </section>
-        );
-      })}
-    </div>
+    <DocumentBrowser {documents} {groups} />
 
     <section class="example-route" aria-labelledby="example-route-title">
       <h2 id="example-route-title">Follow the sign-in example</h2>
@@ -113,36 +33,3 @@ function lineStyle(line: string, metadata: boolean) {
     <slot />
   </div>
 </Explainer>
-
-<script>
-  const guide = document.querySelector('[data-area-guide]');
-  const cards = [...guide.querySelectorAll<HTMLAnchorElement>('[data-document]')];
-  const previews = [...guide.querySelectorAll<HTMLElement>('[data-preview]')];
-
-  function showDocument(id: string) {
-    for (const card of cards) {
-      if (card.dataset.document === id) card.setAttribute('aria-current', 'true');
-      else card.removeAttribute('aria-current');
-    }
-    for (const preview of previews) preview.hidden = preview.id !== id;
-  }
-
-  function showLocation() {
-    const id = location.hash.slice(1);
-    showDocument(previews.find(preview => preview.id === id)?.id ?? previews[0].id);
-  }
-
-  for (const card of cards) {
-    card.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const id = card.hash.slice(1);
-      if (location.hash !== card.hash) history.pushState(null, '', card.hash);
-      showDocument(id);
-      const preview = document.getElementById(id);
-      if (preview.getBoundingClientRect().top + 80 > window.innerHeight) preview.focus();
-    });
-  }
-  window.addEventListener('hashchange', showLocation);
-  showLocation();
-</script>

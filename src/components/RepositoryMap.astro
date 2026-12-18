@@ -24,7 +24,10 @@ for (const { directory, name } of catalogDocuments) {
 
 <section class="repository-map" id="repository-layout" aria-labelledby="repository-title">
   <div class="repository-heading">
-    <h2 id="repository-title">Repository layout</h2>
+    <div class="repository-title-row">
+      <h2 id="repository-title">Repository layout</h2>
+      <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/examples/AstroBookings" target="_blank" rel="noopener" aria-label="Example: Open the AstroBookings folder on GitHub">Example <span aria-hidden="true">↗</span></a>
+    </div>
     <p>Suggested paths from the repository root.</p>
   </div>
 
@@ -37,6 +40,15 @@ for (const { directory, name } of catalogDocuments) {
   .repository-map {
     margin-block-start: clamp(32px, 6vw, 64px);
     scroll-margin-top: 20px;
+  }
+
+  .repository-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: .875rem;
   }
 
   .repository-heading h2 {
