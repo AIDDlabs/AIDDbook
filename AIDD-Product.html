@@ -175,9 +175,9 @@
             </div>
           </div>
           <div class="preview-file"><code>product.brief.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for product.brief.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for product.brief.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Brief</span>
 <span class></span>
-<span class>Product brief for a space travel booking service.</span>
+<span class="syntax-note">&gt; This brief defines who uses AstroBookings and what the product must do.</span>
 <span class></span>
 <span class="syntax-note">&gt; [!NOTE]</span>
 <span class="syntax-note">&gt; AstroBookings is a fictional company. The service simulates</span>
@@ -204,6 +204,8 @@
 <span class></span>
 <span class="syntax-heading">## Scope</span>
 <span class></span>
+<span class>See the [roadmap](../../ROADMAP.md) for product priorities.</span>
+<span class></span>
 <span class="syntax-subheading">### In scope</span>
 <span class>- Register rockets and set their seat capacity.</span>
 <span class>- Schedule launches and set the fare and minimum occupancy.</span>
@@ -214,7 +216,20 @@
 <span class></span>
 <span class="syntax-subheading">### Out of scope</span>
 <span class>- Process real payments.</span>
-<span class>- Control rockets during flight.</span></code></pre>
+<span class>- Control rockets during flight.</span>
+<span class></span>
+<span class="syntax-heading">## Domain</span>
+<span class></span>
+<span class>Use the [glossary](glossary.md) for business terms.</span>
+<span class>Check the [domain diagram](domain.diagram.md) before you change a business rule.</span>
+<span class></span>
+<span class="syntax-heading">## User interface</span>
+<span class></span>
+<span class>Follow the [design system](DESIGN.md) when you change the launch card.</span>
+<span class></span>
+<span class="syntax-heading">## Behavior</span>
+<span class></span>
+<span class>See the [sign-in scenarios](features/F0001.sign-in.feature) for passenger access.</span></code></pre>
           
 
         </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
@@ -229,9 +244,9 @@
             </div>
           </div>
           <div class="preview-file"><code>domain.diagram.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for domain.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for domain.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Domain diagram</span>
 <span class></span>
-<span class>Domain diagram for space travel bookings and refunds.</span>
+<span class="syntax-note">&gt; This diagram shows how the parts of AstroBookings relate to each other.</span>
 <span class></span>
 <span class="syntax-heading">## Reservations</span>
 <span class></span>
@@ -269,7 +284,8 @@
             </div>
           </div>
           <div class="preview-file"><code>F0001.sign-in.feature</code><span>Gherkin</span></div>
-          <pre tabindex="0" aria-label="Example for features/"><code><span class="syntax-metadata">@F0001 @S0001</span>
+          <pre tabindex="0" aria-label="Example for features/"><code><span class="syntax-heading syntax-title"># Product scope: [Brief](../product.brief.md#scope)</span>
+<span class="syntax-metadata">@F0001 @S0001</span>
 <span class="syntax-heading">Feature: Passenger sign-in</span>
 <span class>  Passengers sign in to AstroBookings to view their bookings.</span>
 <span class></span>
@@ -293,9 +309,9 @@
             </div>
           </div>
           <div class="preview-file"><code>glossary.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for glossary.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for glossary.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Glossary</span>
 <span class></span>
-<span class>Glossary of terms for launch planning and passenger bookings.</span>
+<span class="syntax-note">&gt; Use these definitions for the terms in AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Launch planning</span>
 <span class></span>
@@ -364,9 +380,9 @@
 <span class="syntax-metadata">  canceled: &quot;#FDA4AF&quot;</span>
 <span class="syntax-metadata">---</span>
 <span class></span>
-<span class="syntax-heading syntax-title"># AstroBookings</span>
+<span class="syntax-heading syntax-title"># AstroBookings — Design system</span>
 <span class></span>
-<span class>Design system for launch schedules and passenger bookings.</span>
+<span class="syntax-note">&gt; Use these rules to design the user interface for AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Overview</span>
 <span class></span>
@@ -413,9 +429,9 @@
             </div>
           </div>
           <div class="preview-file"><code>ROADMAP.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for ROADMAP.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for ROADMAP.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Roadmap</span>
 <span class></span>
-<span class>Product roadmap for passenger bookings and launch operations.</span>
+<span class="syntax-note">&gt; See which goals the team plans to meet for AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Now</span>
 <span class></span>

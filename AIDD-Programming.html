@@ -166,11 +166,13 @@
             </div>
           </div>
           <div class="preview-file"><code>programming.blueprint.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for programming.blueprint.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for programming.blueprint.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Blueprint</span>
 <span class></span>
-<span class>Technical blueprint for the booking system and its payment simulator.</span>
+<span class="syntax-note">&gt; This blueprint describes how the components of AstroBookings work together.</span>
 <span class></span>
 <span class="syntax-heading">## Architecture</span>
+<span class></span>
+<span class>Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.</span>
 <span class></span>
 <span class="syntax-subheading">### Web client</span>
 <span class>Use Astro to build a static site.</span>
@@ -204,6 +206,10 @@
 <span class>Use the payment ID as the refund key. If the API repeats a</span>
 <span class>request, the simulator must return the original refund result.</span>
 <span class></span>
+<span class="syntax-heading">## Requirements</span>
+<span class></span>
+<span class>Check the Specs for [sign-in](specs/S0001.sign-in.spec.md) and [full launches](specs/S0010.show-sold-out.spec.md).</span>
+<span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
 <span class>- Submit two requests for the last seat at the same time.</span>
@@ -224,9 +230,9 @@
             </div>
           </div>
           <div class="preview-file"><code>architecture.diagram.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for architecture.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for architecture.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Architecture diagram</span>
 <span class></span>
-<span class>Architecture diagram for the web client and booking API.</span>
+<span class="syntax-note">&gt; This diagram shows how the components of AstroBookings exchange data.</span>
 <span class></span>
 <span class="syntax-heading">## System components</span>
 <span class></span>
@@ -277,7 +283,7 @@
 <span class></span>
 <span class="syntax-heading syntax-title"># Passenger sign-in</span>
 <span class></span>
-<span class>Living Spec for access to passenger accounts in AstroBookings.</span>
+<span class="syntax-note">&gt; This Spec defines how passengers sign in to AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Problem</span>
 <span class></span>
@@ -296,6 +302,11 @@
 <span class>- Password recovery.</span>
 <span class></span>
 <span class="syntax-heading">## Solution</span>
+<span class></span>
+<span class="syntax-subheading">### Technical context</span>
+<span class></span>
+<span class>Use the [web client](../programming.blueprint.md#web-client) for the sign-in form.</span>
+<span class>Handle session requests in the [booking API](../programming.blueprint.md#booking-api).</span>
 <span class></span>
 <span class="syntax-subheading">### Sign-in form and API</span>
 <span class></span>
@@ -339,12 +350,13 @@
 <span class></span>
 <span class="syntax-heading syntax-title"># Show when a launch is full</span>
 <span class></span>
-<span class>Spec for a change to the AstroBookings launch card.</span>
+<span class="syntax-note">&gt; This Spec defines what passengers see when a launch is full.</span>
 <span class></span>
 <span class="syntax-heading">## Problem</span>
 <span class></span>
 <span class>The card still shows “Book a seat” when no seats remain.</span>
 <span class>Passengers start a booking that they cannot complete.</span>
+<span class>See [issue I0002](../../../ISSUELOG.md).</span>
 <span class></span>
 <span class="syntax-subheading">### Business rules</span>
 <span class></span>
@@ -358,6 +370,11 @@
 <span class>- Waiting lists for full launches.</span>
 <span class></span>
 <span class="syntax-heading">## Solution</span>
+<span class></span>
+<span class="syntax-subheading">### Technical context</span>
+<span class></span>
+<span class>Use the [web client](../programming.blueprint.md#web-client) to display availability.</span>
+<span class>Keep [seat allocation](../programming.blueprint.md#seat-allocation) in the API.</span>
 <span class></span>
 <span class="syntax-subheading">### Launch card</span>
 <span class></span>
@@ -389,9 +406,9 @@
             </div>
           </div>
           <div class="preview-file"><code>ADR.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for ADR.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for ADR.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Architecture decisions</span>
 <span class></span>
-<span class>Architecture decisions for the booking system.</span>
+<span class="syntax-note">&gt; Each record explains a technical decision for AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## ADR 001 · Use Hono on Bun</span>
 <span class></span>

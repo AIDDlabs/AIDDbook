@@ -184,9 +184,9 @@
             </div>
           </div>
           <div class="preview-file"><code>process.playbook.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for process.playbook.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for process.playbook.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Playbook</span>
 <span class></span>
-<span class>Work instructions for developers and agents.</span>
+<span class="syntax-note">&gt; Follow these steps to change, verify, and release AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Language</span>
 <span class></span>
@@ -197,11 +197,13 @@
 <span class></span>
 <span class="syntax-heading">## Session start</span>
 <span class></span>
-<span class>Read `docs/process/session.notes.txt`.</span>
+<span class>Read [session notes](session.notes.txt).</span>
 <span class>Run `git status` to check the branch and local changes.</span>
 <span class>Check the latest results in `docs/process/logs/YYYY-MM-DD.log`.</span>
 <span class></span>
-<span class="syntax-heading">## Allowed change paths</span>
+<span class="syntax-heading">## Change paths</span>
+<span class></span>
+<span class>Use the [workflow](workflow.diagram.md) to select a path.</span>
 <span class></span>
 <span class="syntax-subheading">### Spec-anchored</span>
 <span class>If a living Spec covers the change, open a Request.</span>
@@ -248,7 +250,7 @@
 <span class>Check the changed functions in a browser.</span>
 <span class>Use the mock gateway for payment and refund tests.</span>
 <span class></span>
-<span class>Record changes that affect users in `CHANGELOG.md`.</span>
+<span class>Record changes that affect users in [CHANGELOG.md](../../CHANGELOG.md).</span>
 <span class>After release, archive closed Requests and completed temporary Specs.</span>
 <span class>Keep living Specs and applicable Features in place.</span>
 <span class></span>
@@ -266,11 +268,23 @@
 <span class>Keep resolved entries.</span>
 <span class></span>
 <span class="syntax-subheading">### Before you stop</span>
-<span class>Update `docs/process/session.notes.txt`.</span>
+<span class>Update [session notes](session.notes.txt).</span>
 <span class>- LAST gives the last result.</span>
 <span class>- NEXT gives the next action.</span>
 <span class>- BLOCK lists the obstacles. Write None if there are no obstacles.</span>
-<span class>- QUESTION lists decisions that the team still needs to make.</span></code></pre>
+<span class>- QUESTION lists decisions that the team still needs to make.</span>
+<span class></span>
+<span class="syntax-heading">## Trace a sign-in fix</span>
+<span class></span>
+<span class>The [session notes](session.notes.txt) show the handover after the first failed test.</span>
+<span class>Compare the [scenario](../product/features/F0001.sign-in.feature) with the [sign-in requirements](../programming/specs/S0001.sign-in.spec.md).</span>
+<span class>The [daily log](logs/2026-12-17.log) records the fix and the test results.</span>
+<span class>See the [closed Request](requests/archive/R0042.reject-incorrect-password.request.md) and the [release notes](../../CHANGELOG.md).</span>
+<span class></span>
+<span class="syntax-heading">## Review an open issue</span>
+<span class></span>
+<span class>Compare [issue I0002](../../ISSUELOG.md) with the [Spec for full launches](../programming/specs/S0010.show-sold-out.spec.md).</span>
+<span class>Check the launch card against the [design system](../product/DESIGN.md).</span></code></pre>
           
 
         </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
@@ -285,9 +299,9 @@
             </div>
           </div>
           <div class="preview-file"><code>workflow.diagram.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for workflow.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for workflow.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Workflow diagram</span>
 <span class></span>
-<span class>Workflow for a change from the first decision to release.</span>
+<span class="syntax-note">&gt; Use this diagram to select a change path for AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Select a change path</span>
 <span class></span>
@@ -350,7 +364,7 @@
 <span class></span>
 <span class="syntax-heading syntax-title"># Reject an incorrect password</span>
 <span class></span>
-<span class>Change request for passenger sign-in in AstroBookings.</span>
+<span class="syntax-note">&gt; Reject incorrect passwords when passengers sign in to AstroBookings.</span>
 <span class></span>
 <span class="syntax-heading">## Problem</span>
 <span class></span>
@@ -374,7 +388,8 @@
 <span class>password and created no session.</span>
 <span class>The check for S0001R2 also passed with valid credentials.</span>
 <span class></span>
-<span class>The team released the fix in version 1.2.0.</span></code></pre>
+<span class>See the [daily log](../../logs/2026-12-17.log) for the test results.</span>
+<span class>The team released the fix in [version 1.2.0](../../../../CHANGELOG.md#120---2026-12-17).</span></code></pre>
           
 
         </section><section class="document-preview" id="session" tabindex="-1" data-preview aria-labelledby="preview-session">
@@ -447,7 +462,9 @@
             </div>
           </div>
           <div class="preview-file"><code>ISSUELOG.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings issue log</span>
+          <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Issue log</span>
+<span class></span>
+<span class="syntax-note">&gt; Track each problem in AstroBookings from the first report to the final check.</span>
 <span class></span>
 <span class="syntax-record">| ID | Type | Status | Finding | References | Result |</span>
 <span class="syntax-record">|---|---|---|---|---|---|</span>
@@ -467,9 +484,9 @@
             </div>
           </div>
           <div class="preview-file"><code>CHANGELOG.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for CHANGELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings</span>
+          <pre tabindex="0" aria-label="Example for CHANGELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Changelog</span>
 <span class></span>
-<span class>Changelog for passengers and operators.</span>
+<span class="syntax-note">&gt; Each entry describes a change that affects users of AstroBookings.</span>
 <span class></span>
 <span class>This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).</span>
 <span class></span>
@@ -480,7 +497,7 @@
 <span class="syntax-subheading">### Security</span>
 <span class></span>
 <span class>- Fixed a sign-in error that allowed access to a passenger</span>
-<span class>  account with an incorrect password.</span></code></pre>
+<span class>  account with an incorrect password. See [R0042](docs/process/requests/archive/R0042.reject-incorrect-password.request.md).</span></code></pre>
           
 
         </section>
