@@ -18,3 +18,6 @@
 10:23 INFO  Parsed three YAML headers and checked local Markdown links.
 10:24 INFO  bun run verify passed with 19 templates and 20 preview links.
 10:25 INFO  Linked Catalog file names to templates. All 19 Catalog links passed local checks.
+10:27 INFO  Five Chrome checks passed for Home, Catalog, and both Spec variants.
+10:27 WARN  Released AIDDbook 0.9.0. Source: a156fdb. GitHub Pages: 258710c.
+10:28 INFO  All five public pages match the build. GitHub served all 19 templates and the folder.

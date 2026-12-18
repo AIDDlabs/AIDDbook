@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Added 19 templates. Local checks passed for all 20 preview links.
+- Released 0.9.0. All 19 templates and five public pages passed the checks.
 
 NEXT
 ----
-- Review the templates and complete the browser checks for R0023.
+- Complete the browser checks for R0023.
 
 BLOCK
 -----
