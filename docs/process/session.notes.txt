@@ -3,7 +3,7 @@ Session notes
 
 LAST
 ----
-- Added both entry points to Home. All 20 previews link to GitHub.
+- Released 0.8.0. Home and the three guides match the build. All 21 GitHub links passed.
 
 NEXT
 ----

@@ -11,3 +11,6 @@
 10:01 INFO  Applied the same file name style to example headers. bun run verify passed.
 10:02 INFO  Used green for static file names and blue for links. bun run verify passed.
 10:04 INFO  Verified the AstroBookings folder link in Repository layout. bun run verify passed.
+10:07 INFO  Chrome displayed the selected example in five checks at two window sizes.
+10:07 WARN  Released AIDDbook 0.8.0. Source: 12aa9d4. GitHub Pages: aced3b1.
+10:08 INFO  Home and all three guides match the build. All 20 files and the folder returned successful responses.
