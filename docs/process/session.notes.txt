@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Released 0.8.0. Home and the three guides match the build. All 21 GitHub links passed.
+- Added 19 templates. Local checks passed for all 20 preview links.
 
 NEXT
 ----
-- Complete the desktop and mobile checks for R0023.
+- Review the templates and complete the browser checks for R0023.
 
 BLOCK
 -----

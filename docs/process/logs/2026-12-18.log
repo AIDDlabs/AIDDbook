@@ -14,3 +14,7 @@
 10:07 INFO  Chrome displayed the selected example in five checks at two window sizes.
 10:07 WARN  Released AIDDbook 0.8.0. Source: 12aa9d4. GitHub Pages: aced3b1.
 10:08 INFO  Home and all three guides match the build. All 20 files and the folder returned successful responses.
+10:23 INFO  Added 19 templates and links from Repository layout and the previews.
+10:23 INFO  Parsed three YAML headers and checked local Markdown links.
+10:24 INFO  bun run verify passed with 19 templates and 20 preview links.
+10:25 INFO  Linked Catalog file names to templates. All 19 Catalog links passed local checks.

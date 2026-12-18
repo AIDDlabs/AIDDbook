@@ -56,12 +56,12 @@ import behavior from '../scripts/catalog.js?raw';
 </details>
 <div class="table-wrap" role="region" aria-label="Document types by area, scope, and evolution" tabindex="0">
 <table class="documents">
-<caption>Suggested paths from the repository root</caption>
+<caption>Paths from the repository root. Select a file name to open its template on GitHub.</caption>
 <thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Scope</th><th scope="col">Evolution</th></tr></thead>
 <tbody>
 {catalogDocuments.map(({ directory, name, areas, variants }) => (
   <tr data-area={areas.join(" ")} data-variants={JSON.stringify(variants)}>
-    <th scope="row"><code><span class="path-directory">{directory}</span><wbr />{name}</code></th>
+    <th scope="row"><code><span class="path-directory">{directory}</span><wbr /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/templates/' + directory + name} target="_blank" rel="noopener">{name}<span aria-hidden="true"> ↗</span></a></code></th>
     <td>{areas.join(", ") || "—"}</td>
     <td>{variants.map(({ scope }, index) => <div data-variant-index={index}>{scope}</div>)}</td>
     <td class="evolution">{variants.map(({ evolution, label }, index) => (

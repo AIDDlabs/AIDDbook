@@ -139,6 +139,7 @@
 }
 
 .preview-header h2 { margin: 0; font-size: 1rem; font-weight: 500; color: var(--ink); }
+.document-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .preview-header a { font-size: .875rem; }
 
 .preview-context {

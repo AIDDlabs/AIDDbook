@@ -1,4 +1,5 @@
 ---
+import { catalogDocuments } from '../catalog-documents.mjs';
 import '../styles/area-guide.css';
 
 interface DocumentExample {
@@ -19,7 +20,8 @@ interface Props {
 
 const { documents, groups = [{ label: '', ids: documents.map(doc => doc.id) }] } = Astro.props;
 const documentsById = new Map(documents.map(document => [document.id, document]));
-const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/';
+const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/';
+const templates = new Map(catalogDocuments.map(({ directory, name }) => [name, directory + name]));
 
 const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
 
@@ -62,7 +64,9 @@ function lineStyle(line: string, metadata: boolean) {
   </div>
 
   <div class="document-previews">
-    {documents.map(({ id, file, title, format, source, context }) => {
+    {documents.map(({ id, file, title, format, source, context, pattern }) => {
+      const template = templates.get(pattern ?? file);
+      if (!template) throw new Error('Missing template for ' + file);
       const example = examples['../../examples/AstroBookings/' + source];
       const lines = example.trimEnd().split(/\r?\n/);
       const metadataEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
@@ -73,7 +77,10 @@ function lineStyle(line: string, metadata: boolean) {
               <p class="preview-context">{context ?? "Sign-in example"}</p>
               <h2 id={'preview-' + id}>{title}</h2>
             </div>
-            <a href={repository + source} target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+            <div class="document-links">
+              <a href={repository + 'templates/' + template} target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href={repository + 'examples/AstroBookings/' + source} target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <div class="preview-file"><code>{source.split('/').pop()}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
           <pre tabindex="0" aria-label={'Example for ' + file}><code>{lines.map((line, index) => <>{index > 0 && '\n'}<span class={lineStyle(line, index <= metadataEnd)}>{line}</span></>)}</code></pre>

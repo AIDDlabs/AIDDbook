@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 · 2026-12-18
+
+- Open a reusable template from each preview or Catalog file name. Get all 19 templates from Repository layout.
+
 ## 0.8.0 · 2026-12-18
 
 - Open the AstroBookings folder on GitHub from Repository layout.

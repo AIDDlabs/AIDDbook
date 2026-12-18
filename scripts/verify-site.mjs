@@ -1,3 +1,4 @@
+import { catalogDocuments } from '../src/catalog-documents.mjs';
 import config from '../astro.config.mjs';
 import { aiddlabs, explainers, navigation } from '../src/explainers.mjs';
 
@@ -71,3 +72,32 @@ for (const name of routeNames) {
 }
 
 console.log(`Verified the home directory, navigation, and footer on ${routeNames.length + 1} pages.`);
+
+const templatePaths = catalogDocuments.map(({ directory, name }) => directory + name);
+for (const path of templatePaths) {
+  const file = Bun.file(new URL('../templates/' + path, import.meta.url));
+  if (!await file.exists()) throw new Error('Missing template: ' + path);
+}
+const catalogLinks = [];
+await new HTMLRewriter()
+  .on('.documents th a[target="_blank"]', {
+    element(anchor) { catalogLinks.push(anchor.getAttribute('href')); },
+  })
+  .transform(new Response(await Bun.file(new URL('AIDD-Catalog.html', output)).text())).text();
+expectLinks(catalogLinks, templatePaths.map(path => 'https://github.com/AIDDlabs/AIDDbook/blob/main/templates/' + path), 'Catalog templates');
+
+const templateLinks = [];
+for (const page of ['index.html', 'AIDD-Product.html', 'AIDD-Programming.html', 'AIDD-Process.html']) {
+  const html = await Bun.file(new URL(page, output)).text();
+  await new HTMLRewriter()
+    .on('.document-preview a[target="_blank"]', {
+      element(anchor) {
+        const prefix = 'https://github.com/AIDDlabs/AIDDbook/blob/main/templates/';
+        const href = anchor.getAttribute('href');
+        if (href?.startsWith(prefix)) templateLinks.push(href.slice(prefix.length));
+      },
+    })
+    .transform(new Response(html)).text();
+}
+expectLinks(templateLinks.sort(), [...templatePaths, 'docs/programming/specs/id.slug.spec.md'].sort(), 'Template links');
+console.log(`Verified ${templatePaths.length} templates and ${templateLinks.length} preview links.`);
