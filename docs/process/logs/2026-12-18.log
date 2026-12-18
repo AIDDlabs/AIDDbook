@@ -2,3 +2,6 @@
 09:32 ERROR The validator rejected two active Requests for S0001.
 09:33 INFO  Added the work to R0023. Removed the duplicate Request.
 09:33 INFO  bun run verify passed. All 18 GitHub paths and previews match local files.
+09:46 INFO  Chrome displayed the selected example in each local guide.
+09:47 WARN  Released AIDDbook 0.7.0. Source: 58c8957. GitHub Pages: c7a3fba.
+09:47 INFO  All three public guides match the build. The GitHub brief returned HTTP 200.
