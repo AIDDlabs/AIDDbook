@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 · 2026-12-18
+
+- Open each AstroBookings example on GitHub from its preview in the three area guides.
+
 ## 0.6.0 · 2026-12-17
 
 - Use AstroBookings examples across the Product, Programming, and Process guides.

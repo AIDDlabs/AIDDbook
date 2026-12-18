@@ -1,0 +1,21 @@
+Session notes
+=============
+
+LAST
+----
+- Reproduced the sign-in defect in R0042.
+  SC0001 failed. An incorrect password opened a session.
+
+NEXT
+----
+- Fix the password check in POST /sessions.
+- Run SC0001 again. Check that no session starts.
+- Check that a valid password still opens a session.
+
+BLOCK
+-----
+- None.
+
+QUESTION
+--------
+- What message should passengers see if sign-in fails?

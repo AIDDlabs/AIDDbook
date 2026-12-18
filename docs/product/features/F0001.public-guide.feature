@@ -131,3 +131,9 @@ Feature: Public guide
     Then ISSUELOG.md accepts the finding with an ID, type, status, and applicable references
     And the entry remains in the log after resolution
     And the procedure requires no Report
+
+  @SC0014 @S0001R1
+  Scenario: Open an example on GitHub
+    Given a reader selects a document in an area guide
+    When the reader selects "View on GitHub"
+    Then GitHub opens the AstroBookings file with the same name and content as the preview

@@ -1,0 +1,14 @@
+# AstroBookings
+
+Changelog for passengers and operators.
+
+This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+## 1.2.0 - 2026-12-17
+
+### Security
+
+- Fixed a sign-in error that allowed access to a passenger
+  account with an incorrect password.

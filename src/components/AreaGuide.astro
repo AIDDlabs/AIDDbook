@@ -11,7 +11,6 @@ interface DocumentExample {
   source: string;
   format: string;
   context?: string;
-  example: string;
 }
 
 interface Props {
@@ -24,12 +23,9 @@ interface Props {
 const { name, intro, documents, groups } = Astro.props;
 const area = name.toLowerCase();
 const documentsById = new Map(documents.map(document => [document.id, document]));
-const repository = 'https://github.com/AIDDlabs/AIDDbook';
+const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/';
 
-function sourceUrl(source: string) {
-  const view = source.endsWith('/') ? 'tree' : 'blob';
-  return repository + '/' + view + '/main/' + source;
-}
+const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
 
 function lineStyle(line: string, metadata: boolean) {
   if (metadata || /^\s*@/.test(line)) return 'syntax-metadata';
@@ -47,7 +43,7 @@ function lineStyle(line: string, metadata: boolean) {
   <div class="area-guide" data-area-guide>
     <div class="area-hero">
       <h1>{name}</h1>
-      <p>{intro}</p>
+      <p>{intro} <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/examples/AstroBookings">Browse AstroBookings on GitHub</a></p>
     </div>
 
     <div class="document-groups">
@@ -76,8 +72,9 @@ function lineStyle(line: string, metadata: boolean) {
     </div>
 
     <div class="document-previews">
-      {documents.map(({ id, file, title, format, source, example, context, pattern }) => {
-        const lines = example.split('\n');
+      {documents.map(({ id, file, title, format, source, context }) => {
+        const example = examples['../../examples/AstroBookings/' + source];
+        const lines = example.trimEnd().split(/\r?\n/);
         const metadataEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
         return (
           <section class="document-preview" id={id} tabindex="-1" data-preview aria-labelledby={'preview-' + id}>
@@ -86,9 +83,9 @@ function lineStyle(line: string, metadata: boolean) {
                 <p class="preview-context">{context ?? "Sign-in example"}</p>
                 <h2 id={'preview-' + id}>{title}</h2>
               </div>
-              {source && <a href={sourceUrl(source)}>View in repository <span aria-hidden="true">↗</span></a>}
+              <a href={repository + source}>View on GitHub <span aria-hidden="true">↗</span></a>
             </div>
-            <div class="preview-file"><code>{pattern ? file + pattern : file}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
+            <div class="preview-file"><code>{source.split('/').pop()}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
             <pre tabindex="0" aria-label={'Example for ' + file}><code>{lines.map((line, index) => <>{index > 0 && '\n'}<span class={lineStyle(line, index <= metadataEnd)}>{line}</span></>)}</code></pre>
             {id === 'roadmap' && (
               <p class="roadmap-sources">

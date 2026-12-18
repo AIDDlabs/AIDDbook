@@ -3,12 +3,12 @@ Session notes
 
 LAST
 ----
-- Released 0.6.0. All three public guides match the local build.
+- Added AstroBookings to R0023. All 18 previews match their files. Local checks passed.
 
 NEXT
 ----
-- Complete desktop and mobile browser checks for R0023.
+- Check R0023 on desktop and mobile. Test GitHub links after the approved push.
 
 BLOCK
 -----
-- Browser automation was unavailable.
+- The example files are not on main yet.
