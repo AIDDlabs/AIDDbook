@@ -31,3 +31,8 @@
 11:43 INFO  Checked 64 filter combinations at each width. All results matched S0001R9.
 11:44 INFO  All 41 GitHub links returned HTTP 200. Only the three corrected AstroBookings files differ from main.
 11:44 INFO  Added the S0001R9 Catalog comparison. bun run verify and git diff --check passed.
+11:46 ERROR The raw URL for the example Playbook still served the previous text after the push.
+11:47 INFO  Verified the Playbook at the source commit and checked the file ID on main.
+11:47 INFO  Removed unused empty directories and the local Windows cache directory in the project.
+11:47 WARN  Released 0.9.1. Source: a44d34d. GitHub Pages: 8d0dee8.
+11:48 INFO  Verified the three corrected GitHub examples. All 12 public pages matched the build. Closed R0023.

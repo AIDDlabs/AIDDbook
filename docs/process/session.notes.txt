@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Verified S0001R9. Three corrected AstroBookings files still differ from main.
+- Released 0.9.1. Verified all 12 public pages and closed R0023.
 
 NEXT
 ----
-- Check the three files for S0001R1 and verify release 0.9.1.
+- Select the next change with the owner.
 
 BLOCK
 -----
