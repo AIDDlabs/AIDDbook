@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- R0028: Removed INSTALL.md. Moved the agent guidance into HTML comments in the README, AGENTS, and Playbook templates and in AstroBookings.
+- Closed and archived R0028. INSTALL.md is removed. The templates guide agents in comments. The Playbook closes a Request on owner approval.
 
 NEXT
 ----
-- Get owner review of R0028. Test the prompt with an agent on one new and one existing project. Tag the next release.
+- Test the prompt with an agent on one new and one existing project. Tag the next release.
 
 BLOCK
 -----

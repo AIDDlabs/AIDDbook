@@ -31,12 +31,12 @@ Use Bun 1.4.5 and Node.js 24.
 ## Verification and release
 
 - Run `bun run check` to build the site with Astro and check JavaScript types with Bun.
-- Check the affected interactions in a browser before publication.
-- Record the verification result before you close a Request.
+- Check the affected interactions in a browser when the change affects the site.
+- Close a Request when the owner approves it. Record the checks that ran in the Result section. Archive the Request.
 - Push the approved source changes to `main`. Run `bun run release` when the owner authorizes publication. This command runs `bun run check`, then pushes `gh-pages`.
 - Tag the released source commit with `v` and the `package.json` version, for example `v0.9.4`. Push the tag. Projects use the tag as a fixed template source.
 - For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
-- Check the public URL after publication. Close the Request after the checks pass. Record the result, archive the Request, then commit and push those records to `main`.
+- Check the public URL after publication. Record the result in the daily log. Record a failure in the issue log.
 
 ## Sessions
 
