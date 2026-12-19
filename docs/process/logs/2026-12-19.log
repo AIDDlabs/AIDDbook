@@ -8,3 +8,4 @@
 09:42 INFO  R0029: All 16 scenario IDs exist once. Design tokens unchanged. New links have targets. bun run check passed: 13 pages, no type errors.
 09:42 WARN  Five archived Requests (R0001 to R0004, R0008) link to paths that no longer exist. Not changed by R0029.
 09:43 INFO  The owner approved R0029. Closed and archived R0029.
+09:44 INFO  Fixed five old links in R0001 to R0004 and R0008. All 156 local links have targets.
