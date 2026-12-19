@@ -11,7 +11,7 @@ BLOCK
 
 LAST
 ----
-- Closed R0031. The AIDDbot references are foundation.md, change-model.md, and SDLC-SDD.md, each with 100 lines or less.
+- Released 0.9.7 and tagged v0.9.7. All 13 public pages matched the build.
 
 QUESTION
 --------
