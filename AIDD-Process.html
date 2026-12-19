@@ -191,90 +191,51 @@
           <div class="preview-file"><code>process.playbook.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for process.playbook.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Playbook</span>
 <span class></span>
-<span class="syntax-note">&gt; Follow these steps to change, verify, and release AstroBookings.</span>
+<span class="syntax-note">&gt; Change, verify, and release AstroBookings so that each change has a reason, a proof, and a record.</span>
 <span class></span>
-<span class="syntax-heading">## Language</span>
+<span class="syntax-heading">## Goals</span>
 <span class></span>
-<span class>Use English as the default language.</span>
-<span class>Use ASD-STE100 (Simplified Technical English) for documents</span>
-<span class>and instructions. Use short sentences. Give one instruction</span>
-<span class>per sentence. Use the terms in the project glossary.</span>
-<span class></span>
-<span class="syntax-heading">## Session start</span>
-<span class></span>
-<span class>Read [session notes](session.notes.txt).</span>
-<span class>Run `git status` to check the branch and local changes.</span>
-<span class>Check the latest results in `docs/process/logs/YYYY-MM-DD.log`.</span>
+<span class>- Each change has a clear reason and a check that proves it.</span>
+<span class>- The next session, human or agent, can continue without questions.</span>
+<span class>- Documents stay short because agents load them as context. Keep each document at 100 lines or less. The changelog and the daily logs can be longer.</span>
 <span class></span>
 <span class="syntax-heading">## Change paths</span>
 <span class></span>
-<span class>The user can specify one path for all changes or set conditions for each path.</span>
-<span class>Follow those instructions. See the [workflow](workflow.diagram.md) for the documents.</span>
+<span class>Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.</span>
+<span class>See the [workflow](workflow.diagram.md).</span>
 <span class></span>
-<span class>- Spec-less: No Request or Spec is necessary.</span>
-<span class>- Spec-first: Write a temporary Spec. Archive it after verification.</span>
-<span class>- Spec-anchored: Open one Request. Create or update living Specs only if necessary. Archive the Request at closure.</span>
+<span class>- Spec-less: The change does not alter documented behavior.</span>
+<span class>- Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.</span>
+<span class>- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.</span>
 <span class></span>
-<span class>Keep applicable Features on all paths.</span>
-<span class>For Spec-anchored changes, list the affected Spec IDs in `related` in the Request. Keep existing IDs.</span>
+<span class>Keep the Features that still apply on all paths.</span>
+<span class>IDs are unique in the project. Search the archives too before you assign a new ID.</span>
 <span class></span>
 <span class>&lt;!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: --&gt;</span>
 <span class>&lt;!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs --&gt;</span>
 <span class></span>
 <span class="syntax-heading">## Git workflow</span>
 <span class></span>
-<span class="syntax-subheading">### Branches</span>
-<span class>Create a short-lived branch from `main` for each change.</span>
-<span class>Use `&lt;type&gt;/&lt;id&gt;-&lt;slug&gt;`. Copy the values from the active document.</span>
-<span class></span>
-<span class>- Spec-anchored: Use the active Request.</span>
-<span class>  Example: `fix/R0042-reject-incorrect-password`.</span>
-<span class>- Spec-first: Use the temporary Spec.</span>
-<span class>  Example: `fix/S0010-show-sold-out`.</span>
-<span class>- Spec-less: If there is no ID, use `&lt;type&gt;/&lt;slug&gt;`.</span>
-<span class>  Example: `docs/correct-spelling`.</span>
-<span class></span>
-<span class="syntax-subheading">### Commits</span>
-<span class>Use Conventional Commits. Make one change per commit.</span>
-<span class>Example: `fix(auth): reject incorrect passwords`.</span>
-<span class></span>
-<span class="syntax-subheading">### Integration</span>
-<span class>Open a pull request against `main`.</span>
-<span class>Include the check results and the change ID if available.</span>
-<span class>Merge after approval and successful checks.</span>
-<span class>Delete the branch after the merge.</span>
+<span class>Use one short-lived branch from `main` for each change. Name it `&lt;type&gt;/&lt;id&gt;-&lt;slug&gt;` from the active document,</span>
+<span class>for example `fix/R0042-reject-incorrect-password`. Without an ID, use `&lt;type&gt;/&lt;slug&gt;`.</span>
+<span class>Use Conventional Commits, one change per commit, for example `fix(auth): reject incorrect passwords`.</span>
+<span class>Open a pull request against `main` with the check results and the change ID. Merge after approval and successful checks.</span>
 <span class></span>
 <span class="syntax-heading">## Verification and release</span>
 <span class></span>
-<span class>Run the API tests with `bun test`.</span>
-<span class>Build the web client with `vp run build`.</span>
-<span class>Check the changed functions in a browser.</span>
-<span class>Use the mock gateway for payment and refund tests.</span>
-<span class></span>
-<span class>Record changes that affect users in [CHANGELOG.md](../../CHANGELOG.md).</span>
+<span class>A change is done when `bun test` and `vp run build` pass, a browser check of the changed functions passes,</span>
+<span class>and the [daily log](logs/2026-12-17.log) records the result.</span>
+<span class>Use only the mock gateway for payments and refunds, because real payment data must never enter the system.</span>
+<span class>Record user changes in [CHANGELOG.md](../../CHANGELOG.md).</span>
 <span class>After release, archive closed Requests and completed temporary Specs.</span>
-<span class>Keep living Specs and applicable Features in place.</span>
 <span class></span>
 <span class="syntax-heading">## Session records</span>
 <span class></span>
-<span class="syntax-subheading">### During work</span>
-<span class>Record actions and check results in the daily log.</span>
-<span class>Use INFO for progress, ERROR for failures, and WARN for releases.</span>
-<span class></span>
-<span class="syntax-subheading">### Issue log</span>
-<span class>Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.</span>
-<span class>Give each finding an ID, a type, the time you found it, and applicable references.</span>
-<span class>Add a row to the index and a section with the Finding, Expected, and Cause.</span>
-<span class>Use functional or implementation for the type.</span>
-<span class>After you verify a fix, record the result in the daily log. Remove the finding.</span>
-<span class></span>
-<span class="syntax-subheading">### Session notes</span>
-<span class>Add each next action to NEXT in [session notes](session.notes.txt) as soon as it is known.</span>
-<span class>Before you stop, move completed work to LAST and update the other sections.</span>
-<span class>- NEXT gives the next action.</span>
-<span class>- BLOCK lists the obstacles. Write None if there are no obstacles.</span>
-<span class>- LAST gives the last result.</span>
-<span class>- QUESTION lists decisions that the team still needs to make.</span>
+<span class>- [Session notes](session.notes.txt): Read them first. Write NEXT as soon as you know it, because a session can stop at any time.</span>
+<span class>  If nobody gave a next action, use unfinished work, an open finding, or the current goal in the [roadmap](../../ROADMAP.md).</span>
+<span class>  Before you stop, move completed work to LAST.</span>
+<span class>- [Daily log](logs/2026-12-17.log): Record what you did and the evidence.</span>
+<span class>- [Issue log](../../ISSUELOG.md): Record open problems. Remove each one after its fix passes verification.</span>
 <span class></span>
 <span class="syntax-heading">## Trace a sign-in fix</span>
 <span class></span>
