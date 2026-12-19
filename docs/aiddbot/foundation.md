@@ -448,10 +448,6 @@ It supports Workflow continuity across project work.
 Session notes
 =============
 
-LAST
-----
-- Implemented source validation.
-
 NEXT
 ----
 - Add ingestion tests.
@@ -460,6 +456,10 @@ BLOCK
 -----
 - None.
 
+LAST
+----
+- Implemented source validation.
+
 QUESTION
 --------
 - Should duplicate sources be rejected?
@@ -467,13 +467,13 @@ QUESTION
 
 | Section | Content |
 |---|---|
-| LAST | Last completed work. |
 | NEXT | Next actions. |
 | BLOCK | Current blockers. |
+| LAST | Last completed work. |
 | QUESTION | Open decisions. |
 
-Use plain text with Setext headings. Read it at session start and update it
-at session end. No frontmatter, identifiers, dates, or accumulated history are required.
+Use plain text with Setext headings. Read it at session start.
+Add a next action as soon as it is known. Update the other sections at session end. No frontmatter, identifiers, dates, or accumulated history are required.
 It can be personal and local, or versioned for a team.
 
 Record durable decisions and verification results in their reference artifacts.

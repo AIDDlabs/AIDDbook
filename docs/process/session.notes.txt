@@ -1,17 +1,18 @@
 Session notes
 =============
 
-LAST
-----
-- Released 0.9.5 and tagged v0.9.5. All 13 public pages matched the build.
-
 NEXT
 ----
+- Check the Catalog filters in a browser. Process, Project, and Cumulative must show 2 entries.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
 -----
 - None.
+
+LAST
+----
+- Closed R0030. The issue log lists only open findings. Session notes start with NEXT.
 
 QUESTION
 --------

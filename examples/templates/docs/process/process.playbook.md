@@ -47,4 +47,8 @@ Follow {commit-convention}. Get approval from {reviewer} before integration.
 ## Session records
 
 Record open findings in the [issue log](../../ISSUELOG.md). Record each fix in the daily log, then remove the finding.
-Update the session notes before you stop.
+Update the [session notes](session.notes.txt):
+
+- Add a next action to NEXT as soon as it is known. Do not wait for the end of the session.
+- If the user gave no next action, use the first source that applies: work that this session did not complete, an open Request or finding, then the first Now item in the [roadmap](../../ROADMAP.md).
+- At the end of the session, move the completed work to LAST and remove it from NEXT. Update BLOCK and QUESTION.

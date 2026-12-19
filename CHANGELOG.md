@@ -6,6 +6,7 @@
 
 - Read each open finding in the [issue log](ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.
 - Remove a finding from the issue log after its fix passes verification. Record the fix in the daily log. The Catalog now shows ISSUELOG.md as Living.
+- Read NEXT first in the [session notes template](examples/templates/docs/process/session.notes.txt). The order is NEXT, BLOCK, LAST, QUESTION. Agents add each next action as soon as it is known.
 
 ## 0.9.5 · 2026-12-19
 

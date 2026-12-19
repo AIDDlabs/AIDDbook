@@ -43,7 +43,11 @@ Use Bun 1.4.5 and Node.js 24.
 ## Sessions
 
 - Read the [session notes](session.notes.txt) at the start of the session.
-- At the end of the session, keep one short entry each for LAST, NEXT, and BLOCK. Use `None` when there is no blocker. Keep at most two open questions.
+- Keep the sections in this order: NEXT, BLOCK, LAST, QUESTION.
+- Add a next action to NEXT as soon as it is known. Do not wait for the end of the session.
+- If the user gave no next action, use the first source that applies: work that this session did not complete, an open Request or finding, or an open question for the owner.
+- At the end of the session, move the completed work to LAST and remove it from NEXT. Update BLOCK and QUESTION.
+- Keep one short entry for LAST. Use `None` when there is no blocker. Keep at most two open questions.
 - Record work and checks in the [daily log](logs/). Use the local date in the filename and the local time at the start of each entry.
 - Use `INFO` for actions and successful checks. Use `WARN` for release entries.
 - Use `ERROR` for process failures, review findings, and failed verification checks or tests.

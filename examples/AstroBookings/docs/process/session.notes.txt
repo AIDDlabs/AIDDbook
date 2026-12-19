@@ -1,11 +1,6 @@
 Session notes
 =============
 
-LAST
-----
-- Reproduced the sign-in defect in R0042.
-  SC0001 failed. An incorrect password opened a session.
-
 NEXT
 ----
 - Fix the password check in POST /sessions.
@@ -15,6 +10,11 @@ NEXT
 BLOCK
 -----
 - None.
+
+LAST
+----
+- Reproduced the sign-in defect in R0042.
+  SC0001 failed. An incorrect password opened a session.
 
 QUESTION
 --------

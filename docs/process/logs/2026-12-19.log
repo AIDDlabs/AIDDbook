@@ -16,3 +16,5 @@
 10:03 INFO  R0030: Issue logs now list only open findings with a timestamp and a Next ID line. Removed resolved I0001 to I0008 from ISSUELOG.md. Commit 31474d6 keeps their last text.
 10:03 INFO  R0030: No document asks to keep resolved findings or set a status. The built Catalog shows ISSUELOG.md as Living. bun run check passed: 13 pages, no type errors.
 10:06 INFO  The owner approved R0030. Closed and archived R0030.
+10:15 INFO  Spec-less: Session notes now use the order NEXT, BLOCK, LAST, QUESTION. Playbooks, AGENTS.md files, and foundation.md ask agents to add next actions as soon as they are known.
+10:15 INFO  bun run check passed: 13 pages, no type errors. All new links have targets.

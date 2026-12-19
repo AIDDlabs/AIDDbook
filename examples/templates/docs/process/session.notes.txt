@@ -1,10 +1,6 @@
 Session notes
 =============
 
-LAST
-----
-- {last-result}
-
 NEXT
 ----
 - {next-action}
@@ -12,6 +8,10 @@ NEXT
 BLOCK
 -----
 - {blocker-or-none}
+
+LAST
+----
+- {last-result}
 
 QUESTION
 --------

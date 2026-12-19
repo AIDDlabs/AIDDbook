@@ -77,11 +77,12 @@ Add a row to the index and a section with the Finding, Expected, and Cause.
 Use functional or implementation for the type.
 After you verify a fix, record the result in the daily log. Remove the finding.
 
-### Before you stop
-Update [session notes](session.notes.txt).
-- LAST gives the last result.
+### Session notes
+Add each next action to NEXT in [session notes](session.notes.txt) as soon as it is known.
+Before you stop, move completed work to LAST and update the other sections.
 - NEXT gives the next action.
 - BLOCK lists the obstacles. Write None if there are no obstacles.
+- LAST gives the last result.
 - QUESTION lists decisions that the team still needs to make.
 
 ## Trace a sign-in fix
