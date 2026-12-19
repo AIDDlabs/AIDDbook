@@ -205,9 +205,9 @@
 <span class>Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.</span>
 <span class>See the [workflow](workflow.diagram.md).</span>
 <span class></span>
-<span class>- Spec-less: The change does not alter documented behavior.</span>
+<span class>- Spec-less: The change does not alter a living Spec. A chore that changes no behavior and no constraint uses this path.</span>
 <span class>- Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.</span>
-<span class>- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.</span>
+<span class>- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs.</span>
 <span class></span>
 <span class>Keep the Features that still apply on all paths.</span>
 <span class>IDs are unique in the project. Search the archives too before you assign a new ID.</span>
@@ -241,7 +241,7 @@
 <span class="syntax-heading">## Trace a sign-in fix</span>
 <span class></span>
 <span class>The [session notes](session.notes.txt) show the handover after the first failed test.</span>
-<span class>Compare the [scenario](../product/features/F0001.sign-in.feature) with the [sign-in requirements](../programming/specs/S0001.sign-in.spec.md).</span>
+<span class>Compare the [scenarios](../product/features/F0001.sign-in.feature) with the [sign-in Spec](../programming/specs/S0001.sign-in.spec.md).</span>
 <span class>The [daily log](logs/2026-12-17.log) records the fix and the test results.</span>
 <span class>See the [closed Request](requests/archive/R0042.reject-incorrect-password.request.md) and the [release notes](../../CHANGELOG.md).</span>
 <span class></span>
@@ -352,7 +352,7 @@
 <span class></span>
 <span class>Scenario SC0001 passed. The system rejected the incorrect</span>
 <span class>password and created no session.</span>
-<span class>The check for S0001R2 also passed with valid credentials.</span>
+<span class>Scenario SC0002 also passed with valid credentials.</span>
 <span class></span>
 <span class>See the [daily log](../../logs/2026-12-17.log) for the test results.</span>
 <span class>The team released the fix in [version 1.2.0](../../../../CHANGELOG.md#120---2026-12-17).</span></code></pre>
@@ -502,7 +502,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Specify the checks</a></li>
+        <li><a href="AIDD-Programming.html#specs">Set the constraints</a></li>
         <li><a href="AIDD-Process.html#requests">Record the change</a></li>
       </ol>
     </section>
@@ -521,7 +521,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.9.9 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.10.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

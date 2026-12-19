@@ -105,7 +105,7 @@
                     
                     <code>programming.blueprint.md</code>
                   </span>
-                  <span class="document-description">Set technical rules</span>
+                  <span class="document-description">Set technical rules and system constraints</span>
                 </a>
               </li>
         </ul>
@@ -151,7 +151,7 @@
                     <span class="document-folder-icon" role="img" aria-label="Folder"></span>
                     <code>specs/<wbr>id.slug.spec.md</code>
                   </span>
-                  <span class="document-description">Keep behavior current</span>
+                  <span class="document-description">Keep a function current</span>
                 </a>
               </li>
         </ul>
@@ -206,13 +206,17 @@
 <span class="syntax-heading">## Requirements</span>
 <span class></span>
 <span class>Check the Specs for [sign-in](specs/S0001.sign-in.spec.md) and [full launches](specs/S0010.show-sold-out.spec.md).</span>
+<span class>These constraints apply to the whole system:</span>
+<span class></span>
+<span class>- `B1` IF two booking requests for the last seat of a launch arrive at the same time,</span>
+<span class>  THEN the API SHALL accept only one of them.</span>
+<span class>- `B2` IF a client repeats a refund request for a payment,</span>
+<span class>  THEN the payment simulator SHALL record only one refund.</span>
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
-<span class>- Submit two requests for the last seat at the same time.</span>
-<span class>  Check that the API accepts only one booking.</span>
-<span class>- Repeat a refund request. Check that the simulator records</span>
-<span class>  only one refund for the payment.</span></code></pre>
+<span class="syntax-keyword">- [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.</span>
+<span class="syntax-keyword">- [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.</span></code></pre>
           
 
         </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
@@ -320,11 +324,10 @@
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
-<span class="syntax-keyword">- [ ] `R1` IF a passenger submits an incorrect password THEN</span>
-<span class>  the system SHALL reject the attempt and SHALL NOT create a session.</span>
-<span class="syntax-keyword">- [ ] `R2` WHEN a passenger submits a registered email address</span>
-<span class>  and the correct password, the system SHALL start a session</span>
-<span class>  for that account.</span></code></pre>
+<span class>Run the Scenarios tagged `@S0001` in the [sign-in Feature](../../product/features/F0001.sign-in.feature).</span>
+<span class></span>
+<span class="syntax-keyword">- [ ] `R1` The API SHALL store only a hash of each password.</span>
+<span class>  It SHALL NOT write a password to a log or a response.</span></code></pre>
           
 
         </section><section class="document-preview" id="spec-first" tabindex="-1" data-preview aria-labelledby="preview-spec-first">
@@ -345,6 +348,7 @@
 <span class="syntax-metadata">type: fix</span>
 <span class="syntax-metadata">impact: low</span>
 <span class="syntax-metadata">status: active</span>
+<span class="syntax-metadata">related: [F0002]</span>
 <span class="syntax-metadata">---</span>
 <span class></span>
 <span class="syntax-heading syntax-title"># Show when a launch is full</span>
@@ -388,9 +392,8 @@
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
-<span class="syntax-keyword">- [ ] `R1` WHEN the API reports zero available seats for a launch,</span>
-<span class>  the web client SHALL replace “Book a seat” with “Sold out”</span>
-<span class>  on that launch card.</span></code></pre>
+<span class>Run the Scenarios tagged `@S0010` in the [launch card Feature](../../product/features/F0002.launch-card.feature).</span>
+<span class>This fix adds no quality constraint.</span></code></pre>
           
 
         </section><section class="document-preview" id="adr" tabindex="-1" data-preview aria-labelledby="preview-adr">
@@ -447,7 +450,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Specify the checks</a></li>
+        <li><a href="AIDD-Programming.html#specs">Set the constraints</a></li>
         <li><a href="AIDD-Process.html#requests">Record the change</a></li>
       </ol>
     </section>
@@ -458,7 +461,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Process.html">Next · Process <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.9.9 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.10.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
