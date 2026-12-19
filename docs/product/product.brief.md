@@ -13,7 +13,7 @@ AIDDbook is a practical guide to the AIDD framework. It helps people develop sof
 - Show how to verify a change in all three paths. Show how scenarios relate to requirements.
 - Provide an AIDDlabs directory of projects, starters, and examples.
 - Keep the written framework available as a reference.
-- Give agents instructions to adopt the templates in a new or existing project.
+- Let agents adopt the templates in a new or existing project. The templates contain the instructions in comments.
 - Use the AIDD process to maintain AIDDbook.
 
 ## Framework

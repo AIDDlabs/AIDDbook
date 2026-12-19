@@ -11,13 +11,11 @@
 
 ## Adopt AIDD
 
-Give this prompt to your agent in a new or existing project. You do not need to install a tool.
+Give this prompt to your agent in a new or existing project:
 
 ```text
-Read and follow https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/INSTALL.md
+Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
-
-See the [installation steps](INSTALL.md).
 
 ## Project references
 

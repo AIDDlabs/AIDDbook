@@ -23,6 +23,9 @@ For Spec-first and Spec-anchored changes, use the [Spec template](../programming
 Use the [Feature template](../product/features/id.slug.feature) to record scenarios.
 Use `related` to record the applicable document IDs. Include archived Requests when you look up an ID.
 
+<!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: -->
+<!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs -->
+
 ## Git workflow
 
 Start from `{base-branch}`. Use {branch-naming-rule}.

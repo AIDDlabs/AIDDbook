@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Give your agent one prompt to start with the [README template](examples/templates/README.md). The templates guide the agent in comments. INSTALL.md is removed.
+
 ## 0.9.4 · 2026-12-18
 
 - Open Changes to compare three paths and see how Specs, Features, and the issue log fit together.

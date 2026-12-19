@@ -1,0 +1,3 @@
+09:26 INFO  R0028: Removed INSTALL.md. Added agent guidance comments to the README, AGENTS, and Playbook templates and to AstroBookings.
+09:26 INFO  R0028: No link to INSTALL.md remains. bun run check passed: Astro built 13 pages, no type errors.
+09:30 INFO  R0028: Moved the decision reasons into the Request. Removed docs/decisions/, because it is not an AIDD document.

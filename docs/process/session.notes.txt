@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Opened R0028. Wrote a draft of INSTALL.md and linked it from the README and the Brief.
+- R0028: Removed INSTALL.md. Moved the agent guidance into HTML comments in the README, AGENTS, and Playbook templates and in AstroBookings.
 
 NEXT
 ----
-- Get owner review of INSTALL.md. Test the prompt with an agent on one new and one existing project.
+- Get owner review of R0028. Test the prompt with an agent on one new and one existing project. Tag the next release.
 
 BLOCK
 -----
@@ -15,4 +15,4 @@ BLOCK
 
 QUESTION
 --------
-- Add a release tag for each version so that INSTALL.md can use a fixed source? The latest tag is v0.3.0.
+- Where must the team record the decisions of a Spec-less change or a discussion? Do not create a new document type without an owner decision.

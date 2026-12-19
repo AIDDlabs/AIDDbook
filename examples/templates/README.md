@@ -1,3 +1,9 @@
+<!-- AIDD start: Fill this file first. Then fill AGENTS.md, the Brief, the Blueprint, and the Playbook. -->
+<!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
+<!-- Never overwrite an existing file. Show the plan to the user. Merge only after approval. -->
+<!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
+<!-- Remove these AIDD start comments after you fill this file. -->
+
 # {project-name}
 
 > {project-name} helps {users} to {main-task}.

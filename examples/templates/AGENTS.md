@@ -10,9 +10,12 @@
 
 ## Project rules
 
-- Use {language} for {document-scope}.
+- Write all documents and instructions in {language} ASD-STE100 (Simplified Technical English).
 - Keep changes within {allowed-scope}.
 - Get approval from {owner} before {restricted-action}.
+
+<!-- Add a document only when a change needs it. See the catalog at https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html. -->
+<!-- Get its template from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. Link the new document from the applicable foundation document. -->
 
 ## Verification
 

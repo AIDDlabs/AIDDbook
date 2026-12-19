@@ -27,6 +27,9 @@ Follow those instructions. See the [workflow](workflow.diagram.md) for the docum
 Keep applicable Features on all paths.
 For Spec-anchored changes, list the affected Spec IDs in `related` in the Request. Keep existing IDs.
 
+<!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: -->
+<!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs -->
+
 ## Git workflow
 
 ### Branches
