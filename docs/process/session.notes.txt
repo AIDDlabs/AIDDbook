@@ -5,7 +5,6 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
-- Check that the README version badge shows v0.10.0 after the shields.io cache expires.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
