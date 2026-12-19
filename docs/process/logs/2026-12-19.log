@@ -49,3 +49,5 @@
 19:16 INFO  R0033: Changes path table: legend for kept, temporary, and optional documents; continuous columns with a vertical line. Checked desktop (1280 px) and mobile (375 px) screenshots. bun run check passed.
 19:17 INFO  R0033: Spec-anchored Feature marked as kept on Changes and in S0003. bun run check passed.
 19:20 INFO  R0033 closed: done. S0001, S0002, and S0003 set to done. Request archived. Changelog has an Unreleased entry. bun run check passed.
+19:28 WARN  Released 0.10.0. Source: e0734ed. GitHub Pages: e8be52a. Tag: v0.10.0.
+19:28 INFO  The public Changes page shows the path table, the Behavior and constraints section, and v0.10.0 in the footer.

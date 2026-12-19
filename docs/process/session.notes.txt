@@ -5,8 +5,7 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
-- Commit R0033 after the owner approves. Release it in the next version.
-- Check that the README version badge shows v0.9.9 after the shields.io cache expires.
+- Check that the README version badge shows v0.10.0 after the shields.io cache expires.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
@@ -18,6 +17,7 @@ LAST
 - Released 0.9.8: Tech stack in Blueprints, data integrity in the domain diagram, 10 to 100 STE sentences for foundation documents, links in both directions.
 - Released 0.9.9 (R0032): the footer shows the package.json version. README.md shows version, license, and guide badges.
 - Closed R0033: Scenarios are the behavior contract, EARS only for quality constraints (Spec R1, Blueprint B1). Split S0001 into S0001 and S0003. Changes shows a path table.
+- Released 0.10.0 (R0033).
 
 QUESTION
 --------
