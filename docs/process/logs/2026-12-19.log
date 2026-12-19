@@ -19,3 +19,5 @@
 10:15 INFO  Spec-less: Session notes now use the order NEXT, BLOCK, LAST, QUESTION. Playbooks, AGENTS.md files, and foundation.md ask agents to add next actions as soon as they are known.
 10:15 INFO  bun run check passed: 13 pages, no type errors. All new links have targets.
 10:20 INFO  Chromium at 1440 and 390 pixels on the dev server: SC0011 (10 rows) and SC0012 passed. Process, Project, and Cumulative shows CHANGELOG.md and the daily logs. No page errors.
+10:30 WARN  Released 0.9.6. Source: 1538f13. GitHub Pages: edf249a. Tag: v0.9.6.
+10:30 INFO  All 13 public pages matched the build. The v0.9.6 issue log template raw URL returned HTTP 200.

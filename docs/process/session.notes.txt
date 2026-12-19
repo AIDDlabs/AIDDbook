@@ -11,7 +11,7 @@ BLOCK
 
 LAST
 ----
-- SC0011 and SC0012 passed in Chromium at 1440 and 390 pixels. The issue log is Living in the Catalog.
+- Released 0.9.6 and tagged v0.9.6. All 13 public pages matched the build.
 
 QUESTION
 --------
