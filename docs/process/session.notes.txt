@@ -7,7 +7,7 @@ LAST
 
 NEXT
 ----
-- Test the prompt with an agent on one new and one existing project. Tag the next release.
+- R0029 (draft): split S0001, F0001, and DESIGN.md. Test the agent prompt. Tag the next release.
 
 BLOCK
 -----

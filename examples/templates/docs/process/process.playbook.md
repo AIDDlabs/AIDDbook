@@ -2,6 +2,11 @@
 
 > Follow these steps to change, verify, and release {project-name}.
 
+## Documents
+
+Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
+The changelog and the daily logs can be longer.
+
 ## Session start
 
 Read [session notes](session.notes.txt). Check the working tree with `git status`.

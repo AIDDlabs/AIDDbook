@@ -3,3 +3,4 @@
 09:30 INFO  R0028: Moved the decision reasons into the Request. Removed docs/decisions/, because it is not an AIDD document.
 09:32 INFO  The Playbook now closes a Request on owner approval. Public checks follow each release.
 09:32 INFO  The owner approved R0028. Closed and archived R0028.
+09:38 INFO  Added a 100-line limit to the Playbook and the Playbook template. Five documents exceed it. Opened R0029 for S0001, F0001, and DESIGN.md.

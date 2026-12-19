@@ -6,6 +6,8 @@
 
 Use one level 1 heading in each Markdown document. Put a short purpose statement below it. Start the statement with `> `.
 Link both entry points to the Brief, Blueprint, and Playbook. Link to supporting files from the applicable sections.
+Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
+These records can be longer: the changelog, the daily logs, and the written framework in [aiddbot](../aiddbot/).
 
 ## Changes
 
