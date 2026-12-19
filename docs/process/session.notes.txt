@@ -11,8 +11,9 @@ BLOCK
 
 LAST
 ----
-- Released 0.9.7 and tagged v0.9.7. All 13 public pages matched the build.
+- Released 0.9.7. The issue log lists only open findings. Session notes start with NEXT. The Playbooks and the AIDDbot references state goals and reasons, each in 100 lines or less.
 
 QUESTION
 --------
-- Where must the team record the decisions of a Spec-less change or a discussion? Do not create a new document type without an owner decision.
+- docs/decisions/ now keeps the brainstorm decisions. Must the Catalog and the working model include it as a document type?
+- Must the public site and the AIDDbot references share one source? Now the site repeats parts of the model by hand.
