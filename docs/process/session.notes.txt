@@ -3,7 +3,6 @@ Session notes
 
 NEXT
 ----
-- Check the Catalog filters in a browser. Process, Project, and Cumulative must show 2 entries.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
@@ -12,7 +11,7 @@ BLOCK
 
 LAST
 ----
-- Closed R0030. The issue log lists only open findings. Session notes start with NEXT.
+- SC0011 and SC0012 passed in Chromium at 1440 and 390 pixels. The issue log is Living in the Catalog.
 
 QUESTION
 --------
