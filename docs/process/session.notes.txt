@@ -5,7 +5,6 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
-- Release 0.9.8: push main, run bun run release, push tag v0.9.8, compare the public pages.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
@@ -14,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- Released 0.9.7. The issue log lists only open findings. Session notes start with NEXT. The Playbooks and the AIDDbot references state goals and reasons, each in 100 lines or less.
+- Released 0.9.8. Blueprints start with a Tech stack table, and data integrity is in the domain diagram. Foundation documents use 10 to 100 STE sentences, show the essentials first, and link in both directions. Detail documents link back up.
 
 QUESTION
 --------

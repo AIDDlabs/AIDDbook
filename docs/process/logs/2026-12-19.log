@@ -35,3 +35,5 @@
 12:26 INFO  Spec-less: Added links back up to the Brief, Blueprint, or Playbook in 16 detail documents and templates. foundation.md and DESIGN.md stay at 100 lines.
 12:26 INFO  bun run check passed: 13 pages, no type errors. 93 local links and anchors in changed files have targets.
 12:26 INFO  Chromium at 1440 and 390 pixels on the dev server: Programming, Product, and Process show the new Blueprint, domain diagram, and back links. No horizontal overflow. No page errors.
+12:27 WARN  Released 0.9.8. Source: 14beaa4. GitHub Pages: 6e03145. Tag: v0.9.8.
+12:27 INFO  All 13 public pages matched the build. The v0.9.8 Blueprint template raw URL returned HTTP 200 with the Tech stack section.
