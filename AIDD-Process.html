@@ -146,7 +146,7 @@
                     
                     <code>ISSUELOG.md</code>
                   </span>
-                  <span class="document-description">Keep one log for all project findings</span>
+                  <span class="document-description">Track open project findings</span>
                 </a>
               </li><li>
                 <a class="document-card" href="#changelog" data-document="changelog">
@@ -263,16 +263,17 @@
 <span class></span>
 <span class="syntax-subheading">### Issue log</span>
 <span class>Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.</span>
-<span class>Give each finding an ID, a type, a status, and applicable references.</span>
-<span class>Use functional or implementation for the type. Set the status to open.</span>
-<span class>After you verify a fix, set the status to resolved and record the result.</span>
-<span class>Keep resolved entries.</span>
+<span class>Give each finding an ID, a type, the time you found it, and applicable references.</span>
+<span class>Add a row to the index and a section with the Finding, Expected, and Cause.</span>
+<span class>Use functional or implementation for the type.</span>
+<span class>After you verify a fix, record the result in the daily log. Remove the finding.</span>
 <span class></span>
-<span class="syntax-subheading">### Before you stop</span>
-<span class>Update [session notes](session.notes.txt).</span>
-<span class>- LAST gives the last result.</span>
+<span class="syntax-subheading">### Session notes</span>
+<span class>Add each next action to NEXT in [session notes](session.notes.txt) as soon as it is known.</span>
+<span class>Before you stop, move completed work to LAST and update the other sections.</span>
 <span class>- NEXT gives the next action.</span>
 <span class>- BLOCK lists the obstacles. Write None if there are no obstacles.</span>
+<span class>- LAST gives the last result.</span>
 <span class>- QUESTION lists decisions that the team still needs to make.</span>
 <span class></span>
 <span class="syntax-heading">## Trace a sign-in fix</span>
@@ -408,11 +409,6 @@
           <pre tabindex="0" aria-label="Example for session.notes.txt"><code><span class>Session notes</span>
 <span class>=============</span>
 <span class></span>
-<span class="syntax-keyword">LAST</span>
-<span class>----</span>
-<span class>- Reproduced the sign-in defect in R0042.</span>
-<span class>  SC0001 failed. An incorrect password opened a session.</span>
-<span class></span>
 <span class="syntax-keyword">NEXT</span>
 <span class>----</span>
 <span class>- Fix the password check in POST /sessions.</span>
@@ -422,6 +418,11 @@
 <span class="syntax-keyword">BLOCK</span>
 <span class>-----</span>
 <span class>- None.</span>
+<span class></span>
+<span class="syntax-keyword">LAST</span>
+<span class>----</span>
+<span class>- Reproduced the sign-in defect in R0042.</span>
+<span class>  SC0001 failed. An incorrect password opened a session.</span>
 <span class></span>
 <span class="syntax-keyword">QUESTION</span>
 <span class>--------</span>
@@ -447,8 +448,9 @@
 <span class="syntax-record">09:27 INFO  Fixed the password check in POST /sessions.</span>
 <span class="syntax-record">09:31 INFO  SC0001 passed. The API rejected the request and created no session.</span>
 <span class="syntax-record">09:33 INFO  Checked S0001R2 again. A valid password opened a session.</span>
-<span class="syntax-record">09:35 INFO  Marked I0001 as resolved in ISSUELOG.md after verification.</span>
-<span class="syntax-record">09:45 WARN  Released version 1.2.0.</span></code></pre>
+<span class="syntax-record">09:35 INFO  I0001 fixed: the password check in POST /sessions rejects an incorrect password. SC0001 and S0001R2 passed. Removed I0001 from ISSUELOG.md.</span>
+<span class="syntax-record">09:45 WARN  Released version 1.2.0.</span>
+<span class="syntax-record">10:05 ERROR A full launch still shows &quot;Book a seat&quot;. Recorded the defect in ISSUELOG.md as I0002.</span></code></pre>
           
 
         </section><section class="document-preview" id="issues" tabindex="-1" data-preview aria-labelledby="preview-issues">
@@ -465,12 +467,34 @@
           <div class="preview-file"><code>ISSUELOG.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Issue log</span>
 <span class></span>
-<span class="syntax-note">&gt; Track each problem in AstroBookings from the first report to the final check.</span>
+<span class="syntax-note">&gt; Track each open problem in AstroBookings from the first report to the fix.</span>
 <span class></span>
-<span class="syntax-record">| ID | Type | Status | Finding | References | Result |</span>
-<span class="syntax-record">|---|---|---|---|---|---|</span>
-<span class="syntax-record">| I0001 | implementation | resolved | An incorrect password opened a session. | R0042, SC0001, [test log](docs/process/logs/2026-12-17.log) | The API rejected the incorrect password. A valid password opened a session. |</span>
-<span class="syntax-record">| I0002 | functional | open | Passengers can start a booking for a full launch. The card uses rocket capacity instead of available seats. | [S0010R1](docs/programming/specs/S0010.show-sold-out.spec.md) | |</span></code></pre>
+<span class>Next ID: I0003</span>
+<span class></span>
+<span class="syntax-heading">## Index</span>
+<span class></span>
+<span class="syntax-record">| ID | Found | Type | Finding |</span>
+<span class="syntax-record">|---|---|---|---|</span>
+<span class="syntax-record">| I0002 | 2026-12-17 10:05 | functional | [Passengers can book a full launch](#i0002-passengers-can-book-a-full-launch) |</span>
+<span class></span>
+<span class="syntax-heading">## I0002 Passengers can book a full launch</span>
+<span class></span>
+<span class>- Found: 2026-12-17 10:05</span>
+<span class>- Type: functional</span>
+<span class>- References: [S0010](docs/programming/specs/S0010.show-sold-out.spec.md), S0010R1</span>
+<span class></span>
+<span class="syntax-subheading">### Finding</span>
+<span class></span>
+<span class>The launch card shows &quot;Book a seat&quot; when no seats remain.</span>
+<span class>Passengers start a booking that they cannot complete.</span>
+<span class></span>
+<span class="syntax-subheading">### Expected</span>
+<span class></span>
+<span class="syntax-keyword">When a launch has no available seats, the card shows &quot;Sold out&quot; instead of &quot;Book a seat&quot;.</span>
+<span class></span>
+<span class="syntax-subheading">### Cause</span>
+<span class></span>
+<span class>The card uses the rocket capacity. The rocket capacity does not include the seats that passengers booked.</span></code></pre>
           
 
         </section><section class="document-preview" id="changelog" tabindex="-1" data-preview aria-labelledby="preview-changelog">
@@ -522,7 +546,7 @@
     <h2>From one session to the next</h2>
     <p>Read the <a href="#session">session notes</a> before you start. Follow the
       <a href="#playbook">Playbook</a> and record checks in the <a href="#logs">daily log</a>.</p>
-    <p>Before you stop, update the notes with the last result, the next action, and any blockers.</p>
+    <p>Add each next action to the notes as soon as it is known. Before you stop, record the last result and any blockers.</p>
     <p><a href="AIDD-Change.html#paths">Compare the three change paths</a></p>
   </section>
 
