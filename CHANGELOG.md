@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
+
 ## 0.9.6 · 2026-12-19
 
 - Read each open finding in the [issue log](ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.

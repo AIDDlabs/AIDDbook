@@ -1,89 +1,50 @@
 # AstroBookings — Playbook
 
-> Follow these steps to change, verify, and release AstroBookings.
+> Change, verify, and release AstroBookings so that each change has a reason, a proof, and a record.
 
-## Language
+## Goals
 
-Use English as the default language.
-Use ASD-STE100 (Simplified Technical English) for documents
-and instructions. Use short sentences. Give one instruction
-per sentence. Use the terms in the project glossary.
-
-## Session start
-
-Read [session notes](session.notes.txt).
-Run `git status` to check the branch and local changes.
-Check the latest results in `docs/process/logs/YYYY-MM-DD.log`.
+- Each change has a clear reason and a check that proves it.
+- The next session, human or agent, can continue without questions.
+- Documents stay short because agents load them as context. Keep each document at 100 lines or less. The changelog and the daily logs can be longer.
 
 ## Change paths
 
-The user can specify one path for all changes or set conditions for each path.
-Follow those instructions. See the [workflow](workflow.diagram.md) for the documents.
+Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.
+See the [workflow](workflow.diagram.md).
 
-- Spec-less: No Request or Spec is necessary.
-- Spec-first: Write a temporary Spec. Archive it after verification.
-- Spec-anchored: Open one Request. Create or update living Specs only if necessary. Archive the Request at closure.
+- Spec-less: The change does not alter documented behavior.
+- Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.
+- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.
 
-Keep applicable Features on all paths.
-For Spec-anchored changes, list the affected Spec IDs in `related` in the Request. Keep existing IDs.
+Keep the Features that still apply on all paths.
+IDs are unique in the project. Search the archives too before you assign a new ID.
 
 <!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: -->
 <!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs -->
 
 ## Git workflow
 
-### Branches
-Create a short-lived branch from `main` for each change.
-Use `<type>/<id>-<slug>`. Copy the values from the active document.
-
-- Spec-anchored: Use the active Request.
-  Example: `fix/R0042-reject-incorrect-password`.
-- Spec-first: Use the temporary Spec.
-  Example: `fix/S0010-show-sold-out`.
-- Spec-less: If there is no ID, use `<type>/<slug>`.
-  Example: `docs/correct-spelling`.
-
-### Commits
-Use Conventional Commits. Make one change per commit.
-Example: `fix(auth): reject incorrect passwords`.
-
-### Integration
-Open a pull request against `main`.
-Include the check results and the change ID if available.
-Merge after approval and successful checks.
-Delete the branch after the merge.
+Use one short-lived branch from `main` for each change. Name it `<type>/<id>-<slug>` from the active document,
+for example `fix/R0042-reject-incorrect-password`. Without an ID, use `<type>/<slug>`.
+Use Conventional Commits, one change per commit, for example `fix(auth): reject incorrect passwords`.
+Open a pull request against `main` with the check results and the change ID. Merge after approval and successful checks.
 
 ## Verification and release
 
-Run the API tests with `bun test`.
-Build the web client with `vp run build`.
-Check the changed functions in a browser.
-Use the mock gateway for payment and refund tests.
-
-Record changes that affect users in [CHANGELOG.md](../../CHANGELOG.md).
+A change is done when `bun test` and `vp run build` pass, a browser check of the changed functions passes,
+and the [daily log](logs/2026-12-17.log) records the result.
+Use only the mock gateway for payments and refunds, because real payment data must never enter the system.
+Record user changes in [CHANGELOG.md](../../CHANGELOG.md).
 After release, archive closed Requests and completed temporary Specs.
-Keep living Specs and applicable Features in place.
 
 ## Session records
 
-### During work
-Record actions and check results in the daily log.
-Use INFO for progress, ERROR for failures, and WARN for releases.
-
-### Issue log
-Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.
-Give each finding an ID, a type, the time you found it, and applicable references.
-Add a row to the index and a section with the Finding, Expected, and Cause.
-Use functional or implementation for the type.
-After you verify a fix, record the result in the daily log. Remove the finding.
-
-### Session notes
-Add each next action to NEXT in [session notes](session.notes.txt) as soon as it is known.
-Before you stop, move completed work to LAST and update the other sections.
-- NEXT gives the next action.
-- BLOCK lists the obstacles. Write None if there are no obstacles.
-- LAST gives the last result.
-- QUESTION lists decisions that the team still needs to make.
+- [Session notes](session.notes.txt): Read them first. Write NEXT as soon as you know it, because a session can stop at any time.
+  If nobody gave a next action, use unfinished work, an open finding, or the current goal in the [roadmap](../../ROADMAP.md).
+  Before you stop, move completed work to LAST.
+- [Daily log](logs/2026-12-17.log): Record what you did and the evidence.
+- [Issue log](../../ISSUELOG.md): Record open problems. Remove each one after its fix passes verification.
 
 ## Trace a sign-in fix
 

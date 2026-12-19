@@ -1,32 +1,25 @@
 # {project-name} playbook
 
-> Follow these steps to change, verify, and release {project-name}.
+> Change, verify, and release {project-name} so that each change has a reason, a proof, and a record.
 
-## Documents
+## Goals
 
-Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
-The changelog and the daily logs can be longer.
-
-## Session start
-
-Read [session notes](session.notes.txt). Check the working tree with `git status`.
+- Each change has a clear reason and a check that proves it.
+- The next session, human or agent, can continue without questions.
+- Documents stay short because agents load them as context. Keep each document at 100 lines or less. The changelog and the daily logs can be longer.
 
 ## Change paths
 
-The user can specify one path for all changes or set conditions for each path.
-Follow those instructions. See the [workflow](workflow.diagram.md) for the documents.
+Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.
+See the [workflow](workflow.diagram.md).
 
-- Spec-less: No Request or Spec is necessary.
-- Spec-first: Write a temporary Spec. Archive it after verification.
-- Spec-anchored: Open one Request. Create or update living Specs only if necessary. Archive the Request at closure.
+- Spec-less: The change does not alter documented behavior.
+- Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.
+- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.
 
-Keep applicable Features on all paths.
-
-
-For Spec-anchored changes, use the [Request template](requests/id.slug.request.md).
-For Spec-first and Spec-anchored changes, use the [Spec template](../programming/specs/id.slug.spec.md) to record requirements.
-Use the [Feature template](../product/features/id.slug.feature) to record scenarios.
-Use `related` to record the applicable document IDs. Include archived Requests when you look up an ID.
+Keep the Features that still apply on all paths.
+Use the templates for [Requests](requests/id.slug.request.md), [Specs](../programming/specs/id.slug.spec.md), and [Features](../product/features/id.slug.feature). Their comments give the format.
+IDs are unique in the project. Search the archives too before you assign a new ID.
 
 <!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: -->
 <!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs -->
@@ -38,17 +31,14 @@ Follow {commit-convention}. Get approval from {reviewer} before integration.
 
 ## Verification and release
 
-1. Run `{verification-command}`.
-2. Record the results in the daily log. Use the [log template](logs/YYYY-MM-DD.log).
-3. Record user changes in the [changelog](../../CHANGELOG.md).
-4. Follow {release-procedure}.
-5. Check {release-target}. Archive closed Requests and completed temporary Specs.
+A change is done when `{verification-command}` passes and the [daily log](logs/YYYY-MM-DD.log) records the result.
+Record user changes in the [changelog](../../CHANGELOG.md). Follow {release-procedure}, then check {release-target}.
+Archive closed Requests and completed temporary Specs.
 
 ## Session records
 
-Record open findings in the [issue log](../../ISSUELOG.md). Record each fix in the daily log, then remove the finding.
-Update the [session notes](session.notes.txt):
-
-- Add a next action to NEXT as soon as it is known. Do not wait for the end of the session.
-- If the user gave no next action, use the first source that applies: work that this session did not complete, an open Request or finding, then the first Now item in the [roadmap](../../ROADMAP.md).
-- At the end of the session, move the completed work to LAST and remove it from NEXT. Update BLOCK and QUESTION.
+- [Session notes](session.notes.txt): Read them first. Write NEXT as soon as you know it, because a session can stop at any time.
+  If nobody gave a next action, use unfinished work, an open finding, or the current goal in the [roadmap](../../ROADMAP.md).
+  Before you stop, move completed work to LAST.
+- [Daily log](logs/YYYY-MM-DD.log): Record what you did and the evidence.
+- [Issue log](../../ISSUELOG.md): Record open problems. Remove each one after its fix passes verification.
