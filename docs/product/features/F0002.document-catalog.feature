@@ -47,7 +47,7 @@ Feature: Document catalog
       | Programming | Project    | Living     | 1     | 0     |
       | Product     | Project    | Living     | 4     | 0     |
       | Programming | Project    | Temporary  | 0     | 0     |
-      | Process     | Project    | Cumulative | 3     | 0     |
+      | Process     | Project    | Cumulative | 2     | 0     |
       | Product     | Change     | Temporary  | 1     | 1     |
       | Programming | Change     | Temporary  | 1     | 1     |
       | Programming | Change     | Living     | 1     | 1     |

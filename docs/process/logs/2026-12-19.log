@@ -13,3 +13,6 @@
 09:46 INFO  All 13 public pages matched the build. The Context preview shows the AGENTS.md comment. The v0.9.5 template folder and the README template raw URL returned HTTP 200. INSTALL.md returned HTTP 404.
 09:54 INFO  Changed the issue log, its template, and the AstroBookings example to an index table and one section for each finding. Added the issue log to the 100-line exceptions.
 09:54 INFO  Issue log: all index links match a heading. bun run check passed: 13 pages, no type errors.
+10:03 INFO  R0030: Issue logs now list only open findings with a timestamp and a Next ID line. Removed resolved I0001 to I0008 from ISSUELOG.md. Commit 31474d6 keeps their last text.
+10:03 INFO  R0030: No document asks to keep resolved findings or set a status. The built Catalog shows ISSUELOG.md as Living. bun run check passed: 13 pages, no type errors.
+10:06 INFO  The owner approved R0030. Closed and archived R0030.

@@ -175,7 +175,7 @@ export const areas = {
         id: "issues",
         file: "ISSUELOG.md",
         title: "Issue log",
-        description: "Keep one log for all project findings",
+        description: "Track open project findings",
         source: "ISSUELOG.md",
         format: "md",
         context: "AstroBookings example",

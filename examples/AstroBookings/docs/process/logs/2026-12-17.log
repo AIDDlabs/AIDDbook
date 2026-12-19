@@ -5,5 +5,6 @@
 09:27 INFO  Fixed the password check in POST /sessions.
 09:31 INFO  SC0001 passed. The API rejected the request and created no session.
 09:33 INFO  Checked S0001R2 again. A valid password opened a session.
-09:35 INFO  Marked I0001 as resolved in ISSUELOG.md after verification.
+09:35 INFO  I0001 fixed: the password check in POST /sessions rejects an incorrect password. SC0001 and S0001R2 passed. Removed I0001 from ISSUELOG.md.
 09:45 WARN  Released version 1.2.0.
+10:05 ERROR A full launch still shows "Book a seat". Recorded the defect in ISSUELOG.md as I0002.

@@ -6,8 +6,9 @@ Feature: Change records
   Scenario: Record a finding outside a change
     Given a code review finds a defect without a Request
     When a maintainer follows the Process guide
-    Then ISSUELOG.md accepts the finding with an ID, type, status, and applicable references
-    And the entry remains in the log after resolution
+    Then ISSUELOG.md accepts the finding with an ID, type, timestamp, and applicable references
+    And the daily log records the fix after verification
+    And the finding leaves the issue log
     And the procedure requires no Report
 
   @SC0016 @S0001R1

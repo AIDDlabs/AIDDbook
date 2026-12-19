@@ -2,7 +2,7 @@ export const catalogDocuments = [
   {"directory":"","name":"README.md","areas":[],"variants":[{"scope":"Foundation","evolution":"Living"}]},
   {"directory":"","name":"AGENTS.md","areas":[],"variants":[{"scope":"Foundation","evolution":"Living"}]},
   {"directory":"","name":"ROADMAP.md","areas":["Product"],"variants":[{"scope":"Project","evolution":"Living"}]},
-  {"directory":"","name":"ISSUELOG.md","areas":["Process"],"variants":[{"scope":"Project","evolution":"Cumulative"}]},
+  {"directory":"","name":"ISSUELOG.md","areas":["Process"],"variants":[{"scope":"Project","evolution":"Living"}]},
   {"directory":"","name":"CHANGELOG.md","areas":["Process"],"variants":[{"scope":"Project","evolution":"Cumulative"}]},
   {"directory":"docs/product/","name":"product.brief.md","areas":["Product"],"variants":[{"scope":"Foundation","evolution":"Living"}]},
   {"directory":"docs/product/","name":"glossary.md","areas":["Product"],"variants":[{"scope":"Project","evolution":"Living"}]},

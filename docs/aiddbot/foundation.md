@@ -250,8 +250,9 @@ even if you archive a related Spec.
 
 Keep one `ISSUELOG.md` at the project root for all change paths.
 Record functional and implementation findings from scenarios, Request reviews, Spec checks, and other sources.
-Assign each finding an ID, type, status, and applicable references.
-A finding can exist without a Request. Keep resolved entries.
+Assign each finding an ID, type, timestamp, and applicable references.
+A finding can exist without a Request. The log lists only open findings.
+Record each verified fix in the daily log, then remove the finding.
 Keep retained Reports with their archived Requests.
 
 ### Identify entities and links

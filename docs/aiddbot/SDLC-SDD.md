@@ -55,7 +55,7 @@ results when they help someone repeat the check. Cover failures and
 applicable edge cases. Verify data preservation if work can fail midway.
 
 1. Run the required checks and record the results. Record findings in [ISSUELOG.md](../../ISSUELOG.md). Include the ID, type,
-   status, and applicable references. Keep resolved entries.
+   timestamp, and applicable references. Record verified fixes in the daily log and remove them.
 2. Set the Request and verified Spec cycles to done when the agreed
    criteria pass. Append the Request ID to each affected Spec's cycle history.
 3. If work ends with unmet criteria, set the Request and the affected

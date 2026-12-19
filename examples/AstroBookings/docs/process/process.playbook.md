@@ -72,11 +72,10 @@ Use INFO for progress, ERROR for failures, and WARN for releases.
 
 ### Issue log
 Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.
-Give each finding an ID, a type, a status, and applicable references.
-Add a row to the index and a section with the Finding, Expected, Cause, and Result.
-Use functional or implementation for the type. Set the status to open.
-After you verify a fix, set the status to resolved and record the result.
-Keep resolved entries.
+Give each finding an ID, a type, the time you found it, and applicable references.
+Add a row to the index and a section with the Finding, Expected, and Cause.
+Use functional or implementation for the type.
+After you verify a fix, record the result in the daily log. Remove the finding.
 
 ### Before you stop
 Update [session notes](session.notes.txt).

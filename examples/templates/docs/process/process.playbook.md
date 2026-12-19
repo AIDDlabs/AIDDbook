@@ -5,7 +5,7 @@
 ## Documents
 
 Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
-The changelog, the issue log, and the daily logs can be longer.
+The changelog and the daily logs can be longer.
 
 ## Session start
 
@@ -46,5 +46,5 @@ Follow {commit-convention}. Get approval from {reviewer} before integration.
 
 ## Session records
 
-Record findings in the [issue log](../../ISSUELOG.md). Keep resolved entries.
+Record open findings in the [issue log](../../ISSUELOG.md). Record each fix in the daily log, then remove the finding.
 Update the session notes before you stop.

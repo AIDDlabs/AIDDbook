@@ -4,7 +4,8 @@
 
 ## Unreleased
 
-- Read each finding in the [issue log](ISSUELOG.md) as its own section. An index table at the top links to each finding. The [template](examples/templates/ISSUELOG.md) adds Finding, Expected, Cause, and Result.
+- Read each open finding in the [issue log](ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.
+- Remove a finding from the issue log after its fix passes verification. Record the fix in the daily log. The Catalog now shows ISSUELOG.md as Living.
 
 ## 0.9.5 · 2026-12-19
 
