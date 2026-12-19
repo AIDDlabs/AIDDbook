@@ -251,7 +251,9 @@
           <div class="preview-file"><code>domain.diagram.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for domain.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Domain diagram</span>
 <span class></span>
-<span class="syntax-note">&gt; This diagram shows how the parts of AstroBookings relate to each other.</span>
+<span class="syntax-note">&gt; This diagram shows how the parts of AstroBookings relate to each other and which rules keep the data valid.</span>
+<span class></span>
+<span class>Read the [Brief](product.brief.md) for the product context.</span>
 <span class></span>
 <span class="syntax-heading">## Reservations</span>
 <span class></span>
@@ -274,7 +276,21 @@
 <span class></span>
 <span class="syntax-subheading">### Refunds</span>
 <span class>If an operator suspends or cancels a launch, refund</span>
-<span class>each payment for that launch in full.</span></code></pre>
+<span class>each payment for that launch in full.</span>
+<span class></span>
+<span class="syntax-heading">## Data integrity</span>
+<span class></span>
+<span class="syntax-subheading">### Seat allocation</span>
+<span class>Lock the launch row before checking seat availability.</span>
+<span class>Check capacity and save the booking in the same transaction.</span>
+<span class></span>
+<span class="syntax-note">&gt; [!IMPORTANT]</span>
+<span class="syntax-note">&gt; Two passengers can see the last seat at the same time.</span>
+<span class="syntax-note">&gt; Only one booking can succeed.</span>
+<span class></span>
+<span class="syntax-subheading">### Refund keys</span>
+<span class>Use the payment ID as the refund key. If the API repeats a</span>
+<span class>request, the simulator must return the original refund result.</span></code></pre>
           
 
         </section><section class="document-preview" id="features" tabindex="-1" data-preview aria-labelledby="preview-features">
@@ -317,6 +333,8 @@
           <pre tabindex="0" aria-label="Example for glossary.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Glossary</span>
 <span class></span>
 <span class="syntax-note">&gt; Use these definitions for the terms in AstroBookings.</span>
+<span class></span>
+<span class>Read the [Brief](product.brief.md) for the product context.</span>
 <span class></span>
 <span class="syntax-heading">## Launch planning</span>
 <span class></span>
@@ -388,6 +406,8 @@
 <span class="syntax-heading syntax-title"># AstroBookings — Design system</span>
 <span class></span>
 <span class="syntax-note">&gt; Use these rules to design the user interface for AstroBookings.</span>
+<span class></span>
+<span class>Read the [Brief](product.brief.md) for the product context.</span>
 <span class></span>
 <span class="syntax-heading">## Overview</span>
 <span class></span>

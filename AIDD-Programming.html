@@ -173,43 +173,35 @@
           <div class="preview-file"><code>programming.blueprint.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for programming.blueprint.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Blueprint</span>
 <span class></span>
-<span class="syntax-note">&gt; This blueprint describes how the components of AstroBookings work together.</span>
+<span class="syntax-note">&gt; This blueprint describes the technology and the main components of AstroBookings.</span>
+<span class></span>
+<span class="syntax-heading">## Tech stack</span>
+<span class></span>
+<span class="syntax-record">| Layer | Technology | Version | Reason |</span>
+<span class="syntax-record">|---|---|---|---|</span>
+<span class="syntax-record">| Web client | Astro, run with Vite+ | Astro 6 | Static pages load fast and need no server. |</span>
+<span class="syntax-record">| API | Hono on Bun | Hono 4, Bun 1.4 | Small HTTP routes with JSON. |</span>
+<span class="syntax-record">| Database | PostgreSQL | 18 | Transactions protect the seat count. |</span>
+<span class="syntax-record">| Payments | Mock gateway | — | Tests payments and refunds without real money. |</span>
 <span class></span>
 <span class="syntax-heading">## Architecture</span>
 <span class></span>
 <span class>Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.</span>
+<span class>Check the [domain diagram](../product/domain.diagram.md) before you change a business rule or data integrity.</span>
 <span class></span>
 <span class="syntax-subheading">### Web client</span>
-<span class>Use Astro to build a static site.</span>
-<span class>Use Vite+ to run the Astro scripts in package.json.</span>
+<span class>Show launches and send bookings.</span>
+<span class>Use the HTTP API to read launch data and submit bookings.</span>
 <span class>- Run `vp run dev` to start `astro dev`.</span>
 <span class>- Run `vp run build` to run `astro build`.</span>
 <span class></span>
-<span class>Use the HTTP API to read launch data and submit bookings.</span>
-<span class></span>
 <span class="syntax-subheading">### Booking API</span>
-<span class>Use Hono to define HTTP routes. Run the API on Bun.</span>
 <span class>Use JSON for requests and responses.</span>
 <span class>Keep booking rules in the API so that all clients use the same rules.</span>
 <span class></span>
 <span class="syntax-subheading">### Payment simulator</span>
-<span class>Use a mock gateway for payments and refunds.</span>
+<span class>Simulate payments and refunds.</span>
 <span class>Store the gateway reference with each payment.</span>
-<span class></span>
-<span class="syntax-heading">## Data integrity</span>
-<span class></span>
-<span class="syntax-subheading">### Seat allocation</span>
-<span class>Store launches and bookings in PostgreSQL.</span>
-<span class>Lock the launch row before checking seat availability.</span>
-<span class>Check capacity and save the booking in the same transaction.</span>
-<span class></span>
-<span class="syntax-note">&gt; [!IMPORTANT]</span>
-<span class="syntax-note">&gt; Two passengers can see the last seat at the same time.</span>
-<span class="syntax-note">&gt; Only one booking can succeed.</span>
-<span class></span>
-<span class="syntax-subheading">### Refunds</span>
-<span class>Use the payment ID as the refund key. If the API repeats a</span>
-<span class>request, the simulator must return the original refund result.</span>
 <span class></span>
 <span class="syntax-heading">## Requirements</span>
 <span class></span>
@@ -238,6 +230,8 @@
           <pre tabindex="0" aria-label="Example for architecture.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Architecture diagram</span>
 <span class></span>
 <span class="syntax-note">&gt; This diagram shows how the components of AstroBookings exchange data.</span>
+<span class></span>
+<span class>Read the [Blueprint](programming.blueprint.md) for the technology context.</span>
 <span class></span>
 <span class="syntax-heading">## System components</span>
 <span class></span>
@@ -379,7 +373,7 @@
 <span class="syntax-subheading">### Technical context</span>
 <span class></span>
 <span class>Use the [web client](../programming.blueprint.md#web-client) to display availability.</span>
-<span class>Keep [seat allocation](../programming.blueprint.md#seat-allocation) in the API.</span>
+<span class>Keep [seat allocation](../../product/domain.diagram.md#seat-allocation) in the API.</span>
 <span class></span>
 <span class="syntax-subheading">### Launch card</span>
 <span class></span>
@@ -414,6 +408,8 @@
           <pre tabindex="0" aria-label="Example for ADR.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Architecture decisions</span>
 <span class></span>
 <span class="syntax-note">&gt; Each record explains a technical decision for AstroBookings.</span>
+<span class></span>
+<span class>Read the [Blueprint](programming.blueprint.md) for the technology context.</span>
 <span class></span>
 <span class="syntax-heading">## ADR 001 · Use Hono on Bun</span>
 <span class></span>
