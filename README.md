@@ -2,6 +2,10 @@
 
 > A guide to project documentation, change, and verification for people and AI agents.
 
+[![Version](https://img.shields.io/github/v/tag/AIDDlabs/AIDDbook?sort=semver&label=version)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/github/license/AIDDlabs/AIDDbook)](LICENSE)
+[![Public guide](https://img.shields.io/badge/guide-online-60A5FA)](https://aiddlabs.github.io/AIDDbook/)
+
 ## Guide
 
 - [Read AIDDbook](https://aiddlabs.github.io/AIDDbook/)

@@ -2,6 +2,11 @@
 
 > See what changed for readers of AIDDbook.
 
+## 0.9.9 · 2026-12-19
+
+- See the AIDDbook version in the footer of each page. It links to this changelog. Use the matching tag, for example `v0.9.9`, as a fixed template source.
+- See the latest version, the license, and the public guide as badges in the [README](README.md).
+
 ## 0.9.8 · 2026-12-19
 
 - Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](examples/templates/docs/product/domain.diagram.md).
