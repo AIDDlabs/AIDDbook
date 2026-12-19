@@ -2,21 +2,6 @@
 version: alpha
 name: AIDD
 description: Visual identity for AIDD documents and diagrams.
-aiddbot:
-  id: design-system
-  type: design-system
-  title: AIDD Design System
-  status: draft
-  created: "2026-11-24"
-  updated: "2026-12-07"
-  links:
-    sources:
-      - https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md
-      - https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css
-      - https://albertobasalo.dev/logo_2.png
-      - https://www.w3.org/TR/WCAG22/
-    related: []
-    supersedes: []
 colors:
   canvas: "#040711"
   surface: "#111A31"
@@ -45,37 +30,12 @@ colors:
   light-warning: "#B45309"
   light-danger: "#B91C1C"
 typography:
-  display:
-    fontFamily: Audiowide
-    fontSize: 2rem
-    fontWeight: 400
-    lineHeight: 1.2
-  headline-md:
-    fontFamily: Roboto
-    fontSize: 1.5rem
-    fontWeight: 500
-    lineHeight: 1.3
-  headline-sm:
-    fontFamily: Roboto
-    fontSize: 1.25rem
-    fontWeight: 500
-    lineHeight: 1.4
-  body-md:
-    fontFamily: Roboto
-    fontSize: 1rem
-    fontWeight: 400
-    lineHeight: 1.6
-  label-sm:
-    fontFamily: Roboto
-    fontSize: 0.875rem
-    fontWeight: 500
-    lineHeight: 1.4
-  code:
-    fontFamily: Fira Code
-    fontSize: 0.9375rem
-    fontWeight: 400
-    lineHeight: 1.6
-    fontFeature: '"liga" 0, "calt" 0'
+  display: { fontFamily: Audiowide, fontSize: 2rem, fontWeight: 400, lineHeight: 1.2 }
+  headline-md: { fontFamily: Roboto, fontSize: 1.5rem, fontWeight: 500, lineHeight: 1.3 }
+  headline-sm: { fontFamily: Roboto, fontSize: 1.25rem, fontWeight: 500, lineHeight: 1.4 }
+  body-md: { fontFamily: Roboto, fontSize: 1rem, fontWeight: 400, lineHeight: 1.6 }
+  label-sm: { fontFamily: Roboto, fontSize: 0.875rem, fontWeight: 500, lineHeight: 1.4 }
+  code: { fontFamily: Fira Code, fontSize: 0.9375rem, fontWeight: 400, lineHeight: 1.6, fontFeature: '"liga" 0, "calt" 0' }
 ---
 
 # AIDD Design System
@@ -84,56 +44,22 @@ typography:
 
 ## Overview
 
-Use this visual identity for AIDD documents and diagrams. Use clear labels and
-the theme colors below. Blue marks actions. Green marks important context.
-[Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css)
+Use clear labels and the theme colors below. Blue marks actions. Green marks important context.
+Sources: the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md) and the [Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css).
+The [public guide Spec](../programming/specs/S0001.public-guide.spec.md) defines the pages and their order.
 
-## Working model presentation
+## Layout
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process/process.playbook.md#run-locally).
-
-Use the [working model](../aiddbot/foundation.md) for artifact responsibilities and the
-[home page map](https://aiddlabs.github.io/AIDDbook/) for the presentation pattern.
-
-| Explainer | Visual responsibility |
-|---|---|
-| [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) | Show the entry points and project decisions. |
-| [Project](https://aiddlabs.github.io/AIDDbook/AIDD-Project.html) | Group project knowledge under Conventions, Technology, and Product. Show how knowledge guides changes and how changes update it. |
-| [Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) | Compare change paths and show how to verify the result. |
-| [Workflow](https://aiddlabs.github.io/AIDDbook/AIDD-Workflow.html) | Show how session notes and logs support continuity. |
-| [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) | Show the document types, filters, and frontmatter. |
-
-| View | Order and content |
-|---|---|
-| Home | Link to Product, Programming, Process, and Catalog. Show the catalog paths in an expandable folder tree. |
-| Foundation | `README.md` and `AGENTS.md` → `product.brief.md`, `programming.blueprint.md`, `process.playbook.md`. |
-| Change | Show Spec-less, Spec-first, and Spec-anchored as alternative paths from a shared starting point to verified code. |
-| Change examples | Show the file paths and the tree from the Spec to its Requirements and linked Feature. Put Scenarios under the Feature. Use the same example in the tree, Spec, Feature, and Request Report. |
-| Catalog | Show Area and Evolution filters. Include an All button for each. Use Document, Area, and Evolution columns. Show a suggested path from the repository root in each Document cell. |
-
-- Prefer diagrams, short labels, and one-line descriptions.
-- Put the working model diagram on the home page.
-- Put additional detail behind selection controls. Reserve enough space for the
-  detail card so the layout stays steady when the selection changes.
-- Keep principles compact. Avoid introductory text cards with long paragraphs.
-- Use the shared header to navigate between explainers. Link the AIDD brand to the home page.
-- List Foundation, Project, Change, and Workflow documents in that order.
-  Use one row per filename or pattern. Include the extension.
-  Give each row one Evolution value: Living, Cumulative, or Temporary.
-- Keep frontmatter in a second table: Attribute, Purpose, Applies to, Values / rule.
-  Its rows are independent of the document-type filters. List enumerated values in the table and link each list to its
-  definitions below.
-- Keep execution and evidence procedures in the SDLC.
+- Prefer diagrams, short labels, and one-line descriptions. Avoid long introductory paragraphs.
+- Put additional detail behind selection controls. Reserve space for the detail card, so the layout stays steady.
+- Use the shared header to navigate between guides. Link the brand to Home.
 - Keep the reading order on mobile. Show keyboard focus and support both themes.
 
 ## Brand mark
 
 <img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="80" height="80">
 
-Use the original icon beside the text `AIDD`. Keep its proportions and colors. [Original PNG](https://albertobasalo.dev/logo_2.png)
-
-Use the same PNG as the favicon on all pages.
-
+Use the original icon beside the text `AIDD`. Keep its proportions and colors. Use the same PNG as the favicon on all pages.
 Open question: AIDD uses the author's icon for now. Decide later if AIDD needs its own logo.
 
 ## Colors
@@ -145,8 +71,7 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Blue means "you can act on it". Use `primary` for every element that the reader can act on: links, buttons, controls, boxes that are links, hover, and keyboard focus. Pair solid blue buttons with `on-primary` text.
 - Green means "you cannot act on it, but it is important". Use `accent` only for elements that the reader cannot act on: borders of important boxes, the current page, highlighted connections, highlighted text, and decoration. Pair solid green fills with `on-accent` text.
 - Never use `accent` on an element that the reader can act on.
-- In syntax examples, use `accent` for keywords and headings. Use the normal
-  text color and bold monospace for identifiers and tags. Keep the existing palette.
+- In syntax examples, use `accent` for keywords and headings. Use the normal text color and bold monospace for identifiers and tags.
 - Do not use `accent` as a status. A status always has its text label.
 - Use the status colors with a text label, never alone:
   - `verified` green for checks that pass.
@@ -161,9 +86,7 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Use Roboto for reading text, controls, tables, and section headings: `headline-md`, `headline-sm`, `body-md`, and `label-sm`.
 - Use `code` (Fira Code) for commands, source code, paths, and document IDs. Its ligatures are off, so the reader sees each character.
 - Fallback fonts: `system-ui, sans-serif` after Audiowide and Roboto; `ui-monospace, Consolas, monospace` after Fira Code.
-- All three fonts use the SIL Open Font License. Online HTML explainers can
-  load them from Google Fonts, with the fallbacks above. Host or embed them
-  for offline artifacts and exports.
+- All three fonts use the SIL Open Font License. Online pages load them from Google Fonts. Host or embed them for offline exports.
 
 ## Mermaid diagrams
 

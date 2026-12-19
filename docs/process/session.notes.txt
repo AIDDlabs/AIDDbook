@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Closed and archived R0028. INSTALL.md is removed. The templates guide agents in comments. The Playbook closes a Request on owner approval.
+- Closed and archived R0029. S0001, F0001, and DESIGN.md have 100 lines or less. S0002, F0002, and F0003 are new.
 
 NEXT
 ----
-- R0029 (draft): split S0001, F0001, and DESIGN.md. Test the agent prompt. Tag the next release.
+- Test the agent prompt. Tag the next release.
 
 BLOCK
 -----

@@ -4,3 +4,7 @@
 09:32 INFO  The Playbook now closes a Request on owner approval. Public checks follow each release.
 09:32 INFO  The owner approved R0028. Closed and archived R0028.
 09:38 INFO  Added a 100-line limit to the Playbook and the Playbook template. Five documents exceed it. Opened R0029 for S0001, F0001, and DESIGN.md.
+09:42 INFO  R0029: Split S0001 into S0001 and S0002, and F0001 into F0001, F0002, and F0003. Moved old checks to R0023 to R0027. Shortened DESIGN.md to 100 lines.
+09:42 INFO  R0029: All 16 scenario IDs exist once. Design tokens unchanged. New links have targets. bun run check passed: 13 pages, no type errors.
+09:42 WARN  Five archived Requests (R0001 to R0004, R0008) link to paths that no longer exist. Not changed by R0029.
+09:43 INFO  The owner approved R0029. Closed and archived R0029.

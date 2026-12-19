@@ -26,4 +26,4 @@ Follow the [design system](DESIGN.md) for site pages and diagrams.
 
 ## Behavior
 
-Check the [public guide scenarios](features/F0001.public-guide.feature) for expected results.
+Check the scenarios for the [public guide](features/F0001.public-guide.feature), the [document catalog](features/F0002.document-catalog.feature), and [change records](features/F0003.change-records.feature).

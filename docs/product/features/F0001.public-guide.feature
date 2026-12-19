@@ -71,76 +71,6 @@ Feature: Public guide
       | AIDD-Change.html#verification              | Changes    | #verification        |
       | AIDD-Workflow.html                         | Process    | #workflow            |
 
-  @SC0008 @S0001R8
-  Scenario: The home page tree shows the catalog paths
-    Given a reader is on the home page
-    When the reader opens the repository layout
-    Then the tree shows the 19 distinct paths from the Catalog
-    And the root contains README.md, AGENTS.md, ROADMAP.md, ISSUELOG.md, CHANGELOG.md, and docs/
-    And the tree has no changes/, .aidd/, or diagrams/ folder
-    When the reader collapses a folder
-    Then the tree hides that folder's contents
-
-  @SC0009 @S0001R9
-  Scenario: Find the document for a change
-    When a reader opens the Catalog
-    And selects Change as the scope
-    Then the results are the Request, Spec, and Feature paths
-    When the reader selects Temporary as the evolution
-    Then the Request and Spec paths remain
-    And the Spec shows only the Temporary Spec-first variant
-    When the reader selects Process as the area
-    Then only the Temporary Request remains
-
-  @SC0010 @S0001R1 @S0001R8
-  Scenario Outline: Open an area
-    When a reader opens <area> from Home
-    Then the first document is <foundation>
-    And the area links to <diagram> and <collection>
-
-    Examples:
-      | area        | foundation               | diagram                 | collection |
-      | Product     | product.brief.md         | domain.diagram.md       | features/  |
-      | Programming | programming.blueprint.md | architecture.diagram.md | specs/     |
-      | Process     | process.playbook.md      | workflow.diagram.md     | requests/  |
-
-  @SC0011 @S0001R9
-  Scenario Outline: Combine three filters
-    When a reader selects <area>, <scope>, and <evolution> in the Catalog
-    Then the Catalog shows <count> entries
-    And the Spec appears <times> times
-
-    Examples:
-      | area        | scope      | evolution  | count | times |
-      | Product     | Project    | Temporary  | 0     | 0     |
-      | Programming | Project    | Living     | 1     | 0     |
-      | Product     | Project    | Living     | 4     | 0     |
-      | Programming | Project    | Temporary  | 0     | 0     |
-      | Process     | Project    | Cumulative | 3     | 0     |
-      | Product     | Change     | Temporary  | 1     | 1     |
-      | Programming | Change     | Temporary  | 1     | 1     |
-      | Programming | Change     | Living     | 1     | 1     |
-      | Product     | Change     | Living     | 2     | 1     |
-      | Process     | Change     | Temporary  | 1     | 0     |
-
-  @SC0012 @S0001R9
-  Scenario: Reset the area filter
-    Given the reader filters by Foundation and Product
-    Then only product.brief.md appears
-    When the reader clears the area filter
-    Then the three foundation documents and two entry points appear
-    And neither entry point has an area
-    When the reader clears all filters
-    Then all 19 entries appear once each
-
-  @SC0013 @S0001R1 @S0001R9
-  Scenario: Record a finding outside a change
-    Given a code review finds a defect without a Request
-    When a maintainer follows the Process guide
-    Then ISSUELOG.md accepts the finding with an ID, type, status, and applicable references
-    And the entry remains in the log after resolution
-    And the procedure requires no Report
-
   @SC0014 @S0001R1
   Scenario: Open an example on GitHub
     Given a reader selects a document in Context or an area guide
@@ -155,12 +85,3 @@ Feature: Public guide
     When the reader selects "Template" for each Spec variant
     Then both links open examples/templates/docs/programming/specs/id.slug.spec.md on GitHub
     And the guide stays open
-
-  @SC0016 @S0001R1
-  Scenario: Trace requirements to scenarios
-    Given a reader opens Changes from the menu
-    Then the Request and Feature diagrams each show zero, one, and multiple Specs
-    And the Request examples show low, medium, and high impact in that order
-    And the verification diagrams show only Spec and Feature files
-    And the verification steps link to the daily log
-    And findings from Features, Requests, and Specs lead to one project issue log

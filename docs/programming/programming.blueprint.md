@@ -32,4 +32,4 @@ Use [Context](../../src/pages/AIDD-Context.astro) to explain how readers find th
 
 ## Requirements
 
-See the [public guide Spec](specs/S0001.public-guide.spec.md#solution) for site behavior.
+See the [public guide Spec](specs/S0001.public-guide.spec.md#solution) and the [document catalog Spec](specs/S0002.document-catalog.spec.md#solution) for site behavior.
