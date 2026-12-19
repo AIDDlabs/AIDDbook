@@ -3,6 +3,7 @@ Session notes
 
 NEXT
 ----
+- Open R0031 to slim the working model. See docs/decisions/foundation-slimming.md.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK

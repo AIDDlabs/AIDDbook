@@ -22,3 +22,5 @@
 10:30 WARN  Released 0.9.6. Source: 1538f13. GitHub Pages: edf249a. Tag: v0.9.6.
 10:30 INFO  All 13 public pages matched the build. The v0.9.6 issue log template raw URL returned HTTP 200.
 10:38 INFO  Spec-less: Rewrote the three Playbooks around goals and reasons. AIDDbook 630 to 455 words, AstroBookings 98 to 59 lines. All links and linked anchors have targets. bun run check passed.
+11:01 INFO  Spec-less: Rewrote SDLC-SDD.md around goals and reasons, 583 to 357 words. Removed the branch convention, because the Playbook owns branches. Other removed rules remain in foundation.md.
+11:04 INFO  Brainstorm on foundation.md. Recorded 8 decisions and 4 open questions in docs/decisions/foundation-slimming.md.
