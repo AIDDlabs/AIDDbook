@@ -7,7 +7,7 @@
 Use one level 1 heading in each Markdown document. Put a short purpose statement below it. Start the statement with `> `.
 Link both entry points to the Brief, Blueprint, and Playbook. Link to supporting files from the applicable sections.
 Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
-These records can be longer: the changelog, the daily logs, and the written framework in [aiddbot](../aiddbot/).
+These records can be longer: the changelog, the issue log, the daily logs, and the written framework in [aiddbot](../aiddbot/).
 
 ## Changes
 
@@ -17,7 +17,7 @@ These records can be longer: the changelog, the daily logs, and the written fram
 - For Spec-anchored changes, create a Change Request with the next available ID. Record what needs to change, why, and the expected outcome. Follow the working model for frontmatter and file names.
 - Keep Requests in [requests](requests/), Specs in [specs](../programming/specs/), and Features in [features](../product/features/).
 - See the [first Request](requests/archive/R0001.publish-aiddbook.request.md) for an example. Archive closed Requests and completed Spec-first Specs in their own collections. Keep living Specs in place while they apply. Keep applicable Features in all paths. Preserve retained Reports with their Requests.
-- Record functional and implementation findings in [ISSUELOG.md](../../ISSUELOG.md). Use an ID, type, status, and applicable references. Keep resolved entries. A finding can exist without a Request.
+- Record functional and implementation findings in [ISSUELOG.md](../../ISSUELOG.md). Use an ID, type, status, and applicable references. Add an index row and one section for each finding. Keep resolved entries. A finding can exist without a Request.
 - Check affected IDs and links before integration.
 - Write the Spec sections in this order: Problem, Solution, and Verification.
 - Record changes that affect readers in [CHANGELOG.md](../../CHANGELOG.md).

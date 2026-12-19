@@ -5,7 +5,7 @@
 ## Documents
 
 Keep each document at 100 lines or less. Split a longer document by topic and link the parts.
-The changelog and the daily logs can be longer.
+The changelog, the issue log, and the daily logs can be longer.
 
 ## Session start
 

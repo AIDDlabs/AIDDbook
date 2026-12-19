@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Read each finding in the [issue log](ISSUELOG.md) as its own section. An index table at the top links to each finding. The [template](examples/templates/ISSUELOG.md) adds Finding, Expected, Cause, and Result.
+
 ## 0.9.5 · 2026-12-19
 
 - Give your agent one prompt to start with the [README template](examples/templates/README.md). The templates guide the agent in comments. INSTALL.md is removed.

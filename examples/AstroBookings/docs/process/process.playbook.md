@@ -73,6 +73,7 @@ Use INFO for progress, ERROR for failures, and WARN for releases.
 ### Issue log
 Record each finding in [ISSUELOG.md](../../ISSUELOG.md). A Request is optional.
 Give each finding an ID, a type, a status, and applicable references.
+Add a row to the index and a section with the Finding, Expected, Cause, and Result.
 Use functional or implementation for the type. Set the status to open.
 After you verify a fix, set the status to resolved and record the result.
 Keep resolved entries.

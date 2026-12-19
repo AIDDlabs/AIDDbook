@@ -11,3 +11,5 @@
 09:44 INFO  Fixed five old links in R0001 to R0004 and R0008. All 156 local links have targets.
 09:46 WARN  Released 0.9.5. Source: 7335fcc. GitHub Pages: 33c0531. Tag: v0.9.5.
 09:46 INFO  All 13 public pages matched the build. The Context preview shows the AGENTS.md comment. The v0.9.5 template folder and the README template raw URL returned HTTP 200. INSTALL.md returned HTTP 404.
+09:54 INFO  Changed the issue log, its template, and the AstroBookings example to an index table and one section for each finding. Added the issue log to the 100-line exceptions.
+09:54 INFO  Issue log: all index links match a heading. bun run check passed: 13 pages, no type errors.
