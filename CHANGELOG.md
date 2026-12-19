@@ -2,6 +2,11 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md).
+- Compare the three change paths in one table on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). A legend shows which documents are kept, temporary, or optional.
+
 ## 0.9.9 · 2026-12-19
 
 - See the AIDDbook version in the footer of each page. It links to this changelog. Use the matching tag, for example `v0.9.9`, as a fixed template source.

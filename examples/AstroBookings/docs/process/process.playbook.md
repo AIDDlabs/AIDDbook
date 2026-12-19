@@ -14,9 +14,9 @@
 Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.
 See the [workflow](workflow.diagram.md).
 
-- Spec-less: The change does not alter documented behavior.
+- Spec-less: The change does not alter a living Spec. A chore that changes no behavior and no constraint uses this path.
 - Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.
-- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.
+- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs.
 
 Keep the Features that still apply on all paths.
 IDs are unique in the project. Search the archives too before you assign a new ID.
@@ -50,7 +50,7 @@ After release, archive closed Requests and completed temporary Specs.
 ## Trace a sign-in fix
 
 The [session notes](session.notes.txt) show the handover after the first failed test.
-Compare the [scenario](../product/features/F0001.sign-in.feature) with the [sign-in requirements](../programming/specs/S0001.sign-in.spec.md).
+Compare the [scenarios](../product/features/F0001.sign-in.feature) with the [sign-in Spec](../programming/specs/S0001.sign-in.spec.md).
 The [daily log](logs/2026-12-17.log) records the fix and the test results.
 See the [closed Request](requests/archive/R0042.reject-incorrect-password.request.md) and the [release notes](../../CHANGELOG.md).
 

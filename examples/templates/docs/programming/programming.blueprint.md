@@ -25,7 +25,11 @@ See the [domain diagram](../product/domain.diagram.md) for business rules and da
 
 ## Requirements
 
-Use the [Spec template](specs/id.slug.spec.md) to define the required behavior and checks.
+Use the [Spec template](specs/id.slug.spec.md) to define each function and its quality constraints. Features specify the behavior.
+
+<!-- List only quality constraints that apply to the whole system, in EARS. Keep existing IDs. -->
+
+- `B1` The system SHALL {system-constraint}.
 
 ## Verification
 

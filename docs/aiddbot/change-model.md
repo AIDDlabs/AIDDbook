@@ -22,7 +22,8 @@ The user selects a path for all changes or sets conditions for each path.
 - Spec-anchored keeps the agreed behavior in living Specs. The code can drift from them, so verify that they agree.
   An internal refactoring leaves the Specs unchanged, but the code must still meet them.
 - Reopen a Spec for a modification or a related extension. Create a Spec for a separate function.
-  Split a Spec by function before its tenth requirement, because large Specs are hard to verify.
+  Split a Spec by function before its tenth Scenario or its tenth requirement, because large Specs are hard to verify.
+- A chore that changes no behavior and no constraint is Spec-less.
 
 ## Storage
 
@@ -42,7 +43,8 @@ Each collection is flat, with an `archive/` folder. Flat folders make IDs and li
 |---|---|---|
 | Request | `R0042` | Project |
 | Spec | `S0001` | Project |
-| Requirement | `R1` in its Spec, `S0001R1` elsewhere | One Spec, `R1` to `R9` |
+| Requirement (quality constraint) | `R1` in its Spec, `S0001R1` elsewhere | One Spec, `R1` to `R9` |
+| System constraint | `B1` | Blueprint |
 | Feature | `F0001` | Project |
 | Scenario | `SC0001` | Project, also when it moves to another Feature |
 | Finding | `I0001` | Project |
@@ -53,15 +55,15 @@ Use the full ID pattern, because `S0001`, `S0001R1`, and `SC0001` start the same
 ```mermaid
 erDiagram
     REQUEST }o--o{ SPEC : affects
-    SPEC ||--|{ REQUIREMENT : defines
+    SPEC ||--o{ REQUIREMENT : constrains
     FEATURE }o--o| SPEC : "primary Spec"
     FEATURE ||--|{ SCENARIO : contains
-    SCENARIO }o--o{ REQUIREMENT : illustrates
+    SCENARIO }o--o{ SPEC : specifies
     TEST }o--o{ REQUIREMENT : checks
     TEST }o--o{ SCENARIO : automates
 ```
 
-A Feature has at most one primary Spec. Its Scenarios can cover requirements of other Specs.
+A Feature has at most one primary Spec. Its Scenarios can also specify behavior of other Specs.
 
 ## Metadata
 
@@ -76,9 +78,14 @@ A Feature has at most one primary Spec. Its Scenarios can cover requirements of 
 
 ## Scenarios and tests
 
+- Scenarios are the contract for observable behavior. A Spec does not repeat them, because two copies drift apart.
+- Use EARS requirements only for quality constraints, such as security, performance, accessibility, and content rules.
+  A constraint applies in all cases. A Scenario shows one case.
+- Put a constraint of one function in its Spec. Put a constraint of the whole system in the Blueprint Requirements section, with a `B` ID.
 - Use one Feature per file and group its Scenarios by function. A Scenario inherits the Feature tags.
-- To find all coverage of a Spec, search its requirement tags in all Features. A search for `@S0002` alone misses Scenarios in other Features.
-- In Spec-less, omit Spec and requirement tags that have no document.
+- Tag a Scenario with Spec IDs, not requirement IDs, because Spec-level links are easy to keep correct.
+  To find all behavior of a Spec, search its tag, for example `@S0002`, in all Features.
+- In Spec-less, omit Spec tags that have no document.
 - Describe observable behavior, independent of the tool. A person, an agent, or a test can run a Scenario.
-- Put the Scenario ID or the full requirement ID in a test, so that runners can select it.
+- Put the Scenario ID, the full requirement ID, or the `B` ID in a test, so that runners can select it.
 - Keep the Scenario, its automation, and the evidence of a run separate.

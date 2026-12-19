@@ -33,10 +33,14 @@ Store the gateway reference with each payment.
 ## Requirements
 
 Check the Specs for [sign-in](specs/S0001.sign-in.spec.md) and [full launches](specs/S0010.show-sold-out.spec.md).
+These constraints apply to the whole system:
+
+- `B1` IF two booking requests for the last seat of a launch arrive at the same time,
+  THEN the API SHALL accept only one of them.
+- `B2` IF a client repeats a refund request for a payment,
+  THEN the payment simulator SHALL record only one refund.
 
 ## Verification
 
-- Submit two requests for the last seat at the same time.
-  Check that the API accepts only one booking.
-- Repeat a refund request. Check that the simulator records
-  only one refund for the payment.
+- [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.
+- [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.

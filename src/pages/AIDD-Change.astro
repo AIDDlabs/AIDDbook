@@ -8,41 +8,55 @@ import '../styles/change.css';
 <Explainer title="AIDD · Changes" section="change">
 <div class="hero"><h1>Changes</h1></div>
 <section class="change-map" id="paths" aria-labelledby="paths-title">
-  <div class="shared">
-    <h2 id="paths-title">New change</h2>
-    <p>Start a chat to explore and clarify the problem.</p>
-  </div>
-  <div class="lanes">
-    <article class="card lane" id="spec-less">
-      <h3>Spec-less</h3>
-      <p class="no-documents">No Request or Spec</p>
-    </article>
-    <article class="card lane" id="spec-first">
-      <h3>Spec-first</h3>
-      <p>Write a temporary <a href="AIDD-Programming.html#spec-first">Spec</a>.</p>
-    </article>
-    <article class="card lane" id="spec-anchored">
-      <h3>Spec-anchored</h3>
-      <p>Open a <a href="AIDD-Process.html#requests">Request</a>.<br />Create or update living <a href="AIDD-Programming.html#specs">Specs</a> if needed.</p>
-    </article>
-  </div>
-  <div class="shared verify-band"><a href="#verification">Implement and verify</a></div>
-  <div class="lanes">
-    <div class="direct-close" aria-hidden="true"></div>
-    <p class="archive"><span>Spec-first</span> Archive the Spec.</p>
-    <p class="archive"><span>Spec-anchored</span> Archive the Request.</p>
-  </div>
-  <div class="shared result">
-    <h2>Change closed</h2>
-  </div>
+  <h2 id="paths-title">Choose a path</h2>
+  <p class="muted">The user selects it. Use the lightest one.</p>
+  <p class="legend">
+    <span class="item"><span class="doc kept">Kept</span> required, stays current</span>
+    <span class="item"><span class="doc temporary">Temporary</span> required, archived after</span>
+    <span class="item"><span class="doc optional">Optional</span> use it if it helps</span>
+  </p>
+  <table class="paths">
+    <thead>
+      <tr>
+        <td class="gutter"></td>
+        <th scope="col" id="spec-less">Spec-less</th>
+        <th scope="col" id="spec-first">Spec-first</th>
+        <th scope="col" id="spec-anchored">Spec-anchored</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">When</th>
+        <td data-path="Spec-less"><span class="node">No living Spec changes</span></td>
+        <td data-path="Spec-first"><span class="node">Agree first, then discard</span></td>
+        <td data-path="Spec-anchored"><span class="node">A living Spec changes</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Before the code</th>
+        <td data-path="Spec-less"><span class="node docs"><a class="doc optional" href="AIDD-Product.html#features">Feature</a></span></td>
+        <td data-path="Spec-first"><span class="node docs"><a class="doc temporary" href="AIDD-Programming.html#spec-first">Spec</a><a class="doc optional" href="AIDD-Product.html#features">Feature</a></span></td>
+        <td data-path="Spec-anchored"><span class="node docs"><a class="doc temporary" href="AIDD-Process.html#requests">Request</a><a class="doc kept" href="AIDD-Programming.html#specs">Spec</a><a class="doc kept" href="AIDD-Product.html#features">Feature</a></span></td>
+      </tr>
+      <tr class="shared-row">
+        <th scope="row"><a href="#verification">Verify</a></th>
+        <td colspan="3"><span class="node band">Implement · Run Scenarios · Check constraints</span></td>
+      </tr>
+      <tr>
+        <th scope="row">After</th>
+        <td data-path="Spec-less"><span class="node">Keep Features</span></td>
+        <td data-path="Spec-first"><span class="node">Archive the Spec</span></td>
+        <td data-path="Spec-anchored"><span class="node">Archive the Request</span></td>
+      </tr>
+    </tbody>
+  </table>
 </section>
 <section class="document-flow" id="change-documents" aria-labelledby="change-documents-title">
   <h2 id="change-documents-title">Change documents</h2>
   <p class="muted">Keep applicable Features on all paths. Record findings even without a Request. Find suggested paths in the <a href="AIDD-Catalog.html#document-types">Catalog</a>.</p>
   <ol class="document-steps">
     <li class="flow-step"><strong><a href="AIDD-Process.html#requests">Request</a></strong><small>State what must change and why.</small></li>
-    <li class="flow-step"><strong><a href="AIDD-Programming.html#specs">Spec</a></strong><small>Define the expected behavior.</small></li>
-    <li class="flow-step"><strong><a href="AIDD-Product.html#features">Feature</a></strong><small>Group Scenarios by function.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Programming.html#specs">Spec</a></strong><small>Define a function and its constraints.</small></li>
+    <li class="flow-step"><strong><a href="AIDD-Product.html#features">Feature</a></strong><small>Specify behavior as Scenarios.</small></li>
     <li class="flow-step"><strong><a href="AIDD-Process.html#issues">Issue log</a></strong><small>Record verification findings.</small></li>
   </ol>
   <h3 class="request-links">Request <strong>impact</strong></h3>
@@ -51,6 +65,12 @@ import '../styles/change.css';
 </section>
 <section class="verification" id="verification-process" aria-labelledby="process-title">
   <h2 id="process-title"><span id="verification">Verification</span></h2>
+  <h3 id="behavior-and-constraints">Behavior and constraints</h3>
+  <ul>
+    <li><strong>Scenarios</strong> → behavior. Tag: <code>@S0001</code></li>
+    <li><strong>EARS</strong> → constraints. <code>R1</code> in a Spec, <code>B1</code> in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></li>
+  </ul>
+  <p class="muted">Never both. A chore needs neither.</p>
   <h3 id="behavior-hierarchy">From Spec to Feature</h3>
   <p>A <code>.feature</code> file can stand alone or cover several Specs. Only one Spec can be primary.</p>
   <SpecLinks source="Feature" />
@@ -62,7 +82,7 @@ import '../styles/change.css';
   <ul class="finding-sources">
     <li><a href="AIDD-Process.html#requests">Requests</a><span>Review the expected outcome</span></li>
     <li class="main-source"><a href="AIDD-Product.html#features">Feature files</a><span>Run the scenarios</span></li>
-    <li><a href="AIDD-Programming.html#specs">Specs</a><span>Check the requirements</span></li>
+    <li><a href="AIDD-Programming.html#specs">Specs</a><span>Check the constraints</span></li>
   </ul>
   <div class="issue-register">
     <h3><a href="AIDD-Process.html#issues"><code>ISSUELOG.md</code></a></h3>

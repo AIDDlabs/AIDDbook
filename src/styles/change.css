@@ -53,13 +53,6 @@ code {
   font-family: "Fira Code", monospace;
   font-size: 0.94em;
 }
-.lanes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 18px;
-  margin: 0;
-  min-inline-size: 0;
-}
 .card,
 .shared {
   background: var(--surface);
@@ -78,44 +71,91 @@ code {
 .card p:last-child {
   margin-bottom: 0;
 }
-.change-map {
-  max-inline-size: 100%;
-  overflow-wrap: anywhere;
-  --line: color-mix(in srgb, var(--accent) 60%, var(--outline));
+.change-map { max-inline-size: 100%; overflow-wrap: anywhere; }
+.paths {
+  --line: color-mix(in srgb, var(--accent) 55%, var(--outline));
+  --gap: 12px;
+  width: calc(100% + var(--gap));
+  margin-inline-start: calc(var(--gap) * -1);
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: var(--gap) 0;
 }
-.change-map .shared {
-  width: min(100%, 28rem);
-  margin-inline: auto;
-  border-color: var(--line);
+.paths .gutter, .paths tbody th { width: 7.5rem; }
+.paths .gutter { background: none; border: 0; }
+.paths thead th {
+  padding: 14px 8px 6px;
+  font-size: 1.15rem;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
 }
-.change-map .shared h2 { margin-bottom: 4px; }
-.lanes {
-  position: relative;
-  padding-block: 36px;
-  background: linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat;
+.paths tbody th {
+  padding-inline-end: 4px;
+  text-align: end;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-.lanes::before, .lanes::after {
-  content: "";
-  position: absolute;
-  inset-inline: calc((100% - 36px) / 6);
-  height: 18px;
-  border: 1px solid var(--line);
-}
-.lanes::before { top: 18px; border-bottom: 0; border-radius: 8px 8px 0 0; }
-.lanes::after { bottom: 18px; border-top: 0; border-radius: 0 0 8px 8px; }
-.lane { padding: 16px; text-align: center; }
-.lane h3 { margin-bottom: 8px; }
-.no-documents { color: var(--muted); }
-.direct-close { justify-self: center; border-left: 1px solid var(--line); }
-.lanes .archive {
-  background: var(--canvas);
-  margin: 0;
-  padding: 18px 0;
+.paths td {
+  padding: 14px 10px;
   text-align: center;
+  vertical-align: middle;
+  background: linear-gradient(var(--line), var(--line)) center / 2px 100% no-repeat, var(--surface);
+  border-inline: 1px solid var(--outline);
 }
-.archive span { display: none; }
-.change-map .result { padding: 12px; }
-.change-map .result h2 { margin: 0; }
+.paths tbody tr:last-child td {
+  background-size: 2px 50%;
+  background-position: center top;
+  border-bottom: 1px solid var(--outline);
+  border-radius: 0 0 12px 12px;
+}
+.paths .node {
+  display: inline-block;
+  padding: 6px 12px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.paths .node.docs { display: inline-flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; }
+.paths .node.docs .doc { background-color: var(--canvas); }
+.paths .node.docs .doc.kept { background-color: color-mix(in srgb, var(--accent) 18%, var(--canvas)); }
+.paths .shared-row td {
+  --col: calc((100% - 2 * var(--gap)) / 3);
+  background:
+    linear-gradient(var(--line), var(--line)) calc(var(--col) / 2 - 1px) 0 / 2px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) 50% 0 / 2px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) calc(100% - var(--col) / 2 + 1px) 0 / 2px 100% no-repeat;
+  border: 0;
+  padding-inline: 0;
+}
+.paths .node.band {
+  display: block;
+  color: var(--accent);
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 12%, var(--canvas));
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+.doc {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.doc.kept { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.doc.temporary { border: 2px dashed var(--accent); }
+.doc.optional { border: 2px dotted var(--muted); color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 0.9rem; color: var(--muted); }
+.legend .item { white-space: nowrap; }
+.legend .doc { margin-inline-end: 4px; }
 .flow-step {
   position: relative;
   display: grid;
@@ -147,17 +187,16 @@ code {
 
 
 @media (max-width: 760px) {
-  .lanes,
   .document-steps {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 12px;
   }
-  .lanes { padding-block: 18px; }
-  .change-map .lane, .lanes .archive { width: 100%; }
-  .lanes::before, .lanes::after { display: none; }
-  .direct-close { display: none; }
-  .lanes .archive { margin: 0; padding: 8px; background: var(--surface); }
-  .archive span { display: block; font-weight: 600; }
+  .paths { --gap: 6px; font-size: 0.85rem; }
+  .paths .gutter, .paths tbody th { width: 0; padding: 0; font-size: 0; }
+  .paths thead th { font-size: 0.9rem; padding: 10px 4px 4px; }
+  .paths td { padding: 10px 4px; }
+  .paths .node { padding: 4px 6px; }
+  .doc { padding: 2px 6px; font-size: 0.85rem; }
 }
 @media (max-width: 650px) {
   main,
@@ -202,4 +241,3 @@ code {
 .document-flow .request-links { margin: 36px 0 8px; font-size: 1.5rem; }
 .request-links strong { color: var(--accent); }
 
-.change-map .verify-band { padding: 12px 20px; }

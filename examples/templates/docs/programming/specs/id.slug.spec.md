@@ -42,6 +42,10 @@ Follow the [Blueprint](../programming.blueprint.md#architecture) for implementat
 
 ## Verification
 
-<!-- Keep existing requirement IDs. Give each new requirement a new ID. -->
+Run the Scenarios tagged `@{id}` in all [Features](../../product/features/). They specify the behavior.
 
-- [ ] `R1` WHEN {trigger} THEN the system SHALL {observable-behavior}.
+<!-- Use EARS only for quality constraints, such as security, performance, or accessibility.
+     Keep existing requirement IDs. Delete the list if the Spec has no constraints. -->
+
+- [ ] `R1` The system SHALL {quality-constraint}.
+- [ ] `R2` IF {unwanted-condition} THEN the system SHALL {response}.

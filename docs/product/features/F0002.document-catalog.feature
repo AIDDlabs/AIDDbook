@@ -2,7 +2,7 @@
 @F0002 @S0002
 Feature: Document catalog
 
-  @SC0008 @S0002R1
+  @SC0008
   Scenario: The home page tree shows the catalog paths
     Given a reader is on the home page
     When the reader opens the repository layout
@@ -12,7 +12,7 @@ Feature: Document catalog
     When the reader collapses a folder
     Then the tree hides that folder's contents
 
-  @SC0009 @S0002R2
+  @SC0009
   Scenario: Find the document for a change
     When a reader opens the Catalog
     And selects Change as the scope
@@ -23,19 +23,7 @@ Feature: Document catalog
     When the reader selects Process as the area
     Then only the Temporary Request remains
 
-  @SC0010 @S0001R1 @S0002R1
-  Scenario Outline: Open an area
-    When a reader opens <area> from Home
-    Then the first document is <foundation>
-    And the area links to <diagram> and <collection>
-
-    Examples:
-      | area        | foundation               | diagram                 | collection |
-      | Product     | product.brief.md         | domain.diagram.md       | features/  |
-      | Programming | programming.blueprint.md | architecture.diagram.md | specs/     |
-      | Process     | process.playbook.md      | workflow.diagram.md     | requests/  |
-
-  @SC0011 @S0002R2
+  @SC0011
   Scenario Outline: Combine three filters
     When a reader selects <area>, <scope>, and <evolution> in the Catalog
     Then the Catalog shows <count> entries
@@ -54,7 +42,7 @@ Feature: Document catalog
       | Product     | Change     | Living     | 2     | 1     |
       | Process     | Change     | Temporary  | 1     | 0     |
 
-  @SC0012 @S0002R2
+  @SC0012
   Scenario: Reset the area filter
     Given the reader filters by Foundation and Product
     Then only product.brief.md appears

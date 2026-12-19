@@ -42,3 +42,10 @@
 12:45 INFO  The owner approved R0032 and release 0.9.9. Closed and archived R0032.
 12:46 WARN  Released 0.9.9. Source: 5ae088f. GitHub Pages: 6a34485. Tag: v0.9.9.
 12:46 INFO  All 13 public pages matched the build. The footer shows v0.9.9. The shields.io version badge still showed v0.9.8 from its cache.
+18:48 INFO  R0033: Scenarios are the behavior contract. EARS only for quality constraints. Split S0001 into S0001 and S0003, created F0004. Migrated AstroBookings. bun run check passed, 0 broken local links. Not checked in a browser.
+18:53 INFO  R0033: Added system constraints (B IDs) in the Blueprint. Converted two AstroBookings Blueprint checks to EARS B1 and B2. Aligned Playbook, Brief, and Blueprint templates. bun run check passed.
+19:02 INFO  R0033: Changes shows behavior and constraints, names chores in Spec-less. Updated area descriptions and SC0018. bun run check passed. Anchors checked in built HTML.
+19:07 INFO  R0033: Replaced the first Changes diagram with a path table (use when, before the code, implement and verify, after verification). bun run check passed. Not checked in a browser.
+19:16 INFO  R0033: Changes path table: legend for kept, temporary, and optional documents; continuous columns with a vertical line. Checked desktop (1280 px) and mobile (375 px) screenshots. bun run check passed.
+19:17 INFO  R0033: Spec-anchored Feature marked as kept on Changes and in S0003. bun run check passed.
+19:20 INFO  R0033 closed: done. S0001, S0002, and S0003 set to done. Request archived. Changelog has an Unreleased entry. bun run check passed.

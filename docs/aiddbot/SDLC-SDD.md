@@ -11,7 +11,7 @@ Create a Request with the change, its reason, and the expected outcome.
 Its impact comes from the number of Specs that can change: `low` for none, `medium` for one, `high` for more.
 
 Link the Request to each affected Spec. Reuse a Spec for a related extension. Create one for a separate function.
-Split a Spec before its tenth requirement, because large Specs are hard to verify and to load as context.
+Split a Spec before its tenth Scenario or its tenth requirement, because large Specs are hard to verify and to load as context.
 A living Spec has at most one open Request, so that two changes do not edit the same contract.
 
 Save the verified revision of each Spec before you change it. You need it if the cycle fails.
@@ -19,10 +19,11 @@ Use `draft` while you define the change and `active` while you implement and ver
 
 ## 2. Define, then implement
 
-Update the Specs before the code, because the Spec is the agreement that the code must meet.
-Write Problem, Solution, and Verification. State the behavior as EARS requirements `R1` to `R9`.
-Put decisions that apply across changes in the Blueprint or an ADR.
-Use Scenarios and tests where they help. Tag each Scenario with the requirements that it covers.
+Update the Specs and their Scenarios before the code, because they are the agreement that the code must meet.
+Write Problem, Solution, and Verification. Specify behavior as Scenarios. State quality constraints as EARS requirements `R1` to `R9`, or in the Blueprint if they apply to the whole system.
+A chore that changes no behavior and no constraint changes no Spec.
+Record the decisions of the change in the Request while it is `draft`. Put decisions that apply across changes in the Blueprint or an ADR.
+Tag each Scenario with the Specs that it covers. Add tests where they help.
 
 ## 3. Verify and close
 

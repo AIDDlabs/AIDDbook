@@ -14,9 +14,9 @@
 Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.
 See the [workflow](workflow.diagram.md).
 
-- Spec-less: The change does not alter documented behavior.
+- Spec-less: The change does not alter a living Spec. A chore that changes no behavior and no constraint uses this path.
 - Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.
-- Spec-anchored: The change alters behavior that must stay documented. Open one Request and update the living Specs.
+- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs.
 
 Keep the Features that still apply on all paths.
 Use the templates for [Requests](requests/id.slug.request.md), [Specs](../programming/specs/id.slug.spec.md), and [Features](../product/features/id.slug.feature). Their comments give the format.

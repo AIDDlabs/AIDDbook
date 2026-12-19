@@ -45,4 +45,4 @@ Follow the [design system](DESIGN.md) when you change {main-screen}.
 
 ## Behavior
 
-See the [Feature template](features/id.slug.feature) for acceptance scenarios.
+Specify behavior as Scenarios in [Features](features/id.slug.feature). The Scenarios are the behavior contract.
