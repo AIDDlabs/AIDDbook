@@ -40,3 +40,5 @@
 12:45 INFO  R0032: The shared footer shows the package.json version and the alpha status, linked to CHANGELOG.md. README.md shows version, license, and guide badges. S0001 R4 and R6 and F0001 SC0017 updated.
 12:45 INFO  R0032: SC0006 and SC0017 passed in Chromium at 1440 and 390 pixels on all 13 pages. No overflow, no page errors. The three badges returned HTTP 200. bun run check passed.
 12:45 INFO  The owner approved R0032 and release 0.9.9. Closed and archived R0032.
+12:46 WARN  Released 0.9.9. Source: 5ae088f. GitHub Pages: 6a34485. Tag: v0.9.9.
+12:46 INFO  All 13 public pages matched the build. The footer shows v0.9.9. The shields.io version badge still showed v0.9.8 from its cache.
