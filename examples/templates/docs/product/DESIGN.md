@@ -19,6 +19,8 @@ colors:
 
 > Use these rules to design the user interface for {product-name}.
 
+Read the [Brief](product.brief.md) for the product context.
+
 ## Overview
 
 {design-goal}

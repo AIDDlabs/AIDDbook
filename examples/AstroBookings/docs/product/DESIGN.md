@@ -21,6 +21,8 @@ colors:
 
 > Use these rules to design the user interface for AstroBookings.
 
+Read the [Brief](product.brief.md) for the product context.
+
 ## Overview
 
 Help passengers compare flights and see changes to a launch

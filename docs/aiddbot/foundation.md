@@ -42,8 +42,9 @@ Workflow keeps the work going across sessions. The groups do not prescribe folde
 | `programming.blueprint.md` | Technology | Which architecture and technology do we use? |
 | `process.playbook.md` | Process | How do we change, verify, and release? |
 
-Entry points lead to the other documents. They do not repeat them, because copies drift apart.
-Keep stable decisions in the three foundation documents, and link to details.
+Entry points lead to the other documents and do not repeat them, because copies drift apart. Keep stable decisions in the three foundation documents.
+Write each foundation document in 10 to 100 ASD-STE100 sentences. Show the essentials first, and link to the details (progressive disclosure).
+Link in both directions: each foundation document links down to its details, and each detail links back up.
 
 ## Project
 

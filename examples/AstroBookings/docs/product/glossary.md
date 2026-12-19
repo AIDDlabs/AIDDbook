@@ -2,6 +2,8 @@
 
 > Use these definitions for the terms in AstroBookings.
 
+Read the [Brief](product.brief.md) for the product context.
+
 ## Launch planning
 
 ### Launch

@@ -1,8 +1,11 @@
 Session notes
 =============
 
+Read the rules in the Playbook, section Sessions: process.playbook.md
+
 NEXT
 ----
+- Release 0.9.8: push main, run bun run release, push tag v0.9.8, compare the public pages.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK

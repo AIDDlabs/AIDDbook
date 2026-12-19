@@ -2,6 +2,11 @@
 
 > See what changed for readers of AIDDbook.
 
+## 0.9.8 · 2026-12-19
+
+- Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](examples/templates/docs/product/domain.diagram.md).
+- Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](docs/aiddbot/foundation.md#foundation) and the [Playbook template](examples/templates/docs/process/process.playbook.md).
+
 ## 0.9.7 · 2026-12-19
 
 - Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.

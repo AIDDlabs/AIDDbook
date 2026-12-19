@@ -1,42 +1,34 @@
 # AstroBookings — Blueprint
 
-> This blueprint describes how the components of AstroBookings work together.
+> This blueprint describes the technology and the main components of AstroBookings.
+
+## Tech stack
+
+| Layer | Technology | Version | Reason |
+|---|---|---|---|
+| Web client | Astro, run with Vite+ | Astro 6 | Static pages load fast and need no server. |
+| API | Hono on Bun | Hono 4, Bun 1.4 | Small HTTP routes with JSON. |
+| Database | PostgreSQL | 18 | Transactions protect the seat count. |
+| Payments | Mock gateway | — | Tests payments and refunds without real money. |
 
 ## Architecture
 
 Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.
+Check the [domain diagram](../product/domain.diagram.md) before you change a business rule or data integrity.
 
 ### Web client
-Use Astro to build a static site.
-Use Vite+ to run the Astro scripts in package.json.
+Show launches and send bookings.
+Use the HTTP API to read launch data and submit bookings.
 - Run `vp run dev` to start `astro dev`.
 - Run `vp run build` to run `astro build`.
 
-Use the HTTP API to read launch data and submit bookings.
-
 ### Booking API
-Use Hono to define HTTP routes. Run the API on Bun.
 Use JSON for requests and responses.
 Keep booking rules in the API so that all clients use the same rules.
 
 ### Payment simulator
-Use a mock gateway for payments and refunds.
+Simulate payments and refunds.
 Store the gateway reference with each payment.
-
-## Data integrity
-
-### Seat allocation
-Store launches and bookings in PostgreSQL.
-Lock the launch row before checking seat availability.
-Check capacity and save the booking in the same transaction.
-
-> [!IMPORTANT]
-> Two passengers can see the last seat at the same time.
-> Only one booking can succeed.
-
-### Refunds
-Use the payment ID as the refund key. If the API repeats a
-request, the simulator must return the original refund result.
 
 ## Requirements
 

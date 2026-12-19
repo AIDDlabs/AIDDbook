@@ -30,3 +30,8 @@
 11:12 WARN  Released 0.9.7. Source: f98ce49. GitHub Pages: fbd9b91. Tag: v0.9.7.
 11:12 INFO  All 13 public pages matched the build. The public Catalog links to change-model.md#metadata. change-model.md returned HTTP 200 on main and on v0.9.7.
 11:12 INFO  Session end. Updated LAST and QUESTION in the session notes.
+12:26 INFO  Spec-less: Blueprint template and AstroBookings Blueprint start with a Tech stack table. Data integrity moved to the domain diagram. S0010 links to the new anchor.
+12:26 INFO  Spec-less: foundation.md and the three Playbooks set 10 to 100 STE sentences for each foundation document, progressive disclosure, and links in both directions. 15 foundation documents counted: all in range after two README fixes.
+12:26 INFO  Spec-less: Added links back up to the Brief, Blueprint, or Playbook in 16 detail documents and templates. foundation.md and DESIGN.md stay at 100 lines.
+12:26 INFO  bun run check passed: 13 pages, no type errors. 93 local links and anchors in changed files have targets.
+12:26 INFO  Chromium at 1440 and 390 pixels on the dev server: Programming, Product, and Process show the new Blueprint, domain diagram, and back links. No horizontal overflow. No page errors.

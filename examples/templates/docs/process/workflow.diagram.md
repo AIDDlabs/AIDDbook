@@ -2,6 +2,8 @@
 
 > Compare the documents for each change path in {project-name}.
 
+Read the [Playbook](process.playbook.md) for the change paths.
+
 ## Change documents
 
 ```mermaid

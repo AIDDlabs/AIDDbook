@@ -8,6 +8,8 @@
 
 > {project-name} helps {users} to {main-task}.
 
+{problem-and-current-status}
+
 ## Get started
 
 1. Install {prerequisites}.

@@ -2,6 +2,8 @@
 
 > This diagram shows how the components of {project-name} exchange data.
 
+Read the [Blueprint](programming.blueprint.md) for the technology context.
+
 ## System components
 
 ```mermaid

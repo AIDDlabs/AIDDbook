@@ -2,6 +2,8 @@
 
 > Each record explains a technical decision for AstroBookings.
 
+Read the [Blueprint](programming.blueprint.md) for the technology context.
+
 ## ADR 001 · Use Hono on Bun
 
 **Decision** Use Hono middleware to handle errors in both

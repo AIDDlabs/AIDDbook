@@ -13,6 +13,8 @@ related: [] # List all affected Spec IDs, for example [S0001, S0002]. Omit if un
 
 > We need to {requested-change} so that {expected-outcome}.
 
+Follow the [Playbook](../process.playbook.md) for the change paths.
+
 ## Problem
 
 {current-behavior-and-effect}

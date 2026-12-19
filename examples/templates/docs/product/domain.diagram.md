@@ -1,6 +1,8 @@
 # {product-name} domain
 
-> This diagram shows how the parts of {product-name} relate to each other.
+> This diagram shows how the parts of {product-name} relate to each other and which rules keep the data valid.
+
+Read the [Brief](product.brief.md) for the product context.
 
 ## {business-process}
 
@@ -17,3 +19,9 @@ erDiagram
 ### {rule-name}
 
 {business-rule}
+
+## Data integrity
+
+### {constraint}
+
+{enforcement-and-failure-handling}

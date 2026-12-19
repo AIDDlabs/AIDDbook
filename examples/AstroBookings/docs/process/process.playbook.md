@@ -6,7 +6,8 @@
 
 - Each change has a clear reason and a check that proves it.
 - The next session, human or agent, can continue without questions.
-- Documents stay short because agents load them as context. Keep each document at 100 lines or less. The changelog and the daily logs can be longer.
+- Documents stay short because agents load them as context. Write each foundation document in 10 to 100 STE sentences. Keep each other document at 100 lines or less. The changelog and the daily logs can be longer.
+- Foundation documents show the essentials first and link down to the details. Each detail links back up.
 
 ## Change paths
 

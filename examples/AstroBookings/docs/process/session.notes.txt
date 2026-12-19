@@ -1,6 +1,8 @@
 Session notes
 =============
 
+Read the rules in the Playbook, section Sessions: process.playbook.md
+
 NEXT
 ----
 - Fix the password check in POST /sessions.

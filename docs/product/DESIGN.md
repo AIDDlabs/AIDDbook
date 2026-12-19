@@ -46,7 +46,7 @@ typography:
 
 Use clear labels and the theme colors below. Blue marks actions. Green marks important context.
 Sources: the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md) and the [Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css).
-The [public guide Spec](../programming/specs/S0001.public-guide.spec.md) defines the pages and their order.
+The [public guide Spec](../programming/specs/S0001.public-guide.spec.md) defines the pages and their order. The [Brief](product.brief.md) gives the product context.
 
 ## Layout
 
