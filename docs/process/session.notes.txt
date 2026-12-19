@@ -3,11 +3,11 @@ Session notes
 
 LAST
 ----
-- Closed and archived R0029. S0001, F0001, and DESIGN.md have 100 lines or less. S0002, F0002, and F0003 are new.
+- Released 0.9.5 and tagged v0.9.5. All 13 public pages matched the build.
 
 NEXT
 ----
-- Test the agent prompt. Tag the next release.
+- Test the agent prompt on one new and one existing project.
 
 BLOCK
 -----

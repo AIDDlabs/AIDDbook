@@ -9,3 +9,5 @@
 09:42 WARN  Five archived Requests (R0001 to R0004, R0008) link to paths that no longer exist. Not changed by R0029.
 09:43 INFO  The owner approved R0029. Closed and archived R0029.
 09:44 INFO  Fixed five old links in R0001 to R0004 and R0008. All 156 local links have targets.
+09:46 WARN  Released 0.9.5. Source: 7335fcc. GitHub Pages: 33c0531. Tag: v0.9.5.
+09:46 INFO  All 13 public pages matched the build. The Context preview shows the AGENTS.md comment. The v0.9.5 template folder and the README template raw URL returned HTTP 200. INSTALL.md returned HTTP 404.
