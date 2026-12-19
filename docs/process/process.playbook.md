@@ -8,7 +8,7 @@
 - The next session, human or agent, can continue without questions.
 - AIDDbook is its own example. Its documents follow the rules that it teaches.
 - Documents stay short because agents load them as context. Keep each document at 100 lines or less.
-  The changelog, the daily logs, and the written framework in [aiddbot](../aiddbot/) can be longer.
+  The changelog and the daily logs can be longer.
 - Each Markdown document starts with one level 1 heading and a `> ` purpose statement.
 
 ## Changes

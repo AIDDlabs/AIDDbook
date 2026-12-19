@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
+- Read the AIDDbot references in three short documents: the [working model](docs/aiddbot/foundation.md), the new [change model](docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
 
 ## 0.9.6 · 2026-12-19
 

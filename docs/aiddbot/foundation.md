@@ -1,501 +1,99 @@
 # AIDD · Working model
 
-> **Status: alpha.** An experimental model for AI-driven development.
-> Independent of the product, technology, harness, and selected SDLC.
+> Give humans and agents the same project context, so that agents can work within agreed limits and the next session can continue.
 
-This document defines working principles and project artifact responsibilities.
-The project Playbook selects and adapts these practices.
+**Status: alpha.** The model is independent of the product, technology, harness, and SDLC. Each project adapts it in its Playbook.
 
-The home page links the three area guides and shows a suggested repository
-layout. Change compares the three paths and shows how to verify the result.
-Catalog lists document types and paths. The SDLC below defines procedures for
-the Spec-anchored path.
+- [Change model](change-model.md): change paths, storage, IDs, metadata, and tracing.
+- [Spec-anchored SDLC](SDLC-SDD.md): the cycle for living Specs.
+- [Templates](../../examples/templates/): the format of each document. Their comments guide the agent.
+- [Public guide](https://aiddlabs.github.io/AIDDbook/): explanations and examples for humans.
 
-Open the [published explainers](https://aiddlabs.github.io/AIDDbook/) or [run the site locally](../process/process.playbook.md#run-locally).
-
-- [Product](https://aiddlabs.github.io/AIDDbook/AIDD-Product.html), [Programming](https://aiddlabs.github.io/AIDDbook/AIDD-Programming.html), and [Process](https://aiddlabs.github.io/AIDDbook/AIDD-Process.html).
-- [Change management: Spec-less · Spec-first · Spec-anchored](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
-- [Verification in Change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification) and the [document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
-- [Spec-anchored SDLC](SDLC-SDD.md): detailed procedures for that path.
-
-## 1. General model
-
-Foundation provides the decisions that guide Project. Project knowledge guides
-Change, and each change can update that knowledge. Workflow helps the team
-continue changes across sessions.
+## Model
 
 | Group | Question | Content |
 |---|---|---|
-| Foundation | What guides this project? | README and AGENTS lead to Brief, Blueprint, and Playbook. |
-| Project | What do we use and change? | Living knowledge and change management. |
-| Workflow | How do we work with AI? | Responsibilities, context, execution, verification, and continuity. |
+| Foundation | What guides this project? | README and AGENTS lead to the Brief, Blueprint, and Playbook. |
+| Project | What do we use and change? | Knowledge, Automation, and Change. |
+| Workflow | How do we work with AI? | Roles, context, execution, verification, and continuity. |
 
-```mermaid
-graph TD
-    Foundation[Foundation] -->|guides| Project[Project]
-    Workflow[Workflow] -->|supports continuity during| Change[Change]
-    Project -->|maintains| Knowledge[Knowledge]
-    Project -->|provides| Automation[Automation]
-    Project -->|evolves through| Change
-    Knowledge -->|context| Change
-    Automation -->|capabilities| Change
-    Change -->|updates| Knowledge
-    Change -->|updates| Automation
-```
-
-Start with README and AGENTS in Foundation. They guide readers to project decisions.
-Project uses these decisions and current knowledge to guide changes. Each change can update that knowledge. Automation supports execution and verification.
-Workflow provides working principles and keeps work going across sessions with shared notes and a log.
-These groups do not prescribe a directory structure.
-
-### Document catalog
-
-The [catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) lists suggested paths from the repository root. Area identifies Product, Programming, or Process. README and AGENTS have no area. A Spec applies to Product and Programming.
+Foundation guides the Project. Knowledge gives context to each Change, and each Change can update Knowledge.
+Workflow keeps the work going across sessions. The groups do not prescribe folders. The [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) suggests a path for each document.
 
 | Scope | Function |
 |---|---|
-| Foundation | Provide entry points and define the product, technology, and process. |
+| Foundation | Give entry points and define the product, technology, and process. |
 | Project | Keep knowledge and records across changes. |
-| Change | Describe a change and its expected behavior in Requests, Specs, and Features. |
+| Change | Describe one change and its expected behavior. |
 
-| Evolution | How to maintain the content |
+| Evolution | Maintenance |
 |---|---|
-| Living | Update content to keep it current. |
-| Cumulative | Add entries and keep earlier entries. |
-| Temporary | End active use when the intervention ends. Keep the record when useful. |
+| Living | Keep it current. |
+| Cumulative | Add entries. Keep earlier entries. |
+| Temporary | End active use when the change ends. Keep the record if it is useful. |
 
-Requests, Specs, and Features have Change scope. Spec-first Specs are Temporary. Spec-anchored Specs and Features are Living. See the [change model](#6-change-artifacts-and-paths) for metadata and lifecycle rules.
+## Foundation
 
-## 2. Foundation
-
-Adapt the framework to the project: **product, technology, and process**.
-
-### Entry points
-
-| Artifact | Main audience | Responsibility |
+| Document | Audience or perspective | Question |
 |---|---|---|
-| `README.md` | Humans | Introduce the project, purpose, and first steps. |
-| `AGENTS.md` | Agents | State operating constraints and link relevant context and capabilities. |
+| `README.md` | Humans | What is the project, and how do I start? |
+| `AGENTS.md` | Agents | Which limits apply, and where is the context? |
+| `product.brief.md` | Product | What do we build, and why? |
+| `programming.blueprint.md` | Technology | Which architecture and technology do we use? |
+| `process.playbook.md` | Process | How do we change, verify, and release? |
 
-Entry points guide readers to project documents. They do not duplicate them.
+Entry points lead to the other documents. They do not repeat them, because copies drift apart.
+Keep stable decisions in the three foundation documents, and link to details.
 
-### Project decisions
-
-| Document | Perspective | Question | References |
-|---|---|---|---|
-| `product.brief.md` | Product | What do we build, and why? | Domain models, business rules, Glossary, and Roadmap. |
-| `programming.blueprint.md` | Technology | Which architecture and technology do we use? | Data models, diagrams, ADRs, and implementation rules. |
-| `process.playbook.md` | Process | How do we work on this project? | Selected SDLC, quality policies, procedures, integration, and releases. |
-
-Brief defines vision, objectives, scope, and product capabilities.
-Blueprint defines the main architecture, technology, and design decisions.
-Playbook selects and adapts framework practices, including continuity and automation.
-
-Keep these documents current. Record stable project decisions in them.
-Link to project resources for details.
-
-For an example, see the [AIDDbook Blueprint](../programming/programming.blueprint.md) for the
-project's language and tools. See the [AIDDbook Playbook](../process/process.playbook.md)
-for the procedure to verify a change.
-
-## 3. Project
-
-Use current Knowledge to guide each Change. Update Knowledge when the Change affects it. Use Automation to do and check the work.
+## Project
 
 | Part | Responsibility | Examples |
 |---|---|---|
-| Knowledge | Describe the system and working practices. | Glossary, models, rules, diagrams, ADRs, SDLC, Roadmap, and Changelog. |
-| Automation | Provide reusable execution and checks. | Skills, scripts, linters, workflows, executable tests, and executable evals. |
-| Change | Organize one intervention and its evidence. | Requests, Specs, Features, and findings, as applicable. |
+| Knowledge | Describe the system and the practices. | Glossary, models, rules, diagrams, ADRs, Roadmap, and Changelog. |
+| Automation | Give repeatable execution and checks. | Skills, scripts, linters, workflows, tests, and evals. |
+| Change | Organize one intervention and its evidence. | Requests, Specs, Features, and findings. |
 
-### Knowledge
+- Keep current knowledge accurate. Keep useful history, such as ADRs and Changelog entries.
+- Write a rule in Knowledge. Use a skill to apply it, and a linter to check it when possible.
+- Prefer a script when a task needs no interpretation, because its result is repeatable.
+- The Roadmap shows direction, not each change. The Changelog records changes for users, not agent work.
 
-Keep current system knowledge accurate. Preserve useful historical records,
-such as ADRs and Changelog entries. Knowledge covers product, technology,
-and process.
-
-### Automation
-
-Skills can apply knowledge from any Foundation perspective.
-They can use scripts and other tools for deterministic operations.
-
-Record a technical rule in the Blueprint. Use a skill to guide its application.
-Use a linter to check rules that it can verify automatically.
-Declarative rules belong in Knowledge.
-
-### Change
-
-A feature, fix, refactoring, test change, or maintenance task uses project context and resources.
-The selected SDLC defines verification, closure, and which documents to use.
-The [change document flow](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#change-documents)
-shows the relationships when these documents are used.
-
-A Change Request describes what needs to change, why the change is necessary, and the expected outcome.
-Use Request as the short name. The Spec defines the expected behavior. Features group Scenarios by function. Record findings in ISSUELOG.md.
-
-**[Explore change management →](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html)**
-
-Spec-less · Spec-first · Spec-anchored
-
-## 4. Workflow
+## Workflow
 
 | Role | Responsibility |
 |---|---|
-| Humans | Set direction, priorities, and authority boundaries. |
-| Agents | Propose and carry out work within the agreed scope. |
-| Checks | Verify results against expected behavior. |
+| Humans | Set direction, priorities, and authority limits. |
+| Agents | Propose and do work within the agreed scope. |
+| Checks | Verify results against the expected behavior. |
 
-Give agents relevant project decisions, current knowledge, and the change purpose.
-Use references instead of duplicate facts.
+Give agents the relevant decisions, the current knowledge, and the purpose of the change. Link facts instead of copying them.
+Verify each change against its agreed outcome on every path, before you close it. A person or an agent can follow a Scenario, and tests can automate it.
 
 ### Continuity
 
-| Mechanism | Purpose |
-|---|---|
-| Session notes | Last completed work, next actions, blockers, and open questions. |
-| Log | Relevant actions, checks, results, and handovers. |
-
-Update the session notes as work advances.
-Move stable project rules to their reference documents.
-Log records agent work; Changelog records product changes.
-
-Session notes are Living. Log is Cumulative. Use the local date in the
-filename (`YYYY-MM-DD.log`). Write one entry per line with the local time
-(`HH:mm`), level (`INFO`, `WARN`, or `ERROR`), and message. Use one space
-between fields. Add a trailing space to `INFO` and `WARN` to make the level
-field five characters wide.
-
-Example entries for `2026-12-12.log`:
-
-```text
-11:29 INFO  Checked the Foundation links.
-11:30 ERROR The site build failed.
-11:34 ERROR Review found a broken link.
-11:38 ERROR A browser check failed.
-11:46 INFO  Repeated the build, review, and checks. All passed.
-11:55 WARN  Released version 1.2.0.
-```
-
-Log storage and retention rules remain open.
-
-### Execution
-
-| Mechanism | Purpose |
-|---|---|
-| Skills | Guide interpretation, reasoning, and judgment. |
-| Scripts | Execute defined operations with repeatable results. |
-
-Prefer deterministic tools when a task does not require interpretation.
-A skill can combine instructions, references, and scripts.
-Workflow defines their use. Project Automation contains the concrete resources.
-
-## 5. Reference documents
-
-These artifacts belong in Knowledge. They do not add a Foundation perspective.
-
-| Artifact | Responsibility |
-|---|---|
-| Glossary | Define shared terms for product, technology, and process. |
-| ROADMAP | Show current and planned capabilities and product direction. |
-| CHANGELOG | Record implemented changes that affect users; distinguish released and unreleased changes. |
-
-Roadmap does not plan each intervention. Changelog does not replace Requests,
-findings or the agent Log.
-
-## 6. Change artifacts and paths
-
-### Choose a change path
-
-The user specifies a path for all changes or sets conditions for each path. The table shows the documents for each path.
-
-| Path | During the change | After verification |
+| Record | Purpose | Evolution |
 |---|---|---|
-| Spec-less | Agree on the change. Use a Feature if it helps verify behavior. | Keep useful Scenarios and tests. |
-| Spec-first | Write a new Spec for each change. Include Problem, Solution, and Verification. Use a Feature if it helps verify behavior. | Archive the Spec. Never reopen it. Keep applicable Scenarios and tests. |
-| Spec-anchored | Open one Request. It can affect zero, one, or several Specs. Open a cycle for each Spec. Create or update Specs before you change behavior. | Keep the verified Specs current. Archive the Request at closure. |
+| [Session notes](../../examples/templates/docs/process/session.notes.txt) | Next actions, blockers, last work, and open questions. | Living |
+| [Daily log](../../examples/templates/docs/process/logs/YYYY-MM-DD.log) | Actions, checks, results, and handovers. | Cumulative |
+| [Issue log](../../examples/templates/ISSUELOG.md) | Open findings. | Living |
 
-In Spec-first, the code is the source of truth for current behavior.
-Use tests, diagrams, models, and architecture decision records to recover
-context. This reduces maintenance work, but developers can miss past decisions.
-If a test fails, compare the archived evidence with later changes.
-Check whether the change was intentional. Keep a valid test. Update or
-remove an obsolete test. Write a new Spec if a change is necessary.
+- Write NEXT as soon as it is known, because a session can stop at any time. Update the other sections before you stop.
+- Session notes need no IDs, dates, or history. They can be personal or shared.
+- Log entries use local time and `INFO`, `WARN`, or `ERROR`. The file name uses the local date.
+- Move stable rules and verified results to their reference documents.
 
-In Spec-anchored, the Spec describes expected behavior. The code determines
-actual behavior. Verify that they agree. A change outside this process can
-make a Spec obsolete. Check the agreed requirements before you correct a
-discrepancy. An internal refactoring can leave the Specs unchanged. Verify
-that the code still meets them.
-
-Reopen the same Spec for a modification or a related extension, such as
-column selection for CSV export. Create a Spec for a separate function,
-such as scheduled exports. A Request can do both. Before you add a tenth
-requirement, split the Spec by function. Update affected references in
-Features, Scenarios, and tests. Keep historical evidence interpretable.
-
-### Store the documents
-
-Keep Requests in `docs/process/requests/`, Specs in
-`docs/programming/specs/`, and Features in `docs/product/features/`.
-Use a flat collection for each document type. Use its `archive/` directory
-for closed Requests or archived Specs.
-
-Archive each Request and each Spec-first Spec when its cycle ends.
-A completed Spec-anchored Spec stays in place while it describes current
-behavior. Archive it when it ceases to apply. Keep its cycle result.
-A replacement can refer to the old ID. Keep applicable Features in place
-even if you archive a related Spec.
-
-#### Issue log
-
-Keep one `ISSUELOG.md` at the project root for all change paths.
-Record functional and implementation findings from scenarios, Request reviews, Spec checks, and other sources.
-Assign each finding an ID, type, timestamp, and applicable references.
-A finding can exist without a Request. The log lists only open findings.
-Record each verified fix in the daily log, then remove the finding.
-Keep retained Reports with their archived Requests.
-
-### Identify entities and links
-
-Use four independent ID sequences across the project. Each EARS
-requirement has a local ID. Include its Spec ID in external references.
-
-| Entity | Example | Scope |
-|---|---|---|
-| Request | `R0042` | Change |
-| Spec | `S0001` | Change |
-| Requirement | `R1` in the Spec, `S0001R1` elsewhere | R1 to R9 within one Spec |
-| Feature | `F0001` | Change |
-| Scenario | `SC0001` | Project, even if it moves to another Feature |
-| Test | Framework identifier | Test implementation |
-| Finding | `I0001` | Project |
-
-```mermaid
-erDiagram
-    REQUEST }o--o{ SPEC : affects
-    SPEC ||--|{ REQUIREMENT : defines
-    FEATURE }o--o| SPEC : references
-    FEATURE ||--|{ SCENARIO : contains
-    SCENARIO }o--o{ REQUIREMENT : illustrates
-    TEST }o--o{ REQUIREMENT : checks
-    TEST }o--o{ SCENARIO : automates
-```
-
-| A | B | B per A | A per B |
-|---|---|---|---|
-| Request | Spec | 0..N | 0..N |
-| Spec | Requirement | 1..9 | 1 |
-| Spec | Feature | 0..N | 0..1 |
-| Feature | Scenario | 1..N | 1 |
-| Requirement | Scenario | 0..N | 0..N |
-| Requirement | Test | 0..N | 0..N |
-| Scenario | Test | 0..N | 0..N |
-
-These ranges cover all paths. Each Spec-anchored cycle has a Request.
-A Feature must reference its primary Spec if one applies. Its Scenarios
-can cover requirements from other Specs, even across Requests. This does
-not give the Feature a second primary Spec.
-
-### Use common Request and Spec metadata
-
-| YAML field | Request | Spec-first | Spec-anchored |
-|---|---|---|---|
-| `id` | Required | Required | Required |
-| `slug` | Required | Required | Required |
-| `type` | Required | Required | Optional |
-| `impact` | Required | Required | Optional |
-| `status` | Required | Required | Required |
-| `related` | Optional | Optional | Optional |
-
-Omit unused optional fields. In a living Spec, type and impact refer to
-the current or most recent cycle. Keep the slug stable. Use the same slug
-in the filename and frontmatter. Use lowercase ASCII letters, digits,
-and single hyphens between groups. This makes the slug usable in Git paths.
-
-```regex
-^[a-z0-9]+(?:-[a-z0-9]+)*$
-```
-
-Example Request and living Spec frontmatter, respectively.
-
-```yaml
----
-id: R0042
-slug: secure-export
-type: feat
-impact: high
-status: active
-related: [S0001, S0002]
----
-```
-
-```yaml
----
-id: S0001
-slug: csv-export
-status: active
-related: [R0001, R0042, F0001]
----
-```
-
-A Spec-first Spec can carry the change details on its own.
-
-```yaml
----
-id: S0010
-slug: select-columns
-type: feat
-impact: medium
-status: draft
----
-```
-
-| Type | Purpose |
-|---|---|
-| `feat` | Add or extend a function. |
-| `fix` | Correct a defect. |
-| `refactor` | Change the implementation and preserve behavior. |
-| `test` | Add or change tests. |
-| `docs` | Add or change documentation. |
-| `chore` | Perform maintenance. |
-
-Estimate the size of the change. Use `low` for a small change, `medium`
-for a medium change, and `high` for a large change. In Spec-first, use
-your judgment. In Spec-anchored, estimate the number of affected Specs.
-Use `low` for zero, `medium` for one, and `high` for two or more.
-Use the estimate to plan the work, review effort, and AI model selection.
-Revise the estimate if the scope changes.
-
-| Status | Cycle | Meaning |
-|---|---|---|
-| `draft` | Open | Define the change. |
-| `active` | Open | Implement or verify the change. |
-| `done` | Closed | The result meets the agreed criteria. Verification passed. |
-| `failed` | Closed | Work ended without the intended result. |
-
-Only Requests and Specs have these states. Use a single status field. A failed check can leave a cycle active while the team corrects the problem.
-
-### Trace the change
-
-Use `related` for a list of typed IDs. A declaration at either end
-establishes a link. Both ends can declare it. Combine the declarations
-and count each link once. Check the full ID pattern to distinguish
-`S0001`, `S0001R1`, and `SC0001`. Include archives in historical lookups.
-
-Keep Request references in cycle order when a Spec records them.
-The last Request ID identifies the last recorded Request in that list.
-A mixed or incomplete list cannot establish the full cycle history.
-A generic link alone does not identify which document replaced another.
-
-Use one Gherkin Feature per file. Group Scenarios by function. Give the
-Feature one ID tag and each Scenario one ID tag. Put the primary Spec tag
-on the Feature when applicable. Put coverage tags on individual Scenarios.
-
-```gherkin
-@F0001 @S0001
-Feature: CSV export
-
-  @SC0001 @S0001R1 @S0001R2
-  Scenario: Export filtered records
-    Given a filter selects 20 of 100 records
-    When I export the records
-    Then the CSV file contains exactly the 20 selected records
-
-  @SC0002 @S0001R3 @S0002R3
-  Scenario: Deny an unauthorized export
-    Given I do not have permission to export records
-    When I request a CSV export
-    Then the system denies access
-    And I receive no CSV file
-```
-
-In Spec-less, keep the Feature and Scenario IDs. Omit Spec and requirement
-tags when there is no corresponding document. A Scenario inherits Feature
-tags. For full coverage of S0002, also find its requirement tags across
-all Features. A filter for `@S0002` alone misses SC0002.
-
-Describe observable behavior independently of the verification tool.
-A person or an agent can follow a Scenario in a browser. A test can
-automate it. Reference the Scenario ID in the implementation so that
-tools can select it when the runner supports ID filters. A test can
-also check a requirement directly. Use its full ID. Internal tests can
-have neither link. Keep Scenario definition, automation, and evidence
-of a successful run separate.
-
-### Resolve cycle ownership
-
-Use Requests only for Spec-anchored changes. Record findings from any path in ISSUELOG.md.
-Otherwise, keep verification evidence with the Spec or test run.
-
-Allocate IDs from the next free number, including archives. Check for
-collisions at integration. Renumber the new entity and its references if
-another change took the ID first.
-
-## 7. Verification
-
-Verify each change against its agreed outcome. A person or an agent can
-follow a Scenario and record what they observe. Automated tests can use
-Scenario IDs, requirement IDs, or both. Compare the observed result with
-the expected result before you close a cycle.
-
-
-## 8. Session notes
-
-`session.notes.txt` is lightweight working state shared by humans and agents.
-It supports Workflow continuity across project work.
-
-```text
-Session notes
-=============
-
-NEXT
-----
-- Add ingestion tests.
-
-BLOCK
------
-- None.
-
-LAST
-----
-- Implemented source validation.
-
-QUESTION
---------
-- Should duplicate sources be rejected?
-```
-
-| Section | Content |
-|---|---|
-| NEXT | Next actions. |
-| BLOCK | Current blockers. |
-| LAST | Last completed work. |
-| QUESTION | Open decisions. |
-
-Use plain text with Setext headings. Read it at session start.
-Add a next action as soon as it is known. Update the other sections at session end. No frontmatter, identifiers, dates, or accumulated history are required.
-It can be personal and local, or versioned for a team.
-
-Record durable decisions and verification results in their reference artifacts.
-
-| Product changes | Current work | Product direction |
-|---|---|---|
-| CHANGELOG | `session.notes.txt` | ROADMAP |
-
-Roadmap can include current capabilities. Changelog can include unreleased changes.
-
-## 9. Principles
+## Principles
 
 - Guide each audience from its entry point.
-- Adapt framework practices through Foundation decisions.
+- Adapt the framework through Foundation decisions.
 - Keep Knowledge, Automation, and Change responsibilities clear.
-- Link reference information instead of duplicating it.
-- Prefer deterministic automation when possible.
-- Verify results in every change path.
-- Keep current working state and activity records distinct.
+- Link information instead of copying it.
+- Prefer deterministic automation.
+- Verify results on every change path.
+- Keep current state (session notes) apart from activity records (logs).
 
 ## Open decisions
 
-- Define Log storage and retention.
-- Validate the model with different methodologies and harnesses.
+- Define log storage and retention.
+- Validate the model with different methods and harnesses.
 - Define a complete Spec-first procedure if a project needs one.

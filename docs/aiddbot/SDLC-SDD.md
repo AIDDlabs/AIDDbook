@@ -2,7 +2,7 @@
 
 > Change behavior so that the living Specs always describe what the code does.
 
-The [working model](foundation.md#6-change-artifacts-and-paths) defines storage, metadata, IDs, and links.
+The [change model](change-model.md) defines storage, metadata, IDs, and links.
 The project Playbook defines branches, integration, and release.
 
 ## 1. Open a cycle

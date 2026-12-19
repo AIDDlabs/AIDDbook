@@ -2,7 +2,7 @@
 
 > Record the decisions to make the AIDDbot references shorter and goal-oriented.
 
-Date: 2026-12-19. Status: agreed. Implement in Request R0031.
+Date: 2026-12-19. Status: done in [R0031](../process/requests/archive/R0031.slim-working-model.request.md).
 
 ## Context
 

@@ -3,7 +3,6 @@ Session notes
 
 NEXT
 ----
-- Open R0031 to slim the working model. See docs/decisions/foundation-slimming.md.
 - Test the agent prompt on one new and one existing project.
 
 BLOCK
@@ -12,7 +11,7 @@ BLOCK
 
 LAST
 ----
-- Released 0.9.6 and tagged v0.9.6. All 13 public pages matched the build.
+- Closed R0031. The AIDDbot references are foundation.md, change-model.md, and SDLC-SDD.md, each with 100 lines or less.
 
 QUESTION
 --------
