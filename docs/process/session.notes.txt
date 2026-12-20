@@ -6,7 +6,7 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 NEXT
 ----
 - Test the agent prompt on one new and one existing project.
-- Check the Roadmap preview on AIDD-Project.html in a browser at 375 px. The badge lines are long.
+- Check the Roadmap preview on AIDD-Product.html in a browser at 375 px. The badge lines are long.
 
 BLOCK
 -----

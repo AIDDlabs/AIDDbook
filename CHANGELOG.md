@@ -2,12 +2,12 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.10.1 · 2026-12-20
 
 - See GitHub alerts and shields.io badges in the README and Roadmap templates, and in the [AstroBookings example](examples/AstroBookings/ROADMAP.md).
 - See the planned goals of AIDDbook in its own [Roadmap](ROADMAP.md).
 - Read a shorter [Issue log](ISSUELOG.md). Its rules are in comments, as in the template.
-- Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal.
+- Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal. See the [Roadmap example](https://aiddlabs.github.io/AIDDbook/AIDD-Product.html#roadmap).
 
 ## 0.10.0 · 2026-12-19
 
