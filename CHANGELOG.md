@@ -2,6 +2,12 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- See GitHub alerts and shields.io badges in the README and Roadmap templates, and in the [AstroBookings example](examples/AstroBookings/ROADMAP.md).
+- See the planned goals of AIDDbook in its own [Roadmap](ROADMAP.md).
+- Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal.
+
 ## 0.10.0 · 2026-12-19
 
 - Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md).

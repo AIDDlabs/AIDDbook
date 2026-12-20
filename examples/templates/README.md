@@ -2,11 +2,15 @@
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
 <!-- Never overwrite an existing file. Show the plan to the user. Merge only after approval. -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
+<!-- Replace {owner} and {repository} in the badge links. Remove a badge if the project has no public repository. -->
 <!-- Remove these AIDD start comments after you fill this file. -->
 
 # {project-name}
 
 > {project-name} helps {users} to {main-task}.
+
+[![Version](https://img.shields.io/github/v/tag/{owner}/{repository}?sort=semver&label=version)](CHANGELOG.md)
+[![License](https://img.shields.io/github/license/{owner}/{repository})](LICENSE)
 
 {problem-and-current-status}
 
@@ -23,3 +27,6 @@
 - See the [Blueprint](docs/programming/programming.blueprint.md) for the system design.
 - Follow the [Playbook](docs/process/process.playbook.md) to make a change.
 - See [AGENTS.md](AGENTS.md) for agent instructions.
+
+> [!TIP]
+> See the planned goals in the [Roadmap](ROADMAP.md) and the open problems in the [Issue log](ISSUELOG.md).

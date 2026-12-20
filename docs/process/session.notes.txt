@@ -6,6 +6,7 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 NEXT
 ----
 - Test the agent prompt on one new and one existing project.
+- Check the Roadmap preview on AIDD-Project.html in a browser at 375 px. The badge lines are long.
 
 BLOCK
 -----
@@ -17,6 +18,7 @@ LAST
 - Released 0.9.9 (R0032): the footer shows the package.json version. README.md shows version, license, and guide badges.
 - Closed R0033: Scenarios are the behavior contract, EARS only for quality constraints (Spec R1, Blueprint B1). Split S0001 into S0001 and S0003. Changes shows a path table.
 - Released 0.10.0 (R0033).
+- Spec-less: GitHub alerts and shields.io badges in the README and Roadmap templates and examples. Goals are ranked in each horizon. AIDDbook has its own ROADMAP.md. bun run check passed. Not pushed.
 
 QUESTION
 --------

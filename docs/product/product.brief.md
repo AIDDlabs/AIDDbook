@@ -16,6 +16,8 @@ AIDDbook is a practical guide to the AIDD framework. It helps people develop sof
 - Let agents adopt the templates in a new or existing project. The templates contain the instructions in comments.
 - Use the AIDD process to maintain AIDDbook.
 
+See the [roadmap](../../ROADMAP.md) for product priorities.
+
 ## Framework
 
 Use the [AIDDbot references](../aiddbot/README.md) for the working model and change process.

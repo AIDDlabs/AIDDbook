@@ -21,6 +21,9 @@ Give this prompt to your agent in a new or existing project:
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
 
+> [!TIP]
+> For a fixed template source, use the release tag from the version badge in place of `main`.
+
 ## Project references
 
 - [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
@@ -28,6 +31,7 @@ Document this project with AIDD. Start with https://raw.githubusercontent.com/AI
 - [Brief](docs/product/product.brief.md) for product goals and the [written framework](docs/aiddbot/README.md).
 - [Blueprint](docs/programming/programming.blueprint.md) for site architecture.
 - [Playbook](docs/process/process.playbook.md) for [local setup](docs/process/process.playbook.md#run-locally) and verification.
+- [Roadmap](ROADMAP.md) for the planned goals.
 
 ## Links
 
