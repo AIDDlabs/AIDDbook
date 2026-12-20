@@ -3,4 +3,7 @@
 12:31 INFO  The Roadmap preview note names the goal numbers and the badges. bun run check passed. Not checked in a browser: the Chrome extension was not connected. The owner approved the release without the check.
 12:33 WARN  Released 0.10.1. Source: 873b386. GitHub Pages: 4a47141. Tag: v0.10.1.
 12:34 INFO  All 13 public pages matched the build. AIDD-Product.html shows the new Roadmap example and v0.10.1 in the footer.
-12:52 INFO  R0034: public/llms.txt with 31 links. scripts/check-llms.mjs passed in bun run check and failed on a broken link test. F0001 has SC0019.
+12:40 INFO  R0034: public/llms.txt with 31 links. scripts/check-llms.mjs passed in bun run check and failed on a broken link test. F0001 has SC0019.
+12:44 WARN  Released 0.10.2. Source: a58b294. GitHub Pages: ef43790. Tag: v0.10.2.
+12:46 INFO  R0034: public llms.txt returned HTTP 200, text/plain, same as the build. 27 raw links returned HTTP 200. All 13 public pages matched the build.
+12:47 INFO  R0034 closed: done. Request archived.

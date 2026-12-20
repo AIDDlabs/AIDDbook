@@ -5,7 +5,6 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
-- R0034 is active: the owner approves it. Then release, open the public llms.txt, and close R0034.
 - Test the agent prompt on one new and one existing project.
 - Check the public Roadmap preview on AIDD-Product.html in a browser at 375 px. The badge lines are long.
 
@@ -22,6 +21,7 @@ LAST
 - Spec-less: GitHub alerts and shields.io badges in the README and Roadmap templates and examples. Goals are ranked in each horizon. AIDDbook has its own ROADMAP.md. bun run check passed. Not pushed.
 - Spec-less: shorter Issue log. Archived R0001 to R0024 have a purpose statement. bun run check runs scripts/check-docs.mjs.
 - Released 0.10.1 without a browser check.
+- Closed R0034: public llms.txt for agents. Released 0.10.2.
 
 QUESTION
 --------
