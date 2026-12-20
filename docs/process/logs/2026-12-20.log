@@ -1,0 +1,5 @@
+12:01 INFO  Spec-less: GitHub alerts and shields.io badges in the README and Roadmap templates and examples. Ranked goals in each horizon. Added the AIDDbook ROADMAP.md. bun run check passed. All 8 static badge URLs returned HTTP 200.
+12:07 INFO  Spec-less: shorter Issue log. Purpose statements in archived R0001 to R0024. scripts/check-docs.mjs runs in bun run check: 89 documents passed, a test file without a purpose statement failed.
+12:31 INFO  The Roadmap preview note names the goal numbers and the badges. bun run check passed. Not checked in a browser: the Chrome extension was not connected. The owner approved the release without the check.
+12:33 WARN  Released 0.10.1. Source: 873b386. GitHub Pages: 4a47141. Tag: v0.10.1.
+12:34 INFO  All 13 public pages matched the build. AIDD-Product.html shows the new Roadmap example and v0.10.1 in the footer.
