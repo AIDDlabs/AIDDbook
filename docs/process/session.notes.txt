@@ -5,6 +5,7 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
+- R0034 is active: the owner approves it. Then release, open the public llms.txt, and close R0034.
 - Test the agent prompt on one new and one existing project.
 - Check the public Roadmap preview on AIDD-Product.html in a browser at 375 px. The badge lines are long.
 

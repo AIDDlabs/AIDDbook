@@ -49,6 +49,13 @@ Feature: Public guide
     Then the shared footer shows "v0.9.9 · alpha"
     And the version links to the AIDDbook changelog
 
+  @SC0019
+  Scenario: An agent finds the adoption sources in llms.txt
+    When an agent opens llms.txt under the AIDDbook base path
+    Then the file starts with the AIDDbook heading and a "> " summary
+    And the first section links to the templates README
+    And each link leads to a repository file or a guide page
+
   @SC0007
   Scenario Outline: The earlier URL opens the related section
     When a reader opens <earlier_url>

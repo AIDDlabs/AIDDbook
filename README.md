@@ -21,6 +21,8 @@ Give this prompt to your agent in a new or existing project:
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
 
+Agents can also read [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt) for all templates and references.
+
 > [!TIP]
 > For a fixed template source, use the release tag from the version badge in place of `main`.
 

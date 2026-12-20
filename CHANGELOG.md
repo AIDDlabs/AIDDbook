@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Point an agent to [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt). It lists the templates, the AIDDbot references, and the AstroBookings example as raw Markdown links.
+
 ## 0.10.1 · 2026-12-20
 
 - See GitHub alerts and shields.io badges in the README and Roadmap templates, and in the [AstroBookings example](examples/AstroBookings/ROADMAP.md).
