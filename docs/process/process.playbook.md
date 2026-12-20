@@ -10,7 +10,7 @@
 - Documents stay short because agents load them as context. Write each foundation document in 10 to 100 STE sentences. Keep each other document at 100 lines or less.
   The changelog and the daily logs can be longer.
 - Foundation documents show the essentials first and link down to the details. Each detail links back up.
-- Each Markdown document starts with one level 1 heading and a `> ` purpose statement.
+- Each Markdown document starts with one level 1 heading and a `> ` purpose statement. `bun run check` fails if a tracked document does not.
 
 ## Changes
 

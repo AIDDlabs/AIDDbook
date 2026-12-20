@@ -19,6 +19,7 @@ LAST
 - Closed R0033: Scenarios are the behavior contract, EARS only for quality constraints (Spec R1, Blueprint B1). Split S0001 into S0001 and S0003. Changes shows a path table.
 - Released 0.10.0 (R0033).
 - Spec-less: GitHub alerts and shields.io badges in the README and Roadmap templates and examples. Goals are ranked in each horizon. AIDDbook has its own ROADMAP.md. bun run check passed. Not pushed.
+- Spec-less: shorter Issue log. Archived R0001 to R0024 have a purpose statement. bun run check runs scripts/check-docs.mjs.
 
 QUESTION
 --------
