@@ -13,7 +13,7 @@ Ask one question: does the behavior that users see change?
 
 For a large change, agree on a short plan before the code. Delete the plan when the change is done.
 Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in an [ADR](../programming/ADR.md).
-The commit or the pull request gives the reason and the evidence. Do not copy them to a different document.
+Do not copy the reason and the evidence of a change to a different document.
 
 ## Git workflow
 

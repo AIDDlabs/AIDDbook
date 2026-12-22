@@ -103,10 +103,10 @@ function lineStyle(line: string, metadata: boolean) {
 
 <script>
   const guide = document.querySelector('[data-area-guide]');
-  const cards = [...guide.querySelectorAll<HTMLAnchorElement>('[data-document]')];
-  const previews = [...guide.querySelectorAll<HTMLElement>('[data-preview]')];
+  const cards = [...guide.querySelectorAll('[data-document]')];
+  const previews = [...guide.querySelectorAll('[data-preview]')];
 
-  function showDocument(id: string) {
+  function showDocument(id) {
     for (const card of cards) {
       if (card.dataset.document === id) card.setAttribute('aria-current', 'true');
       else card.removeAttribute('aria-current');

@@ -23,5 +23,6 @@
 - If behavior changes, the Scenarios describe the new behavior. The evidence names each Scenario ID that you checked.
 - A browser check of the changed functions passes.
 - The [changelog](CHANGELOG.md) describes each change that users can see.
+- The pull request gives the reason and the evidence.
 - The session notes contain all work, questions, and problems that stay open.
 - Your report tells what changed, the evidence, and each decision that the team lead must confirm.

@@ -13,7 +13,7 @@ Ask one question: does the behavior that readers see change?
 - **Contract:** Yes. Change the Scenarios in the [Features](../product/features/) first, then the code.
 
 Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in the [Design system](../product/DESIGN.md).
-The commit gives the reason and the evidence. Work on `main`, or on a branch for a trial.
+Work on `main`, or on a branch for a trial.
 
 The [Requests](requests/archive/), [Specs](../programming/specs/archive/README.md), and [daily logs](logs/) are history up to version 0.10. Do not add new ones.
 
@@ -22,9 +22,11 @@ The [Requests](requests/archive/), [Specs](../programming/specs/archive/README.m
 Use Bun 1.4.5 and Node.js 24. Run `bun install --frozen-lockfile`, then `bun run dev`.
 
 `bun run check` builds the site and checks types and `llms.txt`. It also finds documents without a heading and a purpose statement,
-documents over 100 lines, local links without a target, and repeated IDs. GitHub Actions runs it for each push to `main`.
+documents over 100 lines (except the changelog), local links without a target, and repeated IDs. GitHub Actions runs it for each push to `main`.
 
 ## Release
+
+One approval of the owner covers all these steps.
 
 1. Set the `package.json` version and the changelog heading. Commit and push `main`.
 2. Run `bun run release`. It runs `bun run check` and pushes `gh-pages`.

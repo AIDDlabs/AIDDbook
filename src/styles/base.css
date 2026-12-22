@@ -69,13 +69,13 @@ header {
 
 .brand-group .labs-link {
   box-shadow: inset 0 0 0 1.5px var(--primary);
-  color: var(--accent);
+  color: var(--primary);
   font-size: 0.8125rem;
   white-space: nowrap;
 }
 
 .brand-group .labs-link:hover {
-  color: var(--primary);
+  text-decoration: underline;
 }
 
 .explainer-nav a[aria-current="page"],

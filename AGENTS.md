@@ -25,5 +25,6 @@
 - A browser check of each affected page passes on desktop and at 375 px, in both themes.
 - The templates, AstroBookings, the [working model](docs/aiddbot/foundation.md), and the site agree.
 - The [changelog](CHANGELOG.md) describes each change that readers can see.
+- The commit gives the reason and the evidence: the checks that passed, and what you did not check.
 - The session notes contain all work, questions, and problems that stay open.
 - Your report tells what changed, the evidence, and each decision that the owner must confirm.

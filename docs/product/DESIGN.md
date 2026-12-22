@@ -58,12 +58,12 @@ The favicon is `public/favicon.svg`. It follows the theme of the browser.
 
 ## Colors
 
-The tokens without a prefix are the default dark theme. The `light-` tokens are the light theme. Each `light-` token replaces the token with the same name. The brand accents apply in both themes. Use the light theme for documents and print.
+The tokens without a prefix are the dark theme. The `light-` tokens are the light theme. The site opens in the light theme and keeps the selection of the reader. Each `light-` token replaces the token with the same name. Use the light theme for documents and print.
 
 - Use `canvas` for the page and `surface` for cards, tables, and code blocks. Pair both with `on-surface` for main text and `muted` for secondary text.
 - Draw a 1px `outline` border around cards and tables. `surface` alone is too close to `canvas`.
-- Blue means "you can act on it". Use `primary` for every element that the reader can act on: links, buttons, controls, boxes that are links, hover, and keyboard focus. Pair solid blue buttons with `on-primary` text.
-- Green means "you cannot act on it, but it is important". Use `accent` only for elements that the reader cannot act on: borders of important boxes, the current page, highlighted connections, highlighted text, and decoration. Pair solid green fills with `on-accent` text.
+- Blue means "you can act on it". Use `primary` for every element that the reader can act on: links, buttons, controls, boxes that are links, hover, keyboard focus, and the current page in the menu. Pair solid blue buttons with `on-primary` text.
+- Green means "you cannot act on it, but it is important". Use `accent` only for elements that the reader cannot act on: borders of important boxes, highlighted connections, highlighted text, and decoration.
 - Never use `accent` on an element that the reader can act on.
 - In syntax examples, use `accent` for keywords and headings. Use the normal text color and bold monospace for identifiers and tags.
 - A status always has its text label.
@@ -72,7 +72,7 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
   - `warning` amber for conflicts, open questions, and risks.
   - `danger` red for failed checks and errors.
 - Do not use glow or decorative gradients. Do not add a color outside this palette.
-- Verify `4.5:1` contrast for regular text and `3:1` for required visual cues. [WCAG 2.2](https://www.w3.org/TR/WCAG22/#distinguishable)
+- Verify a contrast of `3:1` for required visual cues. The [Blueprint](../programming/programming.blueprint.md#requirements) sets the limit for text (`B7`). [WCAG 2.2](https://www.w3.org/TR/WCAG22/#distinguishable)
 
 ## Typography
 

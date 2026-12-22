@@ -24,5 +24,6 @@
 - `{verification-command}` passes.
 - If behavior changes, the Scenarios describe the new behavior. The evidence names each Scenario ID that you checked.
 - The [changelog](CHANGELOG.md) describes each change that users can see.
+- The commit or the pull request gives the reason and the evidence.
 - The session notes contain all work, questions, and problems that stay open.
 - Your report tells what changed, the evidence, and each decision that {owner} must confirm.
