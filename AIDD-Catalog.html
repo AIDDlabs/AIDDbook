@@ -192,9 +192,9 @@
     <td>Programming</td>
     <td>Project</td>
     <td class="use" data-value="Optional">Optional</td>
-  </tr><tr data-area="Product Programming" data-scope="Change" data-use="Optional">
+  </tr><tr data-area="Programming" data-scope="Change" data-use="Optional">
     <th scope="row"><code><span class="path-directory">docs/programming/specs/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">id.slug.spec.md<span aria-hidden="true"> ↗</span></a></code><small>A person approves before the code</small></th>
-    <td>Product, Programming</td>
+    <td>Programming</td>
     <td>Change</td>
     <td class="use" data-value="Optional">Optional</td>
   </tr><tr data-area="Process" data-scope="Foundation" data-use="Required">
@@ -218,7 +218,7 @@
       
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.0 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.1 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
@@ -238,7 +238,7 @@ function selectedFilter(id) {
 }
 function filterCatalog() {
   for (const row of rows) {
-    row.hidden = !filters.every(id => ['all', ...row.dataset[id].split(' ')].includes(selectedFilter(id)));
+    row.hidden = !filters.every(id => ['all', row.dataset[id]].includes(selectedFilter(id)));
   }
   const visible = rows.filter(row => !row.hidden).length;
   element('count').textContent = visible + ' / ' + rows.length + ' documents';
