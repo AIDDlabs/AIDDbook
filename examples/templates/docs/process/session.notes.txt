@@ -1,7 +1,7 @@
 Session notes
 =============
 
-Read the rules in the Playbook, section Sessions: process.playbook.md
+Open work only. Remove an item when it is done. Rules: process.playbook.md, section Open work.
 
 NEXT
 ----
@@ -11,10 +11,10 @@ BLOCK
 -----
 - {blocker-or-none}
 
-LAST
-----
-- {last-result}
-
 QUESTION
 --------
-- {open-question}
+- {question-for-the-owner}
+
+PROBLEM
+-------
+- {observed-problem}. Expected: {expected-behavior}. Cause: {cause-or-unknown}.

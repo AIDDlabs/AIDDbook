@@ -1,12 +1,12 @@
 # Product scope: [Brief](../product.brief.md#scope)
-# Use the Feature ID from the file name. Tag the primary Spec. Remove Spec tags in Spec-less.
-@{id} @{spec-id}
+# Name the file with the Feature ID, for example F0001.sign-in.feature. Do not use an ID again.
+@{id}
 Feature: {feature-name}
   As a {role}
   I want {capability}
   So that {benefit}
 
-  # Each Scenario is part of the behavior contract. Tag other Specs that it covers.
+  # Each Scenario is part of the behavior contract. Its ID is unique in the project, for example SC0001.
   @{scenario-id}
   Scenario: {scenario-name}
     Given {initial-state}

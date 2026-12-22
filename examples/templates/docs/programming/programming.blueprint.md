@@ -25,9 +25,9 @@ See the [domain diagram](../product/domain.diagram.md) for business rules and da
 
 ## Requirements
 
-Use the [Spec template](specs/id.slug.spec.md) to define each function and its quality constraints. Features specify the behavior.
+[Features](../product/features/id.slug.feature) specify the behavior. List here only quality constraints, such as security, performance, and accessibility.
 
-<!-- List only quality constraints that apply to the whole system, in EARS. Keep existing IDs. -->
+<!-- Use EARS. Name the function if a constraint does not apply to the whole system. Keep existing IDs. -->
 
 - `B1` The system SHALL {system-constraint}.
 
