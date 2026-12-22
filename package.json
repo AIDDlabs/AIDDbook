@@ -1,6 +1,6 @@
 {
   "name": "aiddbook",
-  "version": "0.10.2",
+  "version": "0.11.0",
   "description": "A practical guide to AI-driven development.",
   "private": true,
   "type": "module",

@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## 0.11.0 · Unreleased
+## 0.11.0 · 2026-12-22
 
 Agents now need less detail about how to work, and more clarity about the result and the limits. This version removes ceremony.
 
