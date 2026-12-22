@@ -27,6 +27,7 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 - [Design system](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/DESIGN.md): Rules for the user interface.
 - [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Behavior as Gherkin Scenarios.
 - [Architecture diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/architecture.diagram.md): How the components exchange data.
+- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): Optional agreement that a person approves before the code.
 - [ADR](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/ADR.md): Records of technical decisions.
 - [Session notes](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/session.notes.txt): Open work: next actions, blocks, questions, and problems.
 

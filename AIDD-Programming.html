@@ -117,7 +117,7 @@
                     
                     <code>architecture.diagram.md</code>
                   </span>
-                  <span class="document-description">Map components</span>
+                  <span class="document-description">Map components · Optional</span>
                 </a>
               </li><li>
                 <a class="document-card" href="#adr" data-document="adr">
@@ -126,7 +126,21 @@
                     
                     <code>ADR.md</code>
                   </span>
-                  <span class="document-description">Record decisions</span>
+                  <span class="document-description">Record decisions · Optional</span>
+                </a>
+              </li>
+        </ul>
+      </section><section class="document-group" aria-labelledby="document-group-2">
+        <h2 id="document-group-2">Change</h2>
+        <ul class="area-documents">
+          <li>
+                <a class="document-card" href="#specs" data-document="specs">
+                  <strong>Specs</strong>
+                  <span class="document-path">
+                    <span class="document-folder-icon" role="img" aria-label="Folder"></span>
+                    <code>specs/<wbr>id.slug.spec.md</code>
+                  </span>
+                  <span class="document-description">Approve before the code · Optional</span>
                 </a>
               </li>
         </ul>
@@ -173,7 +187,6 @@
 <span class="syntax-subheading">### Booking API</span>
 <span class>Use JSON for requests and responses.</span>
 <span class>Keep booking rules in the API so that all clients use the same rules.</span>
-<span class>`POST /sessions` checks the password before it creates a session.</span>
 <span class></span>
 <span class="syntax-subheading">### Payment simulator</span>
 <span class>Simulate payments and refunds.</span>
@@ -181,20 +194,17 @@
 <span class></span>
 <span class="syntax-heading">## Requirements</span>
 <span class></span>
-<span class>[Features](../product/features/F0001.sign-in.feature) specify the behavior. These quality constraints apply:</span>
+<span class>[Features](../product/features/F0001.sign-in.feature) specify the behavior. The [sign-in Spec](specs/S0001.sign-in.spec.md) has its own constraints. These constraints apply to the whole system:</span>
 <span class></span>
 <span class>- `B1` IF two booking requests for the last seat of a launch arrive at the same time,</span>
 <span class>  THEN the API SHALL accept only one of them.</span>
 <span class>- `B2` IF a client repeats a refund request for a payment,</span>
 <span class>  THEN the payment simulator SHALL record only one refund.</span>
-<span class>- `B3` The API SHALL store only a hash of each password.</span>
-<span class>  It SHALL NOT write a password to a log or a response.</span>
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
 <span class="syntax-keyword">- [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.</span>
-<span class="syntax-keyword">- [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.</span>
-<span class="syntax-keyword">- [ ] `B3` Sign in and read the logs, the response, and the account row. Check that they contain no password.</span></code></pre>
+<span class="syntax-keyword">- [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.</span></code></pre>
           
 
         </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
@@ -241,6 +251,58 @@
 <span class>The API sends the fare to the mock gateway.</span>
 <span class>It saves the payment reference and returns the result</span>
 <span class>to the browser.</span></code></pre>
+          
+
+        </section><section class="document-preview" id="specs" tabindex="-1" data-preview aria-labelledby="preview-specs">
+          <div class="preview-header">
+            <div>
+              <p class="preview-context">Sign-in example</p>
+              <h2 id="preview-specs">Specs</h2>
+            </div>
+            <div class="document-links">
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="preview-file"><code>S0001.sign-in.spec.md</code><span>Markdown</span></div>
+          <pre tabindex="0" aria-label="Example for specs/"><code><span class="syntax-metadata">---</span>
+<span class="syntax-metadata">id: S0001</span>
+<span class="syntax-metadata">slug: sign-in</span>
+<span class="syntax-metadata">status: done</span>
+<span class="syntax-metadata">type: feat</span>
+<span class="syntax-metadata">impact: medium</span>
+<span class="syntax-metadata">related: [F0001]</span>
+<span class="syntax-metadata">---</span>
+<span class></span>
+<span class="syntax-heading syntax-title"># Passenger sign-in</span>
+<span class></span>
+<span class="syntax-note">&gt; This Spec defines how only the account holder gets access to a passenger account.</span>
+<span class></span>
+<span class="syntax-heading">## Problem</span>
+<span class></span>
+<span class>Passengers need access to their bookings.</span>
+<span class>An email address alone does not prove who owns the account.</span>
+<span class></span>
+<span class="syntax-subheading">### Business rules</span>
+<span class></span>
+<span class>- A passenger signs in with the registered email address and the correct password.</span>
+<span class></span>
+<span class="syntax-subheading">### Out of scope</span>
+<span class></span>
+<span class>- Account registration.</span>
+<span class>- Password recovery.</span>
+<span class></span>
+<span class="syntax-heading">## Solution</span>
+<span class></span>
+<span class>Handle session requests in the [booking API](../programming.blueprint.md#booking-api), so that all clients use the same check.</span>
+<span class>`POST /sessions` checks the password before it creates a session.</span>
+<span class></span>
+<span class="syntax-heading">## Verification</span>
+<span class></span>
+<span class>Run the Scenarios tagged `@S0001` in the [sign-in Feature](../../product/features/F0001.sign-in.feature).</span>
+<span class></span>
+<span class="syntax-keyword">- [x] `R1` The API SHALL store only a hash of each password.</span>
+<span class="syntax-keyword">- [x] `R2` The API SHALL NOT write a password to a log or a response.</span></code></pre>
           
 
         </section><section class="document-preview" id="adr" tabindex="-1" data-preview aria-labelledby="preview-adr">
@@ -297,7 +359,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#blueprint">Set the constraints</a></li>
+        <li><a href="AIDD-Programming.html#specs">Approve the solution</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -308,7 +370,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Process.html">Next · Process <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.11.1 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

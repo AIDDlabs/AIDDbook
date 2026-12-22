@@ -160,6 +160,19 @@
 <span class>- **Contract:** Yes. Change the Scenarios in the [Features](../product/features/) first, then the code. If a Scenario contradicts the request, tell the team lead.</span>
 <span class></span>
 <span class>For a large change, agree on a short plan before the code. Delete the plan when the change is done.</span>
+<span class></span>
+<span class="syntax-subheading">### Approval before the code</span>
+<span class></span>
+<span class>Add a [Spec](../programming/specs/S0001.sign-in.spec.md) if the analyst must approve the change before the code, or if one function has its own constraints.</span>
+<span class>It can be short. Its status shows who acts next:</span>
+<span class></span>
+<span class>- `draft`: The author defines the objective, the limits, and the Scenarios.</span>
+<span class>- `approved`: The analyst agreed. The code can start.</span>
+<span class>- `done`: The verification passed. Keep the Spec. If the function changes, set it to `draft` again.</span>
+<span class>- `failed`: The work stopped without the intended result. Write why.</span>
+<span class></span>
+<span class="syntax-subheading">### Records</span>
+<span class></span>
 <span class>Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in an [ADR](../programming/ADR.md).</span>
 <span class>Do not copy the reason and the evidence of a change to a different document.</span>
 <span class></span>
@@ -198,7 +211,7 @@
 <span class></span>
 <span class="syntax-keyword">NEXT</span>
 <span class>----</span>
-<span class>- Use the available seats from the launch API in the launch card.</span>
+<span class>- Implement S0010 (approved): use the available seats from the launch API in the launch card.</span>
 <span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;.</span>
 <span class></span>
 <span class="syntax-keyword">BLOCK</span>
@@ -254,7 +267,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#blueprint">Set the constraints</a></li>
+        <li><a href="AIDD-Programming.html#specs">Approve the solution</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -273,7 +286,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.11.1 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
