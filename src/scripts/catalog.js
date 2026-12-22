@@ -6,7 +6,7 @@ function selectedFilter(id) {
 }
 function filterCatalog() {
   for (const row of rows) {
-    row.hidden = !filters.every(id => ['all', ...row.dataset[id].split(' ')].includes(selectedFilter(id)));
+    row.hidden = !filters.every(id => ['all', row.dataset[id]].includes(selectedFilter(id)));
   }
   const visible = rows.filter(row => !row.hidden).length;
   element('count').textContent = visible + ' / ' + rows.length + ' documents';

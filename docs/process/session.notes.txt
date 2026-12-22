@@ -6,7 +6,6 @@ Open work only. Remove an item when it is done. Rules: process.playbook.md, sect
 NEXT
 ----
 - Test the adoption prompt with only the llms.txt URL.
-- Check the release command in the next real release (SC0005). Until now, only a simulated GitHub and site proved it.
 
 BLOCK
 -----

@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Find the Spec only in the Programming area of the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html). Features tell what must happen. Specs tell with which solution and limits.
+
 ## 0.12.0 · 2026-12-22
 
 - Use the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) again, as an optional document. It is a guardrail between roles: a person changes its status to `approved` before the code starts. It keeps the problem, solution, and verification structure, and it can be very short.

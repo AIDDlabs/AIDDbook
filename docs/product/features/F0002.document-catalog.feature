@@ -30,7 +30,7 @@ Feature: Document catalog
       | area        | scope      | use      | count |
       | Product     | Project    | Optional | 4     |
       | Product     | Change     | Required | 1     |
-      | Product     | Change     | Optional | 1     |
+      | Product     | Change     | Optional | 0     |
       | Product     | Project    | Required | 0     |
       | Programming | Project    | Optional | 2     |
       | Programming | Change     | Optional | 1     |

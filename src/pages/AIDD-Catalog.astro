@@ -54,10 +54,10 @@ import behavior from '../scripts/catalog.js?raw';
 <caption>Paths from the repository root. Select a file name to open its template on GitHub.</caption>
 <thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Scope</th><th scope="col">Use</th></tr></thead>
 <tbody>
-{catalogDocuments.map(({ directory, name, areas, scope, use, when }) => (
-  <tr data-area={areas.join(' ')} data-scope={scope} data-use={use}>
+{catalogDocuments.map(({ directory, name, area, scope, use, when }) => (
+  <tr data-area={area} data-scope={scope} data-use={use}>
     <th scope="row"><code><span class="path-directory">{directory}</span><wbr /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/' + directory + name} target="_blank" rel="noopener">{name}<span aria-hidden="true"> ↗</span></a></code>{when && <small>{when}</small>}</th>
-    <td>{areas.join(", ") || "—"}</td>
+    <td>{area || "—"}</td>
     <td>{scope}</td>
     <td class="use" data-value={use}>{use}</td>
   </tr>
