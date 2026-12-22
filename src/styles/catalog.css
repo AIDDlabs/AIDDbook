@@ -232,3 +232,9 @@ h2 {
 section {
   margin-bottom: 32px;
 }
+@media (max-width: 720px) {
+  .documents { table-layout: auto; font-size: 0.75rem; }
+  .documents th code { font-size: 0.6875rem; }
+  .documents :is(th, td) { width: auto; padding: 10px 5px; }
+  .documents :is(td, thead th) { overflow-wrap: normal; word-break: normal; }
+}
