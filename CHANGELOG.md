@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.13.0 · 2026-12-22
 
 - Choose between No Spec, Spec-first, and Spec-anchored on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). They replace Direct and Contract. Two questions help: must a person approve before the code, and will people need the Spec later?
 - Write a change to a living Spec in its new `Pending change` section. See the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) and the [sign-in example](examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md). There is no separate Request.
