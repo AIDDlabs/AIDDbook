@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AIDD · Process</title>
-    <link rel="icon" type="image/png" href="https://albertobasalo.dev/logo_2.png">
+    <link rel="icon" type="image/svg+xml" href="/AIDDbook/favicon.svg">
     <script>
       (() => {
         const isLocalFile = location.protocol === 'file:';
@@ -22,17 +22,15 @@
         document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
-  <style>:root{--canvas:#040711;--surface:#111a31;--outline:#334166;--ink:#e8ecf8;--muted:#9aa5c4;--primary:#60a5fa;--accent:#4ade80;--on:#040711;color-scheme:dark}[data-theme=light]{--canvas:#f8fafc;--surface:#fff;--outline:#cbd5e1;--ink:#0f172a;--muted:#475569;--primary:#1d4ed8;--accent:#15803d;--on:#fff;color-scheme:light}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);margin:0;font:16px/1.6 Roboto,system-ui,sans-serif}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}@media (width>=960px){.explainer-nav a:first-child{margin-right:14px}.explainer-nav a:nth-last-child(2){margin-left:14px}}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{align-items:center;gap:12px;font-family:Audiowide,system-ui,sans-serif;text-decoration:none;display:flex}.brand span{color:var(--accent)}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}.guide-next{border-top:1px solid var(--outline);text-align:right;margin:40px 0 0;padding-top:20px}.guide-next a{font-weight:600}
-.area-hero{border:1px solid var(--outline);background:radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 64%), var(--surface);border-radius:16px;margin-bottom:20px;padding:clamp(24px,5vw,52px)}.area-hero h1{overflow-wrap:anywhere;margin:0 0 8px;font:400 clamp(1.7rem,5vw,3.2rem)/1.2 Audiowide,system-ui,sans-serif}.area-hero p{color:var(--muted);margin:0}.document-groups{gap:16px;margin-bottom:24px;display:grid}.document-group{border-top:1px solid var(--outline);padding:14px 0 0}.document-group h2{color:var(--muted);margin:0 0 8px;font-size:.9rem;font-weight:600}.area-documents{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;display:grid}.document-card{border:1px solid var(--outline);border-inline-start:4px solid var(--outline);background:var(--surface);border-radius:10px;align-content:start;gap:2px;min-width:0;height:100%;padding:9px 12px;line-height:1.3;text-decoration:none;display:grid}.document-card:hover,.document-card[aria-current=true]{border-color:var(--primary)}.document-card strong{color:var(--ink);font-size:.875rem;font-weight:500}.document-card:hover code{text-decoration:underline}.document-card[aria-current=true]{background:color-mix(in srgb, var(--primary) 9%, var(--surface))}.document-card code,.preview-file code{color:var(--ink);overflow-wrap:anywhere;font:500 .875rem/1.5 Fira Code,ui-monospace,monospace}.document-path{align-items:baseline;gap:7px;min-width:0;display:flex}.document-card .document-path code{color:var(--primary);font-size:1rem;font-weight:600;line-height:1.35}.document-folder-icon{width:14px;height:9px;color:var(--primary);border:1px solid;border-radius:2px;flex:none;align-self:center;margin-top:2px;position:relative}.document-folder-icon:before{content:"";border:1px solid;border-radius:2px 2px 0 0;width:6px;height:4px;position:absolute;top:-4px;left:-1px}.document-description{color:var(--muted);font-size:.8125rem}.document-preview{border:1px solid var(--outline);background:var(--surface);border-radius:14px;margin-block-end:20px;scroll-margin-block:16px;overflow:hidden}.preview-header,.preview-file{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:12px clamp(14px,3vw,24px);display:flex}.preview-header h2{color:var(--ink);margin:0;font-size:1rem;font-weight:500}.document-links{flex-wrap:wrap;gap:6px 16px;display:flex}.preview-header a{font-size:.875rem}.preview-context{color:var(--muted);margin:0;font-size:.875rem;font-weight:500}.preview-file code{color:var(--accent);min-width:0;font-size:clamp(1.125rem,3vw,1.375rem);font-weight:600;line-height:1.35}.preview-file{border-block:1px solid var(--outline);color:var(--muted);font-size:.8125rem}.document-preview pre{background:var(--canvas);max-width:100%;min-height:16rem;margin:0;padding:clamp(14px,3vw,24px);font:400 .9rem/1.65 Fira Code,ui-monospace,monospace;overflow:auto}.roadmap-sources{color:var(--muted);margin:0;padding:1rem;font-size:.875rem}.roadmap-sources a{color:var(--primary)}.document-preview pre:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}.document-preview .syntax-heading{color:var(--accent);font-weight:600}.document-preview .syntax-title{font-size:1.2em}.document-preview .syntax-note,.document-preview .syntax-subheading{color:var(--primary);font-weight:500}.document-preview .syntax-keyword{color:var(--primary);font-weight:600}.document-preview .syntax-record{color:var(--muted)}.document-preview .syntax-metadata{color:var(--primary)}.change-paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;padding:0;list-style:none;display:grid}.change-paths li{border:1px solid var(--outline);background:var(--surface);border-radius:10px;padding:14px}.change-paths a{font-weight:600;display:block}@media (width<=600px){.area-documents{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.document-card{padding:8px}}.example-route{border:1px solid var(--outline);background:var(--surface);border-radius:12px;margin-block:24px;padding:14px 18px}.example-route h2{margin:0 0 8px;font-size:1.125rem}.example-route ol{flex-wrap:wrap;gap:6px 32px;margin:0;padding-inline-start:1.4rem;display:flex}.example-route li::marker{color:var(--accent)}@media (width<=360px){.area-documents{grid-template-columns:minmax(0,1fr)}}
+  <style>@font-face{font-family:Audiowide;font-style:normal;font-weight:400;font-display:swap;src:url(/AIDDbook/_astro/audiowide-latin-ext-400.DBgo3hnO.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Audiowide;font-style:normal;font-weight:400;font-display:swap;src:url(/AIDDbook/_astro/audiowide-latin-400.6GFCX7ni.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/AIDDbook/_astro/inter-latin-ext-wght.D1UEuuI2.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(/AIDDbook/_astro/inter-latin-wght.B-_oQOMI.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Fira Code;font-style:normal;font-weight:400 700;font-display:swap;src:url(/AIDDbook/_astro/fira-code-latin-ext-wght.Dvfvaomy.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Fira Code;font-style:normal;font-weight:400 700;font-display:swap;src:url(/AIDDbook/_astro/fira-code-latin-wght.CHoedHDv.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Fira Code;font-style:normal;font-weight:400 700;font-display:swap;src:url(/AIDDbook/_astro/fira-code-symbols2-wght.CE6EOz_n.woff2)format("woff2");unicode-range:U+2000-2001,U+2004-2008,U+200A,U+23B8-23BD,U+2500-259F}:root{--ab-font-brand:"Audiowide", system-ui, sans-serif;--ab-font-body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;--ab-font-code:"Fira Code", ui-monospace, "Cascadia Code", monospace;--ab-radius-sm:6px;--ab-radius:10px;--ab-radius-lg:16px;--ab-on-primary:#fff;--ab-bg:#f8fafc;--ab-surface:#edf2f7;--ab-text:#0f172a;--ab-muted:#475569;--ab-border:#cbd5e1;--ab-primary:#2563eb;--ab-accent:#047e58;--ab-warning:#b05109;--ab-error:#dc2626;color-scheme:light}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ab-bg:#070d19;--ab-surface:#0f172a;--ab-text:#e2e8f0;--ab-muted:#94a3b8;--ab-border:#1e293b;--ab-primary:#60a5fa;--ab-accent:#34d399;--ab-warning:#fbbf24;--ab-error:#f87171;--ab-on-primary:#070d19;color-scheme:dark}}[data-theme=light]{--ab-bg:#f8fafc;--ab-surface:#edf2f7;--ab-text:#0f172a;--ab-muted:#475569;--ab-border:#cbd5e1;--ab-primary:#2563eb;--ab-accent:#047e58;--ab-warning:#b05109;--ab-error:#dc2626;--ab-on-primary:#fff;color-scheme:light}[data-theme=dark]{--ab-bg:#070d19;--ab-surface:#0f172a;--ab-text:#e2e8f0;--ab-muted:#94a3b8;--ab-border:#1e293b;--ab-primary:#60a5fa;--ab-accent:#34d399;--ab-warning:#fbbf24;--ab-error:#f87171;--ab-on-primary:#070d19;color-scheme:dark}:root,[data-theme=light],[data-theme=dark]{--pico-font-family:var(--ab-font-body);--pico-font-family-sans-serif:var(--ab-font-body);--pico-font-family-monospace:var(--ab-font-code);--pico-border-radius:var(--ab-radius);--pico-background-color:var(--ab-bg);--pico-color:var(--ab-text);--pico-muted-color:var(--ab-muted);--pico-muted-border-color:var(--ab-border);--pico-card-background-color:var(--ab-surface);--pico-card-sectioning-background-color:var(--ab-surface);--pico-code-background-color:var(--ab-surface);--pico-code-color:var(--ab-text);--pico-h1-color:var(--ab-text);--pico-h2-color:var(--ab-text);--pico-h3-color:var(--ab-text);--pico-primary:var(--ab-primary);--pico-primary-background:var(--ab-primary);--pico-primary-border:var(--ab-primary);--pico-primary-underline:var(--ab-primary);--pico-primary-hover:var(--ab-primary);--pico-primary-hover-background:var(--ab-primary);--pico-primary-hover-border:var(--ab-primary);--pico-primary-focus:color-mix(in srgb, var(--ab-primary) 35%, transparent);--pico-primary-inverse:var(--ab-on-primary);--pico-mark-background-color:color-mix(in srgb, var(--ab-accent) 25%, transparent);--pico-mark-color:var(--ab-text);--pico-del-color:var(--ab-error);--pico-ins-color:var(--ab-accent);--pico-form-element-invalid-border-color:var(--ab-error);--pico-form-element-valid-border-color:var(--ab-accent)}h1,.ab-brand{font-family:var(--ab-font-brand);font-weight:400}code,kbd,pre,samp{font-family:var(--ab-font-code);font-feature-settings:"calt" 1, "liga" 1}.ab-accent{color:var(--ab-accent)}.ab-warning{color:var(--ab-warning)}.ab-error{color:var(--ab-error)}:root{--canvas:var(--ab-bg);--surface:var(--ab-surface);--outline:var(--ab-border);--ink:var(--ab-text);--muted:var(--ab-muted);--primary:var(--ab-primary);--accent:var(--ab-accent);--on:var(--ab-on-primary)}*{box-sizing:border-box}body{background:var(--canvas);color:var(--ink);font:16px/1.5 var(--ab-font-body);margin:0}main,header,footer{max-width:1120px;margin:auto;padding:24px}.wide :is(main,header,footer){max-width:1200px}header{border-bottom:1px solid var(--outline);justify-content:space-between;align-items:center;gap:12px;display:flex}.explainer-nav{flex-wrap:wrap;gap:4px;display:flex}@media (width>=960px){.explainer-nav a:first-child{margin-right:14px}.explainer-nav a:nth-last-child(2){margin-left:14px}}.explainer-nav a,.brand-group .labs-link{color:var(--muted);border-radius:6px;padding:6px 10px;font-size:.9375rem;font-weight:500;text-decoration:none}.explainer-nav a:hover{color:var(--primary);text-decoration:underline}.brand-group .labs-link{box-shadow:inset 0 0 0 1.5px var(--primary);color:var(--accent);white-space:nowrap;font-size:.8125rem}.brand-group .labs-link:hover{color:var(--primary)}.explainer-nav a[aria-current=page],.brand-group .labs-link[aria-current=page]{background:var(--primary);color:var(--on)}.brand-group{align-items:center;gap:8px;display:flex}.brand{font-family:var(--ab-font-brand);align-items:center;gap:12px;text-decoration:none;display:flex}.brand span{color:var(--ink)}.brand img{display:block}[data-theme=dark] .mark-light,[data-theme=light] .mark-dark{display:none}a{color:var(--primary)}small,.muted{color:var(--muted)}p{margin:0 0 12px}button{font:inherit;color:var(--primary);background:var(--surface);border:1px solid var(--primary);cursor:pointer;border-radius:8px;padding:8px 14px}button:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:4px}footer{border-top:1px solid var(--outline);color:var(--muted);font-size:.85rem}.site-footer{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;display:flex}.site-footer p,.site-footer ul{margin:0}.site-footer ul{flex-wrap:wrap;gap:6px 16px;padding:0;list-style:none;display:flex}@media (width<=720px){main,header,footer{padding:16px}header{flex-wrap:wrap}.explainer-nav{flex-basis:100%;order:1}}@media print{.explainer-nav,header button{display:none}}.guide-next{border-top:1px solid var(--outline);text-align:right;margin:40px 0 0;padding-top:20px}.guide-next a{font-weight:600}
+.area-hero{border:1px solid var(--outline);background:var(--surface);border-radius:16px;margin-bottom:20px;padding:clamp(24px,5vw,52px)}.area-hero h1{font:400 clamp(1.7rem, 5vw, 3.2rem)/1.2 var(--ab-font-brand);overflow-wrap:anywhere;margin:0 0 8px}.area-hero p{color:var(--muted);margin:0}.document-groups{gap:16px;margin-bottom:24px;display:grid}.document-group{border-top:1px solid var(--outline);padding:14px 0 0}.document-group h2{color:var(--muted);margin:0 0 8px;font-size:.9rem;font-weight:600}.area-documents{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;display:grid}.document-card{border:1px solid var(--outline);border-inline-start:4px solid var(--outline);background:var(--surface);border-radius:10px;align-content:start;gap:2px;min-width:0;height:100%;padding:9px 12px;line-height:1.3;text-decoration:none;display:grid}.document-card:hover,.document-card[aria-current=true]{border-color:var(--primary)}.document-card strong{color:var(--ink);font-size:.875rem;font-weight:500}.document-card:hover code{text-decoration:underline}.document-card[aria-current=true]{background:var(--canvas)}.document-card code,.preview-file code{font:500 .875rem/1.5 var(--ab-font-code);color:var(--ink);overflow-wrap:anywhere}.document-path{align-items:baseline;gap:7px;min-width:0;display:flex}.document-card .document-path code{color:var(--primary);font-size:1rem;font-weight:600;line-height:1.35}.document-folder-icon{width:14px;height:9px;color:var(--primary);border:1px solid;border-radius:2px;flex:none;align-self:center;margin-top:2px;position:relative}.document-folder-icon:before{content:"";border:1px solid;border-radius:2px 2px 0 0;width:6px;height:4px;position:absolute;top:-4px;left:-1px}.document-description{color:var(--muted);font-size:.8125rem}.document-preview{border:1px solid var(--outline);background:var(--surface);border-radius:14px;margin-block-end:20px;scroll-margin-block:16px;overflow:hidden}.preview-header,.preview-file{flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding:12px clamp(14px,3vw,24px);display:flex}.preview-header h2{color:var(--ink);margin:0;font-size:1rem;font-weight:500}.document-links{flex-wrap:wrap;gap:6px 16px;display:flex}.preview-header a{font-size:.875rem}.preview-context{color:var(--muted);margin:0;font-size:.875rem;font-weight:500}.preview-file code{color:var(--accent);min-width:0;font-size:clamp(1.125rem,3vw,1.375rem);font-weight:600;line-height:1.35}.preview-file{border-block:1px solid var(--outline);color:var(--muted);font-size:.8125rem}.document-preview pre{background:var(--canvas);max-width:100%;min-height:16rem;font:400 .9rem/1.65 var(--ab-font-code);margin:0;padding:clamp(14px,3vw,24px);overflow:auto}.roadmap-sources{color:var(--muted);margin:0;padding:1rem;font-size:.875rem}.roadmap-sources a{color:var(--primary)}.document-preview pre:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}.document-preview .syntax-heading{color:var(--accent);font-weight:600}.document-preview .syntax-title{font-size:1.2em}.document-preview .syntax-note,.document-preview .syntax-subheading{color:var(--primary);font-weight:500}.document-preview .syntax-keyword{color:var(--primary);font-weight:600}.document-preview .syntax-record{color:var(--muted)}.document-preview .syntax-metadata{color:var(--primary)}.change-paths{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:12px;padding:0;list-style:none;display:grid}.change-paths li{border:1px solid var(--outline);background:var(--surface);border-radius:10px;padding:14px}.change-paths a{font-weight:600;display:block}@media (width<=600px){.area-documents{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.document-card{padding:8px}}.example-route{border:1px solid var(--outline);background:var(--surface);border-radius:12px;margin-block:24px;padding:14px 18px}.example-route h2{margin:0 0 8px;font-size:1.125rem}.example-route ol{flex-wrap:wrap;gap:6px 32px;margin:0;padding-inline-start:1.4rem;display:flex}.example-route li::marker{color:var(--accent)}@media (width<=360px){.area-documents{grid-template-columns:minmax(0,1fr)}}
 </style></head>
   <body>
     <header>
       <div class="brand-group">
         <a class="brand" href="/AIDDbook/" aria-label="AIDDbook home">
-          <img src="https://albertobasalo.dev/logo_2.png" alt="" width="40" height="40">
+          <img class="mark-light" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%20role='img'%20aria-label='A_%20Alberto%20Basalo'%3e%3crect%20x='4'%20y='4'%20width='504'%20height='504'%20rx='112'%20fill='%23FFFFFF'%20stroke='%23CBD5E1'%20stroke-width='8'/%3e%3cpath%20d='M290.5%20371.0H248.7984658298466V314.54253835425385H102.20153417015342V371.0H60.5V256.0Q60.5%20230.8186889818689%2069.16108786610879%20209.64714086471406Q77.82217573221757%20188.47559274755926%2093.21966527196653%20173.23849372384936Q108.6171548117155%20158.00139470013946%20129.62831241283124%20149.50069735006974Q150.639470013947%20141.0%20175.5%20141.0H269.48884239888423Q273.81938633193863%20141.0%20277.66875871687586%20142.60390516039052Q281.5181311018131%20144.20781032078102%20284.405160390516%20147.09483960948396Q287.29218967921895%20149.9818688981869%20288.8960948396095%20153.83124128312414Q290.5%20157.68061366806137%20290.5%20162.01115760111577ZM102.20153417015342%20272.8410041841004H248.7984658298466V182.70153417015342H175.5Q173.5753138075314%20182.70153417015342%20167.4002789400279%20183.2629009762901Q161.22524407252442%20183.82426778242677%20153.12552301255232%20186.0697350069735Q145.0258019525802%20188.31520223152023%20136.0439330543933%20192.96652719665272Q127.06206415620642%20197.6178521617852%20119.523709902371%20205.79776847977683Q111.98535564853557%20213.9776847977685%20107.0934449093445%20226.24755927475593Q102.20153417015342%20238.51743375174337%20102.20153417015342%20256.0Z'%20fill='%230F172A'/%3e%3crect%20x='308.9'%20y='338.8'%20width='142.6'%20height='32.2'%20rx='16.1'%20fill='%23047E58'/%3e%3c/svg%3e" alt="" width="40" height="40">
+          <img class="mark-dark" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%20role='img'%20aria-label='A_%20Alberto%20Basalo'%3e%3crect%20x='4'%20y='4'%20width='504'%20height='504'%20rx='112'%20fill='%230F172A'%20stroke='%231E293B'%20stroke-width='8'/%3e%3cpath%20d='M290.5%20371.0H248.7984658298466V314.54253835425385H102.20153417015342V371.0H60.5V256.0Q60.5%20230.8186889818689%2069.16108786610879%20209.64714086471406Q77.82217573221757%20188.47559274755926%2093.21966527196653%20173.23849372384936Q108.6171548117155%20158.00139470013946%20129.62831241283124%20149.50069735006974Q150.639470013947%20141.0%20175.5%20141.0H269.48884239888423Q273.81938633193863%20141.0%20277.66875871687586%20142.60390516039052Q281.5181311018131%20144.20781032078102%20284.405160390516%20147.09483960948396Q287.29218967921895%20149.9818688981869%20288.8960948396095%20153.83124128312414Q290.5%20157.68061366806137%20290.5%20162.01115760111577ZM102.20153417015342%20272.8410041841004H248.7984658298466V182.70153417015342H175.5Q173.5753138075314%20182.70153417015342%20167.4002789400279%20183.2629009762901Q161.22524407252442%20183.82426778242677%20153.12552301255232%20186.0697350069735Q145.0258019525802%20188.31520223152023%20136.0439330543933%20192.96652719665272Q127.06206415620642%20197.6178521617852%20119.523709902371%20205.79776847977683Q111.98535564853557%20213.9776847977685%20107.0934449093445%20226.24755927475593Q102.20153417015342%20238.51743375174337%20102.20153417015342%20256.0Z'%20fill='%23E2E8F0'/%3e%3crect%20x='308.9'%20y='338.8'%20width='142.6'%20height='32.2'%20rx='16.1'%20fill='%2334D399'/%3e%3c/svg%3e" alt="" width="40" height="40">
           <span>AIDDbook</span>
         </a>
         <a class="labs-link" href="AIDDlabs.html">by AIDDlabs</a>
@@ -90,7 +88,7 @@
   <div class="area-guide">
     <div class="area-hero">
       <h1>Process</h1>
-      <p>Choose how to make a change, verify it, and record the result. <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/examples/AstroBookings">Browse AstroBookings on GitHub</a></p>
+      <p>Choose how to make a change, release it, and keep open work visible. <a href="https://github.com/AIDDlabs/AIDDbook/tree/main/examples/AstroBookings">Browse AstroBookings on GitHub</a></p>
     </div>
 
     <div data-area-guide>
@@ -113,40 +111,13 @@
         <h2 id="document-group-1">Project</h2>
         <ul class="area-documents">
           <li>
-                <a class="document-card" href="#diagram" data-document="diagram">
-                  <strong>Workflow diagram</strong>
-                  <span class="document-path">
-                    
-                    <code>workflow.diagram.md</code>
-                  </span>
-                  <span class="document-description">Map work steps</span>
-                </a>
-              </li><li>
                 <a class="document-card" href="#session" data-document="session">
                   <strong>Session notes</strong>
                   <span class="document-path">
                     
                     <code>session.notes.txt</code>
                   </span>
-                  <span class="document-description">Resume work</span>
-                </a>
-              </li><li>
-                <a class="document-card" href="#logs" data-document="logs">
-                  <strong>Daily logs</strong>
-                  <span class="document-path">
-                    <span class="document-folder-icon" role="img" aria-label="Folder"></span>
-                    <code>logs/<wbr>YYYY-MM-DD.log</code>
-                  </span>
-                  <span class="document-description">Track daily work</span>
-                </a>
-              </li><li>
-                <a class="document-card" href="#issues" data-document="issues">
-                  <strong>Issue log</strong>
-                  <span class="document-path">
-                    
-                    <code>ISSUELOG.md</code>
-                  </span>
-                  <span class="document-description">Track open project findings</span>
+                  <span class="document-description">Keep open work</span>
                 </a>
               </li><li>
                 <a class="document-card" href="#changelog" data-document="changelog">
@@ -156,20 +127,6 @@
                     <code>CHANGELOG.md</code>
                   </span>
                   <span class="document-description">List user changes</span>
-                </a>
-              </li>
-        </ul>
-      </section><section class="document-group" aria-labelledby="document-group-2">
-        <h2 id="document-group-2">Change</h2>
-        <ul class="area-documents">
-          <li>
-                <a class="document-card" href="#requests" data-document="requests">
-                  <strong>Change Requests</strong>
-                  <span class="document-path">
-                    <span class="document-folder-icon" role="img" aria-label="Folder"></span>
-                    <code>requests/<wbr>id.slug.request.md</code>
-                  </span>
-                  <span class="document-description">Open a change cycle</span>
                 </a>
               </li>
         </ul>
@@ -191,171 +148,35 @@
           <div class="preview-file"><code>process.playbook.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for process.playbook.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Playbook</span>
 <span class></span>
-<span class="syntax-note">&gt; Change, verify, and release AstroBookings so that each change has a reason, a proof, and a record.</span>
+<span class="syntax-note">&gt; Change and release AstroBookings so that each change has a reason and a proof.</span>
 <span class></span>
-<span class="syntax-heading">## Goals</span>
+<span class>A change is done when it meets the [Done list](../../AGENTS.md#done).</span>
 <span class></span>
-<span class>- Each change has a clear reason and a check that proves it.</span>
-<span class>- The next session, human or agent, can continue without questions.</span>
-<span class>- Documents stay short because agents load them as context. Write each foundation document in 10 to 100 STE sentences. Keep each other document at 100 lines or less. The changelog and the daily logs can be longer.</span>
-<span class>- Foundation documents show the essentials first and link down to the details. Each detail links back up.</span>
+<span class="syntax-heading">## Changes</span>
 <span class></span>
-<span class="syntax-heading">## Change paths</span>
+<span class>Ask one question: does the behavior that users see change?</span>
 <span class></span>
-<span class>Use the path that the user selects. If there is no selection, use the lightest path that keeps the change traceable.</span>
-<span class>See the [workflow](workflow.diagram.md).</span>
+<span class>- **Direct:** No. Make the change and verify it.</span>
+<span class>- **Contract:** Yes. Change the Scenarios in the [Features](../product/features/) first, then the code. If a Scenario contradicts the request, tell the team lead.</span>
 <span class></span>
-<span class>- Spec-less: The change does not alter a living Spec. A chore that changes no behavior and no constraint uses this path.</span>
-<span class>- Spec-first: A temporary Spec helps to agree on the change before the code. Archive it after verification.</span>
-<span class>- Spec-anchored: The change alters the Scenarios or the constraints of a living Spec. Open one Request and update the living Specs.</span>
-<span class></span>
-<span class>Keep the Features that still apply on all paths.</span>
-<span class>IDs are unique in the project. Search the archives too before you assign a new ID.</span>
-<span class></span>
-<span class>&lt;!-- When a change needs a glossary, a design system, a diagram, or an ADR, get its template from the matching docs folder: --&gt;</span>
-<span class>&lt;!-- https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates/docs --&gt;</span>
+<span class>For a large change, agree on a short plan before the code. Delete the plan when the change is done.</span>
+<span class>Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in an [ADR](../programming/ADR.md).</span>
+<span class>The pull request gives the reason and the evidence. Do not copy them to a different document.</span>
 <span class></span>
 <span class="syntax-heading">## Git workflow</span>
 <span class></span>
-<span class>Use one short-lived branch from `main` for each change. Name it `&lt;type&gt;/&lt;id&gt;-&lt;slug&gt;` from the active document,</span>
-<span class>for example `fix/R0042-reject-incorrect-password`. Without an ID, use `&lt;type&gt;/&lt;slug&gt;`.</span>
-<span class>Use Conventional Commits, one change per commit, for example `fix(auth): reject incorrect passwords`.</span>
-<span class>Open a pull request against `main` with the check results and the change ID. Merge after approval and successful checks.</span>
+<span class>Use one short-lived branch from `main` for each change, for example `fix/show-sold-out`.</span>
+<span class>Use Conventional Commits, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
+<span class>Open a pull request against `main`. Merge after approval and successful checks.</span>
 <span class></span>
-<span class="syntax-heading">## Verification and release</span>
+<span class="syntax-heading">## Release</span>
 <span class></span>
-<span class>A change is done when `bun test` and `vp run build` pass, a browser check of the changed functions passes,</span>
-<span class>and the [daily log](logs/2026-12-17.log) records the result.</span>
-<span class>Use only the mock gateway for payments and refunds, because real payment data must never enter the system.</span>
-<span class>Record user changes in [CHANGELOG.md](../../CHANGELOG.md).</span>
-<span class>After release, archive closed Requests and completed temporary Specs.</span>
+<span class>Set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.</span>
 <span class></span>
-<span class="syntax-heading">## Session records</span>
+<span class="syntax-heading">## Open work</span>
 <span class></span>
-<span class>- [Session notes](session.notes.txt): Read them first. Write NEXT as soon as you know it, because a session can stop at any time.</span>
-<span class>  If nobody gave a next action, use unfinished work, an open finding, or the current goal in the [roadmap](../../ROADMAP.md).</span>
-<span class>  Before you stop, move completed work to LAST.</span>
-<span class>- [Daily log](logs/2026-12-17.log): Record what you did and the evidence.</span>
-<span class>- [Issue log](../../ISSUELOG.md): Record open problems. Remove each one after its fix passes verification.</span>
-<span class></span>
-<span class="syntax-heading">## Trace a sign-in fix</span>
-<span class></span>
-<span class>The [session notes](session.notes.txt) show the handover after the first failed test.</span>
-<span class>Compare the [scenarios](../product/features/F0001.sign-in.feature) with the [sign-in Spec](../programming/specs/S0001.sign-in.spec.md).</span>
-<span class>The [daily log](logs/2026-12-17.log) records the fix and the test results.</span>
-<span class>See the [closed Request](requests/archive/R0042.reject-incorrect-password.request.md) and the [release notes](../../CHANGELOG.md).</span>
-<span class></span>
-<span class="syntax-heading">## Review an open issue</span>
-<span class></span>
-<span class>Compare [issue I0002](../../ISSUELOG.md) with the [Spec for full launches](../programming/specs/S0010.show-sold-out.spec.md).</span>
-<span class>Check the launch card against the [design system](../product/DESIGN.md).</span></code></pre>
-          
-
-        </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
-          <div class="preview-header">
-            <div>
-              <p class="preview-context">AstroBookings example</p>
-              <h2 id="preview-diagram">Workflow diagram</h2>
-            </div>
-            <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/workflow.diagram.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/process/workflow.diagram.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="preview-file"><code>workflow.diagram.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for workflow.diagram.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Workflow diagram</span>
-<span class></span>
-<span class="syntax-note">&gt; Compare the documents for each change path in AstroBookings.</span>
-<span class></span>
-<span class>Read the [Playbook](process.playbook.md) for the change paths.</span>
-<span class></span>
-<span class="syntax-heading">## Change documents</span>
-<span class></span>
-<span class>```mermaid</span>
-<span class="syntax-heading">flowchart TD</span>
-<span class>  A[New change] --&gt; B[Spec-less]</span>
-<span class>  A --&gt; C[Spec-first]</span>
-<span class>  A --&gt; D[Spec-anchored]</span>
-<span class>  B --&gt; E[No Request or Spec]</span>
-<span class>  C --&gt; F[Write a temporary Spec]</span>
-<span class>  D --&gt; G[Open one Request]</span>
-<span class>  G --&gt; H[No affected Spec]</span>
-<span class>  G --&gt; I[Create or update one or more living Specs]</span>
-<span class>```</span>
-<span class></span>
-<span class="syntax-heading">## Implement and verify</span>
-<span class></span>
-<span class>All three paths use the same checks before integration.</span>
-<span class></span>
-<span class>```mermaid</span>
-<span class="syntax-heading">flowchart TD</span>
-<span class>  A[Create a branch] --&gt; B[Make the change]</span>
-<span class>  B --&gt; C[Run the checks]</span>
-<span class>  C --&gt; D{Did all checks pass?}</span>
-<span class>  D --&gt;|No| E[Log the failure]</span>
-<span class>  E --&gt; B</span>
-<span class>  D --&gt;|Yes| F[Open a pull request]</span>
-<span class>  F --&gt; G{Approved?}</span>
-<span class>  G --&gt;|No| B</span>
-<span class>  G --&gt;|Yes| H[Merge and release]</span>
-<span class>```</span>
-<span class></span>
-<span class="syntax-heading">## Close the change</span>
-<span class></span>
-<span class>Archive closed Requests and completed temporary Specs.</span>
-<span class>Keep living Specs and applicable Features in place.</span>
-<span class>Update `session.notes.txt`.</span></code></pre>
-          
-
-        </section><section class="document-preview" id="requests" tabindex="-1" data-preview aria-labelledby="preview-requests">
-          <div class="preview-header">
-            <div>
-              <p class="preview-context">Sign-in example</p>
-              <h2 id="preview-requests">Change Requests</h2>
-            </div>
-            <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/requests/id.slug.request.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/process/requests/archive/R0042.reject-incorrect-password.request.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="preview-file"><code>R0042.reject-incorrect-password.request.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for requests/"><code><span class="syntax-metadata">---</span>
-<span class="syntax-metadata">id: R0042</span>
-<span class="syntax-metadata">slug: reject-incorrect-password</span>
-<span class="syntax-metadata">type: fix</span>
-<span class="syntax-metadata">impact: medium</span>
-<span class="syntax-metadata">status: done</span>
-<span class="syntax-metadata">related: [S0001]</span>
-<span class="syntax-metadata">---</span>
-<span class></span>
-<span class="syntax-heading syntax-title"># Reject an incorrect password</span>
-<span class></span>
-<span class="syntax-note">&gt; Reject incorrect passwords when passengers sign in to AstroBookings.</span>
-<span class></span>
-<span class="syntax-heading">## Problem</span>
-<span class></span>
-<span class>A person who knows a passenger’s email address can sign in</span>
-<span class>with an incorrect password and see private bookings.</span>
-<span class></span>
-<span class="syntax-heading">## Change intent</span>
-<span class></span>
-<span class>Protect passenger bookings from unauthorized access.</span>
-<span class>Let account holders continue to use their current credentials.</span>
-<span class></span>
-<span class="syntax-heading">## Expected outcome</span>
-<span class></span>
-<span class>- Reject the sign-in attempt if the password is incorrect.</span>
-<span class>- Keep the passenger signed out after the failed attempt.</span>
-<span class>- Let the passenger sign in with the correct password.</span>
-<span class></span>
-<span class="syntax-heading">## Result</span>
-<span class></span>
-<span class>Scenario SC0001 passed. The system rejected the incorrect</span>
-<span class>password and created no session.</span>
-<span class>Scenario SC0002 also passed with valid credentials.</span>
-<span class></span>
-<span class>See the [daily log](../../logs/2026-12-17.log) for the test results.</span>
-<span class>The team released the fix in [version 1.2.0](../../../../CHANGELOG.md#120---2026-12-17).</span></code></pre>
+<span class>The [session notes](session.notes.txt) list only what is open. A session can stop at any time, so write each item when you know it.</span>
+<span class>Remove an item when it is done. Git keeps the history.</span></code></pre>
           
 
         </section><section class="document-preview" id="session" tabindex="-1" data-preview aria-labelledby="preview-session">
@@ -373,94 +194,25 @@
           <pre tabindex="0" aria-label="Example for session.notes.txt"><code><span class>Session notes</span>
 <span class>=============</span>
 <span class></span>
-<span class>Read the rules in the Playbook, section Sessions: process.playbook.md</span>
+<span class>Open work only. Remove an item when it is done. Rules: process.playbook.md, section Open work.</span>
 <span class></span>
 <span class="syntax-keyword">NEXT</span>
 <span class>----</span>
-<span class>- Fix the password check in POST /sessions.</span>
-<span class>- Run SC0001 again. Check that no session starts.</span>
-<span class>- Check that a valid password still opens a session.</span>
+<span class>- Use the available seats from the launch API in the launch card.</span>
+<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;.</span>
 <span class></span>
 <span class="syntax-keyword">BLOCK</span>
 <span class>-----</span>
 <span class>- None.</span>
 <span class></span>
-<span class="syntax-keyword">LAST</span>
-<span class>----</span>
-<span class>- Reproduced the sign-in defect in R0042.</span>
-<span class>  SC0001 failed. An incorrect password opened a session.</span>
-<span class></span>
 <span class="syntax-keyword">QUESTION</span>
 <span class>--------</span>
-<span class>- What message should passengers see if sign-in fails?</span></code></pre>
-          
-
-        </section><section class="document-preview" id="logs" tabindex="-1" data-preview aria-labelledby="preview-logs">
-          <div class="preview-header">
-            <div>
-              <p class="preview-context">Sign-in example</p>
-              <h2 id="preview-logs">Daily logs</h2>
-            </div>
-            <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/logs/YYYY-MM-DD.log" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/process/logs/2026-12-17.log" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="preview-file"><code>2026-12-17.log</code><span>Plain text</span></div>
-          <pre tabindex="0" aria-label="Example for logs/"><code><span class="syntax-record">09:00 INFO  Started work on R0042.</span>
-<span class="syntax-record">09:12 INFO  Checked S0001R2. A valid password opened a session.</span>
-<span class="syntax-record">09:18 ERROR SC0001 failed. An incorrect password opened a session.</span>
-<span class="syntax-record">09:20 INFO  Recorded the defect in ISSUELOG.md as I0001.</span>
-<span class="syntax-record">09:27 INFO  Fixed the password check in POST /sessions.</span>
-<span class="syntax-record">09:31 INFO  SC0001 passed. The API rejected the request and created no session.</span>
-<span class="syntax-record">09:33 INFO  Checked S0001R2 again. A valid password opened a session.</span>
-<span class="syntax-record">09:35 INFO  I0001 fixed: the password check in POST /sessions rejects an incorrect password. SC0001 and S0001R2 passed. Removed I0001 from ISSUELOG.md.</span>
-<span class="syntax-record">09:45 WARN  Released version 1.2.0.</span>
-<span class="syntax-record">10:05 ERROR A full launch still shows &quot;Book a seat&quot;. Recorded the defect in ISSUELOG.md as I0002.</span></code></pre>
-          
-
-        </section><section class="document-preview" id="issues" tabindex="-1" data-preview aria-labelledby="preview-issues">
-          <div class="preview-header">
-            <div>
-              <p class="preview-context">AstroBookings example</p>
-              <h2 id="preview-issues">Issue log</h2>
-            </div>
-            <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/ISSUELOG.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/ISSUELOG.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="preview-file"><code>ISSUELOG.md</code><span>Markdown</span></div>
-          <pre tabindex="0" aria-label="Example for ISSUELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Issue log</span>
+<span class>- What message should passengers see if sign-in fails?</span>
 <span class></span>
-<span class="syntax-note">&gt; Track each open problem in AstroBookings from the first report to the fix.</span>
-<span class></span>
-<span class>Next ID: I0003</span>
-<span class></span>
-<span class="syntax-heading">## Index</span>
-<span class></span>
-<span class="syntax-record">| ID | Found | Type | Finding |</span>
-<span class="syntax-record">|---|---|---|---|</span>
-<span class="syntax-record">| I0002 | 2026-12-17 10:05 | functional | [Passengers can book a full launch](#i0002-passengers-can-book-a-full-launch) |</span>
-<span class></span>
-<span class="syntax-heading">## I0002 Passengers can book a full launch</span>
-<span class></span>
-<span class>- Found: 2026-12-17 10:05</span>
-<span class>- Type: functional</span>
-<span class>- References: [S0010](docs/programming/specs/S0010.show-sold-out.spec.md), S0010R1</span>
-<span class></span>
-<span class="syntax-subheading">### Finding</span>
-<span class></span>
-<span class>The launch card shows &quot;Book a seat&quot; when no seats remain.</span>
-<span class>Passengers start a booking that they cannot complete.</span>
-<span class></span>
-<span class="syntax-subheading">### Expected</span>
-<span class></span>
-<span class="syntax-keyword">When a launch has no available seats, the card shows &quot;Sold out&quot; instead of &quot;Book a seat&quot;.</span>
-<span class></span>
-<span class="syntax-subheading">### Cause</span>
-<span class></span>
-<span class>The card uses the rocket capacity. The rocket capacity does not include the seats that passengers booked.</span></code></pre>
+<span class="syntax-keyword">PROBLEM</span>
+<span class>-------</span>
+<span class>- A full launch shows &quot;Book a seat&quot;. Expected: &quot;Sold out&quot; (SC0003).</span>
+<span class>  Cause: the card uses the rocket capacity and not the available seats.</span></code></pre>
           
 
         </section><section class="document-preview" id="changelog" tabindex="-1" data-preview aria-labelledby="preview-changelog">
@@ -488,7 +240,7 @@
 <span class="syntax-subheading">### Security</span>
 <span class></span>
 <span class>- Fixed a sign-in error that allowed access to a passenger</span>
-<span class>  account with an incorrect password. See [R0042](docs/process/requests/archive/R0042.reject-incorrect-password.request.md).</span></code></pre>
+<span class>  account with an incorrect password.</span></code></pre>
           
 
         </section>
@@ -502,8 +254,8 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Set the constraints</a></li>
-        <li><a href="AIDD-Process.html#requests">Record the change</a></li>
+        <li><a href="AIDD-Programming.html#blueprint">Set the constraints</a></li>
+        <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
 
@@ -511,9 +263,9 @@
   <section id="workflow">
     <h2>From one session to the next</h2>
     <p>Read the <a href="#session">session notes</a> before you start. Follow the
-      <a href="#playbook">Playbook</a> and record checks in the <a href="#logs">daily log</a>.</p>
-    <p>Add each next action to the notes as soon as it is known. Before you stop, record the last result and any blockers.</p>
-    <p><a href="AIDD-Change.html#paths">Compare the three change paths</a></p>
+      <a href="#playbook">Playbook</a> to make and release a change.</p>
+    <p>Write each open item as soon as you know it. Remove it when it is done. Git keeps the history.</p>
+    <p><a href="AIDD-Change.html#paths">Compare the two change paths</a></p>
   </section>
 
   </div>
@@ -521,7 +273,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.10.2 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.11.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
