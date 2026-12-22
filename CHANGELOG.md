@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.12.1 · 2026-12-22
 
 - Find the Spec only in the Programming area of the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html). Features tell what must happen. Specs tell with which solution and limits.
 
