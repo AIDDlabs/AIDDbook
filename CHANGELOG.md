@@ -2,9 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.11.1 · 2026-12-22
 
 - Find the rule for evidence in the Done list of the [AGENTS.md template](examples/templates/AGENTS.md): the commit or the pull request gives the reason and the evidence.
+- See the AIDDlabs link in blue, as all other links.
 
 ## 0.11.0 · 2026-12-22
 
