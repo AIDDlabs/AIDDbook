@@ -6,7 +6,7 @@ const needs = [
   { name: 'Objective', question: 'What must be true?', example: 'A result that you can check' },
   { name: 'Context', question: 'What is not in the code?', example: 'Business rules, file owners' },
   { name: 'Limits', question: 'What needs approval?', example: 'Releases, data, money' },
-  { name: 'Done', question: 'What proves it?', example: 'Checks and Scenarios pass' },
+  { name: 'Done', question: 'What proves it?', example: 'Checks pass' },
 ];
 const statuses = [
   { name: 'draft', who: 'Analyst', description: 'Defines the objective' },
@@ -33,40 +33,50 @@ const openWork = [
   </dl>
 </section>
 <section class="change-map" id="paths" aria-labelledby="paths-title">
-  <h2 id="paths-title">Does the behavior change?</h2>
+  <h2 id="paths-title">Do you need a Spec?</h2>
+  <p class="muted">You choose. A <a href="AIDD-Programming.html#specs">Spec</a> can be two lines.</p>
   <table class="paths">
     <thead>
       <tr>
         <td class="gutter"></td>
-        <th scope="col" id="direct">No · Direct</th>
-        <th scope="col" id="contract">Yes · Contract</th>
+        <th scope="col" id="no-spec">No Spec</th>
+        <th scope="col" id="spec-first">Spec-first</th>
+        <th scope="col" id="spec-anchored">Spec-anchored</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">For example</th>
-        <td><span class="node">Refactor, upgrade, docs</span></td>
-        <td><span class="node">New or different result</span></td>
+        <th scope="row">Why</th>
+        <td>Nothing to approve or keep</td>
+        <td>Approve before the code</td>
+        <td>Keep it with the code</td>
       </tr>
       <tr>
         <th scope="row">First</th>
         <td><span class="node">Code</span></td>
-        <td><a class="node doc" href="AIDD-Product.html#features">Feature</a><span class="then" aria-hidden="true">↓</span><span class="node">Code</span></td>
+        <td><span class="node doc">Spec <small>1 per change</small></span><span class="then" aria-hidden="true">↓</span><span class="node">Code</span></td>
+        <td><span class="node doc">Pending change <small>1 Spec per function</small></span><span class="then" aria-hidden="true">↓</span><span class="node">Code</span></td>
       </tr>
       <tr class="shared-row">
         <th scope="row"><a href="#verification">Verify</a></th>
-        <td colspan="2"><span class="node band">Run Scenarios · Check constraints</span></td>
+        <td colspan="3"><span class="node band">Check behavior + constraints</span></td>
+      </tr>
+      <tr>
+        <th scope="row">Then</th>
+        <td><span class="node">No document</span></td>
+        <td><span class="node">Archive or delete</span></td>
+        <td><span class="node">Move into the Spec</span></td>
       </tr>
       <tr class="shared-row last">
         <th scope="row">Record</th>
-        <td colspan="2"><span class="node band">Commit = reason + evidence</span></td>
+        <td colspan="3"><span class="node band">Commit = reason + evidence</span></td>
       </tr>
     </tbody>
   </table>
 </section>
 <section id="approval" aria-labelledby="approval-title">
-  <h2 id="approval-title">Approval before the code?</h2>
-  <p class="muted">Add a <a href="AIDD-Programming.html#specs">Spec</a>. No code in <code>draft</code>. It can be two lines.</p>
+  <h2 id="approval-title">Who acts next?</h2>
+  <p class="muted">The Spec status tells it. No code in <code>draft</code>.</p>
   <ol class="tiles steps">
     {statuses.map(({ name, who, description }) => (
       <li class="tile"><strong><code>{name}</code></strong>{who}<small>{description}</small></li>
@@ -74,9 +84,9 @@ const openWork = [
   </ol>
 </section>
 <section id="verification" aria-labelledby="verification-title">
-  <h2 id="verification-title">Contract</h2>
+  <h2 id="verification-title">What do you check?</h2>
   <dl class="tiles steps">
-    <div class="tile"><dt>Scenarios <code>SC0001</code></dt><dd>Behavior<small>Given · When · Then, in a <a href="AIDD-Product.html#features">Feature</a></small></dd></div>
+    <div class="tile"><dt>Scenarios <code>SC0001</code></dt><dd>Behavior, recommended<small>Given · When · Then, in a <a href="AIDD-Product.html#features">Feature</a>. No Scenarios? EARS in the Spec</small></dd></div>
     <div class="tile"><dt>Constraints <code>B1</code></dt><dd>Quality, all the system<small>EARS, in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></small></dd></div>
     <div class="tile"><dt>Constraints <code>R1</code></dt><dd>Quality, one function<small>EARS, in its <a href="AIDD-Programming.html#specs">Spec</a></small></dd></div>
   </dl>

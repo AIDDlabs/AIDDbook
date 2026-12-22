@@ -37,17 +37,32 @@ Feature: Guide content
   @SC0020
   Scenario: Choose a change path
     Given a reader opens Changes from the menu
-    Then one question separates the Direct path from the Contract path
-    And Contract shows that the Feature changes before the code
-    And both paths show the same verification and the same record in Git
+    Then the page tells that the user chooses the path
+    And it compares No Spec, Spec-first, and Spec-anchored, with the reason to choose each one
+    And Spec-first has one Spec for each change, to archive or delete after verification
+    And Spec-anchored has one Spec for each function, to keep current
+    And the three paths show the same verification and the same record in Git
 
   @SC0026
   Scenario: Approve a change before the code
     Given a reader opens Changes from the menu
-    Then the page tells when to add a Spec
-    And it shows draft, approved, and done, with the role that acts in each one
+    Then it shows draft, approved, and done, with the role that acts in each one
     And it tells that no code starts in draft
     And a link opens the Spec preview in Programming
+
+  @SC0027
+  Scenario: Change a living Spec
+    Given a reader opens the Spec preview in Programming
+    Then the preview shows a "Pending change" section and the status draft
+    When the reader opens Changes from the menu
+    Then Spec-anchored shows the pending change before the code
+    And it shows that the change moves into the Spec after verification
+
+  @SC0028
+  Scenario: Specify behavior without Scenarios
+    Given a reader opens Changes from the menu
+    Then the page tells that Scenarios are recommended
+    And it tells to write the behavior in EARS in the Spec if there are no Scenarios
 
   @SC0021
   Scenario: Learn what an agent needs

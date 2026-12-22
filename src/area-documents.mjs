@@ -94,7 +94,7 @@ export const areas = {
         file: "specs/",
         pattern: "id.slug.spec.md",
         title: "Specs",
-        description: "Approve before the code",
+        description: "Approve or keep",
         source: "docs/programming/specs/S0001.sign-in.spec.md",
         format: "md",
       },

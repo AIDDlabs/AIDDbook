@@ -5,10 +5,11 @@ slug: "{slug}"
 # Only a person changes draft to approved. Do not write code before that.
 status: draft # draft | approved | done | failed
 type: "{type}" # feat | fix | refactor | test | docs | chore
-impact: "{impact}" # low | medium | high
 related: [] # Features and other Specs, for example [F0001, S0002]. Omit if unused.
 ---
 
+<!-- Spec-first: one Spec for each change. Archive or delete it after verification. -->
+<!-- Spec-anchored: one Spec for each function. Keep it current. -->
 <!-- Write the objective and the limits, not the steps. A few sentences are sufficient. -->
 <!-- Delete each section that adds nothing. A small Spec can have only a problem and one constraint. -->
 
@@ -38,9 +39,19 @@ Follow the [Blueprint](../programming.blueprint.md#architecture).
 
 ## Verification
 
-Run the Scenarios tagged `@{id}` in the [Features](../../product/features/). They specify the behavior. Do not repeat them here.
+Run the Scenarios tagged `@{id}` in the [Features](../../product/features/). They specify the behavior.
 
-<!-- Use EARS only for quality constraints of this function. Constraints of the whole system are in the Blueprint. -->
+<!-- If there are Scenarios, do not repeat them here. If there are none, delete the line above and write the behavior in EARS. -->
+<!-- Always write the quality constraints of this function in EARS. Constraints of the whole system are in the Blueprint. -->
 
-- [ ] `R1` The system SHALL {quality-constraint}.
+- [ ] `R1` WHEN {event} the system SHALL {response}.
 - [ ] `R2` IF {unwanted-condition} THEN the system SHALL {response}.
+- [ ] `R3` The system SHALL {quality-constraint}.
+
+## Pending change
+
+<!-- Only for a living Spec. Set the status to draft. After verification, move the change into the body and delete this section. -->
+
+{change-and-reason}
+
+- [ ] `R4` The system SHALL {new-or-changed-response}.

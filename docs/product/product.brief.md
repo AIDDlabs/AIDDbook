@@ -22,7 +22,7 @@ See the [roadmap](../../ROADMAP.md) for product priorities.
 
 ## Framework
 
-The [working model](../aiddbot/foundation.md) defines the documents, the change paths, and the contract.
+The [working model](../aiddbot/foundation.md) defines the documents, the change paths, and how to specify behavior.
 
 ## User interface
 

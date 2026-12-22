@@ -9,7 +9,7 @@ Feature: Document catalog
     Then the tree shows the 15 distinct paths from the Catalog
     And the root contains README.md, AGENTS.md, ROADMAP.md, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
-    And the tree marks the 7 optional documents
+    And the tree marks the 8 optional documents
     When the reader collapses a folder
     Then the tree hides that folder's contents
 
@@ -18,7 +18,8 @@ Feature: Document catalog
     When a reader opens the Catalog
     And selects Change as the scope
     Then the results are the Spec and Feature paths
-    When the reader selects Required as the use
+    And both are optional
+    When the reader selects Product as the area
     Then only the Feature path remains
 
   @SC0011
@@ -29,8 +30,8 @@ Feature: Document catalog
     Examples:
       | area        | scope      | use      | count |
       | Product     | Project    | Optional | 4     |
-      | Product     | Change     | Required | 1     |
-      | Product     | Change     | Optional | 0     |
+      | Product     | Change     | Required | 0     |
+      | Product     | Change     | Optional | 1     |
       | Product     | Project    | Required | 0     |
       | Programming | Project    | Optional | 2     |
       | Programming | Change     | Optional | 1     |
@@ -41,9 +42,9 @@ Feature: Document catalog
   Scenario: Decide which documents a project needs
     When a reader opens the Catalog
     And selects Required as the use
-    Then 8 entries appear
-    When the reader selects Optional as the use
     Then 7 entries appear
+    When the reader selects Optional as the use
+    Then 8 entries appear
     And each one tells when to add it
 
   @SC0012

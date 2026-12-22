@@ -6,22 +6,30 @@ A change is done when it meets the [Done list](../../AGENTS.md#done).
 
 ## Changes
 
-Ask one question: does the behavior that users see change?
+The user chooses the path. Two questions help:
 
-- **Direct:** No. Make the change and verify it.
-- **Contract:** Yes. Change the Scenarios in the [Features](../product/features/) first, then the code. If a Scenario contradicts the request, tell the team lead.
+1. Must the analyst approve the change before the code?
+2. Will people need the Spec after the code exists?
 
-For a large change, agree on a short plan before the code. Delete the plan when the change is done.
+- **No Spec:** No to both. Make the change and verify it. A change that alters no behavior and no constraint needs no Spec.
+- **Spec-first:** Only the first. Write one [Spec](../programming/specs/S0010.show-sold-out.spec.md) for the change. Archive or delete it after verification.
+- **Spec-anchored:** The second. Keep one Spec for each function, for example [sign-in](../programming/specs/S0001.sign-in.spec.md), and keep it current.
 
-### Approval before the code
+If there are Scenarios in the [Features](../product/features/), change them before the code. If a Scenario contradicts the change, tell the team lead.
+Scenarios are recommended. Without them, write the behavior in EARS in the Spec.
 
-Add a [Spec](../programming/specs/S0001.sign-in.spec.md) if the analyst must approve the change before the code, or if one function has its own constraints.
-It can be short. Its status shows who acts next:
+### Spec status
 
-- `draft`: The author defines the objective, the limits, and the Scenarios.
+- `draft`: The author defines the objective and the limits. Do not write code.
 - `approved`: The analyst agreed. The code can start.
-- `done`: The verification passed. Keep the Spec. If the function changes, set it to `draft` again.
+- `done`: The verification passed.
 - `failed`: The work stopped without the intended result. Write why.
+
+### Change a living Spec
+
+Write the change in its `Pending change` section and set the status to `draft`.
+After verification, move the change into the body, delete the section, and set the status to `done`.
+If a change affects many living Specs, change each one and add the IDs of the others to `related`. Start the code when all are `approved`.
 
 ### Records
 

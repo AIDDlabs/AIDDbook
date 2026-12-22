@@ -6,7 +6,8 @@ Open work only. Remove an item when it is done. Rules: process.playbook.md, sect
 NEXT
 ----
 - Implement S0010 (approved): use the available seats from the launch API in the launch card.
-- Run SC0003. Check that a full launch shows "Sold out".
+- Run SC0003. Check that a full launch shows "Sold out". Then archive S0010.
+- Analyst: approve the pending change of S0001 (limit of sign-in attempts).
 
 BLOCK
 -----

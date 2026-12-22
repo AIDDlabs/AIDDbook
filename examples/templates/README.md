@@ -1,8 +1,9 @@
 <!-- AIDD start: Fill this file first. Then fill AGENTS.md, the Brief, the Blueprint, and the Playbook. -->
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
-<!-- Then copy CHANGELOG.md and docs/process/session.notes.txt. Add a Feature for each main behavior. -->
-<!-- Add the roadmap, glossary, design system, diagrams, ADR, or Specs only when the project needs one. Remove links to documents that you do not add. -->
-<!-- If the project has Specs, keep the ones that apply. Change the status active to approved. -->
+<!-- Then copy CHANGELOG.md and docs/process/session.notes.txt. -->
+<!-- Add the roadmap, glossary, design system, diagrams, ADR, Features, or Specs only when the project needs one. Remove links to documents that you do not add. -->
+<!-- Features are recommended: add one for each main behavior. -->
+<!-- If the project has Specs, keep the ones that apply. Change the status active to approved, and remove the impact field. -->
 <!-- If the project has Requests, daily logs, or an issue log, keep them as history. After approval, move their open items to the session notes. -->
 <!-- Never overwrite an existing file. Show the plan to the user. Merge only after approval. -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. -->

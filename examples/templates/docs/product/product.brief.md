@@ -45,4 +45,6 @@ Follow the [design system](DESIGN.md) when you change {main-screen}.
 
 ## Behavior
 
-Specify behavior as Scenarios in [Features](features/id.slug.feature). The Scenarios are the behavior contract.
+<!-- Scenarios are recommended. If the project does not use them, link to the Specs. -->
+
+The Scenarios in the [Features](features/id.slug.feature) specify the behavior.

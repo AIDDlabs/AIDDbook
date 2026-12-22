@@ -7,7 +7,7 @@ Feature: {feature-name}
   I want {capability}
   So that {benefit}
 
-  # Each Scenario is part of the behavior contract. Its ID is unique in the project, for example SC0001.
+  # A Scenario specifies behavior. Do not repeat it in a Spec. Its ID is unique in the project, for example SC0001.
   @{scenario-id}
   Scenario: {scenario-name}
     Given {initial-state}
