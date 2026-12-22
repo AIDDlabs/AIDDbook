@@ -1,6 +1,6 @@
 # Spec archive
 
-> This folder contains Specs that no longer apply.
+> This folder contains the Specs that AIDDbook used up to version 0.10.
 
-Move Spec-first Specs here at closure. Move living Specs here when they cease
-to apply. Keep their IDs and final cycle results.
+The Scenarios in the [Features](../../../product/features/) specify the current behavior.
+The [Blueprint](../../programming.blueprint.md#requirements) contains the current constraints.

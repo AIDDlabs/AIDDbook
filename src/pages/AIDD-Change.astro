@@ -1,97 +1,79 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import SpecLinks from '../components/SpecLinks.astro';
-import '../styles/verification.css';
 import '../styles/change.css';
+
+const needs = [
+  { name: 'Objective', question: 'What must be true?', example: 'Quote a correct price in seconds.' },
+  { name: 'Context', question: 'What is not in the code?', example: 'The airline owns the price file.' },
+  { name: 'Limits', question: 'What needs approval?', example: 'Ask before you release.' },
+  { name: 'Done', question: 'What proves it?', example: 'Checks pass. Scenarios pass.' },
+];
+const openWork = [
+  { name: 'NEXT', description: 'Do this first' },
+  { name: 'BLOCK', description: 'Cannot continue' },
+  { name: 'QUESTION', description: 'A person decides' },
+  { name: 'PROBLEM', description: 'Seen, not fixed' },
+];
 ---
 
 <Explainer title="AIDD · Changes" section="change">
 <div class="hero"><h1>Changes</h1></div>
+<section id="agent-needs" aria-labelledby="needs-title">
+  <h2 id="needs-title">Say what, not how</h2>
+  <p class="muted">Write it once in <a href="AIDD-Context.html#agents"><code>AGENTS.md</code></a>. The agent chooses the steps.</p>
+  <dl class="tiles">
+    {needs.map(({ name, question, example }) => (
+      <div class="tile"><dt>{name}</dt><dd>{question}<small>{example}</small></dd></div>
+    ))}
+  </dl>
+</section>
 <section class="change-map" id="paths" aria-labelledby="paths-title">
-  <h2 id="paths-title">Choose a path</h2>
-  <p class="muted">The user selects it. Use the lightest one.</p>
-  <p class="legend">
-    <span class="item"><span class="doc kept">Kept</span> required, stays current</span>
-    <span class="item"><span class="doc temporary">Temporary</span> required, archived after</span>
-    <span class="item"><span class="doc optional">Optional</span> use it if it helps</span>
-  </p>
+  <h2 id="paths-title">Does the behavior change?</h2>
   <table class="paths">
     <thead>
       <tr>
         <td class="gutter"></td>
-        <th scope="col" id="spec-less">Spec-less</th>
-        <th scope="col" id="spec-first">Spec-first</th>
-        <th scope="col" id="spec-anchored">Spec-anchored</th>
+        <th scope="col" id="direct">No · Direct</th>
+        <th scope="col" id="contract">Yes · Contract</th>
       </tr>
     </thead>
     <tbody>
       <tr>
-        <th scope="row">When</th>
-        <td data-path="Spec-less"><span class="node">No living Spec changes</span></td>
-        <td data-path="Spec-first"><span class="node">Agree first, then discard</span></td>
-        <td data-path="Spec-anchored"><span class="node">A living Spec changes</span></td>
+        <th scope="row">For example</th>
+        <td><span class="node">Refactor, upgrade, docs</span></td>
+        <td><span class="node">New or different result</span></td>
       </tr>
       <tr>
-        <th scope="row">Before the code</th>
-        <td data-path="Spec-less"><span class="node docs"><a class="doc optional" href="AIDD-Product.html#features">Feature</a></span></td>
-        <td data-path="Spec-first"><span class="node docs"><a class="doc temporary" href="AIDD-Programming.html#spec-first">Spec</a><a class="doc optional" href="AIDD-Product.html#features">Feature</a></span></td>
-        <td data-path="Spec-anchored"><span class="node docs"><a class="doc temporary" href="AIDD-Process.html#requests">Request</a><a class="doc kept" href="AIDD-Programming.html#specs">Spec</a><a class="doc kept" href="AIDD-Product.html#features">Feature</a></span></td>
+        <th scope="row">First</th>
+        <td><span class="node">Code</span></td>
+        <td><a class="node doc" href="AIDD-Product.html#features">Feature</a><span class="then" aria-hidden="true">↓</span><span class="node">Code</span></td>
       </tr>
       <tr class="shared-row">
         <th scope="row"><a href="#verification">Verify</a></th>
-        <td colspan="3"><span class="node band">Implement · Run Scenarios · Check constraints</span></td>
+        <td colspan="2"><span class="node band">Run Scenarios · Check constraints</span></td>
       </tr>
-      <tr>
-        <th scope="row">After</th>
-        <td data-path="Spec-less"><span class="node">Keep Features</span></td>
-        <td data-path="Spec-first"><span class="node">Archive the Spec</span></td>
-        <td data-path="Spec-anchored"><span class="node">Archive the Request</span></td>
+      <tr class="shared-row last">
+        <th scope="row">Record</th>
+        <td colspan="2"><span class="node band">Commit = reason + evidence</span></td>
       </tr>
     </tbody>
   </table>
 </section>
-<section class="document-flow" id="change-documents" aria-labelledby="change-documents-title">
-  <h2 id="change-documents-title">Change documents</h2>
-  <p class="muted">Keep applicable Features on all paths. Record findings even without a Request. Find suggested paths in the <a href="AIDD-Catalog.html#document-types">Catalog</a>.</p>
-  <ol class="document-steps">
-    <li class="flow-step"><strong><a href="AIDD-Process.html#requests">Request</a></strong><small>State what must change and why.</small></li>
-    <li class="flow-step"><strong><a href="AIDD-Programming.html#specs">Spec</a></strong><small>Define a function and its constraints.</small></li>
-    <li class="flow-step"><strong><a href="AIDD-Product.html#features">Feature</a></strong><small>Specify behavior as Scenarios.</small></li>
-    <li class="flow-step"><strong><a href="AIDD-Process.html#issues">Issue log</a></strong><small>Record verification findings.</small></li>
-  </ol>
-  <h3 class="request-links">Request <strong>impact</strong></h3>
-  <p>For Spec-anchored changes, estimate how many Specs you will create or update. Revise <code>impact</code> if the scope changes.</p>
-  <SpecLinks source="Request" />
+<section id="verification" aria-labelledby="verification-title">
+  <h2 id="verification-title">Contract</h2>
+  <dl class="tiles pair">
+    <div class="tile"><dt>Scenarios <code>SC0001</code></dt><dd>Behavior<small>Given · When · Then, in a <a href="AIDD-Product.html#features">Feature</a></small></dd></div>
+    <div class="tile"><dt>Constraints <code>B1</code></dt><dd>Quality<small>Security, speed, access, in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></small></dd></div>
+  </dl>
+  <p class="muted">Never both. A person, an agent, or a test can check them.</p>
 </section>
-<section class="verification" id="verification-process" aria-labelledby="process-title">
-  <h2 id="process-title"><span id="verification">Verification</span></h2>
-  <h3 id="behavior-and-constraints">Behavior and constraints</h3>
-  <ul>
-    <li><strong>Scenarios</strong> → behavior. Tag: <code>@S0001</code></li>
-    <li><strong>EARS</strong> → constraints. <code>R1</code> in a Spec, <code>B1</code> in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></li>
-  </ul>
-  <p class="muted">Never both. A chore needs neither.</p>
-  <h3 id="behavior-hierarchy">From Spec to Feature</h3>
-  <p>A <code>.feature</code> file can stand alone or cover several Specs. Only one Spec can be primary.</p>
-  <SpecLinks source="Feature" />
-  <p>Run each scenario by hand or with an automated test. Record the result in the <a href="AIDD-Process.html#logs">daily log</a>.</p>
-</section>
-<section class="verification findings" id="verification-report" aria-labelledby="findings-title">
-  <h2 id="findings-title">One project, one issue log</h2>
-  <p>Most findings come from Feature scenarios. Reviews of Requests and Specs can also reveal problems.</p>
-  <ul class="finding-sources">
-    <li><a href="AIDD-Process.html#requests">Requests</a><span>Review the expected outcome</span></li>
-    <li class="main-source"><a href="AIDD-Product.html#features">Feature files</a><span>Run the scenarios</span></li>
-    <li><a href="AIDD-Programming.html#specs">Specs</a><span>Check the constraints</span></li>
-  </ul>
-  <div class="issue-register">
-    <h3><a href="AIDD-Process.html#issues"><code>ISSUELOG.md</code></a></h3>
-    <p>Keep one file at the project root for all change paths.</p>
-    <ol>
-      <li><strong>Record</strong>Give each finding an ID, a type, and the time you found it.</li>
-      <li><strong>Link</strong>List all relevant IDs in the same entry. A Request is optional.</li>
-      <li><strong>Resolve</strong>Verify the fix and record the result in the daily log. Remove the entry.</li>
-    </ol>
-  </div>
+<section id="verification-report" aria-labelledby="open-work-title">
+  <h2 id="open-work-title">Open work</h2>
+  <p class="muted">One file: <a href="AIDD-Process.html#session"><code>session.notes.txt</code></a>. Remove an item when it is done.</p>
+  <dl class="tiles">
+    {openWork.map(({ name, description }) => (
+      <div class="tile"><dt><code>{name}</code></dt><dd>{description}</dd></div>
+    ))}
+  </dl>
 </section>
 </Explainer>

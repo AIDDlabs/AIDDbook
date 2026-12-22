@@ -1,18 +1,27 @@
 # AstroBookings — Agent instructions
 
-> Follow these rules when you work on AstroBookings.
+> AstroBookings must let passengers book a seat without help from an operator. Choose how to reach this objective within the limits below.
 
-## Before you start
+## Context
 
-- Read the [session notes](docs/process/session.notes.txt). Add each next action to NEXT as soon as it is known. See the [Playbook](docs/process/process.playbook.md) for the other sections.
-- Check the [product scope](docs/product/product.brief.md#scope) in the Brief.
-- Review the [architecture](docs/programming/programming.blueprint.md#architecture) in the Blueprint.
-- Follow the user’s instructions for the [change path](docs/process/process.playbook.md#change-paths).
+- [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
+- [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
+- [Playbook](docs/process/process.playbook.md): change paths, Git workflow, and release.
+- [Features](docs/product/features/): the behavior contract.
+- [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
-## Project rules
+## Limits
 
-- Write all documents and instructions in English ASD-STE100 (Simplified Technical English).
 - Use only the payment simulator. Do not enter real payment data.
+- Get approval from the team lead before you merge, release, or change the database schema.
+- Get approval before you go out of the scope in the Brief.
+- Write all documents in English ASD-STE100 (Simplified Technical English).
 
-<!-- Add a document only when a change needs it. See the catalog at https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html. -->
-<!-- Get its template from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. Link the new document from the applicable foundation document. -->
+## Done
+
+- `bun test` and `vp run build` pass.
+- If behavior changes, the Scenarios describe the new behavior. The evidence names each Scenario ID that you checked.
+- A browser check of the changed functions passes.
+- The [changelog](CHANGELOG.md) describes each change that users can see.
+- The session notes contain all work, questions, and problems that stay open.
+- Your report tells what changed, the evidence, and each decision that the team lead must confirm.

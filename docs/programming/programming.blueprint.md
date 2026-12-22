@@ -18,7 +18,7 @@ Use the [Design system](../product/DESIGN.md) for the visual identity of the sit
 - Use the shared layout for the home page, area guides, catalog, and AIDDlabs directory. Keep the menu and footer in that layout.
 - Use `src/catalog-documents.mjs` as the source for both the Catalog rows and the home page repository tree. The paths in these views are examples.
 - Redirect the former Documentation and Verification paths to the current guides.
-- Keep the working model and Spec-anchored SDLC in `docs/aiddbot/` for future use in AIDDbot.
+- Keep the [working model](../aiddbot/foundation.md) in one file, for future use in AIDDbot.
 
 ### Document sources
 
@@ -32,4 +32,12 @@ Use [Context](../../src/pages/AIDD-Context.astro) to explain how readers find th
 
 ## Requirements
 
-See the [public guide Spec](specs/S0001.public-guide.spec.md#solution) and the [document catalog Spec](specs/S0002.document-catalog.spec.md#solution) for site behavior.
+[Features](../product/features/) specify the site behavior. These constraints apply to the content:
+
+- `B1` Each Markdown document SHALL start with one level 1 heading and a purpose statement in a block quote.
+- `B2` The tree, the Catalog, the guides, and the templates SHALL use the same file names and paths.
+- `B3` Each foundation document SHALL link to its supporting documents from the applicable sections.
+- `B4` Each Feature SHALL link to the scope in the Brief in a Gherkin comment.
+- `B5` The Changes guide SHALL NOT use project-specific cases.
+- `B6` The templates SHALL NOT require a script, a skill, or a specific agent.
+- `B7` Text SHALL have a contrast of 4.5:1 or more in both themes.

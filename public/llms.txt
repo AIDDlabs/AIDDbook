@@ -9,22 +9,18 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 ## Adopt
 
 - [Templates README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md): Start here. Fill this file first.
-- [AGENTS.md template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/AGENTS.md): Rules for agents that work on the project.
+- [AGENTS.md template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/AGENTS.md): Objective, context, limits, and definition of done for agents.
 - [Brief template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/product.brief.md): Who uses the product and what it must do.
 - [Blueprint template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/programming.blueprint.md): Technology and main components.
-- [Playbook template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/process.playbook.md): How to change, verify, and release.
+- [Playbook template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/process.playbook.md): How to change and release.
 
 ## Framework
 
-- [AIDDbot references](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/README.md): Start here to find the working model and the change process.
-- [Working model](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/foundation.md): Documents, areas, and roles that give humans and agents the same context.
-- [Change model](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/change-model.md): Change paths, IDs, and links from a reason to verified behavior.
-- [Spec-anchored SDLC](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/SDLC-SDD.md): Steps that keep living Specs equal to what the code does.
+- [Working model](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/foundation.md): What agents need, the documents, the two change paths, and the contract.
 
 ## Templates
 
 - [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Goals in Now, Next, and Later horizons.
-- [Issue log](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ISSUELOG.md): Open problems from the first report to the fix.
 - [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
 - [Glossary](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/glossary.md): Definitions of the product terms.
 - [Domain diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/domain.diagram.md): Parts of the product and the rules that keep data valid.
@@ -32,11 +28,7 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 - [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Behavior as Gherkin Scenarios.
 - [Architecture diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/architecture.diagram.md): How the components exchange data.
 - [ADR](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/ADR.md): Records of technical decisions.
-- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): Problem, solution, and verification of one function.
-- [Request](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/requests/id.slug.request.md): One change with its reason and expected outcome.
-- [Workflow diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/workflow.diagram.md): Documents for each change path.
-- [Session notes](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/session.notes.txt): Next action, blocks, and recent work.
-- [Daily log](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/logs/YYYY-MM-DD.log): Actions and evidence for one day.
+- [Session notes](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/session.notes.txt): Open work: next actions, blocks, questions, and problems.
 
 ## Example
 

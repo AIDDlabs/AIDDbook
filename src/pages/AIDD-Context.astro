@@ -5,7 +5,7 @@ import DocumentBrowser from '../components/DocumentBrowser.astro';
 
 const entryPoints = [
   { id: 'readme', file: 'README.md', title: 'For people', description: 'Understand the project and get started.' },
-  { id: 'agents', file: 'AGENTS.md', title: 'For AI agents', description: 'Follow project rules and working instructions.' },
+  { id: 'agents', file: 'AGENTS.md', title: 'For AI agents', description: 'Know the objective, the limits, and the proof.' },
 ].map(doc => ({ ...doc, source: doc.file, format: 'md', context: 'AstroBookings example' }));
 ---
 
@@ -28,7 +28,7 @@ const entryPoints = [
     <dl class="area-files">
       <div><dt><a href="AIDD-Product.html#brief"><code>product.brief.md</code></a></dt><dd>What do we build and why?</dd></div>
       <div><dt><a href="AIDD-Programming.html#blueprint"><code>programming.blueprint.md</code></a></dt><dd>How do we build it?</dd></div>
-      <div><dt><a href="AIDD-Process.html#playbook"><code>process.playbook.md</code></a></dt><dd>How do we change and verify it?</dd></div>
+      <div><dt><a href="AIDD-Process.html#playbook"><code>process.playbook.md</code></a></dt><dd>How do we change and release it?</dd></div>
     </dl>
   </section>
 

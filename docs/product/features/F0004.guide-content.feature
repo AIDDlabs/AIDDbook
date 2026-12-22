@@ -1,5 +1,5 @@
 # Product scope: [Brief](../product.brief.md#scope)
-@F0004 @S0003
+@F0004
 Feature: Guide content
   Readers learn the documents of each area from previews of the AstroBookings example.
 
@@ -7,7 +7,7 @@ Feature: Guide content
   Scenario: Follow the README references
     Given a reader opens the AIDDbook repository README
     Then the public guide link opens the site
-    And the written framework link opens the AIDDbot references on GitHub
+    And the working model link opens the reference on GitHub
     And README.md and AGENTS.md link to the Brief, Blueprint, and Playbook
     And README.md shows badges for the latest release tag, the license, and the public guide
     And the Scope section of the Brief links to the roadmap in both example folders
@@ -16,13 +16,13 @@ Feature: Guide content
   Scenario Outline: Open an area
     When a reader opens <area> from Home
     Then the first document is <foundation>
-    And the area links to <diagram> and <collection>
+    And the area links to <supporting>
 
     Examples:
-      | area        | foundation               | diagram                 | collection |
-      | Product     | product.brief.md         | domain.diagram.md       | features/  |
-      | Programming | programming.blueprint.md | architecture.diagram.md | specs/     |
-      | Process     | process.playbook.md      | workflow.diagram.md     | requests/  |
+      | area        | foundation               | supporting                       |
+      | Product     | product.brief.md         | domain.diagram.md and features/  |
+      | Programming | programming.blueprint.md | architecture.diagram.md          |
+      | Process     | process.playbook.md      | session.notes.txt                |
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -34,9 +34,22 @@ Feature: Guide content
     When the reader selects "Template"
     Then GitHub opens the Catalog template for that document
 
-  @SC0015
-  Scenario: Open a shared Spec template
-    Given the reader opens the Programming guide
-    When the reader selects "Template" for each Spec variant
-    Then both links open examples/templates/docs/programming/specs/id.slug.spec.md on GitHub
-    And the guide stays open
+  @SC0020
+  Scenario: Choose a change path
+    Given a reader opens Changes from the menu
+    Then one question separates the Direct path from the Contract path
+    And Contract shows that the Feature changes before the code
+    And both paths show the same verification and the same record in Git
+
+  @SC0021
+  Scenario: Learn what an agent needs
+    Given a reader opens Changes from the menu
+    Then the page shows Objective, Context, Limits, and Done, with one example of each
+    And a link opens the AGENTS.md preview in Context
+
+  @SC0022
+  Scenario: Record an open problem
+    Given a reader opens Changes from the menu
+    Then the page shows NEXT, BLOCK, QUESTION, and PROBLEM for open work
+    And a link opens the session notes preview in Process
+    And the page tells readers to remove an item when it is done

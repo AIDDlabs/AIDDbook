@@ -1,31 +1,24 @@
 Session notes
 =============
 
-Read the rules in the Playbook, section Sessions: process.playbook.md
+Open work only. Remove an item when it is done. Rules: process.playbook.md, section Open work.
 
 NEXT
 ----
-- Audit R0035: the owner reviews the branch light-templates (proposals 2 to 4, templates only) and tries it in real projects.
-- Before the merge of light-templates: change its template URL back to main, update the documents that link to removed templates (bun run check lists them), the site, and AstroBookings.
-- Test the agent prompt on one new and one existing project. Also test with only the llms.txt URL.
-- Check the public Roadmap preview on AIDD-Product.html in a browser at 375 px. The badge lines are long.
+- The owner reviews the branch light-templates. Then merge it into main and release 0.11.0.
+- After the release, move R0035.decisions.md to the Request archive.
+- Test the adoption prompt with only the llms.txt URL.
+- Decide on proposal 5 of R0035: one command for the full release.
 
 BLOCK
 -----
 - None.
 
-LAST
-----
-- Released 0.9.8: Tech stack in Blueprints, data integrity in the domain diagram, 10 to 100 STE sentences for foundation documents, links in both directions.
-- Released 0.9.9 (R0032): the footer shows the package.json version. README.md shows version, license, and guide badges.
-- Closed R0033: Scenarios are the behavior contract, EARS only for quality constraints (Spec R1, Blueprint B1). Split S0001 into S0001 and S0003. Changes shows a path table.
-- Released 0.10.0 (R0033).
-- Spec-less: GitHub alerts and shields.io badges in the README and Roadmap templates and examples. Goals are ranked in each horizon. AIDDbook has its own ROADMAP.md.
-- Spec-less: shorter Issue log. Archived R0001 to R0024 have a purpose statement. bun run check runs scripts/check-docs.mjs.
-- Released 0.10.1 without a browser check.
-- Closed R0034: public llms.txt for agents. Released 0.10.2.
-
 QUESTION
 --------
-- Must the public site and the AIDDbot references share one source? Now the site repeats parts of the model by hand.
-- Must AIDDbook publish llms-full.txt with all template contents in one file? Open question from R0034.
+- Must the public site and the working model share one source? Now the site repeats parts of the model by hand.
+- Must AIDDbook publish llms-full.txt with all template contents in one file?
+
+PROBLEM
+-------
+- None.

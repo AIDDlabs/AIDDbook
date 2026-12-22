@@ -1,5 +1,5 @@
 <!-- AIDD start: Fill this file first. Then fill AGENTS.md, the Brief, the Blueprint, and the Playbook. -->
-<!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/light-templates/examples/templates. -->
+<!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
 <!-- Then copy CHANGELOG.md and docs/process/session.notes.txt. Add a Feature for each main behavior. -->
 <!-- Add the roadmap, glossary, design system, diagrams, or ADR only when the project needs one. Remove links to documents that you do not add. -->
 <!-- If the project has Requests, Specs, daily logs, or an issue log, keep them as history. After approval, move their current content: -->

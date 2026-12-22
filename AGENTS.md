@@ -1,16 +1,29 @@
 # AIDDbook — Agent instructions
 
-> Follow these rules when you work on AIDDbook.
+> AIDDbook must give people and agents a clear proposal of project content. Choose how to reach this objective within the limits below.
 
-## Before you start
+## Context
 
-- Read the [session notes](docs/process/session.notes.txt). Add each next action to NEXT as soon as it is known. See the [Playbook](docs/process/process.playbook.md) for the other sections.
-- Check the [product scope](docs/product/product.brief.md#scope) in the Brief.
-- Review the [architecture](docs/programming/programming.blueprint.md#architecture) in the Blueprint.
-- Select a [change path](docs/process/process.playbook.md#changes) in the Playbook.
+- [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
+- [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
+- [Playbook](docs/process/process.playbook.md): change paths, local setup, and release.
+- [Features](docs/product/features/): the behavior contract.
+- [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
-## General rules
+## Limits
 
-- Use ASD-STE100 (Simplified Technical English) for all project documentation and instructions.
-- Follow the [Playbook](docs/process/process.playbook.md) for all changes.
-- Commit, push, or publish only with the project owner's approval.
+- Get approval from the project owner before you commit, push, or publish.
+- Get approval before you change the [Roadmap](ROADMAP.md) or go out of the scope in the Brief.
+- Do not impose technology on the users of the templates. Templates contain no scripts and no skills.
+- Do not rewrite the archives. They are history. Correct only their links.
+- Write all project documents in ASD-STE100 (Simplified Technical English).
+
+## Done
+
+- `bun run check` passes.
+- If behavior changes, the Scenarios describe the new behavior. The evidence names each Scenario ID that you checked.
+- A browser check of each affected page passes on desktop and at 375 px, in both themes.
+- The templates, AstroBookings, the [working model](docs/aiddbot/foundation.md), and the site agree.
+- The [changelog](CHANGELOG.md) describes each change that readers can see.
+- The session notes contain all work, questions, and problems that stay open.
+- Your report tells what changed, the evidence, and each decision that the owner must confirm.

@@ -22,6 +22,7 @@ erDiagram
 ### Seat availability
 The rocket sets the seat limit for each launch.
 Bookings cannot exceed this limit.
+Available seats are the limit minus the seats that passengers booked.
 
 ### Refunds
 If an operator suspends or cancels a launch, refund

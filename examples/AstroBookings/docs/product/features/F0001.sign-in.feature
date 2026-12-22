@@ -1,5 +1,5 @@
 # Product scope: [Brief](../product.brief.md#scope)
-@F0001 @S0001
+@F0001
 Feature: Passenger sign-in
   Passengers sign in to AstroBookings to view their bookings.
 

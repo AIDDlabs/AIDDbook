@@ -26,6 +26,7 @@ const destination = `${page}${section}`;
         '#knowledge-title': '#document-types',
         '#project-change-title': '#document-types',
         '#continuity-title': '#workflow',
+        '#frontmatter': '#document-types',
       };
       target.hash = sectionAliases[oldSection] || oldSection || target.hash;
       location.replace(target);

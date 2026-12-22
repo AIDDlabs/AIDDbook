@@ -2,6 +2,17 @@
 
 > See what changed for readers of AIDDbook.
 
+## 0.11.0 · Unreleased
+
+Agents now need less detail about how to work, and more clarity about the result and the limits. This version removes ceremony.
+
+- Start with a new [AGENTS.md template](examples/templates/AGENTS.md). It has an objective, context, limits, and a definition of done.
+- Choose between two change paths, not three: Direct, or Contract when the behavior changes. See [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
+- Keep open work and problems in one file, the [session notes](examples/templates/docs/process/session.notes.txt). Remove an item when it is done.
+- **Removed:** the Request, Spec, daily log, issue log, and workflow diagram templates, and the Request and Spec metadata. Use version 0.10.2 if you need them.
+- **If your project has these documents:** keep them as history. The comments in the [README template](examples/templates/README.md) tell the agent how to move the current content.
+- Read the framework in one file, the [working model](docs/aiddbot/foundation.md).
+
 ## 0.10.2 · 2026-12-20
 
 - Point an agent to [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt). It lists the templates, the AIDDbot references, and the AstroBookings example as raw Markdown links.
@@ -10,12 +21,12 @@
 
 - See GitHub alerts and shields.io badges in the README and Roadmap templates, and in the [AstroBookings example](examples/AstroBookings/ROADMAP.md).
 - See the planned goals of AIDDbook in its own [Roadmap](ROADMAP.md).
-- Read a shorter [Issue log](ISSUELOG.md). Its rules are in comments, as in the template.
+- Read a shorter [Issue log](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/ISSUELOG.md). Its rules are in comments, as in the template.
 - Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal. See the [Roadmap example](https://aiddlabs.github.io/AIDDbook/AIDD-Product.html#roadmap).
 
 ## 0.10.0 · 2026-12-19
 
-- Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md).
+- Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/examples/templates/docs/programming/specs/id.slug.spec.md).
 - Compare the three change paths in one table on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). A legend shows which documents are kept, temporary, or optional.
 
 ## 0.9.9 · 2026-12-19
@@ -26,16 +37,16 @@
 ## 0.9.8 · 2026-12-19
 
 - Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](examples/templates/docs/product/domain.diagram.md).
-- Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](docs/aiddbot/foundation.md#foundation) and the [Playbook template](examples/templates/docs/process/process.playbook.md).
+- Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/foundation.md#foundation) and the [Playbook template](examples/templates/docs/process/process.playbook.md).
 
 ## 0.9.7 · 2026-12-19
 
 - Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
-- Read the AIDDbot references in three short documents: the [working model](docs/aiddbot/foundation.md), the new [change model](docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
+- Read the AIDDbot references in three short documents: the [working model](docs/aiddbot/foundation.md), the new [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
 
 ## 0.9.6 · 2026-12-19
 
-- Read each open finding in the [issue log](ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.
+- Read each open finding in the [issue log](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.
 - Remove a finding from the issue log after its fix passes verification. Record the fix in the daily log. The Catalog now shows ISSUELOG.md as Living.
 - Read NEXT first in the [session notes template](examples/templates/docs/process/session.notes.txt). The order is NEXT, BLOCK, LAST, QUESTION. Agents add each next action as soon as it is known.
 

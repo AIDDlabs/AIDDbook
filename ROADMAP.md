@@ -18,7 +18,7 @@ adoption prompt in the [README](README.md#adopt-aidd).
 **Capabilities**
 - Give the prompt to an agent in one new project.
 - Give the prompt to an agent in one existing project.
-- Record each gap in the templates as a finding in the [Issue log](ISSUELOG.md).
+- Record each gap in the templates as a problem in the [session notes](docs/process/session.notes.txt).
 
 **Success measure**
 In both projects, the agent fills README, AGENTS, Brief, Blueprint,
@@ -26,7 +26,7 @@ and Playbook. The owner approves them with no change to the templates.
 
 ## Next
 
-### 1. Use one source for the site and the AIDDbot references
+### 1. Use one source for the site and the working model
 
 ![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
 
@@ -35,8 +35,8 @@ We are checking how to stop the site from repeating parts of the
 [working model](docs/aiddbot/foundation.md) by hand.
 
 **Capabilities to evaluate**
-- Generate site content from the AIDDbot references.
-- Find differences between the site and the references in `bun run check`.
+- Generate site content from the working model.
+- Find differences between the site and the working model in `bun run check`.
 
 ## Later
 

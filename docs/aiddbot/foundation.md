@@ -1,100 +1,76 @@
 # AIDD · Working model
 
-> Give humans and agents the same project context, so that agents can work within agreed limits and the next session can continue.
+> Give humans and agents the same project context, so that agents choose how to work within agreed limits.
 
-**Status: alpha.** The model is independent of the product, technology, harness, and SDLC. Each project adapts it in its Playbook.
+**Status: alpha.** AIDD is content, not technology. It works with any product, agent, and tool. It requires no scripts and no skills.
 
-- [Change model](change-model.md): change paths, storage, IDs, metadata, and tracing.
-- [Spec-anchored SDLC](SDLC-SDD.md): the cycle for living Specs.
 - [Templates](../../examples/templates/): the format of each document. Their comments guide the agent.
-- [Public guide](https://aiddlabs.github.io/AIDDbook/): explanations and examples for humans.
+- [AstroBookings](../../examples/AstroBookings/README.md): a fictional project with filled documents.
+- [Public guide](https://aiddlabs.github.io/AIDDbook/): explanations for humans.
 
-## Model
+## What an agent needs
 
-| Group | Question | Content |
+Capable agents need less detail about how to work, and more clarity about the result and the limits.
+
+| Need | Question | Place |
 |---|---|---|
-| Foundation | What guides this project? | README and AGENTS lead to the Brief, Blueprint, and Playbook. |
-| Project | What do we use and change? | Knowledge, Automation, and Change. |
-| Workflow | How do we work with AI? | Roles, context, execution, verification, and continuity. |
+| Objective | What must be true at the end? | AGENTS, Brief, Scenarios |
+| Context | What can the agent not find in the code? | Brief, Blueprint, and their details |
+| Limits | What needs approval, and what must not change? | AGENTS, Blueprint constraints |
+| Done | Which evidence proves the result? | AGENTS |
 
-Foundation guides the Project. Knowledge gives context to each Change, and each Change can update Knowledge.
-Workflow keeps the work going across sessions. The groups do not prescribe folders. The [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#document-types) suggests a path for each document.
+Before you add a rule, ask: if we delete it, what fails, and who detects it? If there is no answer, do not add the rule.
+Do not write steps that an agent can find without help. Write the result and the reason.
 
-| Scope | Function |
+## Documents
+
+| Document | Question |
 |---|---|
-| Foundation | Give entry points and define the product, technology, and process. |
-| Project | Keep knowledge and records across changes. |
-| Change | Describe one change and its expected behavior. |
+| `README.md` | What is the project, and how do people start? |
+| `AGENTS.md` | What are the objective, the limits, and the proof for agents? |
+| `docs/product/product.brief.md` | What do we build, and why? |
+| `docs/product/features/` | How does the product behave? |
+| `docs/programming/programming.blueprint.md` | Which architecture and constraints apply? |
+| `docs/process/process.playbook.md` | How do we change and release? |
+| `docs/process/session.notes.txt` | What is open? |
+| `CHANGELOG.md` | What changed for users? |
 
-| Evolution | Maintenance |
-|---|---|
-| Living | Keep it current. |
-| Cumulative | Add entries. Keep earlier entries. |
-| Temporary | End active use when the change ends. Keep the record if it is useful. |
+Add a roadmap, glossary, design system, diagram, or ADR only when the project needs one.
+Link facts instead of copying them, because copies drift apart. Keep documents short, because agents load them as context.
 
-## Foundation
+## Changes
 
-| Document | Audience or perspective | Question |
+Ask one question: does the behavior that users see change?
+
+- **Direct:** No. Make the change and verify it.
+- **Contract:** Yes. Change the Scenarios first, then the code.
+
+A large change can start with a short plan. Delete the plan when the change is done.
+The commit or the pull request keeps the reason and the evidence. Git keeps the history.
+
+## Contract
+
+- Scenarios specify observable behavior. A person, an agent, or a test can run them.
+- Constraints specify quality, such as security, performance, and accessibility. Write them in EARS in the Blueprint.
+- Put each rule in one of the two, never in both.
+
+| Entity | Example | Place |
 |---|---|---|
-| `README.md` | Humans | What is the project, and how do I start? |
-| `AGENTS.md` | Agents | Which limits apply, and where is the context? |
-| `product.brief.md` | Product | What do we build, and why? |
-| `programming.blueprint.md` | Technology | Which architecture and technology do we use? |
-| `process.playbook.md` | Process | How do we change, verify, and release? |
+| Feature | `F0001` | One `.feature` file |
+| Scenario | `SC0001` | A Feature |
+| Constraint | `B1` | Blueprint |
 
-Entry points lead to the other documents and do not repeat them, because copies drift apart. Keep stable decisions in the three foundation documents.
-Write each foundation document in 10 to 100 ASD-STE100 sentences. Show the essentials first, and link to the details (progressive disclosure).
-Link in both directions: each foundation document links down to its details, and each detail links back up.
+An ID is unique in the project. Do not use it again. Name the ID in the test or in the evidence.
 
-## Project
+## Continuity
 
-| Part | Responsibility | Examples |
-|---|---|---|
-| Knowledge | Describe the system and the practices. | Glossary, models, rules, diagrams, ADRs, Roadmap, and Changelog. |
-| Automation | Give repeatable execution and checks. | Skills, scripts, linters, workflows, tests, and evals. |
-| Change | Organize one intervention and its evidence. | Requests, Specs, Features, and findings. |
+The session notes list only open work: NEXT, BLOCK, QUESTION, and PROBLEM.
+A session can stop at any time, so write each item when you know it. Remove it when it is done.
 
-- Keep current knowledge accurate. Keep useful history, such as ADRs and Changelog entries.
-- Write a rule in Knowledge. Use a skill to apply it, and a linter to check it when possible.
-- Prefer a script when a task needs no interpretation, because its result is repeatable.
-- The Roadmap shows direction, not each change. The Changelog records changes for users, not agent work.
-
-## Workflow
+## Responsibilities
 
 | Role | Responsibility |
 |---|---|
-| Humans | Set direction, priorities, and authority limits. |
-| Agents | Propose and do work within the agreed scope. |
-| Checks | Verify results against the expected behavior. |
-
-Give agents the relevant decisions, the current knowledge, and the purpose of the change. Link facts instead of copying them.
-Verify each change against its agreed outcome on every path, before you close it. A person or an agent can follow a Scenario, and tests can automate it.
-
-### Continuity
-
-| Record | Purpose | Evolution |
-|---|---|---|
-| [Session notes](../../examples/templates/docs/process/session.notes.txt) | Next actions, blockers, last work, and open questions. | Living |
-| [Daily log](../../examples/templates/docs/process/logs/YYYY-MM-DD.log) | Actions, checks, results, and handovers. | Cumulative |
-| [Issue log](../../examples/templates/ISSUELOG.md) | Open findings. | Living |
-
-- Write NEXT as soon as it is known, because a session can stop at any time. Update the other sections before you stop.
-- Session notes need no IDs, dates, or history. They can be personal or shared.
-- Log entries use local time and `INFO`, `WARN`, or `ERROR`. The file name uses the local date.
-- Move stable rules and verified results to their reference documents.
-
-## Principles
-
-- Guide each audience from its entry point.
-- Adapt the framework through Foundation decisions.
-- Keep Knowledge, Automation, and Change responsibilities clear.
-- Link information instead of copying it.
-- Prefer deterministic automation.
-- Verify results on every change path.
-- Keep current state (session notes) apart from activity records (logs).
-
-## Open decisions
-
-- Define log storage and retention.
-- Validate the model with different methods and harnesses.
-- Define a complete Spec-first procedure if a project needs one.
+| Humans | Set the objective, the priorities, and the limits. Approve what the limits name. |
+| Agents | Choose how to reach the objective. Give evidence. Ask when a limit applies. |
+| Checks | Compare the result with the contract. Each project selects its tools. |

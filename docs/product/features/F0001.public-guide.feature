@@ -1,5 +1,5 @@
 # Product scope: [Brief](../product.brief.md#scope)
-@F0001 @S0001
+@F0001
 Feature: Public guide
 
   @SC0001
@@ -65,7 +65,7 @@ Feature: Public guide
       | earlier_url                                | page       | section              |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
       | AIDD-Documentation.html#foundation         | Context    | #foundation          |
-      | AIDD-Documentation.html#frontmatter        | Catalog    | #frontmatter         |
+      | AIDD-Documentation.html#frontmatter        | Catalog    | #document-types      |
       | AIDD-Verification.html                     | Changes    | #verification        |
       | AIDD-Verification.html#verification-report | Changes    | #verification-report |
       | AIDD-Foundation.html#foundation            | Context    | #foundation          |
