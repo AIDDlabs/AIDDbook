@@ -5,6 +5,8 @@ Read the rules in the Playbook, section Sessions: process.playbook.md
 
 NEXT
 ----
+- Audit R0035: the owner decides on proposals 2 to 6 in docs/process/requests/R0035.decisions.md. First repeat the trials without the check script, and with Astra 6.3.
+- After the next push, confirm that the Check workflow passes in GitHub Actions.
 - Test the agent prompt on one new and one existing project. Also test with only the llms.txt URL.
 - Check the public Roadmap preview on AIDD-Product.html in a browser at 375 px. The badge lines are long.
 

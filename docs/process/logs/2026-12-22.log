@@ -1,0 +1,1 @@
+10:55 INFO  Audit R0035, proposal 1: scripts/check-docs.mjs also checks length, local links, and unique IDs. Repaired five links in archived R0025, R0027, and R0031. Added .github/workflows/check.yml. bun run check passed. Six test errors made the check fail as expected. The workflow has not run on GitHub yet.
