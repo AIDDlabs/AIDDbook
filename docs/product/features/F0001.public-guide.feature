@@ -26,12 +26,28 @@ Feature: Public guide
     Then Catalog uses the dark theme
 
   @SC0005
-  Scenario: The release command publishes the Pages branch
-    Given the site passes verification locally
-    When the maintainer runs the release command
-    Then the remote gh-pages branch contains the static site
+  Scenario: One command publishes a release
+    Given the owner approved the release
+    And main is clean and the changelog has an Unreleased section
+    When the maintainer runs the release command with the new version
+    Then package.json and the changelog show the version
+    And the remote main branch, the gh-pages branch, and the version tag contain the release
+    And the command confirms that the public files match the build
     And the source branch stays checked out
-    And the remote main branch stays unchanged
+
+  @SC0023
+  Scenario: The release command stops before it publishes
+    Given the working tree has changes, the version is not new, or a check fails
+    When the maintainer runs the release command
+    Then the command tells the cause
+    And no file, commit, branch, or tag changes
+
+  @SC0024
+  Scenario: Continue a release that stopped
+    Given a release stopped after its commit
+    When the maintainer runs the release command again with the same version
+    Then the command completes the missing steps
+    And it makes no second release commit
 
   @SC0006
   Scenario: The shared menu opens the lab directory

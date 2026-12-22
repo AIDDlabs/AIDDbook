@@ -26,12 +26,13 @@ documents over 100 lines (except the changelog), local links without a target, a
 
 ## Release
 
-One approval of the owner covers all these steps.
+Write the changes under `## Unreleased` in the changelog. After the owner approves, run the command with the new version, for example `bun run release 0.12.0`.
 
-1. Set the `package.json` version and the changelog heading. Commit and push `main`.
-2. Run `bun run release`. It runs `bun run check` and pushes `gh-pages`.
-3. Tag the source commit with `v` and the version, for example `v0.9.6`. Push the tag, because projects use it as a fixed template source.
-4. Compare the public pages with the build.
+One approval covers the full command. It sets the version, runs `bun run check`, and commits. Then it pushes `main`, `gh-pages`, and the tag,
+and compares the public files with the build. Projects use the tag as a fixed template source.
+
+- To test without a change, add `--dry-run`.
+- If the command stops after the commit, run it again with the same version. It continues.
 
 For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
 
