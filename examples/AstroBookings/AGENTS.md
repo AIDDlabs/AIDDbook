@@ -8,6 +8,7 @@
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
 - [Playbook](docs/process/process.playbook.md): change paths, Git workflow, and release.
 - [Features](docs/product/features/): the behavior contract.
+- [Specs](docs/programming/specs/): agreements that the analyst approves before the code.
 - [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
 ## Limits
@@ -15,6 +16,7 @@
 - Use only the payment simulator. Do not enter real payment data.
 - Get approval from the team lead before you merge, release, or change the database schema.
 - Get approval before you go out of the scope in the Brief.
+- Do not write code for a Spec in `draft`. Only the analyst changes its status to `approved`.
 - Write all documents in English ASD-STE100 (Simplified Technical English).
 
 ## Done

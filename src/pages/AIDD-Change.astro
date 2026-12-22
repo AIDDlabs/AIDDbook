@@ -8,6 +8,11 @@ const needs = [
   { name: 'Limits', question: 'What needs approval?', example: 'Releases, data, money' },
   { name: 'Done', question: 'What proves it?', example: 'Checks and Scenarios pass' },
 ];
+const statuses = [
+  { name: 'draft', who: 'Analyst', description: 'Defines the objective' },
+  { name: 'approved', who: 'Person', description: 'Opens the way to code' },
+  { name: 'done', who: 'Programmer', description: 'Proves the result' },
+];
 const openWork = [
   { name: 'NEXT', description: 'Do this first' },
   { name: 'BLOCK', description: 'Cannot continue' },
@@ -59,13 +64,23 @@ const openWork = [
     </tbody>
   </table>
 </section>
+<section id="approval" aria-labelledby="approval-title">
+  <h2 id="approval-title">Approval before the code?</h2>
+  <p class="muted">Add a <a href="AIDD-Programming.html#specs">Spec</a>. No code in <code>draft</code>. It can be two lines.</p>
+  <ol class="tiles steps">
+    {statuses.map(({ name, who, description }) => (
+      <li class="tile"><strong><code>{name}</code></strong>{who}<small>{description}</small></li>
+    ))}
+  </ol>
+</section>
 <section id="verification" aria-labelledby="verification-title">
   <h2 id="verification-title">Contract</h2>
-  <dl class="tiles pair">
+  <dl class="tiles steps">
     <div class="tile"><dt>Scenarios <code>SC0001</code></dt><dd>Behavior<small>Given · When · Then, in a <a href="AIDD-Product.html#features">Feature</a></small></dd></div>
-    <div class="tile"><dt>Constraints <code>B1</code></dt><dd>Quality<small>Security, speed, access, in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></small></dd></div>
+    <div class="tile"><dt>Constraints <code>B1</code></dt><dd>Quality, all the system<small>EARS, in the <a href="AIDD-Programming.html#blueprint">Blueprint</a></small></dd></div>
+    <div class="tile"><dt>Constraints <code>R1</code></dt><dd>Quality, one function<small>EARS, in its <a href="AIDD-Programming.html#specs">Spec</a></small></dd></div>
   </dl>
-  <p class="muted">Never both. A person, an agent, or a test can check them.</p>
+  <p class="muted">One rule, one place. A person, an agent, or a test can check them.</p>
 </section>
 <section id="verification-report" aria-labelledby="open-work-title">
   <h2 id="open-work-title">Open work</h2>

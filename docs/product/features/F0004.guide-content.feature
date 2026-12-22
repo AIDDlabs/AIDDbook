@@ -21,7 +21,7 @@ Feature: Guide content
     Examples:
       | area        | foundation               | supporting                       |
       | Product     | product.brief.md         | domain.diagram.md and features/  |
-      | Programming | programming.blueprint.md | architecture.diagram.md          |
+      | Programming | programming.blueprint.md | architecture.diagram.md and specs/ |
       | Process     | process.playbook.md      | session.notes.txt                |
 
   @SC0014
@@ -40,6 +40,14 @@ Feature: Guide content
     Then one question separates the Direct path from the Contract path
     And Contract shows that the Feature changes before the code
     And both paths show the same verification and the same record in Git
+
+  @SC0026
+  Scenario: Approve a change before the code
+    Given a reader opens Changes from the menu
+    Then the page tells when to add a Spec
+    And it shows draft, approved, and done, with the role that acts in each one
+    And it tells that no code starts in draft
+    And a link opens the Spec preview in Programming
 
   @SC0021
   Scenario: Learn what an agent needs

@@ -35,7 +35,18 @@ Do not write steps that an agent can find without help. Write the result and the
 | `docs/process/session.notes.txt` | What is open? |
 | `CHANGELOG.md` | What changed for users? |
 
-Add a roadmap, glossary, design system, diagram, or ADR only when the project needs one.
+These documents are required. The others are optional. Add one only when its condition applies:
+
+| Optional document | Add it when |
+|---|---|
+| `ROADMAP.md` | Goals compete for priority. |
+| `docs/product/glossary.md` | People use a term in different ways. |
+| `docs/product/DESIGN.md` | The product has a user interface. |
+| `docs/product/domain.diagram.md` | Rules connect several entities. |
+| `docs/programming/specs/` | A person approves before the code, or one function has its own constraints. |
+| `docs/programming/architecture.diagram.md` | Several components exchange data. |
+| `docs/programming/ADR.md` | A technical decision must last. |
+
 Link facts instead of copying them, because copies drift apart. Keep documents short, because agents load them as context.
 
 ## Changes
@@ -45,22 +56,29 @@ Ask one question: does the behavior that users see change?
 - **Direct:** No. Make the change and verify it.
 - **Contract:** Yes. Change the Scenarios first, then the code.
 
-A large change can start with a short plan. Delete the plan when the change is done.
+On both paths, a Spec can add an agreement before the code. It is a guardrail between roles, for example an analyst and a programmer.
+Its status is `draft`, `approved`, `done`, or `failed`. Do not write code for a Spec in `draft`. Only a person approves it.
+A Spec has a problem, a solution, and a verification. It states the objective and the limits, not the steps. It can be very short.
+
+A large change without this approval can start with a short plan. Delete the plan when the change is done.
 The commit or the pull request keeps the reason and the evidence. Git keeps the history.
 
 ## Contract
 
 - Scenarios specify observable behavior. A person, an agent, or a test can run them.
-- Constraints specify quality, such as security, performance, and accessibility. Write them in EARS in the Blueprint.
+- Constraints specify quality, such as security, performance, and accessibility. Write them in EARS.
+  Constraints of the whole system are in the Blueprint. Constraints of one function are in its Spec.
 - Put each rule in one of the two, never in both.
 
 | Entity | Example | Place |
 |---|---|---|
 | Feature | `F0001` | One `.feature` file |
 | Scenario | `SC0001` | A Feature |
-| Constraint | `B1` | Blueprint |
+| System constraint | `B1` | Blueprint |
+| Spec | `S0001` | One `.spec.md` file |
+| Function constraint | `R1`, or `S0001R1` in other files | A Spec |
 
-An ID is unique in the project. Do not use it again. Name the ID in the test or in the evidence.
+An ID is unique in the project, but `R1` is unique in its Spec. Do not use an ID again. Tag a Feature with its Spec, if it has one. Name the ID in the test or in the evidence.
 
 ## Continuity
 

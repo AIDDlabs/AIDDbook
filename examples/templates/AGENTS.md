@@ -8,6 +8,7 @@
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
 - [Playbook](docs/process/process.playbook.md): change paths, Git workflow, and release.
 - [Features](docs/product/features/): the behavior contract.
+- [Specs](docs/programming/specs/): agreements that a person approves before the code. Optional.
 - [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
 ## Limits
@@ -17,6 +18,7 @@
 - Get approval from {owner} before you {restricted-action}.
 - Get approval before you go out of the scope in the Brief.
 - Do not change {protected-files-or-data} without approval.
+- Do not write code for a Spec in `draft`. Only a person changes its status to `approved`.
 - Write all documents in {language} ASD-STE100 (Simplified Technical English).
 
 ## Done

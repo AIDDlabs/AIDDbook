@@ -4,7 +4,7 @@ export const explainers = [
   { section: 'programming', label: 'Programming', href: 'AIDD-Programming.html', description: 'Describe the system and its constraints.' },
   { section: 'process', label: 'Process', href: 'AIDD-Process.html', description: 'Set the workflow and keep open work.' },
   { section: 'change', label: 'Changes', href: 'AIDD-Change.html', description: 'Set the objective, the limits, and the proof.' },
-  { section: 'catalog', label: 'Catalog', href: 'AIDD-Catalog.html', description: 'Find documents by area, scope, and evolution.' },
+  { section: 'catalog', label: 'Catalog', href: 'AIDD-Catalog.html', description: 'Find documents by area, scope, and use.' },
 ];
 
 export const aiddlabs = {

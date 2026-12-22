@@ -15,7 +15,8 @@ Ask one question: does the behavior that readers see change?
 Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in the [Design system](../product/DESIGN.md).
 Work on `main`, or on a branch for a trial.
 
-The [Requests](requests/archive/), [Specs](../programming/specs/archive/README.md), and [daily logs](logs/) are history up to version 0.10. Do not add new ones.
+Add a Spec only if the owner wants to approve a written agreement before the code. The next ID is `S0004`.
+The [Requests](requests/archive/), [old Specs](../programming/specs/archive/README.md), and [daily logs](logs/) are history up to version 0.10. Do not add new Requests or logs.
 
 ## Run locally
 

@@ -2,7 +2,7 @@
 import RepositoryTree from './RepositoryTree.astro';
 
 interface Tree {
-  files: string[];
+  files: { name: string; use: string }[];
   folders: Map<string, Tree>;
 }
 
@@ -14,8 +14,8 @@ const { tree } = Astro.props;
 ---
 
 <ul class="file-tree">
-  {tree.files.map(name => (
-    <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code></li>
+  {tree.files.map(({ name, use }) => (
+    <li class="file-row"><span class="file-icon" aria-hidden="true"></span><code>{name}</code>{use === 'Optional' && <small>optional</small>}</li>
   ))}
   {[...tree.folders].map(([name, folder]) => (
     <li class="folder-row">

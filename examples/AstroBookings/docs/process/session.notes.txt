@@ -5,7 +5,7 @@ Open work only. Remove an item when it is done. Rules: process.playbook.md, sect
 
 NEXT
 ----
-- Use the available seats from the launch API in the launch card.
+- Implement S0010 (approved): use the available seats from the launch API in the launch card.
 - Run SC0003. Check that a full launch shows "Sold out".
 
 BLOCK

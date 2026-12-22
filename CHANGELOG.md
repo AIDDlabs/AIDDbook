@@ -2,6 +2,12 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Use the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) again, as an optional document. It is a guardrail between roles: a person changes its status to `approved` before the code starts. It keeps the problem, solution, and verification structure, and it can be very short.
+- Put constraints of one function in its Spec, with `R` IDs. The Blueprint has only constraints of the whole system.
+- See which documents are required and which are optional in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html). Each optional document tells when to add it.
+
 ## 0.11.1 · 2026-12-22
 
 - Find the rule for evidence in the Done list of the [AGENTS.md template](examples/templates/AGENTS.md): the commit or the pull request gives the reason and the evidence.

@@ -15,6 +15,7 @@
 - Get approval from the project owner before you commit, push, or publish.
 - Get approval before you change the [Roadmap](ROADMAP.md) or go out of the scope in the Brief.
 - Do not impose technology on the users of the templates. Templates contain no scripts and no skills.
+- Do not write code for a Spec in `draft`. Only the owner changes its status to `approved`.
 - Do not rewrite the archives. They are history. Correct only their links.
 - Write all project documents in ASD-STE100 (Simplified Technical English).
 

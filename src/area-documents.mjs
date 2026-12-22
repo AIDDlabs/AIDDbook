@@ -67,6 +67,7 @@ export const areas = {
     groups: [
       { label: "Foundation", ids: ["blueprint"] },
       { label: "Project", ids: ["diagram","adr"] },
+      { label: "Change", ids: ["specs"] },
     ],
     intro: "Describe the system, its decisions, and its constraints.",
     documents: [
@@ -87,6 +88,15 @@ export const areas = {
         source: "docs/programming/architecture.diagram.md",
         format: "md",
         context: "AstroBookings example",
+      },
+      {
+        id: "specs",
+        file: "specs/",
+        pattern: "id.slug.spec.md",
+        title: "Specs",
+        description: "Approve before the code",
+        source: "docs/programming/specs/S0001.sign-in.spec.md",
+        format: "md",
       },
       {
         id: "adr",

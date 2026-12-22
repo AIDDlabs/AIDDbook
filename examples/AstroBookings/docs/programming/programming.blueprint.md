@@ -25,7 +25,6 @@ Use the HTTP API to read launch data and submit bookings.
 ### Booking API
 Use JSON for requests and responses.
 Keep booking rules in the API so that all clients use the same rules.
-`POST /sessions` checks the password before it creates a session.
 
 ### Payment simulator
 Simulate payments and refunds.
@@ -33,17 +32,14 @@ Store the gateway reference with each payment.
 
 ## Requirements
 
-[Features](../product/features/F0001.sign-in.feature) specify the behavior. These quality constraints apply:
+[Features](../product/features/F0001.sign-in.feature) specify the behavior. The [sign-in Spec](specs/S0001.sign-in.spec.md) has its own constraints. These constraints apply to the whole system:
 
 - `B1` IF two booking requests for the last seat of a launch arrive at the same time,
   THEN the API SHALL accept only one of them.
 - `B2` IF a client repeats a refund request for a payment,
   THEN the payment simulator SHALL record only one refund.
-- `B3` The API SHALL store only a hash of each password.
-  It SHALL NOT write a password to a log or a response.
 
 ## Verification
 
 - [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.
 - [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.
-- [ ] `B3` Sign in and read the logs, the response, and the account row. Check that they contain no password.

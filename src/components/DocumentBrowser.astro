@@ -22,6 +22,7 @@ const { documents, groups = [{ label: '', ids: documents.map(doc => doc.id) }] }
 const documentsById = new Map(documents.map(document => [document.id, document]));
 const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/';
 const templates = new Map(catalogDocuments.map(({ directory, name }) => [name, directory + name]));
+const optional = new Set(catalogDocuments.filter(({ use }) => use === 'Optional').map(({ name }) => name));
 
 const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
 
@@ -53,7 +54,7 @@ function lineStyle(line: string, metadata: boolean) {
                     {pattern && <span class="document-folder-icon" role="img" aria-label="Folder"></span>}
                     <code>{file}{pattern && <><wbr />{pattern}</>}</code>
                   </span>
-                  <span class="document-description">{description}</span>
+                  <span class="document-description">{description}{optional.has(pattern ?? file) && ' · Optional'}</span>
                 </a>
               </li>
             );

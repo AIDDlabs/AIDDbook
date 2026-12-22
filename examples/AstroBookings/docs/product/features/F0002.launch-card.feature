@@ -1,5 +1,5 @@
 # Product scope: [Brief](../product.brief.md#scope)
-@F0002
+@F0002 @S0010
 Feature: Launch card
   Passengers use launch cards to choose a launch and book a seat.
 

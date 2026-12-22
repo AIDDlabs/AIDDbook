@@ -156,8 +156,12 @@ tbody th small {
   font:
     400 0.8rem/1.5 var(--ab-font-body);
 }
-.evolution {
-  font-weight: 500;
+.use[data-value="Required"] {
+  font-weight: 600;
+}
+.use[data-value="Optional"],
+.documents small {
+  color: var(--muted);
 }
 .empty {
   padding: 24px;

@@ -3,7 +3,7 @@ import RepositoryTree from './RepositoryTree.astro';
 import { catalogDocuments } from '../catalog-documents.mjs';
 
 interface Tree {
-  files: string[];
+  files: { name: string; use: string }[];
   folders: Map<string, Tree>;
 }
 
@@ -12,13 +12,13 @@ function emptyTree(): Tree {
 }
 
 const root = emptyTree();
-for (const { directory, name } of catalogDocuments) {
+for (const { directory, name, use } of catalogDocuments) {
   let tree = root;
   for (const segment of directory.split('/').filter(Boolean)) {
     if (!tree.folders.has(segment)) tree.folders.set(segment, emptyTree());
     tree = tree.folders.get(segment)!;
   }
-  tree.files.push(name);
+  tree.files.push({ name, use });
 }
 ---
 
@@ -160,6 +160,8 @@ for (const { directory, name } of catalogDocuments) {
     border-radius: 2px 2px 0 0;
     content: "";
   }
+
+  .repository-map :global(.file-row small) { color: var(--muted); }
 
   .repository-map :global(.file-icon) {
     width: 10px;
