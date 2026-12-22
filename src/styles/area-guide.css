@@ -3,12 +3,12 @@
   margin-bottom: 20px;
   border: 1px solid var(--outline);
   border-radius: 16px;
-  background: radial-gradient(ellipse at 92% 10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 64%), var(--surface);
+  background: var(--surface);
 }
 
 .area-hero h1 {
   margin: 0 0 8px;
-  font: 400 clamp(1.7rem, 5vw, 3.2rem)/1.2 Audiowide, system-ui, sans-serif;
+  font: 400 clamp(1.7rem, 5vw, 3.2rem)/1.2 var(--ab-font-brand);
   overflow-wrap: anywhere;
 }
 
@@ -67,12 +67,12 @@
 .document-card:hover code { text-decoration: underline; }
 
 .document-card[aria-current="true"] {
-  background: color-mix(in srgb, var(--primary) 9%, var(--surface));
+  background: var(--canvas);
 }
 
 .document-card code,
 .preview-file code {
-  font: 500 .875rem/1.5 "Fira Code", ui-monospace, monospace;
+  font: 500 .875rem/1.5 var(--ab-font-code);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
@@ -170,7 +170,7 @@
   margin: 0;
   padding: clamp(14px, 3vw, 24px);
   background: var(--canvas);
-  font: 400 .9rem/1.65 "Fira Code", ui-monospace, monospace;
+  font: 400 .9rem/1.65 var(--ab-font-code);
 }
 
 .roadmap-sources { margin: 0; padding: 1rem; color: var(--muted); font-size: .875rem; }

@@ -1,5 +1,5 @@
 main h1 {
-  font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.2 Audiowide, system-ui, sans-serif;
+  font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.2 var(--ab-font-brand);
 }
 .area-files {
   display: grid;
@@ -14,7 +14,7 @@ main h1 {
   background: var(--surface);
 }
 .area-files code {
-  font: 500 0.9rem/1.6 "Fira Code", ui-monospace, monospace;
+  font: 500 0.9rem/1.6 var(--ab-font-code);
   overflow-wrap: anywhere;
 }
 .area-files dd {

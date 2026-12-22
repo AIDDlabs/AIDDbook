@@ -2,6 +2,9 @@
 import { aiddlabs, navigation } from '../explainers.mjs';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { version } from '../../package.json';
+import markDark from '../brand/assets/a-mark-dark.svg?url';
+import markLight from '../brand/assets/a-mark-light.svg?url';
+import '../brand/tokens.css';
 import '../styles/base.css';
 
 interface Props {
@@ -13,7 +16,6 @@ interface Props {
 const { title, section, wide = false } = Astro.props;
 const currentIndex = navigation.findIndex(page => page.section === section);
 const next = currentIndex >= 0 ? navigation[currentIndex + 1] : undefined;
-const logoUrl = 'https://albertobasalo.dev/logo_2.png';
 const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md';
 ---
 <!doctype html>
@@ -22,7 +24,7 @@ const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.m
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title}</title>
-    <link rel="icon" type="image/png" href={logoUrl}>
+    <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'favicon.svg'}>
     <script is:inline>
       (() => {
         const isLocalFile = location.protocol === 'file:';
@@ -40,15 +42,13 @@ const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.m
         document.documentElement.dataset.theme = theme === 'dark' ? 'dark' : 'light';
       })();
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&amp;family=Roboto:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap">
   </head>
   <body class:list={{ wide }}>
     <header>
       <div class="brand-group">
         <a class="brand" href={import.meta.env.BASE_URL} aria-label="AIDDbook home" aria-current={section === 'home' ? 'page' : undefined}>
-          <img src={logoUrl} alt="" width="40" height="40">
+          <img class="mark-light" src={markLight} alt="" width="40" height="40">
+          <img class="mark-dark" src={markDark} alt="" width="40" height="40">
           <span>AIDDbook</span>
         </a>
         <a class="labs-link" href={aiddlabs.href} aria-current={section === aiddlabs.section ? 'page' : undefined}>by {aiddlabs.label}</a>

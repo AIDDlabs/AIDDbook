@@ -56,7 +56,8 @@ for (const { directory, name } of catalogDocuments) {
 
   .repository-heading h2 {
     margin: 0;
-    font: 400 clamp(1.35rem, 3vw, 2rem)/1.2 Audiowide, system-ui, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
   }
 
   .repository-heading p {
@@ -73,7 +74,7 @@ for (const { directory, name } of catalogDocuments) {
   }
 
   .tree-panel :global(code) {
-    font: 500 0.875rem/1.5 "Fira Code", ui-monospace, monospace;
+    font: 500 0.875rem/1.5 var(--ab-font-code);
     overflow-wrap: anywhere;
   }
 

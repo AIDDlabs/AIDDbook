@@ -19,7 +19,8 @@ const targets = new Set(['.']);
 for (const file of files) {
   for (let path = file; path !== '.'; path = posix.dirname(path)) targets.add(path);
 }
-const contents = new Map(files.filter((file) => /\.(md|feature|txt)$/.test(file)).map((file) => [file, readFileSync(file, 'utf8')]));
+// The site source has no project documents, only font licenses.
+const contents = new Map(files.filter((file) => /\.(md|feature|txt)$/.test(file) && !file.startsWith('src/')).map((file) => [file, readFileSync(file, 'utf8')]));
 const markdown = [...contents.keys()].filter((file) => file.endsWith('.md'));
 const errors = [];
 

@@ -3,39 +3,33 @@ version: alpha
 name: AIDD
 description: Visual identity for AIDD documents and diagrams.
 colors:
-  canvas: "#040711"
-  surface: "#111A31"
-  outline: "#334166"
-  on-surface: "#E8ECF8"
-  muted: "#9AA5C4"
+  canvas: "#070D19"
+  surface: "#0F172A"
+  outline: "#1E293B"
+  on-surface: "#E2E8F0"
+  muted: "#94A3B8"
   primary: "#60A5FA"
-  on-primary: "#040711"
-  accent: "#4ADE80"
-  on-accent: "#040711"
-  verified: "#4ADE80"
+  on-primary: "#070D19"
+  accent: "#34D399"
   warning: "#FBBF24"
   danger: "#F87171"
-  brand-blue: "#3B82F6"
-  brand-green: "#22C55E"
   light-canvas: "#F8FAFC"
-  light-surface: "#FFFFFF"
+  light-surface: "#EDF2F7"
   light-outline: "#CBD5E1"
   light-on-surface: "#0F172A"
   light-muted: "#475569"
-  light-primary: "#1D4ED8"
+  light-primary: "#2563EB"
   light-on-primary: "#FFFFFF"
-  light-accent: "#15803D"
-  light-on-accent: "#FFFFFF"
-  light-verified: "#15803D"
-  light-warning: "#B45309"
-  light-danger: "#B91C1C"
+  light-accent: "#047E58"
+  light-warning: "#B05109"
+  light-danger: "#DC2626"
 typography:
   display: { fontFamily: Audiowide, fontSize: 2rem, fontWeight: 400, lineHeight: 1.2 }
-  headline-md: { fontFamily: Roboto, fontSize: 1.5rem, fontWeight: 500, lineHeight: 1.3 }
-  headline-sm: { fontFamily: Roboto, fontSize: 1.25rem, fontWeight: 500, lineHeight: 1.4 }
-  body-md: { fontFamily: Roboto, fontSize: 1rem, fontWeight: 400, lineHeight: 1.6 }
-  label-sm: { fontFamily: Roboto, fontSize: 0.875rem, fontWeight: 500, lineHeight: 1.4 }
-  code: { fontFamily: Fira Code, fontSize: 0.9375rem, fontWeight: 400, lineHeight: 1.6, fontFeature: '"liga" 0, "calt" 0' }
+  headline-md: { fontFamily: Inter, fontSize: 1.5rem, fontWeight: 600, lineHeight: 1.3 }
+  headline-sm: { fontFamily: Inter, fontSize: 1.25rem, fontWeight: 600, lineHeight: 1.4 }
+  body-md: { fontFamily: Inter, fontSize: 1rem, fontWeight: 400, lineHeight: 1.5 }
+  label-sm: { fontFamily: Inter, fontSize: 0.875rem, fontWeight: 600, lineHeight: 1.4 }
+  code: { fontFamily: Fira Code, fontSize: 0.9375rem, fontWeight: 400, lineHeight: 1.6, fontFeature: '"calt" 1, "liga" 1' }
 ---
 
 # AIDD Design System
@@ -45,7 +39,7 @@ typography:
 ## Overview
 
 Use clear labels and the theme colors below. Blue marks actions. Green marks important context.
-Sources: the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/0.4.0/docs/spec.md) and the [Testing Inteligente stylesheet](https://github.com/Testing-IA-TrIT/testing-ia-repaso/blob/main/assets/styles.css).
+Source: the [Alberto Basalo 2027 identity](https://github.com/AlbertoBasalo/AlbertoBasalo/blob/master/brand/BRAND_2027.md). Change the brand there first, then copy its files to `src/brand/`. Do not edit the copies.
 The [public guide Feature](features/F0001.public-guide.feature) defines the pages and their order. The [Brief](product.brief.md) gives the product context.
 
 ## Layout
@@ -57,10 +51,10 @@ The [public guide Feature](features/F0001.public-guide.feature) defines the page
 
 ## Brand mark
 
-<img src="https://albertobasalo.dev/logo_2.png" alt="Alberto Basalo icon" width="80" height="80">
+<img src="../../src/brand/assets/a-mark-light.svg" alt="A_ Alberto Basalo" width="80" height="80">
 
-Use the original icon beside the text `AIDD`. Keep its proportions and colors. Use the same PNG as the favicon on all pages.
-Open question: AIDD uses the author's icon for now. Decide later if AIDD needs its own logo.
+Use the `A_` mark beside the text `AIDDbook`. Use the dark or the light file for the theme. Do not redraw or recolor it.
+The favicon is `public/favicon.svg`. It follows the theme of the browser.
 
 ## Colors
 
@@ -72,21 +66,21 @@ The tokens without a prefix are the default dark theme. The `light-` tokens are 
 - Green means "you cannot act on it, but it is important". Use `accent` only for elements that the reader cannot act on: borders of important boxes, the current page, highlighted connections, highlighted text, and decoration. Pair solid green fills with `on-accent` text.
 - Never use `accent` on an element that the reader can act on.
 - In syntax examples, use `accent` for keywords and headings. Use the normal text color and bold monospace for identifiers and tags.
-- Do not use `accent` as a status. A status always has its text label.
+- A status always has its text label.
 - Use the status colors with a text label, never alone:
-  - `verified` green for checks that pass.
+  - `accent` green for checks that pass.
   - `warning` amber for conflicts, open questions, and risks.
   - `danger` red for failed checks and errors.
-- Use `brand-blue` and `brand-green` only for the brand mark and for illustrations. In a user interface, use `primary` and `accent`. `brand-green` does not have enough contrast for text on the light theme.
+- Do not use glow or decorative gradients. Do not add a color outside this palette.
 - Verify `4.5:1` contrast for regular text and `3:1` for required visual cues. [WCAG 2.2](https://www.w3.org/TR/WCAG22/#distinguishable)
 
 ## Typography
 
-- Use `display` (Audiowide) for the wordmark and titles.
-- Use Roboto for reading text, controls, tables, and section headings: `headline-md`, `headline-sm`, `body-md`, and `label-sm`.
-- Use `code` (Fira Code) for commands, source code, paths, and document IDs. Its ligatures are off, so the reader sees each character.
-- Fallback fonts: `system-ui, sans-serif` after Audiowide and Roboto; `ui-monospace, Consolas, monospace` after Fira Code.
-- All three fonts use the SIL Open Font License. Online pages load them from Google Fonts. Host or embed them for offline exports.
+- Use `display` (Audiowide) only for the wordmark and level 1 headings.
+- Use Inter for reading text, controls, tables, and section headings: `headline-md`, `headline-sm`, `body-md`, and `label-sm`.
+- Use `code` (Fira Code) for commands, source code, paths, and document IDs. Its ligatures are on.
+- Fallback fonts: `system-ui, sans-serif` after Audiowide and Inter; `ui-monospace, Consolas, monospace` after Fira Code.
+- All three fonts use the SIL Open Font License. The site serves them from `src/brand/fonts/`. Do not use Google Fonts.
 
 ## Mermaid diagrams
 

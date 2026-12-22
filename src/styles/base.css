@@ -1,25 +1,13 @@
+/* The brand tokens are in src/brand/. These names connect them to the site styles. */
 :root {
-  --canvas: #040711;
-  --surface: #111a31;
-  --outline: #334166;
-  --ink: #e8ecf8;
-  --muted: #9aa5c4;
-  --primary: #60a5fa;
-  --accent: #4ade80;
-  --on: #040711;
-  color-scheme: dark;
-}
-
-[data-theme="light"] {
-  --canvas: #f8fafc;
-  --surface: #fff;
-  --outline: #cbd5e1;
-  --ink: #0f172a;
-  --muted: #475569;
-  --primary: #1d4ed8;
-  --accent: #15803d;
-  --on: #fff;
-  color-scheme: light;
+  --canvas: var(--ab-bg);
+  --surface: var(--ab-surface);
+  --outline: var(--ab-border);
+  --ink: var(--ab-text);
+  --muted: var(--ab-muted);
+  --primary: var(--ab-primary);
+  --accent: var(--ab-accent);
+  --on: var(--ab-on-primary);
 }
 
 * {
@@ -30,10 +18,7 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font:
-    16px/1.6 Roboto,
-    system-ui,
-    sans-serif;
+  font: 16px/1.5 var(--ab-font-body);
 }
 
 main,
@@ -110,12 +95,15 @@ header {
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  font-family: Audiowide, system-ui, sans-serif;
+  font-family: var(--ab-font-brand);
 }
 
 .brand span {
-  color: var(--accent);
+  color: var(--ink);
 }
+.brand img { display: block; }
+[data-theme="dark"] .mark-light,
+[data-theme="light"] .mark-dark { display: none; }
 a {
   color: var(--primary);
 }

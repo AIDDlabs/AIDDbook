@@ -11,6 +11,7 @@ Agents now need less detail about how to work, and more clarity about the result
 - Keep open work and problems in one file, the [session notes](examples/templates/docs/process/session.notes.txt). Remove an item when it is done.
 - **Removed:** the Request, Spec, daily log, issue log, and workflow diagram templates, and the Request and Spec metadata. Use version 0.10.2 if you need them.
 - **If your project has these documents:** keep them as history. The comments in the [README template](examples/templates/README.md) tell the agent how to move the current content.
+- See the new brand: the `A_` mark, new colors, and the Inter font. The site serves its own fonts and does not use Google Fonts.
 - Read the framework in one file, the [working model](docs/aiddbot/foundation.md).
 
 ## 0.10.2 · 2026-12-20
