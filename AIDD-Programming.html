@@ -140,7 +140,7 @@
                     <span class="document-folder-icon" role="img" aria-label="Folder"></span>
                     <code>specs/<wbr>id.slug.spec.md</code>
                   </span>
-                  <span class="document-description">Approve before the code · Optional</span>
+                  <span class="document-description">Approve or keep · Optional</span>
                 </a>
               </li>
         </ul>
@@ -268,9 +268,8 @@
           <pre tabindex="0" aria-label="Example for specs/"><code><span class="syntax-metadata">---</span>
 <span class="syntax-metadata">id: S0001</span>
 <span class="syntax-metadata">slug: sign-in</span>
-<span class="syntax-metadata">status: done</span>
+<span class="syntax-metadata">status: draft</span>
 <span class="syntax-metadata">type: feat</span>
-<span class="syntax-metadata">impact: medium</span>
 <span class="syntax-metadata">related: [F0001]</span>
 <span class="syntax-metadata">---</span>
 <span class></span>
@@ -302,7 +301,14 @@
 <span class>Run the Scenarios tagged `@S0001` in the [sign-in Feature](../../product/features/F0001.sign-in.feature).</span>
 <span class></span>
 <span class="syntax-keyword">- [x] `R1` The API SHALL store only a hash of each password.</span>
-<span class="syntax-keyword">- [x] `R2` The API SHALL NOT write a password to a log or a response.</span></code></pre>
+<span class="syntax-keyword">- [x] `R2` The API SHALL NOT write a password to a log or a response.</span>
+<span class></span>
+<span class="syntax-heading">## Pending change</span>
+<span class></span>
+<span class>An attacker can try many passwords in a short time. Limit the sign-in attempts from one address.</span>
+<span class></span>
+<span class="syntax-keyword">- [ ] `R3` IF one IP address sends more than 10 sign-in attempts in one minute</span>
+<span class>  THEN the API SHALL reject its next attempts for one minute.</span></code></pre>
           
 
         </section><section class="document-preview" id="adr" tabindex="-1" data-preview aria-labelledby="preview-adr">
@@ -359,7 +365,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Approve the solution</a></li>
+        <li><a href="AIDD-Programming.html#specs">Agree on the solution</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -370,7 +376,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Process.html">Next · Process <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.1 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

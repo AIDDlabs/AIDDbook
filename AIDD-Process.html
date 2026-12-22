@@ -154,22 +154,30 @@
 <span class></span>
 <span class="syntax-heading">## Changes</span>
 <span class></span>
-<span class>Ask one question: does the behavior that users see change?</span>
+<span class>The user chooses the path. Two questions help:</span>
 <span class></span>
-<span class>- **Direct:** No. Make the change and verify it.</span>
-<span class>- **Contract:** Yes. Change the Scenarios in the [Features](../product/features/) first, then the code. If a Scenario contradicts the request, tell the team lead.</span>
+<span class>1. Must the analyst approve the change before the code?</span>
+<span class>2. Will people need the Spec after the code exists?</span>
 <span class></span>
-<span class>For a large change, agree on a short plan before the code. Delete the plan when the change is done.</span>
+<span class>- **No Spec:** No to both. Make the change and verify it. A change that alters no behavior and no constraint needs no Spec.</span>
+<span class>- **Spec-first:** Only the first. Write one [Spec](../programming/specs/S0010.show-sold-out.spec.md) for the change. Archive or delete it after verification.</span>
+<span class>- **Spec-anchored:** The second. Keep one Spec for each function, for example [sign-in](../programming/specs/S0001.sign-in.spec.md), and keep it current.</span>
 <span class></span>
-<span class="syntax-subheading">### Approval before the code</span>
+<span class>If there are Scenarios in the [Features](../product/features/), change them before the code. If a Scenario contradicts the change, tell the team lead.</span>
+<span class>Scenarios are recommended. Without them, write the behavior in EARS in the Spec.</span>
 <span class></span>
-<span class>Add a [Spec](../programming/specs/S0001.sign-in.spec.md) if the analyst must approve the change before the code, or if one function has its own constraints.</span>
-<span class>It can be short. Its status shows who acts next:</span>
+<span class="syntax-subheading">### Spec status</span>
 <span class></span>
-<span class>- `draft`: The author defines the objective, the limits, and the Scenarios.</span>
+<span class>- `draft`: The author defines the objective and the limits. Do not write code.</span>
 <span class>- `approved`: The analyst agreed. The code can start.</span>
-<span class>- `done`: The verification passed. Keep the Spec. If the function changes, set it to `draft` again.</span>
+<span class>- `done`: The verification passed.</span>
 <span class>- `failed`: The work stopped without the intended result. Write why.</span>
+<span class></span>
+<span class="syntax-subheading">### Change a living Spec</span>
+<span class></span>
+<span class>Write the change in its `Pending change` section and set the status to `draft`.</span>
+<span class>After verification, move the change into the body, delete the section, and set the status to `done`.</span>
+<span class>If a change affects many living Specs, change each one and add the IDs of the others to `related`. Start the code when all are `approved`.</span>
 <span class></span>
 <span class="syntax-subheading">### Records</span>
 <span class></span>
@@ -212,7 +220,8 @@
 <span class="syntax-keyword">NEXT</span>
 <span class>----</span>
 <span class>- Implement S0010 (approved): use the available seats from the launch API in the launch card.</span>
-<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;.</span>
+<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;. Then archive S0010.</span>
+<span class>- Analyst: approve the pending change of S0001 (limit of sign-in attempts).</span>
 <span class></span>
 <span class="syntax-keyword">BLOCK</span>
 <span class>-----</span>
@@ -267,7 +276,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Approve the solution</a></li>
+        <li><a href="AIDD-Programming.html#specs">Agree on the solution</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -286,7 +295,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.12.1 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
