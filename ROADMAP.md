@@ -26,17 +26,7 @@ and Playbook. The owner approves them with no change to the templates.
 
 ## Next
 
-### 1. Use one source for the site and the working model
-
-![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
-
-**Goal**
-We are checking how to stop the site from repeating parts of the
-[working model](docs/aiddbot/foundation.md) by hand.
-
-**Capabilities to evaluate**
-- Generate site content from the working model.
-- Find differences between the site and the working model in `bun run check`.
+No goal is planned for this horizon.
 
 ## Later
 

@@ -14,8 +14,7 @@ BLOCK
 
 QUESTION
 --------
-- Must the public site and the working model share one source? Now the site repeats parts of the model by hand.
-- Must AIDDbook publish llms-full.txt with all template contents in one file?
+- None.
 
 PROBLEM
 -------
