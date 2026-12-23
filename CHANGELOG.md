@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.16.2 · 2026-12-23
 
 - See the relation between the Spec and the Feature at the start of [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The page has shorter texts, and one table shows the facts of each document.
 
