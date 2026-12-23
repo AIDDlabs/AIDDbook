@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.16.1 · 2026-12-23
 
 - Close the Spec in the step Deliver of the [Playbook](examples/templates/docs/process/process.playbook.md), after verification. The [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) page already shows it there.
 
