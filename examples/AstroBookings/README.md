@@ -4,7 +4,7 @@
 
 ![Status: example](https://img.shields.io/badge/status-example-blueviolet) ![Docs: AIDD](https://img.shields.io/badge/docs-AIDD-60A5FA)
 
-Passengers book seats on rocket launches. Operators manage rockets and launches.
+**Status:** fictional example, version 1.2.0. Passengers book seats on rocket launches. Operators manage rockets and launches.
 
 > [!NOTE]
 > This example contains project documents only. The team uses a simulator for payments and refunds.

@@ -7,14 +7,13 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Review the five foundation documents one by one, then the optional documents.
-  The Brief, the Blueprint, and the Playbook are done. Continue with AGENTS and README.
-- Test the adoption prompt with only the llms.txt URL.
+- Test the adoption prompt with an agent in a small and empty project, with only the llms.txt URL.
+- Review the optional documents one by one.
 - Think with the owner: replace Node.js and GitHub Actions with local scripts.
 
 LAST
 ----
-- The Playbook has the session, four steps, and the place of each fact. The working model is removed.
+- The review of the five foundation documents is done.
 
 BLOCK
 -----

@@ -10,6 +10,8 @@
 - Write the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) with only three sections: Tech stack, Architecture, and Requirements. Each limit now has its check. **Removed:** the versions, and the Local development, Verification, and Deployment sections. README, AGENTS.md, and the Playbook contain that information.
 - Follow four steps in the [Playbook](examples/templates/docs/process/process.playbook.md): Agree, Develop, Verify, and Deliver. The rules of the Spec, the session, and the findings are now in those files. A table tells when to update the session. Name the branch from the type and the ID of the Spec, for example `feat/S0012-seat-selection`.
 - Find where to write each fact, and with which syntax, in the [Playbook template](examples/templates/docs/process/process.playbook.md). Before, only the site and the working model had this table.
+- Tell agents to read the session first and to follow the Playbook in each change, in [AGENTS.md](examples/templates/AGENTS.md). Its Done list has only four results, and the report tells what you did not check.
+- Follow the adoption comments of the [templates README](examples/templates/README.md) in three blocks: order, existing project, and writing.
 - Link only to foundation documents and the roadmap in the templates. The other files can be absent, so the templates name their paths.
 - **Removed:** the working model, `docs/aiddbot/foundation.md`. The templates contain the method, and the site explains it. AIDDbook uses only its own templates.
 - Put a constraint in the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
