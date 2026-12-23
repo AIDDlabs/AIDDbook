@@ -11,11 +11,13 @@
 
 <!-- 2. EXISTING PROJECT -->
 <!-- Read the code and the documents first. Then show the plan to the user, with the list of features for the Brief. -->
+<!-- A document that exists is not always complete. Compare each section with its template, also if the project uses an earlier version of AIDD. -->
+<!-- In the plan, include the foundation documents and also ROADMAP.md, SESSION.txt, FINDINGS.md, and CHANGELOG.md. -->
+<!-- For each one, tell if you keep, change, or add it, and name each section that is missing or different. Do not add sections that the template does not have. -->
 <!-- Never overwrite an existing file. Merge only after approval, in the order of section 1. -->
-<!-- If the project uses an earlier version of AIDD, compare each document with its template. Propose each part that is missing or different. -->
 <!-- Keep all IDs, and the content that applies only to this project. -->
 <!-- Keep the Specs that are open, or that specify a function without a Feature. Change the status active to approved, and remove the impact field. -->
-<!-- Keep Requests, daily logs, session notes, and issue logs as history. After approval, move their open items to SESSION.txt and FINDINGS.md. -->
+<!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to SESSION.txt and FINDINGS.md. -->
 
 <!-- 3. WRITING -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
