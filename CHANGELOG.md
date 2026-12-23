@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 1.2.0 · 2026-12-23
 
 - See the current brand on all pages: headings and buttons use the brand font, and buttons have no solid color. The site loads the brand from [its own repository](https://github.com/AlbertoBasalo/albertobasalo).
 
