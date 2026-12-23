@@ -14,13 +14,11 @@
 
 {problem-and-effect}
 
-## Product intent
+### Intent
 
-{intended-outcome}
+<!-- Tell what changes for the users. If the text is no longer valid when you achieve it, it is a goal: write it in the roadmap, with its measure. -->
 
-### Success measure
-
-{metric-and-target}
+{what-changes-for-users}
 
 ## Features
 

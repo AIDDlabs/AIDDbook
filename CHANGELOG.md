@@ -15,6 +15,7 @@
 - Use [SESSION.txt](examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
 - Write the [roadmap](examples/templates/ROADMAP.md) with less detail for each later horizon. It is now required, with a minimum of one goal in Now. GitHub notes replace the badges.
 - List the features that exist today in the [Brief](examples/templates/docs/product/product.brief.md). This list replaces In scope and Behavior. The planned features are in the roadmap. In a legacy project, fill this list first.
+- Write the measures only in the roadmap. The Brief tells the users, the problem, and the intent, which stay valid after each goal. **Removed:** the success measure in the Brief.
 
 ## 0.13.0 · 2026-12-22
 

@@ -1,8 +1,22 @@
 # AIDDbook — Brief
 
-> This brief defines the purpose and scope of AIDDbook.
+> This brief defines who uses AIDDbook, why, and what it does today.
 
 AIDDbook is a practical guide to the AIDD framework. It helps people develop software with AI agents.
+
+## Context
+
+### Users
+
+People who develop software with AI agents, and the agents.
+
+### Problem
+
+An agent does not know the decisions of the project. People repeat them in each session, or the agent invents them.
+
+### Intent
+
+People and agents share the same context. People decide what to do and the limits. The agent chooses how.
 
 ## Features
 

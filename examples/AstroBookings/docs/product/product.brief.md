@@ -16,14 +16,9 @@ A passenger can pay for a seat before operators know
 if enough people will book the flight.
 If the launch cannot go ahead, who needs a refund?
 
-## Product intent
-Let passengers book a seat and check the launch status.
-Help operators track seat sales and refund each passenger
-if the launch does not go ahead.
-
-### Success measure
-For each suspended or canceled launch, every passenger
-who paid receives exactly one full refund.
+### Intent
+Passengers book a seat and always know the status of their launch.
+No passenger loses money if a launch does not go ahead.
 
 ## Features
 
@@ -36,7 +31,7 @@ What AstroBookings does today:
 - Schedule launches and set the fare and minimum occupancy
 - Suspend launches if too few passengers book
 - Cancel launches for technical reasons
-- Refund passengers after a launch is suspended or canceled
+- [Refund passengers](features/F0003.refund.feature) after a launch is suspended or canceled
 
 ## Scope
 
