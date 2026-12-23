@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 1.2.2 · 2026-12-23
 
 - See the full plan before an agent changes an existing project. The [README template](examples/templates/README.md) tells the agent to compare each section with its template, and to include the roadmap, the session, the findings, and the changelog.
 
