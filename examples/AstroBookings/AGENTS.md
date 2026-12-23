@@ -9,7 +9,8 @@
 - [Playbook](docs/process/process.playbook.md): when to write a Spec, Git workflow, and release.
 - [Features](docs/product/features/): the behavior contract.
 - [Specs](docs/programming/specs/): temporary agreements for changes that do not fit in a conversation.
-- [Session notes](docs/process/session.notes.txt): open work. Read them first.
+- [Session](SESSION.txt): the state now. Read it first.
+- [Findings](FINDINGS.md): open problems, risks, and debt.
 
 ## Limits
 
@@ -26,5 +27,5 @@
 - A browser check of the changed functions passes.
 - The [changelog](CHANGELOG.md) describes each change that users can see.
 - The pull request gives the reason and the evidence.
-- The session notes contain all work, questions, and problems that stay open.
+- `SESSION.txt` contains the work and the questions that stay open. `FINDINGS.md` contains the problems that you could not correct.
 - Your report tells what changed, the evidence, and each decision that the team lead must confirm.

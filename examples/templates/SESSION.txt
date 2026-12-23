@@ -1,0 +1,20 @@
+Session state
+=============
+
+The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/process.playbook.md, section Open work.
+
+NEXT
+----
+- {next-action}
+
+LAST
+----
+- {last-result}
+
+BLOCK
+-----
+- {blocker-or-none}
+
+QUESTION
+--------
+- {question-for-the-owner}

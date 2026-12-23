@@ -1,0 +1,22 @@
+Session state
+=============
+
+The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/process.playbook.md, section Open work.
+
+NEXT
+----
+- Review the five foundation documents one by one, then the optional documents.
+  Start with the size of the Blueprint, and with the current capabilities in the Brief.
+- Test the adoption prompt with only the llms.txt URL.
+
+LAST
+----
+- S0006 (tracking documents) is done and committed on local main.
+
+BLOCK
+-----
+- None.
+
+QUESTION
+--------
+- Owner: approve the release of S0005 (temporary Spec) and S0006. The two commits are on local main, without a push.

@@ -22,7 +22,7 @@ Feature: Guide content
       | area        | foundation               | supporting                       |
       | Product     | product.brief.md         | domain.diagram.md and features/  |
       | Programming | programming.blueprint.md | architecture.diagram.md and specs/ |
-      | Process     | process.playbook.md      | session.notes.txt                |
+      | Process     | process.playbook.md      | SESSION.txt and FINDINGS.md      |
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -80,6 +80,7 @@ Feature: Guide content
   @SC0022
   Scenario: Record an open problem
     Given a reader opens Changes from the menu
-    Then the page shows NEXT, BLOCK, QUESTION, and PROBLEM for open work
-    And a link opens the session notes preview in Process
-    And the page tells readers to remove an item when it is done
+    Then the page shows NEXT, LAST, BLOCK, and QUESTION for the session, with 3 items or fewer in each one
+    And a link opens the SESSION.txt preview in Process
+    And the page tells readers to record a finding that stays open in FINDINGS.md
+    And a link opens the FINDINGS.md preview in Process

@@ -1,51 +1,29 @@
 # AstroBookings — Roadmap
 
-> See which goals the team plans to meet for AstroBookings.
-
-> [!NOTE]
-> Horizons show confidence, not dates. In each horizon, goal 1 has the highest priority.
+> See which goals the team wants to meet for AstroBookings.
 
 ## Now
 
-### 1. Enable self-service bookings
+> [!IMPORTANT]
+> We are working on these goals. Goal 1 has the highest priority.
 
-![Status: in progress](https://img.shields.io/badge/status-in_progress-blue) ![Confidence: high](https://img.shields.io/badge/confidence-high-brightgreen)
+### 1. Passengers book a seat without help
 
-**Goal**
-We are working to let passengers book a seat without help
-from an operator.
-
-**Capabilities**
-- Compare scheduled launches and fares.
-- Check seat availability.
-- Reserve a seat and make a simulated payment.
-
-**Success measure**
-At least 90% of passengers who start a booking complete it
-without help from an operator.
+- **Measure:** at least 90% of the passengers who start a booking complete it without an operator.
+- **Capabilities:** compare launches and fares, check seats, reserve a seat, and make a simulated payment.
 
 ## Next
 
-### 1. Help operators decide which launches can proceed
+> [!NOTE]
+> We plan these goals, but we must answer a question first.
 
-![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
+### 1. Operators know which launches can proceed
 
-**Goal**
-We are checking how operators identify launches that might
-fall short of the minimum occupancy.
-
-**Capabilities to evaluate**
-- Show how many more bookings each launch needs.
-- Alert operators when a launch reaches the minimum.
+- **Unknown:** how do operators find launches that can have too few passengers today?
 
 ## Later
 
-### 1. Reduce refund delays
+> [!TIP]
+> These are ideas, not plans. Add yours in one line.
 
-![Status: idea](https://img.shields.io/badge/status-idea-lightgrey) ![Confidence: low](https://img.shields.io/badge/confidence-low-orange)
-
-Explore where passengers wait longest for a refund after
-a launch suspension or cancellation.
-
-> [!WARNING]
-> Payments and refunds use a simulator. Do not promise real refund times.
+- Passengers get their refunds faster after a launch is suspended or canceled.

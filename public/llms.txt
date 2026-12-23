@@ -29,7 +29,8 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 - [Architecture diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/architecture.diagram.md): How the components exchange data.
 - [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): Optional. A temporary agreement for a change that does not fit in a conversation.
 - [ADR](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/ADR.md): Records of technical decisions.
-- [Session notes](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/session.notes.txt): Open work: next actions, blocks, questions, and problems.
+- [Session](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/SESSION.txt): The state now: next, last, block, and question.
+- [Findings](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
 
 ## Example
 

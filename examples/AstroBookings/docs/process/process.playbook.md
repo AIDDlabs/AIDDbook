@@ -43,5 +43,7 @@ Set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then chec
 
 ## Open work
 
-The [session notes](session.notes.txt) list only what is open. A session can stop at any time, so write each item when you know it.
-Remove an item when it is done. Git keeps the history.
+[SESSION.txt](../../SESSION.txt) is the state now, and not a history. Overwrite it. Each section has 0 to 3 items.
+[FINDINGS.md](../../FINDINGS.md) contains only the problems that you could not correct during the usual development. Remove a finding after verification.
+A session can stop at any time, so write each item when you know it.
+If there are more items, move them: a goal goes to the roadmap, a problem to the findings, and an agreement to a Spec.

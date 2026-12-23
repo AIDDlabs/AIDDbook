@@ -8,7 +8,7 @@
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
 - [Playbook](docs/process/process.playbook.md): when to write a Spec, local setup, and release.
 - [Features](docs/product/features/): the behavior contract.
-- [Session notes](docs/process/session.notes.txt): open work. Read them first.
+- [Session](SESSION.txt): the state now. Read it first.
 
 ## Limits
 
@@ -27,5 +27,5 @@
 - The templates, AstroBookings, the [working model](docs/aiddbot/foundation.md), and the site agree.
 - The [changelog](CHANGELOG.md) describes each change that readers can see.
 - The commit gives the reason and the evidence: the checks that passed, and what you did not check.
-- The session notes contain all work, questions, and problems that stay open.
+- `SESSION.txt` contains the work and the questions that stay open. `FINDINGS.md` contains the problems that you could not correct.
 - Your report tells what changed, the evidence, and each decision that the owner must confirm.

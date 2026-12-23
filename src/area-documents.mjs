@@ -56,7 +56,7 @@ export const areas = {
         id: "roadmap",
         file: "ROADMAP.md",
         title: "Roadmap",
-        description: "Plan product work",
+        description: "Set the goals",
         source: "ROADMAP.md",
         format: "md",
         context: "AstroBookings example",
@@ -113,7 +113,7 @@ export const areas = {
   Process: {
     groups: [
       { label: "Foundation", ids: ["playbook"] },
-      { label: "Project", ids: ["session","changelog"] },
+      { label: "Project", ids: ["session","findings","changelog"] },
     ],
     intro: "Choose how to make a change, release it, and keep open work visible.",
     documents: [
@@ -128,11 +128,21 @@ export const areas = {
       },
       {
         id: "session",
-        file: "session.notes.txt",
-        title: "Session notes",
-        description: "Keep open work",
-        source: "docs/process/session.notes.txt",
+        file: "SESSION.txt",
+        title: "Session",
+        description: "Continue the work",
+        source: "SESSION.txt",
         format: "text",
+        context: "AstroBookings example",
+      },
+      {
+        id: "findings",
+        file: "FINDINGS.md",
+        title: "Findings",
+        description: "Keep open problems",
+        source: "FINDINGS.md",
+        format: "md",
+        context: "AstroBookings example",
       },
       {
         id: "changelog",

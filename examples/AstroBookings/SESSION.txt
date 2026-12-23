@@ -1,0 +1,22 @@
+Session state
+=============
+
+The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/process.playbook.md, section Open work.
+
+NEXT
+----
+- Implement S0010 (approved): use the available seats from the launch API in the launch card.
+- Run SC0003. Check that a full launch shows "Sold out". Then archive S0010 and remove its finding.
+
+LAST
+----
+- Release 1.2.0 corrected the sign-in error (SC0001).
+
+BLOCK
+-----
+- None.
+
+QUESTION
+--------
+- What message should passengers see if sign-in fails?
+- Analyst: how many sign-in attempts can one IP address make in one minute? Add the answer to F0001.

@@ -34,9 +34,9 @@ const statuses = [
 ];
 const openWork = [
   { name: 'NEXT', description: 'Do this first' },
+  { name: 'LAST', description: 'Just done' },
   { name: 'BLOCK', description: 'Cannot continue' },
   { name: 'QUESTION', description: 'A person decides' },
-  { name: 'PROBLEM', description: 'Seen, not fixed' },
 ];
 ---
 
@@ -109,11 +109,12 @@ const openWork = [
 </section>
 <section id="verification-report" aria-labelledby="open-work-title">
   <h2 id="open-work-title">Open work</h2>
-  <p class="muted">One file: <a href="AIDD-Process.html#session"><code>session.notes.txt</code></a>. Remove an item when it is done.</p>
+  <p class="muted"><a href="AIDD-Process.html#session"><code>SESSION.txt</code></a> is the state now. Overwrite it. 3 items or fewer in each section.</p>
   <dl class="tiles">
     {openWork.map(({ name, description }) => (
       <div class="tile"><dt><code>{name}</code></dt><dd>{description}</dd></div>
     ))}
   </dl>
+  <p class="muted">A problem stays open? Record it in <a href="AIDD-Process.html#findings"><code>FINDINGS.md</code></a>: Broken, Risk, or Debt.</p>
 </section>
 </Explainer>

@@ -1,10 +1,11 @@
 <!-- AIDD start: Fill this file first. Then fill AGENTS.md, the Brief, the Blueprint, and the Playbook. -->
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
-<!-- Then copy CHANGELOG.md and docs/process/session.notes.txt. -->
-<!-- Add the roadmap, glossary, design system, diagrams, ADR, Features, or Specs only when the project needs one. Remove links to documents that you do not add. -->
+<!-- Then write ROADMAP.md, with a minimum of one goal in Now. -->
+<!-- Add SESSION.txt, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
+<!-- Add the glossary, design system, diagrams, ADR, Features, or Specs only when the project needs one. Remove links to documents that you do not add. -->
 <!-- Features are recommended: add one for each main behavior. -->
 <!-- If the project has Specs, keep the ones that are open, or that specify a function without a Feature. Change the status active to approved, and remove the impact field. -->
-<!-- If the project has Requests, daily logs, or an issue log, keep them as history. After approval, move their open items to the session notes. -->
+<!-- If the project has Requests, daily logs, session notes, or an issue log, keep them as history. After approval, move their open items to SESSION.txt and FINDINGS.md. -->
 <!-- Never overwrite an existing file. Show the plan to the user. Merge only after approval. -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
 <!-- Replace {owner} and {repository} in the badge links. Remove a badge if the project has no public repository. -->
@@ -34,4 +35,4 @@
 - See [AGENTS.md](AGENTS.md) for agent instructions.
 
 > [!TIP]
-> See the planned goals in the [Roadmap](ROADMAP.md) and the open work in the [session notes](docs/process/session.notes.txt).
+> See the planned goals in the [Roadmap](ROADMAP.md) and the open work in the [session](SESSION.txt).

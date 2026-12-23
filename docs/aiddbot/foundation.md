@@ -22,21 +22,28 @@ Do not write steps that an agent can find without help. Write the result and the
 
 ## Documents
 
-| Document | Question |
-|---|---|
-| `README.md` | What is the project, and how do people start? |
-| `AGENTS.md` | What are the objective, the limits, and the proof for agents? |
-| `docs/product/product.brief.md` | What do we build, and why? |
-| `docs/programming/programming.blueprint.md` | Which architecture and constraints apply? |
-| `docs/process/process.playbook.md` | How do we change and release? |
-| `docs/process/session.notes.txt` | What is open? |
-| `CHANGELOG.md` | What changed for users? |
+These documents are required. **Foundation** documents are what you need to start, and before each change. They are short, and the minimum for a new or a legacy project.
+**Tracking** documents are in the root, and each one starts when it is necessary. Do not create an empty one.
 
-These documents are required. The others are optional. Add one only when its condition applies:
+| Group | Document | Question | Starts with |
+|---|---|---|---|
+| Foundation | `README.md` | What is the project, and how do people start? | |
+| Foundation | `AGENTS.md` | What are the objective, the limits, and the proof for agents? | |
+| Foundation | `docs/product/product.brief.md` | What do we build, and why? | |
+| Foundation | `docs/programming/programming.blueprint.md` | Which architecture and constraints apply? | |
+| Foundation | `docs/process/process.playbook.md` | How do we change and release? | |
+| Tracking | `ROADMAP.md` | What do we want to get? | The first goal, when the project starts |
+| Tracking | `FINDINGS.md` | What is wrong, or can be better? | The first finding that stays open |
+| Tracking | `SESSION.txt` | Where do I continue? | The first session that leaves open work |
+| Tracking | `CHANGELOG.md` | What changed for users? | The first change that users can see |
+
+The roadmap contains only what is not achieved. `SESSION.txt` is a state that you overwrite: NEXT, LAST, BLOCK, and QUESTION, with 0 to 3 items in each one.
+The findings are what you could not correct during the usual development: Broken, Risk, and Debt. Remove a finding after verification.
+
+The other documents are optional. Add one only when its condition applies:
 
 | Optional document | Add it when |
 |---|---|
-| `ROADMAP.md` | Goals compete for priority. |
 | `docs/product/glossary.md` | People use a term in different ways. |
 | `docs/product/DESIGN.md` | The product has a user interface. |
 | `docs/product/domain.diagram.md` | Rules connect several entities. |
@@ -86,15 +93,8 @@ Omit it if a tool checks it. If there are more than 10 limits, move them to an o
 
 An ID is unique in the project, but `R1` is unique in its Spec. Do not use an ID again. Name the ID in the test or in the evidence.
 
-## Continuity
-
-The session notes list only open work: NEXT, BLOCK, QUESTION, and PROBLEM.
-A session can stop at any time, so write each item when you know it. Remove it when it is done.
-
 ## Responsibilities
 
-| Role | Responsibility |
-|---|---|
-| Humans | Set the objective, the priorities, and the limits. Approve what the limits name. |
-| Agents | Choose how to reach the objective. Give evidence. Ask when a limit applies. |
-| Checks | Compare the result with the contract. Each project selects its tools. |
+- **Humans** set the objective, the priorities, and the limits. They approve what the limits name.
+- **Agents** choose how to reach the objective. They give evidence, and ask when a limit applies.
+- **Checks** compare the result with the contract. Each project selects its tools.

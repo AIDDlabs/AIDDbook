@@ -1,31 +1,33 @@
 # {product-name} roadmap
 
-> See which goals the team plans to meet for {product-name}.
+> See which goals the team wants to meet for {product-name}.
 
-> [!NOTE]
-> Horizons show confidence, not dates. In each horizon, goal 1 has the highest priority.
+<!-- The minimum is one goal in Now, with its measure. Delete a horizon that has no goals. -->
+<!-- The title of a goal tells who gets which result, and not what to build. -->
+<!-- When a goal is met, remove it. Add the new capability to the Brief, and the change to the changelog. -->
 
 ## Now
 
-### 1. {current-goal}
+> [!IMPORTANT]
+> We are working on these goals. Goal 1 has the highest priority.
 
-![Status: in progress](https://img.shields.io/badge/status-in_progress-blue) ![Confidence: high](https://img.shields.io/badge/confidence-high-brightgreen)
+### 1. {who-gets-which-result}
 
-- Capability: {capability}
-- Success measure: {metric-and-target}
+- **Measure:** {metric-and-target}
+- **Capabilities:** {capabilities}
 
 ## Next
 
-### 1. {next-goal}
+> [!NOTE]
+> We plan these goals, but we must answer a question first.
 
-![Status: discovery](https://img.shields.io/badge/status-discovery-lightgrey) ![Confidence: medium](https://img.shields.io/badge/confidence-medium-yellow)
+### 1. {who-gets-which-result}
 
-Evaluate {proposed-capability} with {user-group}.
+- **Unknown:** {question-to-answer-first}
 
 ## Later
 
-### 1. {open-question}
+> [!TIP]
+> These are ideas, not plans. Add yours in one line.
 
-![Status: idea](https://img.shields.io/badge/status-idea-lightgrey) ![Confidence: low](https://img.shields.io/badge/confidence-low-orange)
-
-Investigate {open-question}.
+- {idea}

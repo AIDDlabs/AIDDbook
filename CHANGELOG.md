@@ -10,6 +10,10 @@
 - Put a constraint in the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
 - **Removed:** the Spec tag in the Feature. The Spec names the Scenario IDs. The sign-in Spec of AstroBookings is also removed, because its Feature specifies the behavior.
 - Read the difference between Feature and Scenario in the new [glossary](docs/product/glossary.md).
+- See two groups of required documents in the [working model](docs/aiddbot/foundation.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
+- Record the problems that stay open in the new [FINDINGS.md](examples/templates/FINDINGS.md): Broken, Risk, or Debt.
+- Use [SESSION.txt](examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
+- Write the [roadmap](examples/templates/ROADMAP.md) with less detail for each later horizon. It is now required, with a minimum of one goal in Now. GitHub notes replace the badges.
 
 ## 0.13.0 · 2026-12-22
 
@@ -39,7 +43,7 @@ Agents now need less detail about how to work, and more clarity about the result
 
 - Start with a new [AGENTS.md template](examples/templates/AGENTS.md). It has an objective, context, limits, and a definition of done.
 - Choose between two change paths, not three: Direct, or Contract when the behavior changes. See [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
-- Keep open work and problems in one file, the [session notes](examples/templates/docs/process/session.notes.txt). Remove an item when it is done.
+- Keep open work and problems in one file, the [session notes](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/examples/templates/docs/process/session.notes.txt). Remove an item when it is done.
 - **Removed:** the Request, Spec, daily log, issue log, and workflow diagram templates, and the Request and Spec metadata. Use version 0.10.2 if you need them.
 - **If your project has these documents:** keep them as history. The comments in the [README template](examples/templates/README.md) tell the agent how to move the current content.
 - See the new brand: the `A_` mark, new colors, and the Inter font. The site serves its own fonts and does not use Google Fonts.
@@ -80,7 +84,7 @@ Agents now need less detail about how to work, and more clarity about the result
 
 - Read each open finding in the [issue log](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/ISSUELOG.md) as its own section, with Finding, Expected, and Cause. An index table at the top links to each finding and shows when it was found.
 - Remove a finding from the issue log after its fix passes verification. Record the fix in the daily log. The Catalog now shows ISSUELOG.md as Living.
-- Read NEXT first in the [session notes template](examples/templates/docs/process/session.notes.txt). The order is NEXT, BLOCK, LAST, QUESTION. Agents add each next action as soon as it is known.
+- Read NEXT first in the [session notes template](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/examples/templates/docs/process/session.notes.txt). The order is NEXT, BLOCK, LAST, QUESTION. Agents add each next action as soon as it is known.
 
 ## 0.9.5 · 2026-12-19
 

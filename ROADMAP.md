@@ -1,41 +1,21 @@
 # AIDDbook — Roadmap
 
-> See which goals the team plans to meet for AIDDbook.
-
-> [!NOTE]
-> Horizons show confidence, not dates. In each horizon, goal 1 has the highest priority.
+> See which goals the team wants to meet for AIDDbook. The owner approves each change to this file.
 
 ## Now
 
-### 1. Let agents adopt AIDD without help
+> [!IMPORTANT]
+> We are working on these goals. Goal 1 has the highest priority.
 
-![Status: in progress](https://img.shields.io/badge/status-in_progress-blue) ![Confidence: high](https://img.shields.io/badge/confidence-high-brightgreen)
+### 1. Agents adopt AIDD without help
 
-**Goal**
-We are working to let an agent document a project from the
-adoption prompt in the [README](README.md#adopt-aidd).
-
-**Capabilities**
-- Give the prompt to an agent in one new project.
-- Give the prompt to an agent in one existing project.
-- Record each gap in the templates as a problem in the [session notes](docs/process/session.notes.txt).
-
-**Success measure**
-In both projects, the agent fills README, AGENTS, Brief, Blueprint,
-and Playbook. The owner approves them with no change to the templates.
-
-## Next
-
-No goal is planned for this horizon.
+- **Measure:** in one new project and in one existing project, the agent fills README, AGENTS, Brief, Blueprint, and Playbook.
+  The owner approves them with no change to the templates.
+- **Capabilities:** give the [adoption prompt](README.md#adopt-aidd) to an agent in the two projects. Record each gap in the templates as a finding.
 
 ## Later
 
-### 1. Show GitHub alerts and badges in the site previews
+> [!TIP]
+> These are ideas, not plans. Add yours in one line.
 
-![Status: idea](https://img.shields.io/badge/status-idea-lightgrey) ![Confidence: low](https://img.shields.io/badge/confidence-low-orange)
-
-Explore how the document previews can show alerts and badges
-as GitHub shows them. Now the previews show plain Markdown.
-
-> [!IMPORTANT]
-> The owner approves each change to this Roadmap.
+- Readers see GitHub notes and badges in the site previews as GitHub shows them.

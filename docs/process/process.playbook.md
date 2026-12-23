@@ -13,7 +13,7 @@ If the behavior that readers see changes, change the [Feature](../product/featur
 Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in the [Design system](../product/DESIGN.md).
 Work on `main`, or on a branch for a trial.
 
-Move a Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0006`.
+Move a Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0007`.
 The [Requests](requests/archive/) and [daily logs](logs/) are history up to version 0.10. Do not add new Requests or logs.
 
 ## Run locally
@@ -37,5 +37,7 @@ For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
 
 ## Open work
 
-The [session notes](session.notes.txt) list only what is open. A session can stop at any time, so write each item when you know it.
-Remove an item when it is done. Git keeps the history.
+[SESSION.txt](../../SESSION.txt) is the state now, and not a history. Overwrite it. Each section has 0 to 3 items.
+Add `FINDINGS.md` in the root with the first problem that you cannot correct during the usual development. Remove a finding after verification.
+A session can stop at any time, so write each item when you know it.
+If there are more items, move them: a goal goes to the roadmap, a problem to the findings, and an agreement to a Spec.

@@ -14,5 +14,5 @@ Passengers book seats on rocket launches. Operators manage rockets and launches.
 - Read the [product brief](docs/product/product.brief.md).
 - Check the [technical blueprint](docs/programming/programming.blueprint.md).
 - Follow the [playbook](docs/process/process.playbook.md) and the [agent instructions](AGENTS.md).
-- Read the [session notes](docs/process/session.notes.txt) to see the open work and problems.
-- See the planned work in the [Roadmap](ROADMAP.md).
+- Read the [session](SESSION.txt) to see the open work, and the [findings](FINDINGS.md) to see the open problems.
+- See the goals in the [Roadmap](ROADMAP.md).
