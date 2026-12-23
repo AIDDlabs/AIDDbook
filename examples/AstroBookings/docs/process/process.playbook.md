@@ -53,11 +53,11 @@ Start from `main`. Use one short-lived branch for each change. The type is `feat
 ## 3. Verify
 
 Meet the [Done list](../../AGENTS.md#done). Check each Scenario that changed.
-Then close the Spec: archive or delete it. The Feature stays current.
 Write in [FINDINGS.md](../../FINDINGS.md) only what you could not correct.
 
 ## 4. Deliver
 
+Close the Spec: archive or delete it. The Feature stays current.
 Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.
 Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.
 To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.

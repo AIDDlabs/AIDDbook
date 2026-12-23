@@ -55,11 +55,12 @@ The type is `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`, as in the Spe
 
 ## 3. Verify
 
-Meet the [Done list](../../AGENTS.md#done). Then move the Spec to the [archive](../programming/specs/archive/README.md).
+Meet the [Done list](../../AGENTS.md#done).
 Add `FINDINGS.md` in the root with the first problem that you cannot correct.
 
 ## 4. Deliver
 
+Close the Spec: move it to the [archive](../programming/specs/archive/README.md). The Feature stays current.
 Use Conventional Commits: `type: result`. The commit gives the reason and the evidence. The owner approves each commit.
 
 To release, write the changes under `## Unreleased` in the changelog. After the owner approves, run the `release` script with the new version.

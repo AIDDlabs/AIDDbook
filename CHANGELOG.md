@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Close the Spec in the step Deliver of the [Playbook](examples/templates/docs/process/process.playbook.md), after verification. The [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) page already shows it there.
+
 ## 0.16.0 · 2026-12-23
 
 - Learn what AIDD is on the [home page](https://aiddlabs.github.io/AIDDbook/), and copy the adoption prompt from there.

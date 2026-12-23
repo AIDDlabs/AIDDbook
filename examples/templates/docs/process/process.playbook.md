@@ -58,11 +58,11 @@ Start from `{base-branch}`. The type is `feat`, `fix`, `refactor`, `test`, `docs
 ## 3. Verify
 
 Meet the [Done list](../../AGENTS.md#done). Check each Scenario that changed.
-Then close the Spec: archive or delete it. The Feature stays current.
 Write in `FINDINGS.md` only what you could not correct. Create the file if it does not exist.
 
 ## 4. Deliver
 
+Close the Spec: archive or delete it. The Feature stays current.
 Use Conventional Commits: `type(scope): result (id)`. The ID is a Spec or a Scenario, if there is one. The commit or the pull request gives the reason and the evidence. Do not copy them to a different document.
 Get approval from {reviewer} before integration.
 To release, follow {release-procedure}. Deploy with {deployment-procedure}, then check {release-target}.
