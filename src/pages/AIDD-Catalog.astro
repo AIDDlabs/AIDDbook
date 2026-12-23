@@ -59,11 +59,9 @@ import behavior from '../scripts/catalog.js?raw';
 </section>
 <section id="optional" class="optional-documents" aria-labelledby="optional-title">
 <h2 id="optional-title">All other documents are optional</h2>
-<p class="muted">You decide the name, the place, and the format. These can help:</p>
+<p class="muted">You decide the name, the place, and the format. Create one only when it is necessary:</p>
 <dl>
-{optionalDocuments.map(({ name, when, example }) => (
-  <div><dt>{name}</dt><dd>{when}<br /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/' + example} target="_blank" rel="noopener" aria-label={'Example: ' + name}>Example <span aria-hidden="true">↗</span></a></dd></div>
-))}
+{optionalDocuments.map(({ name, when }) => <div><dt>{name}</dt><dd>{when}</dd></div>)}
 </dl>
 </section>
 <script slot="script" is:inline set:html={behavior}></script>

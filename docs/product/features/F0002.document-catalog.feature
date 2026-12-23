@@ -45,8 +45,7 @@ Feature: Document catalog
     Then a block below the table tells that all other documents are optional
     And it tells when a glossary, a design system, an entity-relationship diagram, an architecture diagram, and an ADR can help
     And it tells that the user decides their name, place, and format
-    And it has no link to a template
-    And each one links to its AstroBookings example on GitHub
+    And it has no link to a template or to an example
 
   @SC0030
   Scenario: Know when a tracking document starts

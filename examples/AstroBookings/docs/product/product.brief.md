@@ -43,9 +43,10 @@ See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 ## Domain
 
-Use the [glossary](glossary.md) for business terms.
-Check the [domain diagram](domain.diagram.md) before you change a business rule.
+A rocket sets the seat capacity of each launch. Available seats are the capacity minus the booked seats.
+If people use a term in different ways, create a glossary and link it here.
 
 ## User interface
 
-Follow the [design system](DESIGN.md) when you change the launch card.
+Always show the launch status as text. Color alone is not enough.
+If the interface needs more visual rules, create a design system and link it here.

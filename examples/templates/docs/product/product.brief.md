@@ -39,4 +39,4 @@ See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 - {excluded-feature}
 
-<!-- If the project has other documents about the product, such as a glossary or a design system, link them here. -->
+<!-- Other documents are optional. Create one only when it is necessary, and link it here: a glossary, if people use a term in different ways. A design system, if there is a user interface. -->

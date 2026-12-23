@@ -13,8 +13,8 @@
 
 ## Architecture
 
-<!-- If the project has other technical documents, such as a diagram or a record of decisions, link them here. -->
-<!-- If there is no record of decisions, write here each selection between alternatives, with its reason. -->
+<!-- Write here each selection between alternatives, with its reason. -->
+<!-- Other documents are optional. Create one only when it is necessary, and link it here: a diagram, if several components exchange data. -->
 
 ### {component}
 

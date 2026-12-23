@@ -13,8 +13,8 @@
 
 ## Architecture
 
-Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.
-Check the [domain diagram](../product/domain.diagram.md) before you change a business rule or data integrity.
+The web client calls the booking API. The API uses the database and the payment simulator.
+If the components or the entities need more detail, create a diagram and link it here.
 
 ### Web client
 Show launches and send bookings.
@@ -23,10 +23,11 @@ Use the HTTP API to read launch data and submit bookings.
 ### Booking API
 Use JSON for requests and responses.
 Keep booking rules in the API so that all clients use the same rules.
+Lock the launch row, then check the capacity and save the booking in the same transaction.
 
 ### Payment simulator
 Simulate payments and refunds.
-Store the gateway reference with each payment.
+Store the gateway reference with each payment. Use the payment ID as the refund key.
 
 ## Requirements
 

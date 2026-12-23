@@ -2,6 +2,11 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- See only the documents of the Catalog in the [AstroBookings example](examples/AstroBookings/README.md). A short text tells when to create an optional document. **Removed:** its glossary, design system, diagrams, and ADR. Use [version 1.0.0](https://github.com/AIDDlabs/AIDDbook/tree/v1.0.0/examples/AstroBookings) if you need them.
+- Write each technical decision in the Blueprint. The [Playbook template](examples/templates/docs/process/process.playbook.md) no longer names a record of decisions.
+
 ## 1.0.0 · 2026-12-23
 
 - Use the first stable version of AIDDbook. The status is no longer alpha.
