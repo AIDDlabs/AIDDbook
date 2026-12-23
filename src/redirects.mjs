@@ -2,10 +2,10 @@
 const types = 'AIDD-Catalog.html#document-types';
 const optional = 'AIDD-Catalog.html#optional';
 const session = 'AIDD-Tracking.html#session';
-const report = 'AIDD-Tracking.html#verification-report';
+const steps = 'AIDD-Change.html#living-document';
 
 const foundation = Object.fromEntries(
-  ['foundation', 'readme', 'agents', 'document-conventions'].map((id) => ['#' + id, 'AIDD-Foundation.html#' + id]),
+  ['foundation', 'readme', 'agents'].map((id) => ['#' + id, 'AIDD-Foundation.html#' + id]),
 );
 
 export const removedPages = {
@@ -42,7 +42,7 @@ export const removedPages = {
     '#foundation': foundation['#foundation'],
     '#continuity-title': session,
   },
-  'AIDD-Verification': { '': 'AIDD-Change.html#verification', '#verification-report': report },
+  'AIDD-Verification': { '': steps, '#verification-report': session },
   'AIDD-Project': { '': types },
 };
 
@@ -53,6 +53,7 @@ export const movedSections = {
     '#readme': foundation['#readme'],
     '#agents': foundation['#agents'],
   },
-  foundation: { '#project': types, '#framework': session },
-  change: { '#agent-needs': 'AIDD-Foundation.html#agent-needs', '#verification-report': report },
+  foundation: { '#project': types, '#framework': session, '#agent-needs': foundation['#agents'] },
+  tracking: { '#verification-report': session },
+  change: { '#verification': steps, '#agent-needs': foundation['#agents'], '#verification-report': session },
 };

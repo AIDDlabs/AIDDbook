@@ -1,12 +1,13 @@
 ---
 import GroupGuide from '../components/GroupGuide.astro';
+import CardRows from '../components/CardRows.astro';
 import DocumentBrowser from '../components/DocumentBrowser.astro';
 import { groupDocuments } from '../group-documents.mjs';
 import '../styles/change.css';
 
 const pair = [
-  { name: 'Spec', href: '#specs', description: 'What changes now', life: 'Temporary: it closes with the change' },
-  { name: 'Feature', href: '#features', description: 'How the product must behave', life: 'Living: it stays for the next change' },
+  { name: 'Spec', file: 'id.slug.spec.md', href: '#specs', description: 'What changes now', detail: 'Temporary: it closes with the change' },
+  { name: 'Feature', file: 'id.slug.feature', href: '#features', description: 'How the product must behave', detail: 'Living: it stays for the next change' },
 ];
 const reasons = [
   { name: 'Validate', description: 'Approve it before the code' },
@@ -18,19 +19,6 @@ const moments = [
   { name: 'Develop', spec: 'Guide + status', feature: 'Objective' },
   { name: 'Verify', spec: 'Check each limit', feature: 'Check each Scenario' },
 ];
-const facts = [
-  { place: 'Spec', href: '#specs', items: [['Limit of this change', 'EARS']] },
-  {
-    place: 'Feature',
-    href: '#features',
-    items: [['Why', 'User story'], ['Rule', 'RuleSpeak'], ['Case', 'Given · When · Then']],
-  },
-  {
-    place: 'Blueprint',
-    href: 'AIDD-Foundation.html#blueprint',
-    items: [['System limit', 'EARS'], ['Decision', 'Context · Decision · Consequences']],
-  },
-];
 const statuses = [
   { name: 'draft', description: 'Not agreed. No code.' },
   { name: 'approved', description: 'Agreed. The code can start.' },
@@ -41,12 +29,9 @@ const statuses = [
 <GroupGuide section="change" intro="One way, in four steps, with two documents.">
 <section id="two-documents" aria-labelledby="pair-title">
   <h2 id="pair-title">Spec and Feature</h2>
-  <dl class="tiles pair">
-    {pair.map(({ name, href, description, life }) => (
-      <div class="tile"><dt>{name}</dt><dd><a href={href}>{description}</a><small>{life}</small></dd></div>
-    ))}
-  </dl>
+  <CardRows rows={[{ documents: pair }]} />
   <p class="muted">The Spec names the Scenarios that the change adds or corrects. The Feature contains them.</p>
+  <DocumentBrowser documents={groupDocuments.change} />
 </section>
 <section id="paths" aria-labelledby="paths-title">
   <h2 id="paths-title">Does the change fit in the conversation?</h2>
@@ -97,28 +82,5 @@ const statuses = [
       <li class="tile"><strong><code>{name}</code></strong>{description}</li>
     ))}
   </ol>
-</section>
-<section id="verification" aria-labelledby="verification-title">
-  <h2 id="verification-title">Where does each fact go?</h2>
-  <p>Only for this change? <strong>Spec.</strong> Must it last? <strong>Feature or Blueprint.</strong></p>
-  <table class="facts">
-    <thead><tr><th scope="col">Document</th><th scope="col">Fact</th><th scope="col">Syntax</th></tr></thead>
-    {facts.map(({ place, href, items }) => (
-      <tbody>
-        {items.map(([fact, syntax], index) => (
-          <tr>
-            {index === 0 && <th scope="rowgroup" rowspan={items.length}><a href={href}>{place}</a></th>}
-            <td>{fact}</td>
-            <td class="muted">{syntax}</td>
-          </tr>
-        ))}
-      </tbody>
-    ))}
-  </table>
-  <p class="muted">One fact, one place. The syntax is a recommendation.</p>
-</section>
-<section aria-labelledby="documents-title">
-  <h2 id="documents-title">See the two documents</h2>
-  <DocumentBrowser documents={groupDocuments.change} />
 </section>
 </GroupGuide>

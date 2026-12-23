@@ -1,26 +1,32 @@
 ---
 import GroupGuide from '../components/GroupGuide.astro';
+import CardRows from '../components/CardRows.astro';
 import DocumentBrowser from '../components/DocumentBrowser.astro';
 import { groupDocuments } from '../group-documents.mjs';
 
-const openWork = [
-  { name: 'NEXT', description: 'Do this first' },
-  { name: 'LAST', description: 'Just done' },
-  { name: 'BLOCK', description: 'Cannot continue' },
-  { name: 'QUESTION', description: 'A person decides' },
+const rows = [
+  {
+    name: 'Future',
+    documents: [
+      { name: 'Roadmap', file: 'ROADMAP.md', href: '#roadmap', description: 'What we want', detail: 'Goals in order, each with a measure' },
+      { name: 'Session', file: 'SESSION.txt', href: '#session', description: 'What is in progress', detail: 'The state now, to continue at any time' },
+    ],
+  },
+  {
+    name: 'Past',
+    documents: [
+      { name: 'Findings', file: 'FINDINGS.md', href: '#findings', description: 'What is wrong', detail: 'Problems that stay open, until their correction' },
+      { name: 'Changelog', file: 'CHANGELOG.md', href: '#changelog', description: 'What changed', detail: 'Results for the users, in each version' },
+    ],
+  },
 ];
 ---
 
-<GroupGuide section="tracking" intro="Four documents show the state of the project. Each one starts when it is necessary.">
-<DocumentBrowser documents={groupDocuments.tracking} />
-<section id="verification-report" aria-labelledby="open-work-title">
-  <h2 id="open-work-title">Open work</h2>
-  <p class="muted"><a href="#session"><code>SESSION.txt</code></a> is the state now. Overwrite it. 3 items or fewer in each section.</p>
-  <dl class="tiles">
-    {openWork.map(({ name, description }) => (
-      <div class="tile"><dt><code>{name}</code></dt><dd>{description}</dd></div>
-    ))}
-  </dl>
-  <p class="muted">A problem stays open? Record it in <a href="#findings"><code>FINDINGS.md</code></a>: Broken, Risk, or Debt.</p>
+<GroupGuide section="tracking" intro="Four documents: two for the future, two for the past.">
+<section id="four-documents" aria-labelledby="pair-title">
+  <h2 id="pair-title">Future and past</h2>
+  <CardRows rows={rows} />
+  <p class="muted">A goal of the Roadmap becomes work in the Session. The result goes to the Changelog. A problem that stays open goes to the Findings.</p>
+  <DocumentBrowser documents={groupDocuments.tracking} />
 </section>
 </GroupGuide>

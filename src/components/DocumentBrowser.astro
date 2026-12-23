@@ -7,7 +7,6 @@ interface DocumentExample {
   file: string;
   pattern?: string;
   title: string;
-  question: string;
   source: string;
   context?: string;
 }
@@ -35,22 +34,7 @@ function lineStyle(line: string, metadata: boolean) {
 }
 ---
 
-<div data-document-browser>
-  <ul class="document-cards" style={`--columns: ${documents.length < 5 ? documents.length : 3}`}>
-    {documents.map(({ id, title, file, question, pattern }, index) => (
-      <li>
-        <a class="document-card" href={'#' + id} data-document={id} aria-current={index === 0 ? 'true' : undefined}>
-          <strong>{title}</strong>
-          <span class="document-path">
-            {pattern && <span class="document-folder-icon" role="img" aria-label="Folder"></span>}
-            <code>{(file + (pattern ?? '')).split(/(?<=[./])/).map(part => <>{part}<wbr /></>)}</code>
-          </span>
-          <span class="document-question">{question}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
-
+<div>
   <div class="document-previews">
     {documents.map(({ id, file, title, source, context = 'AstroBookings example', pattern }) => {
       const template = templates.get(pattern ?? file);
@@ -88,9 +72,8 @@ function lineStyle(line: string, metadata: boolean) {
 </div>
 
 <script>
-  const guide = document.querySelector('[data-document-browser]');
-  const cards = [...guide.querySelectorAll('[data-document]')];
-  const previews = [...guide.querySelectorAll('[data-preview]')];
+  const cards = [...document.querySelectorAll('[data-document]')];
+  const previews = [...document.querySelectorAll('[data-preview]')];
 
   function showDocument(id) {
     for (const card of cards) {
@@ -115,7 +98,8 @@ function lineStyle(line: string, metadata: boolean) {
       if (location.hash !== card.hash) history.pushState(null, '', card.hash);
       showDocument(id);
       const preview = document.getElementById(id);
-      if (preview.getBoundingClientRect().top + 80 > window.innerHeight) preview.focus();
+      if (preview.getBoundingClientRect().top > window.innerHeight / 2) preview.scrollIntoView();
+      preview.focus({ preventScroll: true });
     });
   }
   window.addEventListener('hashchange', showLocation);

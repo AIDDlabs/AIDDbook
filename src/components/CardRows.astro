@@ -1,0 +1,70 @@
+---
+interface Props {
+  rows: { name?: string; documents: { name: string; file: string; href: string; description: string; detail: string }[] }[];
+}
+
+// The cards select the preview of the DocumentBrowser on the same page.
+const { rows } = Astro.props;
+const first = rows[0].documents[0];
+---
+
+{rows.map(({ name, documents }) => (
+  <div class="row">
+    {name && <h3>{name}</h3>}
+    <dl class="tiles" style={`--columns: ${documents.length}`}>
+      {documents.map(({ name, file, href, description, detail }) => (
+        <div class="tile">
+          <dt>{name}</dt>
+          <dd>
+            <a href={href} data-document={href.slice(1)} aria-current={href === first.href ? 'true' : undefined}>
+              <code>{file.split(/(?<=\.)/).map(part => <>{part}<wbr /></>)}</code>
+            </a>
+            <span>{description}</span>
+            <small>{detail}</small>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+))}
+
+<style>
+  h3 {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .row .tiles {
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    margin-block: 8px 20px;
+  }
+
+  code {
+    font: 600 1.125rem/1.4 var(--ab-font-code);
+    overflow-wrap: anywhere;
+  }
+
+  dd span { display: block; }
+
+  /* The link covers the card. */
+  .tile { position: relative; }
+  .tile a::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    content: '';
+  }
+  .tile:hover { border-color: var(--primary); }
+
+  .tile:has([aria-current='true']) {
+    border-color: var(--primary);
+    background: var(--canvas);
+  }
+
+  @media (max-width: 760px) {
+    .row .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    code { font-size: 1rem; }
+  }
+</style>

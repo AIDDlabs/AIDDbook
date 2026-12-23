@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- See the foundation documents in two rows on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html): two to start, and three for the decisions. **Removed:** the blocks "Say what, not how" and "Document conventions". The examples and the templates show both.
+- See the four tracking documents in two pairs on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): two for the future, and two for the past.
+- **Removed:** the table of facts on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The [Playbook template](examples/templates/docs/process/process.playbook.md) contains it.
+- Select an example from the cards at the top of Foundation, Changes, and Tracking. Each card shows the file name.
+
 ## 0.16.2 · 2026-12-23
 
 - See the relation between the Spec and the Feature at the start of [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The page has shorter texts, and one table shows the facts of each document.

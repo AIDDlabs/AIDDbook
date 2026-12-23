@@ -7,6 +7,7 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
+- Release the Foundation, Changes, and Tracking pages with rows of cards. The owner approved it, and must confirm the version number.
 - Owner: test the adoption prompt live, with a different product.
 
 LAST

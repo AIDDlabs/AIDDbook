@@ -80,11 +80,11 @@ Feature: Public guide
       | AIDD-Process.html#session                  | Tracking   | #session             |
       | AIDD-Process.html#findings                 | Tracking   | #findings            |
       | AIDD-Process.html#changelog                | Tracking   | #changelog           |
-      | AIDD-Change.html#agent-needs               | Foundation | #agent-needs         |
+      | AIDD-Change.html#agent-needs               | Foundation | #agents              |
       | AIDD-Workflow.html                         | Tracking   | #session             |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
       | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
       | AIDD-Documentation.html#frontmatter        | Catalog    | #document-types      |
-      | AIDD-Verification.html                     | Changes    | #verification        |
-      | AIDD-Verification.html#verification-report | Tracking   | #verification-report |
+      | AIDD-Verification.html                     | Changes    | #living-document     |
+      | AIDD-Verification.html#verification-report | Tracking   | #session             |
       | AIDD-Project.html                          | Catalog    | #document-types      |

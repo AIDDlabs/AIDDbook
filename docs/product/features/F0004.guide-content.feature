@@ -29,6 +29,7 @@ Feature: Guide content
     When a reader opens Tracking from the menu
     Then the page tells that ROADMAP.md is what we want and SESSION.txt is what is in progress
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
+    And the first section has two rows of two cards, Future and Past, and tells how work moves between them
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -51,9 +52,9 @@ Feature: Guide content
   @SC0034
   Scenario: Know the two documents of a change
     Given a reader opens Changes from the menu
-    Then the first section tells that the Spec is what changes now, and that it is temporary
-    And it tells that the Feature is how the product must behave, and that it stays
-    And it tells how the two documents are related
+    Then the first section tells that the Spec is what changes now, and the Feature is how the product must behave
+    And it tells that the Spec is temporary, and the Feature stays
+    And it tells how the two documents are related, and its cards select the preview below them
 
   @SC0026
   Scenario: Approve a change before the code
@@ -78,23 +79,15 @@ Feature: Guide content
     And it tells to write the behavior in EARS in the Spec if there is no Feature
     And it tells that this Spec stays as the living document
 
-  @SC0029
-  Scenario: Find the place and the syntax of a fact
-    Given a reader opens Changes from the menu
-    Then the page tells how to know if a rule is temporary or must last
-    And a table groups the facts by document: Spec, Feature, and Blueprint
-    And it shows the recommended syntax of each fact
-    And it names no optional document
-
   @SC0021
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu
-    Then the page shows Objective, Context, Limits, and Done, with one example of each
-    And a link opens the AGENTS.md preview on the same page
+    Then the first section has two rows of cards with the file names: README and AGENTS, then Brief, Blueprint, and Playbook
+    And the AGENTS card names the objective, context, limits, and done, and its link opens the preview on the same page
 
   @SC0022
   Scenario: Record an open problem
     Given a reader opens Tracking from the menu
-    Then the page shows NEXT, LAST, BLOCK, and QUESTION for the session, with 3 items or fewer in each one
-    And the page tells readers to record a finding that stays open in FINDINGS.md
+    Then the page tells that a problem that stays open goes to the Findings
     And links open the SESSION.txt and FINDINGS.md previews on the same page
+    And the SESSION.txt preview shows NEXT, LAST, BLOCK, and QUESTION, with 0 to 3 items in each one
