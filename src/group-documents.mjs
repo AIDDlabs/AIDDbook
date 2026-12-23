@@ -27,6 +27,14 @@ export const groupDocuments = {
   ],
   change: [
     {
+      id: 'specs',
+      file: 'specs/',
+      pattern: 'id.slug.spec.md',
+      title: 'Spec',
+      question: 'What do we agree for this change?',
+      source: 'docs/programming/specs/S0010.show-sold-out.spec.md',
+    },
+    {
       id: 'features',
       file: 'features/',
       pattern: 'id.slug.feature',
@@ -34,14 +42,6 @@ export const groupDocuments = {
       question: 'How must it behave?',
       source: 'docs/product/features/F0001.sign-in.feature',
       context: 'Sign-in example',
-    },
-    {
-      id: 'specs',
-      file: 'specs/',
-      pattern: 'id.slug.spec.md',
-      title: 'Spec',
-      question: 'What do we agree for this change?',
-      source: 'docs/programming/specs/S0010.show-sold-out.spec.md',
     },
   ],
   tracking: [

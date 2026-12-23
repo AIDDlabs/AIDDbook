@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- See the relation between the Spec and the Feature at the start of [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The page has shorter texts, and one table shows the facts of each document.
+
 ## 0.16.1 · 2026-12-23
 
 - Close the Spec in the step Deliver of the [Playbook](examples/templates/docs/process/process.playbook.md), after verification. The [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) page already shows it there.

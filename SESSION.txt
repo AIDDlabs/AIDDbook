@@ -11,9 +11,9 @@ NEXT
 
 LAST
 ----
+- Release 0.16.2: the Changes page starts with the Spec and the Feature, and has shorter texts and one table of facts.
 - Release 0.16.1: the Playbook closes the Spec in Deliver, and the AIDDlabs page has a current description.
 - Release 0.16.0: the guide has five pages by group, redirects, and the adoption prompt on Home (S0008).
-- Bun 1.5.0 with new dependencies, `bun run format`, and a `check` in small scripts. Node.js and GitHub Actions are removed (ADR 003).
 
 BLOCK
 -----

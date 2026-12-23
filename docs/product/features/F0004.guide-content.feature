@@ -21,7 +21,7 @@ Feature: Guide content
     Examples:
       | group      | question                  | documents                                  |
       | Foundation | What do I need to start?  | README, AGENTS, Brief, Blueprint, Playbook |
-      | Changes    | How do I make a change?   | Feature, Spec                              |
+      | Changes    | How do I make a change?   | Spec, Feature                              |
       | Tracking   | Where are we?             | ROADMAP, SESSION, FINDINGS, CHANGELOG      |
 
   @SC0033
@@ -48,10 +48,17 @@ Feature: Guide content
     And it shows three reasons to write a Spec: validate, delegate, and control
     And it tells that the agent proposes the answer and the user can correct it
 
+  @SC0034
+  Scenario: Know the two documents of a change
+    Given a reader opens Changes from the menu
+    Then the first section tells that the Spec is what changes now, and that it is temporary
+    And it tells that the Feature is how the product must behave, and that it stays
+    And it tells how the two documents are related
+
   @SC0026
   Scenario: Approve a change before the code
     Given a reader opens Changes from the menu
-    Then it shows draft, approved, and done, with the role that acts in each one
+    Then it tells what draft, approved, and done mean, and names no role
     And it tells that no code starts in draft
     And it tells that the approval of a Spec includes the Scenarios that the Spec names
     And a link opens the Spec preview on the same page
@@ -75,7 +82,9 @@ Feature: Guide content
   Scenario: Find the place and the syntax of a fact
     Given a reader opens Changes from the menu
     Then the page tells how to know if a rule is temporary or must last
-    And it shows the place and the recommended syntax of a story, a rule, a case, a system limit, and a decision
+    And a table groups the facts by document: Spec, Feature, and Blueprint
+    And it shows the recommended syntax of each fact
+    And it names no optional document
 
   @SC0021
   Scenario: Learn what an agent needs
