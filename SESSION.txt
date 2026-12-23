@@ -7,7 +7,7 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Owner: review S0008 (guide by groups) on the branch feat/S0008-guide-by-groups. Then approve the merge and the release.
+- Owner: approve the push and the release of S0008 (guide by groups). It is in the local main branch.
 - Owner: test the adoption prompt live, with a different product.
 
 LAST
