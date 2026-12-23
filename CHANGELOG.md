@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.15.0 · 2026-12-23
 
 - Adopt only 11 documents, in three groups: Foundation, Tracking, and Change. The [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) has a Group filter in place of Scope and Use.
 - Decide the name, the place, and the format of all other documents. They are optional, and the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#optional) tells when each one can help. The [AstroBookings example](examples/AstroBookings/README.md) keeps its own.
