@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 1.2.1 · 2026-12-23
 
 - Adopt AIDD in an existing project with clearer steps: the agent reads the project first, and then shows the plan. The [README template](examples/templates/README.md) also tells how to update a project that uses an earlier version of AIDD.
 
