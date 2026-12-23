@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- Use the first stable version of AIDDbook. The status is no longer alpha.
 - See the foundation documents in two rows on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html): two to start, and three for the decisions. **Removed:** the blocks "Say what, not how" and "Document conventions". The examples and the templates show both.
 - See the four tracking documents in two pairs on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): two for the future, and two for the past.
 - **Removed:** the table of facts on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The [Playbook template](examples/templates/docs/process/process.playbook.md) contains it.

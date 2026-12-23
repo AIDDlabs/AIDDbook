@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/AIDDlabs/AIDDbook)](LICENSE)
 [![Public guide](https://img.shields.io/badge/guide-online-60A5FA)](https://aiddlabs.github.io/AIDDbook/)
 
-**Status:** alpha. The templates can change between versions.
+**Status:** production.
 
 ## Guide
 

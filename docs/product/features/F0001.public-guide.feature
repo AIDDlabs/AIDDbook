@@ -50,7 +50,7 @@ Feature: Public guide
   Scenario: The shared footer shows the version
     Given the package.json version is 0.9.9
     When a reader opens any AIDDbook page
-    Then the shared footer shows "v0.9.9 · alpha"
+    Then the shared footer shows "v0.9.9"
     And the version links to the AIDDbook changelog
 
   @SC0019

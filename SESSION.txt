@@ -7,14 +7,13 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Release the Foundation, Changes, and Tracking pages with rows of cards. The owner approved it, and must confirm the version number.
 - Owner: test the adoption prompt live, with a different product.
 
 LAST
 ----
+- Release 1.0.0: the first stable version. Foundation, Changes, and Tracking have the same short format.
 - Release 0.16.2: the Changes page starts with the Spec and the Feature, and has shorter texts and one table of facts.
 - Release 0.16.1: the Playbook closes the Spec in Deliver, and the AIDDlabs page has a current description.
-- Release 0.16.0: the guide has five pages by group, redirects, and the adoption prompt on Home (S0008).
 
 BLOCK
 -----
