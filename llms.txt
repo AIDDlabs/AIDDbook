@@ -38,6 +38,9 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 ## Optional
 
 - [Public guide](https://aiddlabs.github.io/AIDDbook/): The same content as HTML pages for people.
-- [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html): All document types, paths, and areas.
+- [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html): What you need to start.
+- [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html): How to make a change, in four steps.
+- [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): The goals, the work, and the problems.
+- [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html): The path, area, and group of each document.
 - [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/CHANGELOG.md): What changed in each AIDDbook version.
 - [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/ROADMAP.md): Planned goals for AIDDbook.
