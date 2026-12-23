@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.14.0 · 2026-12-23
 
 - Answer one question on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths): does the change fit in the conversation? If it does, you need no Spec. If not, write one to validate, delegate, or control the work. The agent proposes, and you can correct it. This replaces No Spec, Spec-first, and Spec-anchored.
 - Keep one living document for each function: its Feature. Agree on the Feature before the code. The Spec is temporary: archive or delete it after verification. Keep a Spec current only if the function has no Feature.
