@@ -2,10 +2,19 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Answer one question on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths): does the change fit in the conversation? If it does, you need no Spec. If not, write one to validate, delegate, or control the work. The agent proposes, and you can correct it. This replaces No Spec, Spec-first, and Spec-anchored.
+- Keep one living document for each function: its Feature. Agree on the Feature before the code. The Spec is temporary: archive or delete it after verification. Keep a Spec current only if the function has no Feature.
+- See the place and the recommended syntax of each fact on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification). The [Feature template](examples/templates/docs/product/features/id.slug.feature) now has a `Rule`, and the [sign-in example](examples/AstroBookings/docs/product/features/F0001.sign-in.feature) shows it.
+- Put a constraint in the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
+- **Removed:** the Spec tag in the Feature. The Spec names the Scenario IDs. The sign-in Spec of AstroBookings is also removed, because its Feature specifies the behavior.
+- Read the difference between Feature and Scenario in the new [glossary](docs/product/glossary.md).
+
 ## 0.13.0 · 2026-12-22
 
 - Choose between No Spec, Spec-first, and Spec-anchored on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). They replace Direct and Contract. Two questions help: must a person approve before the code, and will people need the Spec later?
-- Write a change to a living Spec in its new `Pending change` section. See the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) and the [sign-in example](examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md). There is no separate Request.
+- Write a change to a living Spec in its new `Pending change` section. See the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) and the [sign-in example](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md). There is no separate Request.
 - Scenarios are now recommended, not mandatory. Without Scenarios, write the behavior in EARS in the Spec. Features are optional in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - **Removed:** the `impact` field of the Spec. `related` links the affected Specs. Delete the field from your Specs.
 

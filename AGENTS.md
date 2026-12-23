@@ -6,7 +6,7 @@
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
-- [Playbook](docs/process/process.playbook.md): change paths, local setup, and release.
+- [Playbook](docs/process/process.playbook.md): when to write a Spec, local setup, and release.
 - [Features](docs/product/features/): the behavior contract.
 - [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
@@ -22,7 +22,7 @@
 ## Done
 
 - `bun run check` passes.
-- If behavior changes, the Scenarios describe the new behavior. The evidence names each Scenario ID that you checked.
+- If behavior changes, the Feature describes the new behavior before the code. The evidence names each Scenario ID that you checked.
 - A browser check of each affected page passes on desktop and at 375 px, in both themes.
 - The templates, AstroBookings, the [working model](docs/aiddbot/foundation.md), and the site agree.
 - The [changelog](CHANGELOG.md) describes each change that readers can see.

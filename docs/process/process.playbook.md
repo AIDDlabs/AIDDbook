@@ -7,13 +7,13 @@ A change is done when it meets the [Done list](../../AGENTS.md#done).
 
 ## Changes
 
-The owner chooses the path from the [working model](../aiddbot/foundation.md#changes): No Spec, Spec-first, or Spec-anchored.
-This project uses Scenarios. If the behavior that readers see changes, change the [Features](../product/features/) before the code.
+The [working model](../aiddbot/foundation.md#changes) tells when a change needs a Spec. The agent proposes, and the owner can correct it.
+If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
 
 Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in the [Design system](../product/DESIGN.md).
 Work on `main`, or on a branch for a trial.
 
-Move a Spec-first Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0005`.
+Move a Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0006`.
 The [Requests](requests/archive/) and [daily logs](logs/) are history up to version 0.10. Do not add new Requests or logs.
 
 ## Run locally

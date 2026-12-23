@@ -35,34 +35,41 @@ Feature: Guide content
     Then GitHub opens the Catalog template for that document
 
   @SC0020
-  Scenario: Choose a change path
+  Scenario: Know when a change needs a Spec
     Given a reader opens Changes from the menu
-    Then the page tells that the user chooses the path
-    And it compares No Spec, Spec-first, and Spec-anchored, with the reason to choose each one
-    And Spec-first has one Spec for each change, to archive or delete after verification
-    And Spec-anchored has one Spec for each function, to keep current
-    And the three paths show the same verification and the same record in Git
+    Then the page asks one question: does the change fit in the conversation?
+    And it tells to make the change without a Spec if the answer is yes
+    And it shows three reasons to write a Spec: validate, delegate, and control
+    And it tells that the agent proposes the answer and the user can correct it
 
   @SC0026
   Scenario: Approve a change before the code
     Given a reader opens Changes from the menu
     Then it shows draft, approved, and done, with the role that acts in each one
     And it tells that no code starts in draft
+    And it tells that the approval of a Spec includes the Scenarios that the Spec names
     And a link opens the Spec preview in Programming
 
   @SC0027
-  Scenario: Change a living Spec
-    Given a reader opens the Spec preview in Programming
-    Then the preview shows a "Pending change" section and the status draft
-    When the reader opens Changes from the menu
-    Then Spec-anchored shows the pending change before the code
-    And it shows that the change moves into the Spec after verification
+  Scenario: Know which document stays after the delivery
+    Given a reader opens Changes from the menu
+    Then the page shows the Spec and the Feature when people agree, develop, and verify, and after the delivery
+    And the Feature changes before the code
+    And the Spec closes after verification, to archive or delete
+    And the Feature stays current, to find regressions
 
   @SC0028
-  Scenario: Specify behavior without Scenarios
+  Scenario: Specify behavior without a Feature
     Given a reader opens Changes from the menu
-    Then the page tells that Scenarios are recommended
-    And it tells to write the behavior in EARS in the Spec if there are no Scenarios
+    Then the page tells that Features are recommended
+    And it tells to write the behavior in EARS in the Spec if there is no Feature
+    And it tells that this Spec stays as the living document
+
+  @SC0029
+  Scenario: Find the place and the syntax of a fact
+    Given a reader opens Changes from the menu
+    Then the page tells how to know if a rule is temporary or must last
+    And it shows the place and the recommended syntax of a story, a rule, a case, a system limit, and a decision
 
   @SC0021
   Scenario: Learn what an agent needs

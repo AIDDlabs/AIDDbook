@@ -52,4 +52,4 @@ Follow the [design system](DESIGN.md) when you change the launch card.
 
 ## Behavior
 
-The Scenarios for [sign-in](features/F0001.sign-in.feature) and the [launch card](features/F0002.launch-card.feature) are the behavior contract.
+The Features for [sign-in](features/F0001.sign-in.feature) and the [launch card](features/F0002.launch-card.feature) are the behavior contract.

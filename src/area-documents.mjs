@@ -94,9 +94,10 @@ export const areas = {
         file: "specs/",
         pattern: "id.slug.spec.md",
         title: "Specs",
-        description: "Approve or keep",
-        source: "docs/programming/specs/S0001.sign-in.spec.md",
+        description: "Agree on one change",
+        source: "docs/programming/specs/S0010.show-sold-out.spec.md",
         format: "md",
+        context: "AstroBookings example",
       },
       {
         id: "adr",

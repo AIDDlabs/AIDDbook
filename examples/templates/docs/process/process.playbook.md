@@ -6,34 +6,36 @@ A change is done when it meets the [Done list](../../AGENTS.md#done).
 
 ## Changes
 
-The user chooses the path. Two questions help:
+Ask one question: does the change fit in the conversation? If it does, make the change without a Spec.
+Write a [Spec](../programming/specs/id.slug.spec.md) when the agreement must leave the conversation:
 
-1. Must a person approve the change before the code?
-2. Will people need the Spec after the code exists?
+- **Validate:** a person must approve the written change before the code.
+- **Delegate:** a different person, agent, or session does the work.
+- **Control:** the work has many parts, and people must see what is not complete.
 
-- **No Spec:** No to both. Make the change and verify it. A change that alters no behavior and no constraint needs no Spec.
-- **Spec-first:** Only the first. Write one [Spec](../programming/specs/id.slug.spec.md) for the change. Archive or delete it after verification.
-- **Spec-anchored:** The second. Keep one Spec for each function, and keep it current.
+The agent proposes the answer in one sentence and continues. The user can correct it.
+The agent stops only if it thinks that a person must approve the change before the code.
 
-If there are Scenarios in the [Features](../product/features/), change them before the code. If a Scenario contradicts the change, tell {owner}.
-Scenarios are recommended. Without them, write the behavior in EARS in the Spec.
+If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell {owner}.
+Features are recommended. Without a Feature, write the behavior in EARS in the Spec, and keep that Spec current.
 
 ### Spec status
 
 - `draft`: The author defines the objective and the limits. Do not write code.
 - `approved`: A person agreed. The code can start.
-- `done`: The verification passed.
+- `done`: The verification passed. Archive or delete the Spec. The Feature stays current.
 - `failed`: The work stopped without the intended result. Write why.
 
-### Change a living Spec
+### Change a Spec without a Feature
+
+<!-- Delete this section if the project uses Features. -->
 
 Write the change in its `Pending change` section and set the status to `draft`.
 After verification, move the change into the body, delete the section, and set the status to `done`.
-If a change affects many living Specs, change each one and add the IDs of the others to `related`. Start the code when all are `approved`.
 
 ### Records
 
-Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in an [ADR](../programming/ADR.md).
+Put a limit of the system in the [Blueprint](../programming/programming.blueprint.md), and a selection between alternatives in an [ADR](../programming/ADR.md).
 Do not copy the reason and the evidence of a change to a different document.
 
 ## Git workflow

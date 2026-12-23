@@ -6,9 +6,9 @@
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
-- [Playbook](docs/process/process.playbook.md): change paths, Git workflow, and release.
+- [Playbook](docs/process/process.playbook.md): when to write a Spec, Git workflow, and release.
 - [Features](docs/product/features/): the behavior contract.
-- [Specs](docs/programming/specs/): agreements that the analyst approves before the code, or that stay current with it.
+- [Specs](docs/programming/specs/): temporary agreements for changes that do not fit in a conversation.
 - [Session notes](docs/process/session.notes.txt): open work. Read them first.
 
 ## Limits
@@ -22,7 +22,7 @@
 ## Done
 
 - `bun test` and `vp run build` pass.
-- If behavior changes, the Scenarios or the Spec describe the new behavior. The evidence names each ID that you checked.
+- If behavior changes, the Feature describes the new behavior before the code. The evidence names each Scenario ID that you checked.
 - A browser check of the changed functions passes.
 - The [changelog](CHANGELOG.md) describes each change that users can see.
 - The pull request gives the reason and the evidence.

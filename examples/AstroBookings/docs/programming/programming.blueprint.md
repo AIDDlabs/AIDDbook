@@ -32,14 +32,18 @@ Store the gateway reference with each payment.
 
 ## Requirements
 
-[Features](../product/features/F0001.sign-in.feature) specify the behavior. The [sign-in Spec](specs/S0001.sign-in.spec.md) has its own constraints. These constraints apply to the whole system:
+[Features](../product/features/F0001.sign-in.feature) specify the behavior. These constraints apply to the whole system:
 
 - `B1` IF two booking requests for the last seat of a launch arrive at the same time,
   THEN the API SHALL accept only one of them.
 - `B2` IF a client repeats a refund request for a payment,
   THEN the payment simulator SHALL record only one refund.
+- `B3` The API SHALL store only a hash of each password.
+- `B4` The API SHALL NOT write a password to a log or a response.
 
 ## Verification
 
 - [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.
 - [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.
+- [x] `B3` Read the stored accounts. Check that they contain no password.
+- [x] `B4` Sign in with a known password. Check that the logs and the response do not contain it.

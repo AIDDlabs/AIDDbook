@@ -33,6 +33,7 @@ main > section + section { margin-block-start: 48px; }
   border-collapse: separate;
   border-spacing: var(--gap) 0;
 }
+.paths + p { margin-block-start: 16px; }
 .paths .gutter, .paths tbody th { width: 7.5rem; }
 .paths thead th {
   padding: 14px 8px 6px;
@@ -59,18 +60,15 @@ main > section + section { margin-block-start: 48px; }
 }
 .paths .node.doc { border: 2px solid var(--primary); font-weight: 600; }
 .paths .node small { display: block; font-weight: 400; }
-.paths tbody tr:first-child td { background: var(--surface); }
-.paths .then { display: block; width: 1.5em; margin: 4px auto; color: var(--accent); background: var(--surface); }
+.paths thead small { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 400; }
 .paths .shared-row td {
-  --col: calc((100% - 2 * var(--gap)) / 3);
-  padding: 0 0 14px;
+  --col: calc((100% - var(--gap)) / 2);
+  padding: 0;
   background:
     linear-gradient(var(--line), var(--line)) calc(var(--col) / 2) 0 / 2px 100% no-repeat,
-    linear-gradient(var(--line), var(--line)) 50% 0 / 2px 100% no-repeat,
     linear-gradient(var(--line), var(--line)) calc(100% - var(--col) / 2) 0 / 2px 100% no-repeat;
   border: 0;
 }
-.paths .shared-row.last td { padding-block-end: 0; }
 .paths .node.band {
   display: block;
   padding: 10px;
@@ -84,7 +82,7 @@ main > section + section { margin-block-start: 48px; }
   .tiles.steps { grid-template-columns: 1fr; }
   .tile { padding: 12px; }
   .paths { --gap: 8px; font-size: 0.875rem; }
-  .paths .gutter, .paths tbody th { width: 0; padding: 0; font-size: 0; }
+  .paths .gutter, .paths tbody th { width: 3.5rem; padding: 0; }
   .paths thead th { padding-inline: 2px; font-size: 0.875rem; }
   .paths td:not(.gutter) { padding-inline: 4px; }
   .paths .shared-row td { padding-inline: 0; }

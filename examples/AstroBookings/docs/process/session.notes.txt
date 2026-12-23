@@ -7,7 +7,6 @@ NEXT
 ----
 - Implement S0010 (approved): use the available seats from the launch API in the launch card.
 - Run SC0003. Check that a full launch shows "Sold out". Then archive S0010.
-- Analyst: approve the pending change of S0001 (limit of sign-in attempts).
 
 BLOCK
 -----
@@ -16,6 +15,7 @@ BLOCK
 QUESTION
 --------
 - What message should passengers see if sign-in fails?
+- Analyst: must one IP address have a limit of 10 sign-in attempts in one minute? If yes, add it to F0001.
 
 PROBLEM
 -------

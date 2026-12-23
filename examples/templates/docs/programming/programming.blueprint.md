@@ -27,7 +27,9 @@ See the [domain diagram](../product/domain.diagram.md) for business rules and da
 
 [Features](../product/features/id.slug.feature) specify the behavior. List here only quality constraints, such as security, performance, and accessibility.
 
-<!-- Use EARS. List only constraints of the whole system. Put a constraint of one function in its Spec. Keep existing IDs. -->
+<!-- Use EARS. Add a constraint only if it applies to many functions and an agent can break it and not know. Keep existing IDs. -->
+<!-- Put a rule of one function in its Feature. Omit a constraint that a tool checks. -->
+<!-- If there are more than 10, move them to constraints.md in this folder and link it here. -->
 
 - `B1` The system SHALL {system-constraint}.
 

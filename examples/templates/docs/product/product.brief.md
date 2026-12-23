@@ -45,6 +45,6 @@ Follow the [design system](DESIGN.md) when you change {main-screen}.
 
 ## Behavior
 
-<!-- Scenarios are recommended. If the project does not use them, link to the Specs. -->
+<!-- Features are recommended. If the project does not use them, link to the Specs. -->
 
-The Scenarios in the [Features](features/id.slug.feature) specify the behavior.
+The [Features](features/id.slug.feature) specify the behavior.

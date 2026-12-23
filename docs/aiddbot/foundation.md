@@ -10,11 +10,9 @@
 
 ## What an agent needs
 
-Capable agents need less detail about how to work, and more clarity about the result and the limits.
-
 | Need | Question | Place |
 |---|---|---|
-| Objective | What must be true at the end? | AGENTS, Brief, Scenarios or Spec |
+| Objective | What must be true at the end? | AGENTS, Brief, Feature or Spec |
 | Context | What can the agent not find in the code? | Brief, Blueprint, and their details |
 | Limits | What needs approval, and what must not change? | AGENTS, Blueprint constraints |
 | Done | Which evidence proves the result? | AGENTS |
@@ -42,8 +40,8 @@ These documents are required. The others are optional. Add one only when its con
 | `docs/product/glossary.md` | People use a term in different ways. |
 | `docs/product/DESIGN.md` | The product has a user interface. |
 | `docs/product/domain.diagram.md` | Rules connect several entities. |
-| `docs/product/features/` | Scenarios help to agree on behavior and to check it. Recommended. |
-| `docs/programming/specs/` | A person approves before the code, or people need the Spec after the code exists. |
+| `docs/product/features/` | People must agree on behavior and check it. Recommended. |
+| `docs/programming/specs/` | The agreement must leave the conversation. |
 | `docs/programming/architecture.diagram.md` | Several components exchange data. |
 | `docs/programming/ADR.md` | A technical decision must last. |
 
@@ -51,40 +49,42 @@ Link facts instead of copying them, because copies drift apart. Keep documents s
 
 ## Changes
 
-The user chooses the path. Two questions help: must a person approve the change before the code, and will people need the Spec after the code exists?
+Ask one question: does the change fit in the conversation? If it does, make the change without a Spec. Write a Spec when the agreement must leave the conversation, for one of these reasons:
+**validate** (a person must approve the written change before the code), **delegate** (a different person, agent, or session does the work),
+or **control** (the work has many parts, and people must see what is not complete).
 
-| Path | Choose it when | Spec |
+The agent proposes the answer in one sentence and continues. It stops only if it thinks that a person must approve first. The user can correct it.
+
+| Moment | Spec, if there is one | Feature |
 |---|---|---|
-| No Spec | No to both. | None. Make the change and verify it. |
-| Spec-first | Only approval is necessary. | One for each change. Archive or delete it after verification. |
-| Spec-anchored | People will need the Spec later. | One for each function. Keep it current. |
+| Agree | Problem, solution, limits, and status | Write or change it |
+| Develop | Guide and status | Objective |
+| Verify | Close it | Check each Scenario |
+| After | Archive or delete it | Keep it current, to find regressions |
 
-A change that alters no behavior and no constraint needs no Spec.
-A Spec has a problem, a solution, and a verification. It states the objective and the limits, not the steps. It can be very short.
-Its status is `draft`, `approved`, `done`, or `failed`. Do not write code for a Spec in `draft`. Only a person approves it.
-
-To change a living Spec, write the change in its `Pending change` section and set the status to `draft`.
-After verification, move the change into the body and delete the section. If a change affects many living Specs, change each one and link them with `related`. The code starts when all are `approved`.
-
-The commit or the pull request keeps the reason and the evidence. Git keeps the history.
+Agree on the Feature before the code. If not, it describes the code and not the agreement.
+A Spec states the objective and the limits, not the steps. It names the Scenario IDs and does not copy the behavior. Its status is `draft`, `approved`, `done`, or `failed`. Do not write code for a Spec in `draft`. Only a person approves it, and the approval includes the Scenarios that it names.
 
 ## Contract
 
-- Scenarios specify observable behavior. They are recommended. A person, an agent, or a test can run them.
-- If there are no Scenarios, the Spec specifies the behavior in EARS.
-- Constraints specify quality, such as security, performance, and accessibility. Write them in EARS.
-  Constraints of the whole system are in the Blueprint. Constraints of one function are in its Spec.
-- Put each rule in one of the two, never in both.
+Each function has one living document: its Feature. Features are recommended. A person, an agent, or a test can check them.
+Without a Feature, write the behavior in EARS in the Spec, and keep that Spec current.
 
-| Entity | Example | Place |
-|---|---|---|
-| Feature | `F0001` | One `.feature` file |
-| Scenario | `SC0001` | A Feature |
-| System constraint | `B1` | Blueprint |
-| Spec | `S0001` | One `.spec.md` file |
-| Function requirement | `R1`, or `S0001R1` in other files | A Spec |
+If someone breaks a rule in six months, is that a fault? If not, the rule is temporary: write it in the Spec. If it is, select its place:
 
-An ID is unique in the project, but `R1` is unique in its Spec. Do not use an ID again. Tag a Feature with its Spec, if it has one. Name the ID in the test or in the evidence.
+| Fact | Place | Recommended syntax | ID |
+|---|---|---|---|
+| For whom, and why | Description of the Feature | User story | `F0001` |
+| Business rule, or limit of one function | `Rule` in the Feature | RuleSpeak | |
+| One case | Scenario in the Feature | Given, When, Then | `SC0001` |
+| Limit of the system | Blueprint | EARS | `B1` |
+| Selection between alternatives | ADR | Context, decision, consequences | `ADR 001` |
+| Temporary requirement | Spec `S0001` | EARS | `R1`, or `S0001R1` in other files |
+
+The commit or the pull request keeps the reason and the evidence of one change. Write each fact only one time. Add a limit to the Blueprint only if it applies to many functions and an agent can break it and not know.
+Omit it if a tool checks it. If there are more than 10 limits, move them to an optional `constraints.md` and link it from the Blueprint.
+
+An ID is unique in the project, but `R1` is unique in its Spec. Do not use an ID again. Name the ID in the test or in the evidence.
 
 ## Continuity
 
