@@ -13,10 +13,8 @@
 
 ## Architecture
 
-<!-- Name each file only if it exists. -->
-
-See `architecture.diagram.md` and the decisions in `ADR.md`.
-See `docs/product/domain.diagram.md` for business rules and data integrity.
+<!-- If the project has other technical documents, such as a diagram or a record of decisions, link them here. -->
+<!-- If there is no record of decisions, write here each selection between alternatives, with its reason. -->
 
 ### {component}
 

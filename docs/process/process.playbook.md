@@ -26,7 +26,7 @@ If it does not, write a Spec in `docs/programming/specs/` for one of these reaso
 - **Control:** the work has many parts, and people must see what is not complete.
 
 The agent proposes the answer in one sentence and continues. The owner can correct it.
-The agent stops only if it thinks that the owner must approve the change before the code. The next ID is `S0007`.
+The agent stops only if it thinks that the owner must approve the change before the code. The next ID is `S0008`.
 
 If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
 

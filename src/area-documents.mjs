@@ -2,8 +2,9 @@ export const areas = {
   Product: {
     groups: [
       { label: "Foundation", ids: ["brief"] },
-      { label: "Project", ids: ["diagram","glossary","design","roadmap"] },
+      { label: "Tracking", ids: ["roadmap"] },
       { label: "Change", ids: ["features"] },
+      { label: "Optional", ids: ["diagram","glossary","design"] },
     ],
     intro: "Define who needs the product and what it must do.",
     documents: [
@@ -66,8 +67,8 @@ export const areas = {
   Programming: {
     groups: [
       { label: "Foundation", ids: ["blueprint"] },
-      { label: "Project", ids: ["diagram","adr"] },
       { label: "Change", ids: ["specs"] },
+      { label: "Optional", ids: ["diagram","adr"] },
     ],
     intro: "Describe the system, its decisions, and its constraints.",
     documents: [
@@ -113,7 +114,7 @@ export const areas = {
   Process: {
     groups: [
       { label: "Foundation", ids: ["playbook"] },
-      { label: "Project", ids: ["session","findings","changelog"] },
+      { label: "Tracking", ids: ["session","findings","changelog"] },
     ],
     intro: "Choose how to make a change, release it, and keep open work visible.",
     documents: [

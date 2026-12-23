@@ -1,6 +1,6 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import { catalogDocuments } from '../catalog-documents.mjs';
+import { catalogDocuments, optionalDocuments } from '../catalog-documents.mjs';
 import '../styles/catalog.css';
 import behavior from '../scripts/catalog.js?raw';
 
@@ -15,57 +15,54 @@ import behavior from '../scripts/catalog.js?raw';
 <button type="button" value="all" aria-pressed="true">All</button>
 {['Product', 'Programming', 'Process'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
 </div>
-<div class="filter-options" role="group" id="scope" aria-labelledby="scope-label">
-<span class="filter-label" id="scope-label">Scope</span>
+<div class="filter-options" role="group" id="group" aria-labelledby="group-label">
+<span class="filter-label" id="group-label">Group</span>
 <button type="button" value="all" aria-pressed="true">All</button>
-{['Foundation', 'Project', 'Change'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
-</div>
-<div class="filter-options" role="group" id="use" aria-labelledby="use-label">
-<span class="filter-label" id="use-label">Use</span>
-<button type="button" value="all" aria-pressed="true">All</button>
-{['Required', 'Optional'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
+{['Foundation', 'Tracking', 'Change'].map(value => <button type="button" value={value} aria-pressed="false">{value}</button>)}
 </div>
 <span class="count" id="count" role="status" aria-live="polite"></span>
 </div>
 <details class="catalog-help">
-  <summary>What do Area, Scope, and Use mean?</summary>
+  <summary>What do Area and Group mean?</summary>
   <div class="catalog-help-groups">
     <div>
-      <h3>Area and Scope</h3>
-      <p>Area identifies Product, Programming, or Process. Scope shows where the document applies.</p>
-      <dl class="catalog-definitions">
-        <dt>Foundation</dt><dd>Set up the project.</dd>
-        <dt>Project</dt><dd>Keep shared knowledge.</dd>
-        <dt>Change</dt><dd>Agree on a change and check it.</dd>
-      </dl>
+      <h3>Area</h3>
+      <p>Product, Programming, or Process.</p>
     </div>
     <div>
-      <h3>Use</h3>
+      <h3>Group</h3>
       <dl class="catalog-definitions">
-        <dt>Required</dt><dd>Every project needs it. If it has a start condition, do not create it before.</dd>
-        <dt>Optional</dt><dd>Add it when its condition applies.</dd>
+        <dt>Foundation</dt><dd>You need it to start.</dd>
+        <dt>Tracking</dt><dd>It starts when it is necessary.</dd>
+        <dt>Change</dt><dd>A change needs it.</dd>
       </dl>
     </div>
   </div>
   <p>See <a href="AIDD-Change.html">Changes</a> for when to use a Feature or a Spec.</p>
 </details>
-<div class="table-wrap" role="region" aria-label="Document types by area, scope, and use" tabindex="0">
+<div class="table-wrap" role="region" aria-label="Document types by area and group" tabindex="0">
 <table class="documents">
 <caption>Paths from the repository root. Select a file name to open its template on GitHub.</caption>
-<thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Scope</th><th scope="col">Use</th></tr></thead>
+<thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Group</th></tr></thead>
 <tbody>
-{catalogDocuments.map(({ directory, name, area, scope, use, when }) => (
-  <tr data-area={area} data-scope={scope} data-use={use}>
+{catalogDocuments.map(({ directory, name, area, group, when }) => (
+  <tr data-area={area} data-group={group}>
     <th scope="row"><code><span class="path-directory">{directory}</span><wbr /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/' + directory + name} target="_blank" rel="noopener">{name}<span aria-hidden="true"> ↗</span></a></code>{when && <small>{when}</small>}</th>
     <td>{area || "—"}</td>
-    <td>{scope}</td>
-    <td class="use" data-value={use}>{use}</td>
+    <td>{group}</td>
   </tr>
 ))}
 </tbody>
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>
 </div>
+</section>
+<section id="optional" class="optional-documents" aria-labelledby="optional-title">
+<h2 id="optional-title">All other documents are optional</h2>
+<p class="muted">You decide the name, the place, and the format. These can help:</p>
+<dl>
+{optionalDocuments.map(({ name, when }) => <div><dt>{name}</dt><dd>{when}</dd></div>)}
+</dl>
 </section>
 <script slot="script" is:inline set:html={behavior}></script>
 </Explainer>

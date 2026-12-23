@@ -156,10 +156,6 @@ tbody th small {
   font:
     400 0.8rem/1.5 var(--ab-font-body);
 }
-.use[data-value="Required"] {
-  font-weight: 600;
-}
-.use[data-value="Optional"],
 .documents small {
   color: var(--muted);
 }
@@ -241,4 +237,30 @@ section {
   .documents th code { font-size: 0.6875rem; }
   .documents :is(th, td) { width: auto; padding: 10px 5px; }
   .documents :is(td, thead th) { overflow-wrap: normal; word-break: normal; }
+}
+.optional-documents {
+  margin-block-start: 32px;
+}
+.optional-documents h2 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.optional-documents dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.optional-documents dl > div {
+  padding: 12px;
+  border: 1px dashed var(--outline);
+  border-radius: 12px;
+}
+.optional-documents dt {
+  color: var(--accent);
+  font-weight: 600;
+}
+.optional-documents dd {
+  margin: 0;
 }

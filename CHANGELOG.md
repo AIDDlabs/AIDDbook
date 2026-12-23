@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Adopt only 11 documents, in three groups: Foundation, Tracking, and Change. The [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) has a Group filter in place of Scope and Use.
+- Decide the name, the place, and the format of all other documents. They are optional, and the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#optional) tells when each one can help. The [AstroBookings example](examples/AstroBookings/README.md) keeps its own.
+- Write a technical decision in the Blueprint if the project has no record of decisions.
+- **Removed:** the templates of the glossary, the design system, the domain diagram, the architecture diagram, and the ADR. Use [version 0.14.0](https://github.com/AIDDlabs/AIDDbook/tree/v0.14.0/examples/templates) if you need them.
+
 ## 0.14.0 · 2026-12-23
 
 - Answer one question on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths): does the change fit in the conversation? If it does, you need no Spec. If not, write one to validate, delegate, or control the work. The agent proposes, and you can correct it. This replaces No Spec, Spec-first, and Spec-anchored.
@@ -81,7 +88,7 @@ Agents now need less detail about how to work, and more clarity about the result
 
 ## 0.9.8 · 2026-12-19
 
-- Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](examples/templates/docs/product/domain.diagram.md).
+- Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](https://github.com/AIDDlabs/AIDDbook/blob/v0.14.0/examples/templates/docs/product/domain.diagram.md).
 - Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/foundation.md#foundation) and the [Playbook template](examples/templates/docs/process/process.playbook.md).
 
 ## 0.9.7 · 2026-12-19

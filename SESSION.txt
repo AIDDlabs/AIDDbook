@@ -7,14 +7,12 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Think with the owner: keep only the foundation documents and the method for changes.
-  The other documents become simple recommendations, without templates. The user decides.
 - Test the adoption prompt with an agent. The test is ready in the folder adoption-test, next to this repository.
 - Think with the owner: replace Node.js and GitHub Actions with local scripts.
 
 LAST
 ----
-- Release 0.14.0: temporary Specs, tracking documents, and the review of the foundation documents.
+- Release 0.15.0: 11 documents with a template, and all others are optional (S0007).
 
 BLOCK
 -----

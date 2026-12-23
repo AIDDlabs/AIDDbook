@@ -8,8 +8,8 @@ Read `SESSION.txt` first, if it exists. Follow the [Playbook](docs/process/proce
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
-- Features in `docs/product/features/`: the behavior contract. Optional, but recommended.
-- Specs in `docs/programming/specs/`: temporary agreements for changes that do not fit in a conversation. Optional.
+- Features in `docs/product/features/`: the behavior contract, if they exist.
+- Specs in `docs/programming/specs/`: temporary agreements for changes that do not fit in a conversation.
 - `FINDINGS.md`: open problems, risks, and debt.
 
 ## Limits

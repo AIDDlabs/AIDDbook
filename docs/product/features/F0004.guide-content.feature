@@ -33,6 +33,7 @@ Feature: Guide content
     And GitHub opens the AstroBookings file with the same name and content as the preview
     When the reader selects "Template"
     Then GitHub opens the Catalog template for that document
+    And an optional document has only the "Example" link
 
   @SC0020
   Scenario: Know when a change needs a Spec

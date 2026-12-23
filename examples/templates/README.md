@@ -4,10 +4,10 @@
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
 <!-- Fill the foundation documents: this file, AGENTS.md, the Brief, the Blueprint, and the Playbook. Then write ROADMAP.md, with a minimum of one goal in Now. -->
 <!-- Add SESSION.txt, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
-<!-- Features are recommended: add one for each main behavior. -->
-<!-- Add an optional document only when its condition applies, and remove the names of the documents that you do not add. -->
-<!-- glossary.md: people use a term in different ways. DESIGN.md: the product has a user interface. domain.diagram.md: rules connect several entities. -->
-<!-- architecture.diagram.md: several components exchange data. ADR.md: a technical decision must last. specs/: a change does not fit in the conversation. -->
+<!-- Add a Feature for each main behavior. Features are recommended. Add a Spec only when a change does not fit in the conversation. -->
+<!-- All other documents are optional, and they have no template. The user decides their name, place, and format. Propose one only if it helps: -->
+<!-- a glossary, if people use a term in different ways. A design system, if there is a user interface. An entity-relationship diagram, if rules connect several entities. -->
+<!-- An architecture diagram, if several components exchange data. An ADR, if a technical decision must last. -->
 
 <!-- 2. EXISTING PROJECT -->
 <!-- Never overwrite an existing file. Show the plan to the user. Merge only after approval. -->

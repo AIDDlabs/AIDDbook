@@ -39,13 +39,4 @@ See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 - {excluded-feature}
 
-## Domain
-
-<!-- Name each file only if it exists. -->
-
-Use `glossary.md` for business terms.
-Check `domain.diagram.md` before you change a business rule.
-
-## User interface
-
-Follow `DESIGN.md` when you change {main-screen}.
+<!-- If the project has other documents about the product, such as a glossary or a design system, link them here. -->

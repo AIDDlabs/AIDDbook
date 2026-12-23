@@ -30,7 +30,12 @@ A required document that starts when it is necessary, and changes frequently.
 
 Example: "`FINDINGS.md` starts with the first problem that stays open."
 
-### Optional document
-A document that a project adds only when its condition applies. The Catalog tells the condition of each one.
+### Change document
+A document that a change needs: a Feature or a Spec.
 
-Example: "`DESIGN.md` is optional. Add it when the product has a user interface."
+Example: "The Spec closes when the change is delivered. The Feature stays."
+
+### Optional document
+All other documents. They have no template, and the user decides their name, place, and format.
+
+Example: "A design system is optional. It can help when the product has a user interface."

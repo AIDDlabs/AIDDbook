@@ -6,51 +6,52 @@ Feature: Document catalog
   Scenario: The home page tree shows the catalog paths
     Given a reader is on the home page
     When the reader opens the repository layout
-    Then the tree shows the 16 distinct paths from the Catalog
+    Then the tree shows the 11 distinct paths from the Catalog
     And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, SESSION.txt, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
-    And the tree marks the 7 optional documents
+    And the tree shows no optional document
     When the reader collapses a folder
     Then the tree hides that folder's contents
 
   @SC0009
   Scenario: Find the document for a change
     When a reader opens the Catalog
-    And selects Change as the scope
+    And selects Change as the group
     Then the results are the Spec and Feature paths
-    And both are optional
+    And each one tells when a change needs it
     When the reader selects Product as the area
     Then only the Feature path remains
 
   @SC0011
-  Scenario Outline: Combine three filters
-    When a reader selects <area>, <scope>, and <use> in the Catalog
+  Scenario Outline: Combine two filters
+    When a reader selects <area> and <group> in the Catalog
     Then the Catalog shows <count> entries
 
     Examples:
-      | area        | scope      | use      | count |
-      | Product     | Project    | Optional | 3     |
-      | Product     | Change     | Required | 0     |
-      | Product     | Change     | Optional | 1     |
-      | Product     | Project    | Required | 1     |
-      | Programming | Project    | Optional | 2     |
-      | Programming | Change     | Optional | 1     |
-      | Programming | Change     | Required | 0     |
-      | Process     | Project    | Required | 3     |
+      | area        | group      | count |
+      | Product     | Foundation | 1     |
+      | Product     | Tracking   | 1     |
+      | Product     | Change     | 1     |
+      | Programming | Foundation | 1     |
+      | Programming | Tracking   | 0     |
+      | Programming | Change     | 1     |
+      | Process     | Foundation | 1     |
+      | Process     | Tracking   | 3     |
+      | Process     | Change     | 0     |
 
   @SC0025
-  Scenario: Decide which documents a project needs
+  Scenario: Decide which other documents a project needs
     When a reader opens the Catalog
-    And selects Required as the use
-    Then 9 entries appear
-    When the reader selects Optional as the use
-    Then 7 entries appear
-    And each one tells when to add it
+    Then a block below the table tells that all other documents are optional
+    And it tells when a glossary, a design system, an entity-relationship diagram, an architecture diagram, and an ADR can help
+    And it tells that the user decides their name, place, and format
+    And it has no link to a template
 
   @SC0030
   Scenario: Know when a tracking document starts
     When a reader opens the Catalog
-    Then ROADMAP.md, FINDINGS.md, SESSION.txt, and CHANGELOG.md are required
+    And selects Tracking as the group
+    Then ROADMAP.md, FINDINGS.md, SESSION.txt, and CHANGELOG.md appear
     And each one tells what starts it
 
   @SC0012
@@ -61,4 +62,4 @@ Feature: Document catalog
     Then the three foundation documents and two entry points appear
     And neither entry point has an area
     When the reader clears all filters
-    Then all 16 entries appear once each
+    Then all 11 entries appear once each

@@ -1,6 +1,6 @@
 const element = id => document.getElementById(id);
-const filters = ['area', 'scope', 'use'];
-const rows = [...document.querySelectorAll('.documents tr[data-scope]')];
+const filters = ['area', 'group'];
+const rows = [...document.querySelectorAll('.documents tr[data-group]')];
 function selectedFilter(id) {
   return element(id).querySelector('[aria-pressed="true"]').value;
 }

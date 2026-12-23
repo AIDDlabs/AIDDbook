@@ -44,7 +44,7 @@ If it is, the rule must last. Write it one time, in its place:
 | Business rule | `Rule` in the Feature | RuleSpeak |
 | One case | Scenario in the Feature | Given, When, Then |
 | Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |
-| Selection between alternatives | `docs/programming/ADR.md` | Context, decision, consequence |
+| Selection between alternatives | The record of decisions. If there is none, the Blueprint | Context, decision, consequence |
 
 ## 2. Develop
 
