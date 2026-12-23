@@ -6,13 +6,15 @@
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
-- [Playbook](docs/process/process.playbook.md): when to write a Spec, Git workflow, and release.
+- [Playbook](docs/process/process.playbook.md): how to agree, develop, verify, and deliver a change.
 - [Features](docs/product/features/): the behavior contract.
 - [Specs](docs/programming/specs/): temporary agreements for changes that do not fit in a conversation.
 - [Session](SESSION.txt): the state now. Read it first.
 - [Findings](FINDINGS.md): open problems, risks, and debt.
 
 ## Limits
+
+The team lead sets the objective, the priorities, and the limits. You choose how, and give evidence. Ask when a limit applies.
 
 - Use only the payment simulator. Do not enter real payment data.
 - Get approval from the team lead before you merge, release, or change the database schema.

@@ -2,7 +2,10 @@
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
 <!-- Then write ROADMAP.md, with a minimum of one goal in Now. -->
 <!-- Add SESSION.txt, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
-<!-- Add the glossary, design system, diagrams, ADR, Features, or Specs only when the project needs one. Remove links to documents that you do not add. -->
+<!-- Add an optional document only when its condition applies, and remove the names of the documents that you do not add. -->
+<!-- glossary.md: people use a term in different ways. DESIGN.md: the product has a user interface. domain.diagram.md: rules connect several entities. -->
+<!-- architecture.diagram.md: several components exchange data. ADR.md: a technical decision must last. specs/: a change does not fit in the conversation. -->
+<!-- Link only to foundation documents and the roadmap. Name the other files by their path, because they can be absent. -->
 <!-- Features are recommended: add one for each main behavior. -->
 <!-- If the project has Specs, keep the ones that are open, or that specify a function without a Feature. Change the status active to approved, and remove the impact field. -->
 <!-- If the project has Requests, daily logs, session notes, or an issue log, keep them as history. After approval, move their open items to SESSION.txt and FINDINGS.md. -->
@@ -15,7 +18,7 @@
 
 > {project-name} helps {users} to {main-task}.
 
-[![Version](https://img.shields.io/github/v/tag/{owner}/{repository}?sort=semver&label=version)](CHANGELOG.md)
+[![Version](https://img.shields.io/github/v/tag/{owner}/{repository}?sort=semver&label=version)](https://github.com/{owner}/{repository}/tags)
 [![License](https://img.shields.io/github/license/{owner}/{repository})](LICENSE)
 
 {problem-and-current-status}
@@ -35,4 +38,4 @@
 - See [AGENTS.md](AGENTS.md) for agent instructions.
 
 > [!TIP]
-> See the planned goals in the [Roadmap](ROADMAP.md) and the open work in the [session](SESSION.txt).
+> See the planned goals in the [Roadmap](ROADMAP.md) and the open work in `SESSION.txt`.

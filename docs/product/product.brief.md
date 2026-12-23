@@ -26,7 +26,8 @@ What AIDDbook does today:
 - [Document catalog](features/F0002.document-catalog.feature): the purpose and the path of each document.
 - [Guide content](features/F0004.guide-content.feature): Context, Product, Programming, Process, and Changes.
   It shows what agents need, when a change needs a Spec, and how to verify results.
-- Templates that agents adopt in a new or existing project. The instructions are in comments.
+- [Templates](../../examples/templates/) that agents adopt in a new or existing project. The instructions are in comments.
+  They are the written framework, and AIDDbook uses them for its own maintenance.
 - A directory of AIDDlabs projects, starters, and examples.
 
 ## Scope
@@ -34,11 +35,6 @@ What AIDDbook does today:
 Out of scope: technology that the users of the templates must adopt, such as scripts, skills, or a specific agent.
 
 See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
-
-## Framework
-
-The [working model](../aiddbot/foundation.md) is the written framework. It defines the documents, when a change needs a Spec, and how to specify behavior.
-AIDDbook uses the AIDD process for its own maintenance.
 
 ## Terms
 

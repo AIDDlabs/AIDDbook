@@ -1,9 +1,9 @@
 # {project-name} findings
 
-> See what is wrong, or can be better, in {project-name}.
+> See what is wrong, or can be better, in {project-name}. Remove each finding after its correction passes verification.
 
 <!-- Add this file with the first finding that stays open. If you correct a finding immediately, do not write it. -->
-<!-- Remove a finding after its correction passes verification. Delete a section that has no findings. -->
+<!-- Delete a section that has no findings. -->
 <!-- Keep approximately 5 findings or fewer in each section. If there are more, correct some, or make a goal in the roadmap. -->
 
 ## Broken

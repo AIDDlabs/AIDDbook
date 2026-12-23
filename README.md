@@ -21,18 +21,27 @@ Give this prompt to your agent in a new or existing project:
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
 
-Agents can also read [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt) for all templates and the working model.
+Agents can also read [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt) for all templates.
 
 > [!TIP]
 > For a fixed template source, use the release tag from the version badge in place of `main`.
+
+## Run locally
+
+Install the versions of Node.js and Bun that `package.json` names. Then run:
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
 
 ## Project references
 
 - [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
 
-- [Brief](docs/product/product.brief.md) for product goals and the [working model](docs/aiddbot/foundation.md).
+- [Brief](docs/product/product.brief.md) for the users, the problem, and the features.
 - [Blueprint](docs/programming/programming.blueprint.md) for site architecture.
-- [Playbook](docs/process/process.playbook.md) for [local setup](docs/process/process.playbook.md#run-locally) and verification.
+- [Playbook](docs/process/process.playbook.md) to make a change.
 - [Roadmap](ROADMAP.md) for the planned goals.
 
 ## Links

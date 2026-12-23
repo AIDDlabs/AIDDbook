@@ -1,13 +1,23 @@
 # AstroBookings — Playbook
 
-> Change and release AstroBookings so that each change has a reason and a proof.
+> This playbook tells how to act in each step of a change, from the agreement to the delivery.
 
-A change is done when it meets the [Done list](../../AGENTS.md#done).
+## Session
 
-## Changes
+[SESSION.txt](../../SESSION.txt) tells where to continue. Overwrite it in each of these moments, and do not wait for the end:
 
-Ask one question: does the change fit in the conversation? If it does, make the change without a Spec.
-Write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) when the agreement must leave the conversation:
+| When | What to do |
+|---|---|
+| You start | Read it. Compare it with Git, and correct it if it is not current. |
+| You finish a step | Write the result in LAST and the subsequent step in NEXT. |
+| You cannot continue | Write the cause in BLOCK. |
+| A person must decide | Write it in QUESTION. Remove it when you have the answer. |
+| You commit | Include it in the commit, with the state after the commit. |
+
+## 1. Agree
+
+Does the change fit in the conversation? If it does, continue without a Spec.
+If it does not, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:
 
 - **Validate:** the analyst must approve the written change before the code.
 - **Delegate:** a different person, agent, or session does the work.
@@ -17,33 +27,37 @@ The agent proposes the answer in one sentence and continues. The user can correc
 The agent stops only if it thinks that the analyst must approve the change before the code.
 
 If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.
-Each function has one living document: its Feature.
 
-### Spec status
+### Write each fact in one place
 
-- `draft`: The author defines the objective and the limits. Do not write code.
-- `approved`: The analyst agreed. The code can start.
-- `done`: The verification passed. Archive or delete the Spec. The Feature stays current.
-- `failed`: The work stopped without the intended result. Write why.
+If someone breaks a rule in six months, is that a fault? If it is not, the rule is temporary: write it in the Spec, in EARS.
+If it is, the rule must last. Write it one time, in its place:
 
-### Records
+| Fact | Place | Recommended syntax |
+|---|---|---|
+| For whom, and why | Description of the [Feature](../product/features/) | User story |
+| Business rule | `Rule` in the Feature | RuleSpeak |
+| One case | Scenario in the Feature | Given, When, Then |
+| Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |
+| Selection between alternatives | [ADR](../programming/ADR.md) | Context, decision, consequence |
 
-Put a limit of the system in the [Blueprint](../programming/programming.blueprint.md), and a selection between alternatives in an [ADR](../programming/ADR.md).
-Do not copy the reason and the evidence of a change to a different document.
+## 2. Develop
 
-## Git workflow
+Start from `main`. Use one short-lived branch for each change. The type is `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`, as in the Spec.
 
-Use one short-lived branch from `main` for each change, for example `fix/show-sold-out`.
-Use Conventional Commits, for example `fix(auth): reject incorrect passwords (SC0001)`.
-Open a pull request against `main`. Merge after approval and successful checks.
+| Change | Branch | Example |
+|---|---|---|
+| With a Spec | `type/id-slug` | `fix/S0010-show-sold-out` |
+| Without a Spec | `type/slug` | `docs/refund-terms` |
 
-## Release
+## 3. Verify
 
-Set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.
+Meet the [Done list](../../AGENTS.md#done). Check each Scenario that changed.
+Then close the Spec: archive or delete it. The Feature stays current.
+Write in [FINDINGS.md](../../FINDINGS.md) only what you could not correct.
 
-## Open work
+## 4. Deliver
 
-[SESSION.txt](../../SESSION.txt) is the state now, and not a history. Overwrite it. Each section has 0 to 3 items.
-[FINDINGS.md](../../FINDINGS.md) contains only the problems that you could not correct during the usual development. Remove a finding after verification.
-A session can stop at any time, so write each item when you know it.
-If there are more items, move them: a goal goes to the roadmap, a problem to the findings, and an agreement to a Spec.
+Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.
+Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.
+To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.

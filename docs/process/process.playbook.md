@@ -1,43 +1,73 @@
 # AIDDbook — Playbook
 
-> Change and release AIDDbook so that each change has a reason and a proof.
+> This playbook tells how to act in each step of a change, from the agreement to the delivery.
 
-AIDDbook is its own example. It follows the [AIDD working model](../aiddbot/foundation.md).
-A change is done when it meets the [Done list](../../AGENTS.md#done).
+AIDDbook is its own example. It follows its own [templates](../../examples/templates/).
 
-## Changes
+## Session
 
-The [working model](../aiddbot/foundation.md#changes) tells when a change needs a Spec. The agent proposes, and the owner can correct it.
+[SESSION.txt](../../SESSION.txt) tells where to continue. Overwrite it in each of these moments, and do not wait for the end:
+
+| When | What to do |
+|---|---|
+| You start | Read it. Compare it with Git, and correct it if it is not current. |
+| You finish a step | Write the result in LAST and the subsequent step in NEXT. |
+| You cannot continue | Write the cause in BLOCK. |
+| A person must decide | Write it in QUESTION. Remove it when you have the answer. |
+| You commit | Include it in the commit, with the state after the commit. |
+
+## 1. Agree
+
+Does the change fit in the conversation? If it does, continue without a Spec.
+If it does not, write a Spec in `docs/programming/specs/` for one of these reasons:
+
+- **Validate:** the owner must approve the written change before the code.
+- **Delegate:** a different person, agent, or session does the work.
+- **Control:** the work has many parts, and people must see what is not complete.
+
+The agent proposes the answer in one sentence and continues. The owner can correct it.
+The agent stops only if it thinks that the owner must approve the change before the code. The next ID is `S0007`.
+
 If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
 
-Put a limit of the system in the [Blueprint](../programming/programming.blueprint.md), a selection between alternatives in an [ADR](../programming/ADR.md), and a visual rule in the [Design system](../product/DESIGN.md).
-Work on `main`, or on a branch for a trial.
+### Write each fact in one place
 
-Move a Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0007`.
-The [Requests](requests/archive/) and [daily logs](logs/) are history up to version 0.10. Do not add new Requests or logs.
+If someone breaks a rule in six months, is that a fault? If it is not, the rule is temporary: write it in the Spec, in EARS.
+If it is, the rule must last. Write it one time, in its place:
 
-## Run locally
+| Fact | Place | Recommended syntax |
+|---|---|---|
+| For whom, and why | Description of the [Feature](../product/features/) | User story |
+| Business rule | `Rule` in the Feature | RuleSpeak |
+| One case | Scenario in the Feature | Given, When, Then |
+| Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |
+| Selection between alternatives | [ADR](../programming/ADR.md) | Context, decision, consequence |
+| Visual rule | [Design system](../product/DESIGN.md) | One short sentence |
 
-Use Bun 1.4.5 and Node.js 24. Run `bun install --frozen-lockfile`, then `bun run dev`.
+## 2. Develop
 
-`bun run check` builds the site and checks types and `llms.txt`. It also finds documents without a heading and a purpose statement,
-documents over 100 lines (except the changelog), local links without a target, and repeated IDs. GitHub Actions runs it for each push to `main`.
+The type is `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`, as in the Spec.
 
-## Release
+| Change | Branch | Example |
+|---|---|---|
+| With a Spec | `type/id-slug` | `feat/S0006-tracking-documents` |
+| Without a Spec | `main`, or `type/slug` for a trial | `docs/short-playbook` |
 
-Write the changes under `## Unreleased` in the changelog. After the owner approves, run the command with the new version, for example `bun run release 0.12.0`.
+## 3. Verify
 
-One approval covers the full command. It sets the version, runs `bun run check`, and commits. Then it pushes `main`, `gh-pages`, and the tag,
-and compares the public files with the build. Projects use the tag as a fixed template source.
+Meet the [Done list](../../AGENTS.md#done). Then move the Spec to the [archive](../programming/specs/archive/README.md).
+Add `FINDINGS.md` in the root with the first problem that you cannot correct.
+
+## 4. Deliver
+
+Use Conventional Commits: `type: result`. The commit gives the reason and the evidence. The owner approves each commit.
+
+To release, write the changes under `## Unreleased` in the changelog. After the owner approves, run the `release` script with the new version.
+One approval covers the full script: version, check, commit, push, tag, and publication. Projects use the tag as a fixed template source.
 
 - To test without a change, add `--dry-run`.
-- If the command stops after the commit, run it again with the same version. It continues.
+- If the script stops after the commit, run it again with the same version. It continues.
 
-GitHub Pages serves the root of `gh-pages`. The build is in `dist/`. For the first deployment, set this branch in GitHub Pages.
+## History
 
-## Open work
-
-[SESSION.txt](../../SESSION.txt) is the state now, and not a history. Overwrite it. Each section has 0 to 3 items.
-Add `FINDINGS.md` in the root with the first problem that you cannot correct during the usual development. Remove a finding after verification.
-A session can stop at any time, so write each item when you know it.
-If there are more items, move them: a goal goes to the roadmap, a problem to the findings, and an agreement to a Spec.
+The [Requests](requests/archive/) and [daily logs](logs/) are history up to version 0.10. Do not add new Requests or logs.

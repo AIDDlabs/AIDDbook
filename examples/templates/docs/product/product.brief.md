@@ -41,9 +41,11 @@ See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 ## Domain
 
-Use the [glossary](glossary.md) for business terms.
-Check the [domain diagram](domain.diagram.md) before you change a business rule.
+<!-- Name each file only if it exists. -->
+
+Use `glossary.md` for business terms.
+Check `domain.diagram.md` before you change a business rule.
 
 ## User interface
 
-Follow the [design system](DESIGN.md) when you change {main-screen}.
+Follow `DESIGN.md` when you change {main-screen}.

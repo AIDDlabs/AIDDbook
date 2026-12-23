@@ -13,8 +13,10 @@
 
 ## Architecture
 
-See the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md).
-See the [domain diagram](../product/domain.diagram.md) for business rules and data integrity.
+<!-- Name each file only if it exists. -->
+
+See `architecture.diagram.md` and the decisions in `ADR.md`.
+See `docs/product/domain.diagram.md` for business rules and data integrity.
 
 ### {component}
 
@@ -23,7 +25,7 @@ See the [domain diagram](../product/domain.diagram.md) for business rules and da
 
 ## Requirements
 
-[Features](../product/features/id.slug.feature) specify the behavior. List here only the limits of the system, such as security, performance, and accessibility.
+The files in `docs/product/features/` specify the behavior. List here only the limits of the system, such as security, performance, and accessibility.
 
 <!-- Use EARS. Add a limit only if it applies to many functions and an agent can break it and not know. Keep existing IDs. -->
 <!-- Put a rule of one function in its Feature. Omit a limit that a tool checks. -->

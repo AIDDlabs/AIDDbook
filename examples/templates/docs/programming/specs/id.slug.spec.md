@@ -2,7 +2,10 @@
 # Match the file name, for example S0001.sign-in.spec.md. IDs are unique in the project.
 id: "{id}"
 slug: "{slug}"
-# Only a person changes draft to approved. Do not write code before that.
+# draft: the author defines the objective and the limits. Do not write code.
+# approved: only a person sets it. The code can start.
+# done: the verification passed. Archive or delete the Spec.
+# failed: the work stopped without the intended result. Write why.
 status: draft # draft | approved | done | failed
 type: "{type}" # feat | fix | refactor | test | docs | chore
 related: [] # Features and other Specs, for example [F0001, S0002]. Omit if unused.
@@ -35,7 +38,7 @@ Follow the [Blueprint](../programming.blueprint.md#architecture).
 
 ## Verification
 
-Check {scenario-ids} in the [Feature](../../product/features/). The approval of this Spec includes them.
+Check {scenario-ids} in `docs/product/features/{feature-file}`. The approval of this Spec includes them.
 
 <!-- Do not repeat the Feature here. If there is no Feature, delete the line above and write the behavior in EARS. -->
 <!-- Add temporary requirements in EARS. Rules that must last go in the Feature or in the Blueprint. -->
@@ -46,7 +49,7 @@ Check {scenario-ids} in the [Feature](../../product/features/). The approval of 
 
 ## Pending change
 
-<!-- Only for a Spec without a Feature. Set the status to draft. After verification, move the change into the body and delete this section. -->
+<!-- Only for a Spec without a Feature. Set the status to draft. After verification, move the change into the body, delete this section, and set the status to done. -->
 
 {change-and-reason}
 

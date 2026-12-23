@@ -12,7 +12,7 @@
 
 ## Architecture
 
-AIDDbook is a static site. The site and the written framework are in the same repository. See the [decisions](ADR.md).
+AIDDbook is a static site. The site and the templates are in the same repository. See the [decisions](ADR.md).
 
 ### Site
 
@@ -21,11 +21,17 @@ AIDDbook is a static site. The site and the written framework are in the same re
 - Keep the menu and the footer in the shared layout. All pages use it.
 - Redirect the paths of former pages to the current guides.
 
+### Scripts
+
+- `check` builds the site and checks types and `llms.txt`. It also finds documents without a heading and a purpose statement,
+  documents over 100 lines (except the changelog), local links without a target, and repeated IDs. GitHub Actions runs it for each push to `main`.
+- `release` sets the version, runs `check`, and commits. Then it pushes `main`, `gh-pages`, and the tag, and compares the public files with the build.
+- GitHub Pages serves the root of `gh-pages`. The build is in `dist/`.
+
 ### Document sources
 
 - `src/catalog-documents.mjs` is the source of the Catalog rows and of the home page tree.
 - The previews read the [AstroBookings files](../../examples/AstroBookings/). Edit them together with the [templates](../../examples/templates/).
-- The [working model](../aiddbot/foundation.md) is one file, for future use in AIDDbot.
 
 ## Requirements
 
@@ -33,8 +39,8 @@ AIDDbook is a static site. The site and the written framework are in the same re
 
 - `B2` The tree, the Catalog, the guides, and the templates SHALL use the same file names and paths.
   **Check:** compare the Catalog with `examples/templates/`.
-- `B3` Each foundation document SHALL link to its supporting documents from the applicable sections.
-  **Check:** follow the links from each one.
+- `B3` Each foundation document SHALL name its supporting documents in the applicable sections, with a link only if the file always exists.
+  **Check:** read each one, and follow its links.
 - `B4` Each Feature SHALL link to the scope in the Brief in a Gherkin comment.
   **Check:** read the first line of each `.feature` file.
 - `B5` The Changes guide SHALL NOT use project-specific cases.

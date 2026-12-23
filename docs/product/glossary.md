@@ -29,3 +29,8 @@ Example: "The Brief is a foundation document."
 A required document that starts when it is necessary, and changes frequently.
 
 Example: "`FINDINGS.md` starts with the first problem that stays open."
+
+### Optional document
+A document that a project adds only when its condition applies. The Catalog tells the condition of each one.
+
+Example: "`DESIGN.md` is optional. Add it when the product has a user interface."

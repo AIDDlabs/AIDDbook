@@ -4,11 +4,11 @@
 
 Read the [Blueprint](programming.blueprint.md) for the technology context.
 
-## ADR 001 · Write the site and the working model by hand
+## ADR 001 · Write the site by hand
 
-**Context** The site and the [working model](../aiddbot/foundation.md) explain the same framework to different readers.
+**Context** The templates tell agents what to do. The site tells people why. They explain the same method to different readers.
 
-**Decision** Do not generate one from the other.
+**Decision** Do not generate the text of the site from the templates.
 
 **Consequence** Each text fits its reader. We must keep the two in agreement in each change.
 

@@ -1,7 +1,9 @@
 Session state
 =============
 
-The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/process.playbook.md, section Open work.
+The state now, and not a history. Overwrite it: 0 to 3 items in each section.
+A session can stop at any time, so write each item when you know it.
+More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreement to a Spec.
 
 NEXT
 ----

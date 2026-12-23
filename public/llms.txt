@@ -16,7 +16,8 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 
 ## Framework
 
-- [Working model](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/foundation.md): What agents need, the documents, when to use a Spec, and how to specify behavior.
+- [Framework terms](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/product/glossary.md): Feature, Scenario, and the groups of documents.
+- [How AIDDbook uses it](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/process/process.playbook.md): When to use a Spec, and where to write each fact.
 
 ## Templates
 

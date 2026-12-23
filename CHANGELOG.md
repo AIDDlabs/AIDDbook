@@ -8,10 +8,14 @@
 - Keep one living document for each function: its Feature. Agree on the Feature before the code. The Spec is temporary: archive or delete it after verification. Keep a Spec current only if the function has no Feature.
 - See the place and the recommended syntax of each fact on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification). The [Feature template](examples/templates/docs/product/features/id.slug.feature) now has a `Rule`, and the [sign-in example](examples/AstroBookings/docs/product/features/F0001.sign-in.feature) shows it.
 - Write the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) with only three sections: Tech stack, Architecture, and Requirements. Each limit now has its check. **Removed:** the versions, and the Local development, Verification, and Deployment sections. README, AGENTS.md, and the Playbook contain that information.
+- Follow four steps in the [Playbook](examples/templates/docs/process/process.playbook.md): Agree, Develop, Verify, and Deliver. The rules of the Spec, the session, and the findings are now in those files. A table tells when to update the session. Name the branch from the type and the ID of the Spec, for example `feat/S0012-seat-selection`.
+- Find where to write each fact, and with which syntax, in the [Playbook template](examples/templates/docs/process/process.playbook.md). Before, only the site and the working model had this table.
+- Link only to foundation documents and the roadmap in the templates. The other files can be absent, so the templates name their paths.
+- **Removed:** the working model, `docs/aiddbot/foundation.md`. The templates contain the method, and the site explains it. AIDDbook uses only its own templates.
 - Put a constraint in the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
 - **Removed:** the Spec tag in the Feature. The Spec names the Scenario IDs. The sign-in Spec of AstroBookings is also removed, because its Feature specifies the behavior.
 - Read the difference between Feature and Scenario in the new [glossary](docs/product/glossary.md).
-- See two groups of required documents in the [working model](docs/aiddbot/foundation.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
+- See two groups of required documents in the [glossary](docs/product/glossary.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
 - Record the problems that stay open in the new [FINDINGS.md](examples/templates/FINDINGS.md): Broken, Risk, or Debt.
 - Use [SESSION.txt](examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
 - Write the [roadmap](examples/templates/ROADMAP.md) with less detail for each later horizon. It is now required, with a minimum of one goal in Now. GitHub notes replace the badges.
@@ -50,7 +54,7 @@ Agents now need less detail about how to work, and more clarity about the result
 - **Removed:** the Request, Spec, daily log, issue log, and workflow diagram templates, and the Request and Spec metadata. Use version 0.10.2 if you need them.
 - **If your project has these documents:** keep them as history. The comments in the [README template](examples/templates/README.md) tell the agent how to move the current content.
 - See the new brand: the `A_` mark, new colors, and the Inter font. The site serves its own fonts and does not use Google Fonts.
-- Read the framework in one file, the [working model](docs/aiddbot/foundation.md).
+- Read the framework in one file, the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/docs/aiddbot/foundation.md).
 
 ## 0.10.2 · 2026-12-20
 
@@ -81,7 +85,7 @@ Agents now need less detail about how to work, and more clarity about the result
 ## 0.9.7 · 2026-12-19
 
 - Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
-- Read the AIDDbot references in three short documents: the [working model](docs/aiddbot/foundation.md), the new [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
+- Read the AIDDbot references in three short documents: the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/docs/aiddbot/foundation.md), the new [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
 
 ## 0.9.6 · 2026-12-19
 

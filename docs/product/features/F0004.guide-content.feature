@@ -7,7 +7,7 @@ Feature: Guide content
   Scenario: Follow the README references
     Given a reader opens the AIDDbook repository README
     Then the public guide link opens the site
-    And the working model link opens the reference on GitHub
+    And the project templates link opens the templates on GitHub
     And README.md and AGENTS.md link to the Brief, Blueprint, and Playbook
     And README.md shows badges for the latest release tag, the license, and the public guide
     And the Scope section of the Brief links to the roadmap in both example folders
