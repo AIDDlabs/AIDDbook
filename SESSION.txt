@@ -7,7 +7,8 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Test the adoption prompt with an agent. The test is ready in the folder adoption-test, next to this repository.
+- Do S0008 (guide by groups) on the branch feat/S0008-guide-by-groups. Then the owner reviews it before the merge.
+- Owner: test the adoption prompt live, with a different product.
 
 LAST
 ----

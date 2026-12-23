@@ -5,11 +5,23 @@ Feature: Public guide
   @SC0001
   Scenario: The project URL shows the home directory
     When a reader opens the AIDDbook project URL
-    Then Home and the shared menu link to Context, Product, Programming, Process, Changes, and Catalog in this order
-    And Home shows Changes and Catalog below the three areas and above the repository tree
-    And Get started opens Context with the README.md and AGENTS.md previews
-    And the next links lead through Product, Programming, Process, and Changes to Catalog
+    Then Home and the shared menu link to Foundation, Changes, Tracking, and Catalog in this order
+    And the next links lead from Foundation through Changes and Tracking to Catalog
     And the repository layout links to examples/templates/ and examples/AstroBookings/
+
+  @SC0031
+  Scenario: Learn what AIDD is
+    When a reader opens Home
+    Then it tells that AIDD has 11 documents, three groups, and one way to make changes
+    And it tells the purpose of Foundation, Changes, and Tracking
+
+  @SC0032
+  Scenario: Adopt AIDD from the home page
+    Given a reader is on the home page
+    When the reader copies the adoption prompt
+    Then the clipboard contains the prompt of the repository README
+    And the page confirms the copy
+    And the reader can select the prompt without JavaScript
 
   @SC0002
   Scenario: Open an explainer and return home
@@ -24,30 +36,6 @@ Feature: Public guide
     Given the home page uses the light theme
     When a reader selects the dark theme and opens Catalog
     Then Catalog uses the dark theme
-
-  @SC0005
-  Scenario: One command publishes a release
-    Given the owner approved the release
-    And main is clean and the changelog has an Unreleased section
-    When the maintainer runs the release command with the new version
-    Then package.json and the changelog show the version
-    And the remote main branch, the gh-pages branch, and the version tag contain the release
-    And the command confirms that the public files match the build
-    And the source branch stays checked out
-
-  @SC0023
-  Scenario: The release command stops before it publishes
-    Given the working tree has changes, the version is not new, or a check fails
-    When the maintainer runs the release command
-    Then the command tells the cause
-    And no file, commit, branch, or tag changes
-
-  @SC0024
-  Scenario: Continue a release that stopped
-    Given a release stopped after its commit
-    When the maintainer runs the release command again with the same version
-    Then the command completes the missing steps
-    And it makes no second release commit
 
   @SC0006
   Scenario: The shared menu opens the lab directory
@@ -79,12 +67,24 @@ Feature: Public guide
 
     Examples:
       | earlier_url                                | page       | section              |
+      | AIDD-Context.html                          | Foundation | #foundation          |
+      | AIDD-Context.html#agents                   | Foundation | #agents              |
+      | AIDD-Product.html                          | Foundation | #brief               |
+      | AIDD-Product.html#features                 | Changes    | #features            |
+      | AIDD-Product.html#roadmap                  | Tracking   | #roadmap             |
+      | AIDD-Product.html#glossary                 | Catalog    | #optional            |
+      | AIDD-Programming.html                      | Foundation | #blueprint           |
+      | AIDD-Programming.html#specs                | Changes    | #specs               |
+      | AIDD-Programming.html#adr                  | Catalog    | #optional            |
+      | AIDD-Process.html                          | Foundation | #playbook            |
+      | AIDD-Process.html#session                  | Tracking   | #session             |
+      | AIDD-Process.html#findings                 | Tracking   | #findings            |
+      | AIDD-Process.html#changelog                | Tracking   | #changelog           |
+      | AIDD-Change.html#agent-needs               | Foundation | #agent-needs         |
+      | AIDD-Workflow.html                         | Tracking   | #session             |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
-      | AIDD-Documentation.html#foundation         | Context    | #foundation          |
+      | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
       | AIDD-Documentation.html#frontmatter        | Catalog    | #document-types      |
       | AIDD-Verification.html                     | Changes    | #verification        |
-      | AIDD-Verification.html#verification-report | Changes    | #verification-report |
-      | AIDD-Foundation.html#foundation            | Context    | #foundation          |
+      | AIDD-Verification.html#verification-report | Tracking   | #verification-report |
       | AIDD-Project.html                          | Catalog    | #document-types      |
-      | AIDD-Change.html#verification              | Changes    | #verification        |
-      | AIDD-Workflow.html                         | Process    | #workflow            |

@@ -1,7 +1,7 @@
 # Product scope: [Brief](../product.brief.md#scope)
 @F0004
 Feature: Guide content
-  Readers learn the documents of each area from previews of the AstroBookings example.
+  Readers learn the documents of each group from previews of the AstroBookings example.
 
   @SC0004
   Scenario: Follow the README references
@@ -13,27 +13,32 @@ Feature: Guide content
     And the Scope section of the Brief links to the roadmap in both example folders
 
   @SC0010
-  Scenario Outline: Open an area
-    When a reader opens <area> from Home
-    Then the first document is <foundation>
-    And the area links to <supporting>
+  Scenario Outline: Open a group
+    When a reader opens <group> from Home
+    Then the page starts with the question <question>
+    And it shows previews of <documents> in this order
 
     Examples:
-      | area        | foundation               | supporting                       |
-      | Product     | product.brief.md         | domain.diagram.md and features/  |
-      | Programming | programming.blueprint.md | architecture.diagram.md and specs/ |
-      | Process     | process.playbook.md      | SESSION.txt and FINDINGS.md      |
+      | group      | question                  | documents                                  |
+      | Foundation | What do I need to start?  | README, AGENTS, Brief, Blueprint, Playbook |
+      | Changes    | How do I make a change?   | Feature, Spec                              |
+      | Tracking   | Where are we?             | ROADMAP, SESSION, FINDINGS, CHANGELOG      |
+
+  @SC0033
+  Scenario: Know what each tracking document tells
+    When a reader opens Tracking from the menu
+    Then the page tells that ROADMAP.md is what we want and SESSION.txt is what is in progress
+    And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
 
   @SC0014
   Scenario: Open an example on GitHub
-    Given a reader selects a document in Context or an area guide
+    Given a reader selects a document in Foundation, Changes, or Tracking
     When the reader selects "Example"
     Then the browser opens a new tab or window
     And the original guide stays open
     And GitHub opens the AstroBookings file with the same name and content as the preview
     When the reader selects "Template"
     Then GitHub opens the Catalog template for that document
-    And an optional document has only the "Example" link
 
   @SC0020
   Scenario: Know when a change needs a Spec
@@ -49,12 +54,12 @@ Feature: Guide content
     Then it shows draft, approved, and done, with the role that acts in each one
     And it tells that no code starts in draft
     And it tells that the approval of a Spec includes the Scenarios that the Spec names
-    And a link opens the Spec preview in Programming
+    And a link opens the Spec preview on the same page
 
   @SC0027
   Scenario: Know which document stays after the delivery
     Given a reader opens Changes from the menu
-    Then the page shows the Spec and the Feature when people agree, develop, and verify, and after the delivery
+    Then the page shows the Spec and the Feature in the four steps of the Playbook: Agree, Develop, Verify, and Deliver
     And the Feature changes before the code
     And the Spec closes after verification, to archive or delete
     And the Feature stays current, to find regressions
@@ -74,14 +79,13 @@ Feature: Guide content
 
   @SC0021
   Scenario: Learn what an agent needs
-    Given a reader opens Changes from the menu
+    Given a reader opens Foundation from the menu
     Then the page shows Objective, Context, Limits, and Done, with one example of each
-    And a link opens the AGENTS.md preview in Context
+    And a link opens the AGENTS.md preview on the same page
 
   @SC0022
   Scenario: Record an open problem
-    Given a reader opens Changes from the menu
+    Given a reader opens Tracking from the menu
     Then the page shows NEXT, LAST, BLOCK, and QUESTION for the session, with 3 items or fewer in each one
-    And a link opens the SESSION.txt preview in Process
     And the page tells readers to record a finding that stays open in FINDINGS.md
-    And a link opens the FINDINGS.md preview in Process
+    And links open the SESSION.txt and FINDINGS.md previews on the same page

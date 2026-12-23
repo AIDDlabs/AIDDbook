@@ -26,6 +26,7 @@ What AIDDbook does today:
 - [Document catalog](features/F0002.document-catalog.feature): the purpose and the path of each document.
 - [Guide content](features/F0004.guide-content.feature): Context, Product, Programming, Process, and Changes.
   It shows what agents need, when a change needs a Spec, and how to verify results.
+- [Release](features/F0005.release.feature): one command checks, publishes, and compares the public site.
 - [Templates](../../examples/templates/) that agents adopt in a new or existing project. The instructions are in comments.
   They are the written framework, and AIDDbook uses them for its own maintenance.
 - A directory of AIDDlabs projects, starters, and examples.

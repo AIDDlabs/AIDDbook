@@ -46,6 +46,7 @@ Feature: Document catalog
     And it tells when a glossary, a design system, an entity-relationship diagram, an architecture diagram, and an ADR can help
     And it tells that the user decides their name, place, and format
     And it has no link to a template
+    And each one links to its AstroBookings example on GitHub
 
   @SC0030
   Scenario: Know when a tracking document starts
