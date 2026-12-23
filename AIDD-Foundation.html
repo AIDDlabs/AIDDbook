@@ -283,12 +283,13 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## Domain</span>
 <span class></span>
-<span class>Use the [glossary](glossary.md) for business terms.</span>
-<span class>Check the [domain diagram](domain.diagram.md) before you change a business rule.</span>
+<span class>A rocket sets the seat capacity of each launch. Available seats are the capacity minus the booked seats.</span>
+<span class>If people use a term in different ways, create a glossary and link it here.</span>
 <span class></span>
 <span class="syntax-heading">## User interface</span>
 <span class></span>
-<span class>Follow the [design system](DESIGN.md) when you change the launch card.</span></code></pre>
+<span class>Always show the launch status as text. Color alone is not enough.</span>
+<span class>If the interface needs more visual rules, create a design system and link it here.</span></code></pre>
           
         </section><section class="document-preview" id="blueprint" tabindex="-1" data-preview aria-labelledby="preview-blueprint">
           <div class="preview-header">
@@ -317,8 +318,8 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## Architecture</span>
 <span class></span>
-<span class>Check the [architecture diagram](architecture.diagram.md) and [decisions](ADR.md) before you change the API.</span>
-<span class>Check the [domain diagram](../product/domain.diagram.md) before you change a business rule or data integrity.</span>
+<span class>The web client calls the booking API. The API uses the database and the payment simulator.</span>
+<span class>If the components or the entities need more detail, create a diagram and link it here.</span>
 <span class></span>
 <span class="syntax-subheading">### Web client</span>
 <span class>Show launches and send bookings.</span>
@@ -327,10 +328,11 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class="syntax-subheading">### Booking API</span>
 <span class>Use JSON for requests and responses.</span>
 <span class>Keep booking rules in the API so that all clients use the same rules.</span>
+<span class>Lock the launch row, then check the capacity and save the booking in the same transaction.</span>
 <span class></span>
 <span class="syntax-subheading">### Payment simulator</span>
 <span class>Simulate payments and refunds.</span>
-<span class>Store the gateway reference with each payment.</span>
+<span class>Store the gateway reference with each payment. Use the payment ID as the refund key.</span>
 <span class></span>
 <span class="syntax-heading">## Requirements</span>
 <span class></span>
@@ -398,7 +400,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class="syntax-record">| Business rule | `Rule` in the Feature | RuleSpeak |</span>
 <span class="syntax-record">| One case | Scenario in the Feature | Given, When, Then |</span>
 <span class="syntax-record">| Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |</span>
-<span class="syntax-record">| Selection between alternatives | [ADR](../programming/ADR.md) | Context, decision, consequence |</span>
+<span class="syntax-record">| Selection between alternatives | [Blueprint](../programming/programming.blueprint.md) | Context, decision, consequence |</span>
 <span class></span>
 <span class="syntax-heading">## 2. Develop</span>
 <span class></span>
@@ -432,7 +434,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.0.0</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.1.0</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
