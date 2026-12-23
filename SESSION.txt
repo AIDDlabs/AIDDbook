@@ -11,9 +11,9 @@ NEXT
 
 LAST
 ----
+- Release 1.2.0: the site loads the brand from its own repository, and keeps no copy (ADR 004).
 - Release 1.1.0: the examples and the templates link only to the 11 documents of the Catalog.
 - Release 1.0.0: the first stable version. Foundation, Changes, and Tracking have the same short format.
-- Release 0.16.2: the Changes page starts with the Spec and the Feature, and has shorter texts and one table of facts.
 
 BLOCK
 -----

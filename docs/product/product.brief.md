@@ -43,4 +43,4 @@ Use the [glossary](glossary.md) for the terms of the framework.
 
 ## User interface
 
-Follow the [design system](DESIGN.md) for site pages and diagrams.
+Follow the [Alberto Basalo design system](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md), and the [rules of the site](../programming/programming.blueprint.md#site).

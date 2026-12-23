@@ -16,7 +16,10 @@ AIDDbook is a static site. The site and the templates are in the same repository
 
 ### Site
 
-- Follow the [design system](../product/DESIGN.md) for the visual identity.
+- Follow the [design system](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md) of the owner. The layout loads its styles, fonts, and logos from jsDelivr. Do not copy them here.
+- Use blue only for elements that the reader can act on, and green only for elements that the reader cannot act on.
+- Prefer diagrams, keywords, and one-line descriptions. Keep the reading order on mobile, and support both themes.
+- In Mermaid diagrams, use only `graph` and `sequenceDiagram`, with no styles or themes. Give each diagram a text equivalent.
 - Use the `/AIDDbook/` base path in development and production.
 - Keep the menu and the footer in the shared layout. All pages use it.
 - Redirect the paths of former pages and sections to the current guides. The list is in `src/redirects.mjs`.

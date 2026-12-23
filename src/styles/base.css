@@ -1,4 +1,4 @@
-/* The brand tokens are in src/brand/. These names connect them to the site styles. */
+/* The shared layout loads the brand tokens. These names connect them to the site styles. */
 :root {
   --canvas: var(--ab-bg);
   --surface: var(--ab-surface);
@@ -115,11 +115,8 @@ p {
 }
 
 button {
-  font: inherit;
-  color: var(--primary);
-  background: var(--surface);
-  border: 1px solid var(--primary);
-  border-radius: 8px;
+  font-size: 0.9375rem;
+  border-radius: var(--ab-radius);
   padding: 8px 14px;
   cursor: pointer;
 }

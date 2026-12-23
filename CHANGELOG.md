@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- See the current brand on all pages: headings and buttons use the brand font, and buttons have no solid color. The site loads the brand from [its own repository](https://github.com/AlbertoBasalo/albertobasalo).
+
 ## 1.1.0 · 2026-12-23
 
 - See only the documents of the Catalog in the [AstroBookings example](examples/AstroBookings/README.md). A short text tells when to create an optional document. **Removed:** its glossary, design system, diagrams, and ADR. Use [version 1.0.0](https://github.com/AIDDlabs/AIDDbook/tree/v1.0.0/examples/AstroBookings) if you need them.

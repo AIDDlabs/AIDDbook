@@ -1,25 +1,11 @@
 a {
   color: var(--primary);
 }
-button {
-  font: inherit;
-  color: var(--primary);
-  background: var(--surface);
-  border: 1px solid var(--primary);
-  border-radius: 8px;
-  padding: 8px 12px;
-}
-button {
-  cursor: pointer;
-}
 button:focus-visible,
 a:focus-visible,
 .table-wrap:focus-visible {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
-}
-button:hover {
-  box-shadow: 0 0 0 1px var(--primary);
 }
 h1 {
   font: 400 clamp(1.8rem, 4vw, 2.8rem)/1.2 var(--ab-font-brand);
@@ -55,8 +41,9 @@ code {
   padding: 5px 10px;
 }
 .filter-options button[aria-pressed='true'] {
-  background: var(--primary);
-  color: var(--on);
+  background: var(--ab-primary-hover-fill);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 .count {
   font-size: 0.85rem;
@@ -211,7 +198,6 @@ tbody th small {
 }
 h2 {
   font-size: 1.45rem;
-  font-weight: 500;
   margin: 20px 0 12px;
 }
 section {
@@ -240,7 +226,6 @@ section {
 .optional-documents h2 {
   margin: 0 0 4px;
   font-size: 1.25rem;
-  font-weight: 600;
 }
 .optional-documents dl {
   display: grid;

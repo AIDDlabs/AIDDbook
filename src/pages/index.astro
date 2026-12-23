@@ -100,12 +100,13 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
     padding: 8px 12px;
     border: 1px solid var(--primary);
     border-radius: 8px;
+    font-family: var(--ab-font-brand);
     text-decoration: none;
   }
 
   .get-started:hover {
-    background: var(--primary);
-    color: var(--on);
+    background: var(--ab-primary-hover-fill);
+    color: var(--ink);
   }
 
   .group-map {
@@ -148,7 +149,6 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
   .adopt h2 {
     margin: 0 0 8px;
     font-size: 1.5rem;
-    font-weight: 600;
   }
 
   .adopt p { color: var(--muted); }

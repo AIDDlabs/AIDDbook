@@ -42,7 +42,7 @@ If it is, the rule must last. Write it one time, in its place:
 | One case | Scenario in the Feature | Given, When, Then |
 | Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |
 | Selection between alternatives | [ADR](../programming/ADR.md) | Context, decision, consequence |
-| Visual rule | [Design system](../product/DESIGN.md) | One short sentence |
+| Visual rule | [Design system](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md). If it applies only to this site, the Blueprint | One short sentence |
 
 ## 2. Develop
 
