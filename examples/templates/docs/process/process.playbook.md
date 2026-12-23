@@ -45,7 +45,7 @@ Follow {commit-convention}. Get approval from {reviewer} before integration.
 
 ## Release
 
-Follow {release-procedure}, then check {release-target}.
+Follow {release-procedure}. Deploy with {deployment-procedure}, then check {release-target}.
 
 ## Open work
 

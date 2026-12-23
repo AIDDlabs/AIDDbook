@@ -6,7 +6,7 @@ The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/p
 NEXT
 ----
 - Review the five foundation documents one by one, then the optional documents.
-  The Brief is done. Continue with the Blueprint and its size, then the Playbook, AGENTS, and README.
+  The Brief and the Blueprint are done. Continue with the Playbook, AGENTS, and README.
 - Test the adoption prompt with only the llms.txt URL.
 
 LAST

@@ -10,7 +10,7 @@ A change is done when it meets the [Done list](../../AGENTS.md#done).
 The [working model](../aiddbot/foundation.md#changes) tells when a change needs a Spec. The agent proposes, and the owner can correct it.
 If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
 
-Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in the [Design system](../product/DESIGN.md).
+Put a limit of the system in the [Blueprint](../programming/programming.blueprint.md), a selection between alternatives in an [ADR](../programming/ADR.md), and a visual rule in the [Design system](../product/DESIGN.md).
 Work on `main`, or on a branch for a trial.
 
 Move a Spec to the [archive](../programming/specs/archive/README.md) after verification. The next ID is `S0007`.
@@ -33,7 +33,7 @@ and compares the public files with the build. Projects use the tag as a fixed te
 - To test without a change, add `--dry-run`.
 - If the command stops after the commit, run it again with the same version. It continues.
 
-For the first deployment, set GitHub Pages to serve the root of `gh-pages`.
+GitHub Pages serves the root of `gh-pages`. The build is in `dist/`. For the first deployment, set this branch in GitHub Pages.
 
 ## Open work
 
