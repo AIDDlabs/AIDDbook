@@ -2,6 +2,14 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Learn what AIDD is on the [home page](https://aiddlabs.github.io/AIDDbook/), and copy the adoption prompt from there.
+- Read one page for each group of documents: [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html), and [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html). Each page answers one question.
+- Follow the same four steps on Changes and in the Playbook: Agree, Develop, Verify, and Deliver.
+- Open an example of each optional document from the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html#optional). The guide has no previews of these documents.
+- **Removed:** the pages Context, Product, Programming, and Process. Their addresses open the new place of the same content.
+
 ## 0.15.0 · 2026-12-23
 
 - Adopt only 11 documents, in three groups: Foundation, Tracking, and Change. The [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) has a Group filter in place of Scope and Use.
@@ -74,7 +82,7 @@ Agents now need less detail about how to work, and more clarity about the result
 - See GitHub alerts and shields.io badges in the README and Roadmap templates, and in the [AstroBookings example](examples/AstroBookings/ROADMAP.md).
 - See the planned goals of AIDDbook in its own [Roadmap](ROADMAP.md).
 - Read a shorter [Issue log](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/ISSUELOG.md). Its rules are in comments, as in the template.
-- Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal. See the [Roadmap example](https://aiddlabs.github.io/AIDDbook/AIDD-Product.html#roadmap).
+- Rank goals in each Roadmap horizon. Goal 1 has the highest priority. Badges show the status and the confidence of each goal. See the [Roadmap example](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html#roadmap).
 
 ## 0.10.0 · 2026-12-19
 

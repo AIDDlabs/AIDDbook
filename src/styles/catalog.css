@@ -28,12 +28,6 @@ h1 {
 p {
   margin: 0 0 12px;
 }
-.eyebrow {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
 small,
 .muted {
   color: var(--muted);
@@ -170,17 +164,11 @@ tbody th small {
   footer {
     padding: 16px;
   }
-  .brand small {
-    display: none;
-  }
   .toolbar {
     gap: 10px;
   }
   .filter-label {
     flex-basis: 100%;
-  }
-  .hero {
-    padding-top: 12px;
   }
 }
 @media print {

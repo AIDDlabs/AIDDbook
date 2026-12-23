@@ -1,0 +1,26 @@
+---
+import GroupGuide from '../components/GroupGuide.astro';
+import DocumentBrowser from '../components/DocumentBrowser.astro';
+import { groupDocuments } from '../group-documents.mjs';
+
+const openWork = [
+  { name: 'NEXT', description: 'Do this first' },
+  { name: 'LAST', description: 'Just done' },
+  { name: 'BLOCK', description: 'Cannot continue' },
+  { name: 'QUESTION', description: 'A person decides' },
+];
+---
+
+<GroupGuide section="tracking" intro="Four documents show the state of the project. Each one starts when it is necessary.">
+<DocumentBrowser documents={groupDocuments.tracking} />
+<section id="verification-report" aria-labelledby="open-work-title">
+  <h2 id="open-work-title">Open work</h2>
+  <p class="muted"><a href="#session"><code>SESSION.txt</code></a> is the state now. Overwrite it. 3 items or fewer in each section.</p>
+  <dl class="tiles">
+    {openWork.map(({ name, description }) => (
+      <div class="tile"><dt><code>{name}</code></dt><dd>{description}</dd></div>
+    ))}
+  </dl>
+  <p class="muted">A problem stays open? Record it in <a href="#findings"><code>FINDINGS.md</code></a>: Broken, Risk, or Debt.</p>
+</section>
+</GroupGuide>

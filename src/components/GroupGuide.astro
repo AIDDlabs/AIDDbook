@@ -1,0 +1,21 @@
+---
+import Explainer from '../layouts/Explainer.astro';
+import { explainers } from '../explainers.mjs';
+import '../styles/guide.css';
+
+interface Props {
+  section: string;
+  intro: string;
+}
+
+const { section, intro } = Astro.props;
+const { label, question } = explainers.find(page => page.section === section)!;
+---
+
+<Explainer title={'AIDD · ' + label} section={section}>
+  <div class="hero" id={section}>
+    <h1>{question}</h1>
+    <p>{intro}</p>
+  </div>
+  <slot />
+</Explainer>

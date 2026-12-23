@@ -1,35 +1,21 @@
 ---
+import { removedPages } from '../redirects.mjs';
+
 export function getStaticPaths() {
-  return [
-    { params: { legacy: 'AIDD-Foundation' }, props: { page: 'AIDD-Context.html', section: '' } },
-    { params: { legacy: 'AIDD-Documentation' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
-    { params: { legacy: 'AIDD-Verification' }, props: { page: 'AIDD-Change.html', section: '#verification' } },
-    { params: { legacy: 'AIDD-Project' }, props: { page: 'AIDD-Catalog.html', section: '#document-types' } },
-    { params: { legacy: 'AIDD-Workflow' }, props: { page: 'AIDD-Process.html', section: '#workflow' } },
-  ];
+  return Object.entries(removedPages).map(([legacy, places]) => ({ params: { legacy }, props: { places } }));
 }
 
-const { page, section } = Astro.props;
-const destination = `${page}${section}`;
+const { places } = Astro.props;
+const destination = places[''];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <title>This page has moved</title>
-    <link rel="canonical" href={new URL(page, Astro.url)}>
-    <script is:inline define:vars={{ destination, page }}>
-      const oldSection = location.hash;
-      const foundation = page === 'AIDD-Catalog.html' && oldSection === '#foundation';
-      const target = new URL(foundation ? 'AIDD-Context.html' : destination, location.href);
-      const sectionAliases = {
-        '#knowledge-title': '#document-types',
-        '#project-change-title': '#document-types',
-        '#continuity-title': '#workflow',
-        '#frontmatter': '#document-types',
-      };
-      target.hash = sectionAliases[oldSection] || oldSection || target.hash;
-      location.replace(target);
+    <link rel="canonical" href={new URL(destination.split('#')[0], Astro.url)}>
+    <script is:inline define:vars={{ places }}>
+      location.replace(places[location.hash] ?? places['']);
     </script>
     <noscript><meta http-equiv="refresh" content={`0; url=${destination}`}></noscript>
   </head>

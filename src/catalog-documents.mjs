@@ -43,11 +43,19 @@ export const catalogDocuments = [
   { directory: 'docs/process/', name: 'process.playbook.md', area: 'Process', group: 'Foundation', when: '' },
 ];
 
-// All other documents are optional. They have no template, path, or format.
+// All other documents are optional. They have no template, path, or format. "example" is a path in AstroBookings.
 export const optionalDocuments = [
-  { name: 'Glossary', when: 'People use a term in different ways' },
-  { name: 'Design system', when: 'There is a user interface' },
-  { name: 'Entity-relationship diagram', when: 'Rules connect several entities' },
-  { name: 'Architecture diagram', when: 'Several components exchange data' },
-  { name: 'ADR', when: 'A technical decision must last' },
+  { name: 'Glossary', when: 'People use a term in different ways', example: 'docs/product/glossary.md' },
+  { name: 'Design system', when: 'There is a user interface', example: 'docs/product/DESIGN.md' },
+  {
+    name: 'Entity-relationship diagram',
+    when: 'Rules connect several entities',
+    example: 'docs/product/domain.diagram.md',
+  },
+  {
+    name: 'Architecture diagram',
+    when: 'Several components exchange data',
+    example: 'docs/programming/architecture.diagram.md',
+  },
+  { name: 'ADR', when: 'A technical decision must last', example: 'docs/programming/ADR.md' },
 ];

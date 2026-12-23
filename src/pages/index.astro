@@ -2,38 +2,65 @@
 import Explainer from '../layouts/Explainer.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
 import { explainers } from '../explainers.mjs';
+import { catalogDocuments } from '../catalog-documents.mjs';
+import readme from '../../README.md?raw';
+
+// The README is the source of the adoption prompt.
+const prompt = readme.match(/## Adopt AIDD[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
+if (!prompt) throw new Error('No adoption prompt in README.md');
+const countDocuments = (group: string) => catalogDocuments.filter(document => document.group === group).length;
 ---
 
 <Explainer title="AIDDbook · AI-driven development" section="home">
   <section class="hero" aria-labelledby="home-title">
-    <div class="hero-copy">
+    <div>
       <h1 id="home-title">AI-driven<br>development</h1>
-      <p class="intro">
-        Give people and AI agents the same project context. Agree on changes,
-        check the results, and pick up where you left off.
-      </p>
-      <a class="get-started" href="AIDD-Context.html">Get started <span aria-hidden="true">→</span></a>
+      <p class="summary">{catalogDocuments.length} documents, three groups, one way to make changes.</p>
+      <p class="intro">People and AI agents share the same context. People set the goal and the limits. The agent chooses how.</p>
+      <a class="get-started" href="#adopt">Adopt AIDD <span aria-hidden="true">↓</span></a>
     </div>
 
-    <nav class="document-map" aria-labelledby="map-title">
-      <h2 id="map-title">Guide</h2>
-      <div class="area-graph">
-        {explainers.map(({ href, label, description }) => (
-          <a class="graph-node" href={href}><strong>{label}</strong><span>{description}</span></a>
-        ))}
-      </div>
+    <nav class="group-map" aria-label="Guide">
+      {explainers.map(({ href, label, group, description }) => (
+        <a class:list={['group-node', { catalog: !group }]} href={href}>
+          <strong>{label}</strong>
+          {group && <small>{countDocuments(group)} documents</small>}
+          <span>{description}</span>
+        </a>
+      ))}
     </nav>
   </section>
 
-  <script is:inline>
-    if (['#entry-points', '#readme', '#agents'].includes(location.hash)) {
-      location.replace('AIDD-Context.html' + location.search + location.hash);
-    }
-  </script>
+  <section class="adopt" id="adopt" aria-labelledby="adopt-title">
+    <h2 id="adopt-title">Adopt AIDD</h2>
+    <p>Give this prompt to your agent, in a new or existing project.</p>
+    <div class="prompt">
+      <pre tabindex="0" aria-label="Adoption prompt"><code id="adoption-prompt">{prompt}</code></pre>
+      <button id="copy-prompt" type="button" hidden>Copy</button>
+    </div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+  </section>
 
   <RepositoryMap />
-
 </Explainer>
+
+<script>
+  const prompt = document.getElementById('adoption-prompt');
+  const button = document.getElementById('copy-prompt');
+  const status = document.getElementById('copy-status');
+
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      status.textContent = 'Copied. Paste it in your agent.';
+    } catch {
+      // The browser can block the clipboard.
+      getSelection().selectAllChildren(prompt);
+      status.textContent = 'The browser blocked the copy. The prompt is selected: copy it with the keyboard.';
+    }
+  });
+</script>
 
 <style>
   .hero {
@@ -52,25 +79,18 @@ import { explainers } from '../explainers.mjs';
     font: 400 clamp(1.85rem, 4vw, 3.4rem)/1.15 var(--ab-font-brand);
   }
 
+  .summary {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
   .intro {
     max-width: 46ch;
     margin: 0;
     color: var(--muted);
-    font-size: 1.125rem;
   }
-
-  .document-map {
-    padding: clamp(12px, 2vw, 24px);
-    border: 1px solid var(--outline);
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--canvas) 82%, transparent);
-  }
-
-  .document-map h2 {
-    margin: 0 0 14px;
-    font-size: 1rem;
-  }
-
 
   .get-started {
     display: inline-flex;
@@ -88,52 +108,74 @@ import { explainers } from '../explainers.mjs';
     color: var(--on);
   }
 
-  .area-graph {
+  .group-map {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 8px;
   }
 
-  .graph-node:first-child { grid-column: 1 / -1; }
-  .graph-node:nth-last-child(-n + 2) { grid-column: span 3; }
-  .graph-node:is(:first-child, :nth-last-child(-n + 2)) {
-    border-color: var(--primary);
-  }
-
-  .graph-node {
-    grid-column: span 2;
+  .group-node {
     display: grid;
-    align-content: center;
-    min-height: 76px;
-    overflow-wrap: anywhere;
-    padding: 8px 4px;
-    border: 1px solid var(--outline);
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 2px 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--primary);
     border-radius: 8px;
-    background: var(--surface);
-    text-align: center;
+    background: var(--canvas);
     text-decoration: none;
   }
 
-  .graph-node:hover {
+  .group-node.catalog { border-color: var(--outline); }
+
+  .group-node:hover {
     border-color: var(--primary);
     text-decoration: underline;
   }
 
-  .graph-node strong {
-    color: var(--primary);
-    font-size: clamp(0.9rem, 2vw, 1.15rem);
-  }
+  .group-node strong { font-size: 1.15rem; }
 
-  .graph-node span {
+  .group-node span {
+    grid-column: 1 / -1;
     color: var(--muted);
     font-size: 0.875rem;
   }
 
-  @media (min-width: 701px) and (max-width: 940px), (max-width: 500px) {
-    .area-graph { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .graph-node:nth-last-child(-n + 2) { grid-column: span 1; }
-    .graph-node { min-height: 60px; }
-    .graph-node:not(:first-child, :nth-last-child(-n + 2)) { margin-inline: 12px; }
+  .adopt {
+    margin-block-start: clamp(32px, 6vw, 64px);
+    scroll-margin-top: 20px;
+  }
+
+  .adopt h2 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .adopt p { color: var(--muted); }
+
+  .prompt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .prompt pre {
+    flex: 1 1 20rem;
+    min-width: 0;
+    margin: 0;
+    font: 400 0.9375rem/1.6 var(--ab-font-code);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-status {
+    min-height: 1.5em;
+    margin: 8px 0 0;
   }
 
   @media (max-width: 700px) {

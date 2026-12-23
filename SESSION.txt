@@ -7,11 +7,12 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Do S0008 (guide by groups) on the branch feat/S0008-guide-by-groups. Then the owner reviews it before the merge.
+- Owner: review S0008 (guide by groups) on the branch feat/S0008-guide-by-groups. Then approve the merge and the release.
 - Owner: test the adoption prompt live, with a different product.
 
 LAST
 ----
+- S0008 is done and in the archive: five pages, redirects, and the adoption prompt on Home. All its Scenarios pass in Chrome.
 - Bun 1.5.0 with new dependencies, `bun run format`, and a `check` in small scripts. Node.js and GitHub Actions are removed (ADR 003). No release is necessary.
 - Release 0.15.0: 11 documents with a template, and all others are optional (S0007).
 

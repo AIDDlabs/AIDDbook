@@ -1,29 +1,25 @@
 ---
 import { catalogDocuments } from '../catalog-documents.mjs';
-import '../styles/area-guide.css';
+import '../styles/documents.css';
 
 interface DocumentExample {
   id: string;
   file: string;
   pattern?: string;
   title: string;
-  description: string;
+  question: string;
   source: string;
-  format: string;
   context?: string;
 }
 
 interface Props {
   documents: DocumentExample[];
-  groups?: { label: string; ids: string[] }[];
 }
 
-const { documents, groups = [{ label: '', ids: documents.map(doc => doc.id) }] } = Astro.props;
-const documentsById = new Map(documents.map(document => [document.id, document]));
+const { documents } = Astro.props;
 const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/';
 const templates = new Map(catalogDocuments.map(({ directory, name }) => [name, directory + name]));
-// Optional documents have an example, but no template.
-const optional = new Set(groups.find(({ label }) => label === 'Optional')?.ids);
+const formats: Record<string, string> = { md: 'Markdown', txt: 'Plain text', feature: 'Gherkin' };
 
 const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
 
@@ -32,43 +28,33 @@ function lineStyle(line: string, metadata: boolean) {
   if (line.startsWith('> ')) return 'syntax-note';
   if (line.startsWith('# ')) return 'syntax-heading syntax-title';
   if (line.startsWith('### ')) return 'syntax-subheading';
-  if (/^(#|Feature:|\s*(?:Rule|Scenario):|flowchart|erDiagram)/.test(line)) return 'syntax-heading';
+  if (/^(#|Feature:|\s*(?:Rule|Scenario):)/.test(line)) return 'syntax-heading';
   if (/^\s*(Given|When|Then|And)\b|^- \[[ x]\] `[RB]\d+`|^(NEXT|LAST|BLOCK|QUESTION)$/.test(line)) return 'syntax-keyword';
   if (/^\||^\d{2}:\d{2}/.test(line)) return 'syntax-record';
   return '';
 }
 ---
 
-<div data-area-guide>
-  <div class="document-groups">
-    {groups.map(({ label, ids }, index) => (
-      <section class="document-group" aria-labelledby={label ? 'document-group-' + index : undefined}>
-        {label && <h2 id={'document-group-' + index}>{label}</h2>}
-        <ul class="area-documents">
-          {ids.map(id => {
-            const { title, file, description, pattern } = documentsById.get(id)!;
-            return (
-              <li>
-                <a class="document-card" href={'#' + id} data-document={id} aria-current={id === documents[0].id ? 'true' : undefined}>
-                  <strong>{title}</strong>
-                  <span class="document-path">
-                    {pattern && <span class="document-folder-icon" role="img" aria-label="Folder"></span>}
-                    <code>{file}{pattern && <><wbr />{pattern}</>}</code>
-                  </span>
-                  <span class="document-description">{description}</span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+<div data-document-browser>
+  <ul class="document-cards" style={`--columns: ${documents.length < 5 ? documents.length : 3}`}>
+    {documents.map(({ id, title, file, question, pattern }, index) => (
+      <li>
+        <a class="document-card" href={'#' + id} data-document={id} aria-current={index === 0 ? 'true' : undefined}>
+          <strong>{title}</strong>
+          <span class="document-path">
+            {pattern && <span class="document-folder-icon" role="img" aria-label="Folder"></span>}
+            <code>{(file + (pattern ?? '')).split(/(?<=[./])/).map(part => <>{part}<wbr /></>)}</code>
+          </span>
+          <span class="document-question">{question}</span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
 
   <div class="document-previews">
-    {documents.map(({ id, file, title, format, source, context, pattern }) => {
+    {documents.map(({ id, file, title, source, context = 'AstroBookings example', pattern }) => {
       const template = templates.get(pattern ?? file);
-      if (!template && !optional.has(id)) throw new Error('Missing template for ' + file);
+      if (!template) throw new Error('Missing template for ' + file);
       const example = examples['../../examples/AstroBookings/' + source];
       const lines = example.trimEnd().split(/\r?\n/);
       const metadataEnd = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
@@ -76,15 +62,15 @@ function lineStyle(line: string, metadata: boolean) {
         <section class="document-preview" id={id} tabindex="-1" data-preview aria-labelledby={'preview-' + id}>
           <div class="preview-header">
             <div>
-              <p class="preview-context">{context ?? "Sign-in example"}</p>
+              <p class="preview-context">{context}</p>
               <h2 id={'preview-' + id}>{title}</h2>
             </div>
             <div class="document-links">
-              {template && <a href={repository + 'examples/templates/' + template} target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>}
+              <a href={repository + 'examples/templates/' + template} target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
               <a href={repository + 'examples/AstroBookings/' + source} target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="preview-file"><code>{source.split('/').pop()}</code><span>{format === 'md' ? 'Markdown' : format === 'text' ? 'Plain text' : format === 'gherkin' ? 'Gherkin' : 'Mermaid'}</span></div>
+          <div class="preview-file"><code>{source.split('/').pop()}</code><span>{formats[source.split('.').pop()!]}</span></div>
           <pre tabindex="0" aria-label={'Example for ' + file}><code>{lines.map((line, index) => <>{index > 0 && '\n'}<span class={lineStyle(line, index <= metadataEnd)}>{line}</span></>)}</code></pre>
           {id === 'roadmap' && (
             <p class="roadmap-sources">
@@ -95,16 +81,14 @@ function lineStyle(line: string, metadata: boolean) {
               Number the goals by priority. The GitHub notes give a color to each horizon.
             </p>
           )}
-
         </section>
       );
     })}
   </div>
-
 </div>
 
 <script>
-  const guide = document.querySelector('[data-area-guide]');
+  const guide = document.querySelector('[data-document-browser]');
   const cards = [...guide.querySelectorAll('[data-document]')];
   const previews = [...guide.querySelectorAll('[data-preview]')];
 
@@ -119,6 +103,8 @@ function lineStyle(line: string, metadata: boolean) {
   function showLocation() {
     const id = location.hash.slice(1);
     showDocument(previews.find(preview => preview.id === id)?.id ?? previews[0].id);
+    // The previews change the height of the page, so go to the section again.
+    if (id) document.getElementById(id)?.scrollIntoView();
   }
 
   for (const card of cards) {

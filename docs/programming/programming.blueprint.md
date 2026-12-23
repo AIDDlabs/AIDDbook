@@ -19,7 +19,7 @@ AIDDbook is a static site. The site and the templates are in the same repository
 - Follow the [design system](../product/DESIGN.md) for the visual identity.
 - Use the `/AIDDbook/` base path in development and production.
 - Keep the menu and the footer in the shared layout. All pages use it.
-- Redirect the paths of former pages to the current guides.
+- Redirect the paths of former pages and sections to the current guides. The list is in `src/redirects.mjs`.
 
 ### Scripts
 
@@ -32,7 +32,9 @@ AIDDbook is a static site. The site and the templates are in the same repository
 ### Document sources
 
 - `src/catalog-documents.mjs` is the source of the Catalog rows and of the home page tree.
+- `src/group-documents.mjs` selects the previews of each group page.
 - The previews read the [AstroBookings files](../../examples/AstroBookings/). Edit them together with the [templates](../../examples/templates/).
+- The home page reads the adoption prompt from the [README](../../README.md#adopt-aidd).
 
 ## Requirements
 
@@ -44,8 +46,8 @@ AIDDbook is a static site. The site and the templates are in the same repository
   **Check:** read each one, and follow its links.
 - `B4` Each Feature SHALL link to the scope in the Brief in a Gherkin comment.
   **Check:** read the first line of each `.feature` file.
-- `B5` The Changes guide SHALL NOT use project-specific cases.
-  **Check:** search the page for AstroBookings terms.
+- `B5` The Changes guide SHALL NOT use project-specific cases, except in the previews.
+  **Check:** search the page, without the previews, for AstroBookings terms.
 - `B6` The templates SHALL NOT require a script, a skill, or a specific agent.
   **Check:** read the changed templates.
 - `B7` Text SHALL have a contrast of 4.5:1 or more in both themes.

@@ -11,9 +11,9 @@
 ## Guide
 
 - [Read AIDDbook](https://aiddlabs.github.io/AIDDbook/)
+- [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html), and [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): the three groups of documents
 - [Repository layout](https://aiddlabs.github.io/AIDDbook/#repository-layout)
 - [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html)
-- [Process](https://aiddlabs.github.io/AIDDbook/AIDD-Process.html)
 
 ## Adopt AIDD
 

@@ -1,13 +1,9 @@
 ---
-import Explainer from '../layouts/Explainer.astro';
+import GroupGuide from '../components/GroupGuide.astro';
+import DocumentBrowser from '../components/DocumentBrowser.astro';
+import { groupDocuments } from '../group-documents.mjs';
 import '../styles/change.css';
 
-const needs = [
-  { name: 'Objective', question: 'What must be true?', example: 'A result that you can check' },
-  { name: 'Context', question: 'What is not in the code?', example: 'Business rules, file owners' },
-  { name: 'Limits', question: 'What needs approval?', example: 'Releases, data, money' },
-  { name: 'Done', question: 'What proves it?', example: 'Checks pass' },
-];
 const reasons = [
   { name: 'Validate', description: 'A person approves first' },
   { name: 'Delegate', description: 'Someone else does it', example: 'A person, an agent, a new session' },
@@ -16,44 +12,27 @@ const reasons = [
 const moments = [
   { name: 'Agree', spec: 'Problem + limits', feature: 'Write or change it' },
   { name: 'Develop', spec: 'Guide + status', feature: 'Objective' },
-  { name: 'Verify', spec: 'Close it', feature: 'Check each Scenario' },
-  { name: 'After', spec: 'Archive or delete', feature: 'Stays current' },
+  { name: 'Verify', spec: 'Check each limit', feature: 'Check each Scenario' },
 ];
 const facts = [
-  { name: 'Why', syntax: 'User story', href: 'AIDD-Product.html#features', place: 'Feature' },
-  { name: 'Rule', syntax: 'RuleSpeak', href: 'AIDD-Product.html#features', place: 'Feature' },
-  { name: 'Case', id: 'SC0001', syntax: 'Given · When · Then', href: 'AIDD-Product.html#features', place: 'Feature' },
-  { name: 'System limit', id: 'B1', syntax: 'EARS', href: 'AIDD-Programming.html#blueprint', place: 'Blueprint' },
-  { name: 'Decision', syntax: 'Context · Decision · Consequences', href: 'AIDD-Programming.html#adr', place: 'ADR, or Blueprint' },
-  { name: 'Temporary', id: 'R1', syntax: 'EARS', href: 'AIDD-Programming.html#specs', place: 'Spec' },
+  { name: 'Why', syntax: 'User story', href: '#features', place: 'Feature' },
+  { name: 'Rule', syntax: 'RuleSpeak', href: '#features', place: 'Feature' },
+  { name: 'Case', id: 'SC0001', syntax: 'Given · When · Then', href: '#features', place: 'Feature' },
+  { name: 'System limit', id: 'B1', syntax: 'EARS', href: 'AIDD-Foundation.html#blueprint', place: 'Blueprint' },
+  { name: 'Decision', syntax: 'Context · Decision · Consequences', href: 'AIDD-Catalog.html#optional', place: 'ADR, or Blueprint' },
+  { name: 'Temporary', id: 'R1', syntax: 'EARS', href: '#specs', place: 'Spec' },
 ];
 const statuses = [
   { name: 'draft', who: 'Analyst', description: 'Defines the objective' },
   { name: 'approved', who: 'Person', description: 'Spec + its Scenarios' },
   { name: 'done', who: 'Programmer', description: 'Proves the result' },
 ];
-const openWork = [
-  { name: 'NEXT', description: 'Do this first' },
-  { name: 'LAST', description: 'Just done' },
-  { name: 'BLOCK', description: 'Cannot continue' },
-  { name: 'QUESTION', description: 'A person decides' },
-];
 ---
 
-<Explainer title="AIDD · Changes" section="change">
-<div class="hero"><h1>Changes</h1></div>
-<section id="agent-needs" aria-labelledby="needs-title">
-  <h2 id="needs-title">Say what, not how</h2>
-  <p class="muted">Write it once in <a href="AIDD-Context.html#agents"><code>AGENTS.md</code></a>. The agent chooses the steps.</p>
-  <dl class="tiles">
-    {needs.map(({ name, question, example }) => (
-      <div class="tile"><dt>{name}</dt><dd>{question}<small>{example}</small></dd></div>
-    ))}
-  </dl>
-</section>
+<GroupGuide section="change" intro="One way, in four steps. The Feature stays. The Spec is temporary.">
 <section id="paths" aria-labelledby="paths-title">
   <h2 id="paths-title">Does the change fit in the conversation?</h2>
-  <p><strong>Yes:</strong> no Spec. <strong>No:</strong> write a <a href="AIDD-Programming.html#specs">Spec</a>, for one of these reasons.</p>
+  <p><strong>Yes:</strong> no Spec. <strong>No:</strong> write a <a href="#specs">Spec</a>, for one of these reasons.</p>
   <dl class="tiles steps">
     {reasons.map(({ name, description, example }) => (
       <div class="tile"><dt>{name}</dt><dd>{description}{example && <small>{example}</small>}</dd></div>
@@ -62,8 +41,8 @@ const openWork = [
   <p class="muted">The agent proposes. You can correct it.</p>
 </section>
 <section id="living-document" aria-labelledby="living-title">
-  <h2 id="living-title">Which document stays?</h2>
-  <p class="muted">Agree on the <a href="AIDD-Product.html#features">Feature</a> before the code. It then finds regressions.</p>
+  <h2 id="living-title">Four steps, two documents</h2>
+  <p class="muted">Agree on the <a href="#features">Feature</a> before the code. It then finds regressions.</p>
   <table class="paths">
     <thead>
       <tr>
@@ -80,8 +59,12 @@ const openWork = [
           <td><span class="node doc">{feature}</span></td>
         </tr>
       ))}
+      <tr>
+        <th scope="rowgroup" rowspan="2">Deliver</th>
+        <td><span class="node">Archive or delete</span></td>
+        <td><span class="node doc">Stays current</span></td>
+      </tr>
       <tr class="shared-row">
-        <th scope="row">Record</th>
         <td colspan="2"><span class="node band">Commit = reason + evidence</span></td>
       </tr>
     </tbody>
@@ -90,7 +73,7 @@ const openWork = [
 </section>
 <section id="approval" aria-labelledby="approval-title">
   <h2 id="approval-title">Who acts next?</h2>
-  <p class="muted">The Spec status tells it. No code in <code>draft</code>.</p>
+  <p class="muted">The Spec status tells it. No code in <code>draft</code>. See the <a href="#specs">Spec</a>.</p>
   <ol class="tiles steps">
     {statuses.map(({ name, who, description }) => (
       <li class="tile"><strong><code>{name}</code></strong>{who}<small>{description}</small></li>
@@ -107,14 +90,8 @@ const openWork = [
   </dl>
   <p class="muted">One fact, one place. The syntax is a recommendation. A person, an agent, or a test can check it.</p>
 </section>
-<section id="verification-report" aria-labelledby="open-work-title">
-  <h2 id="open-work-title">Open work</h2>
-  <p class="muted"><a href="AIDD-Process.html#session"><code>SESSION.txt</code></a> is the state now. Overwrite it. 3 items or fewer in each section.</p>
-  <dl class="tiles">
-    {openWork.map(({ name, description }) => (
-      <div class="tile"><dt><code>{name}</code></dt><dd>{description}</dd></div>
-    ))}
-  </dl>
-  <p class="muted">A problem stays open? Record it in <a href="AIDD-Process.html#findings"><code>FINDINGS.md</code></a>: Broken, Risk, or Debt.</p>
+<section aria-labelledby="documents-title">
+  <h2 id="documents-title">See the two documents</h2>
+  <DocumentBrowser documents={groupDocuments.change} />
 </section>
-</Explainer>
+</GroupGuide>

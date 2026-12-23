@@ -1,5 +1,6 @@
 ---
-import { aiddlabs, navigation } from '../explainers.mjs';
+import { aiddlabs, explainers } from '../explainers.mjs';
+import { movedSections } from '../redirects.mjs';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { version } from '../../package.json';
 import markDark from '../brand/assets/a-mark-dark.svg?url';
@@ -14,8 +15,9 @@ interface Props {
 }
 
 const { title, section, wide = false } = Astro.props;
-const currentIndex = navigation.findIndex(page => page.section === section);
-const next = currentIndex >= 0 ? navigation[currentIndex + 1] : undefined;
+const currentIndex = explainers.findIndex(page => page.section === section);
+const next = currentIndex >= 0 ? explainers[currentIndex + 1] : undefined;
+const moved = movedSections[section];
 const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md';
 ---
 <!doctype html>
@@ -25,6 +27,7 @@ const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.m
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'favicon.svg'}>
+    {moved && <script is:inline define:vars={{ moved }}>if (moved[location.hash]) location.replace(moved[location.hash]);</script>}
     <script is:inline>
       (() => {
         const isLocalFile = location.protocol === 'file:';
@@ -54,7 +57,7 @@ const changelogUrl = 'https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.m
         <a class="labs-link" href={aiddlabs.href} aria-current={section === aiddlabs.section ? 'page' : undefined}>by {aiddlabs.label}</a>
       </div>
       <nav class="explainer-nav" aria-label="Main navigation">
-        {navigation.map(page => (
+        {explainers.map(page => (
           <a href={page.href} aria-current={page.section === section ? 'page' : undefined}>
             {page.label}
           </a>

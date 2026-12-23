@@ -47,15 +47,6 @@ header {
   gap: 4px;
 }
 
-@media (min-width: 960px) {
-  .explainer-nav a:first-child {
-    margin-right: 14px;
-  }
-  .explainer-nav a:nth-last-child(2) {
-    margin-left: 14px;
-  }
-}
-
 .explainer-nav a,
 .brand-group .labs-link {
   padding: 6px 10px;

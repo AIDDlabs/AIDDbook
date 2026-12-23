@@ -1,45 +1,8 @@
-.area-hero {
-  padding: clamp(24px, 5vw, 52px);
-  margin-bottom: 20px;
-  border: 1px solid var(--outline);
-  border-radius: 16px;
-  background: var(--surface);
-}
-
-.area-hero h1 {
-  margin: 0 0 8px;
-  font: 400 clamp(1.7rem, 5vw, 3.2rem)/1.2 var(--ab-font-brand);
-  overflow-wrap: anywhere;
-}
-
-.area-hero p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.document-groups {
+.document-cards {
   display: grid;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-
-.document-group {
-  padding: 14px 0 0;
-  border-top: 1px solid var(--outline);
-}
-
-.document-group h2 {
-  margin: 0 0 8px;
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.area-documents {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
   gap: 12px;
-  margin: 0;
+  margin: 0 0 24px;
   padding: 0;
   list-style: none;
 }
@@ -121,7 +84,7 @@
   content: '';
 }
 
-.document-description {
+.document-question {
   color: var(--muted);
   font-size: 0.8125rem;
 }
@@ -227,28 +190,8 @@
   color: var(--primary);
 }
 
-.change-paths {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 12px;
-  padding: 0;
-  list-style: none;
-}
-
-.change-paths li {
-  padding: 14px;
-  border: 1px solid var(--outline);
-  border-radius: 10px;
-  background: var(--surface);
-}
-
-.change-paths a {
-  display: block;
-  font-weight: 600;
-}
-
 @media (max-width: 600px) {
-  .area-documents {
+  .document-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
@@ -258,33 +201,8 @@
   }
 }
 
-.example-route {
-  margin-block: 24px;
-  padding: 14px 18px;
-  border: 1px solid var(--outline);
-  border-radius: 12px;
-  background: var(--surface);
-}
-
-.example-route h2 {
-  margin: 0 0 8px;
-  font-size: 1.125rem;
-}
-
-.example-route ol {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 32px;
-  margin: 0;
-  padding-inline-start: 1.4rem;
-}
-
-.example-route li::marker {
-  color: var(--accent);
-}
-
 @media (max-width: 360px) {
-  .area-documents {
+  .document-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 }

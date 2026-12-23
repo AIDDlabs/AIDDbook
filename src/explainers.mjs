@@ -1,35 +1,35 @@
 export const explainers = [
   {
-    section: 'context',
-    label: 'Context',
-    href: 'AIDD-Context.html',
-    description: 'Follow links from project goals to technical details.',
-  },
-  {
-    section: 'product',
-    label: 'Product',
-    href: 'AIDD-Product.html',
-    description: 'Define the purpose and expected behavior.',
-  },
-  {
-    section: 'programming',
-    label: 'Programming',
-    href: 'AIDD-Programming.html',
-    description: 'Describe the system and its constraints.',
-  },
-  {
-    section: 'process',
-    label: 'Process',
-    href: 'AIDD-Process.html',
-    description: 'Set the workflow and keep open work.',
+    section: 'foundation',
+    group: 'Foundation',
+    label: 'Foundation',
+    href: 'AIDD-Foundation.html',
+    question: 'What do I need to start?',
+    description: 'Share the context before you start.',
   },
   {
     section: 'change',
+    group: 'Change',
     label: 'Changes',
     href: 'AIDD-Change.html',
-    description: 'Set the objective, the limits, and the proof.',
+    question: 'How do I make a change?',
+    description: 'Agree, develop, verify, and deliver.',
   },
-  { section: 'catalog', label: 'Catalog', href: 'AIDD-Catalog.html', description: 'Find documents by area and group.' },
+  {
+    section: 'tracking',
+    group: 'Tracking',
+    label: 'Tracking',
+    href: 'AIDD-Tracking.html',
+    question: 'Where are we?',
+    description: 'See the goals, the work, and the problems.',
+  },
+  {
+    section: 'catalog',
+    label: 'Catalog',
+    href: 'AIDD-Catalog.html',
+    question: 'Where is each document?',
+    description: 'Find each path and each template.',
+  },
 ];
 
 export const aiddlabs = {
@@ -38,5 +38,3 @@ export const aiddlabs = {
   href: 'AIDDlabs.html',
   organizationUrl: 'https://github.com/AIDDlabs',
 };
-
-export const navigation = explainers;

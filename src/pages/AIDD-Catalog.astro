@@ -8,7 +8,7 @@ import behavior from '../scripts/catalog.js?raw';
 
 <Explainer title="AIDD · Catalog" section="catalog" wide>
 <section id="document-types" aria-labelledby="types-title">
-<h1 id="types-title">Document catalog</h1>
+<h1 id="types-title">Where is each document?</h1>
 <div class="toolbar">
 <div class="filter-options" role="group" id="area" aria-labelledby="area-label">
 <span class="filter-label" id="area-label">Area</span>
@@ -61,7 +61,9 @@ import behavior from '../scripts/catalog.js?raw';
 <h2 id="optional-title">All other documents are optional</h2>
 <p class="muted">You decide the name, the place, and the format. These can help:</p>
 <dl>
-{optionalDocuments.map(({ name, when }) => <div><dt>{name}</dt><dd>{when}</dd></div>)}
+{optionalDocuments.map(({ name, when, example }) => (
+  <div><dt>{name}</dt><dd>{when}<br /><a href={'https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/' + example} target="_blank" rel="noopener" aria-label={'Example: ' + name}>Example <span aria-hidden="true">↗</span></a></dd></div>
+))}
 </dl>
 </section>
 <script slot="script" is:inline set:html={behavior}></script>
