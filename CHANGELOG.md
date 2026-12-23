@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Adopt AIDD in an existing project with clearer steps: the agent reads the project first, and then shows the plan. The [README template](examples/templates/README.md) also tells how to update a project that uses an earlier version of AIDD.
+
 ## 1.2.0 · 2026-12-23
 
 - See the current brand on all pages: headings and buttons use the brand font, and buttons have no solid color. The site loads the brand from [its own repository](https://github.com/AlbertoBasalo/albertobasalo).
