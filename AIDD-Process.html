@@ -112,12 +112,21 @@
         <ul class="area-documents">
           <li>
                 <a class="document-card" href="#session" data-document="session">
-                  <strong>Session notes</strong>
+                  <strong>Session</strong>
                   <span class="document-path">
                     
-                    <code>session.notes.txt</code>
+                    <code>SESSION.txt</code>
                   </span>
-                  <span class="document-description">Keep open work</span>
+                  <span class="document-description">Continue the work</span>
+                </a>
+              </li><li>
+                <a class="document-card" href="#findings" data-document="findings">
+                  <strong>Findings</strong>
+                  <span class="document-path">
+                    
+                    <code>FINDINGS.md</code>
+                  </span>
+                  <span class="document-description">Keep open problems</span>
                 </a>
               </li><li>
                 <a class="document-card" href="#changelog" data-document="changelog">
@@ -148,80 +157,96 @@
           <div class="preview-file"><code>process.playbook.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for process.playbook.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Playbook</span>
 <span class></span>
-<span class="syntax-note">&gt; Change and release AstroBookings so that each change has a reason and a proof.</span>
+<span class="syntax-note">&gt; This playbook tells how to act in each step of a change, from the agreement to the delivery.</span>
 <span class></span>
-<span class>A change is done when it meets the [Done list](../../AGENTS.md#done).</span>
+<span class="syntax-heading">## Session</span>
 <span class></span>
-<span class="syntax-heading">## Changes</span>
+<span class>[SESSION.txt](../../SESSION.txt) tells where to continue. Overwrite it in each of these moments, and do not wait for the end:</span>
 <span class></span>
-<span class>The user chooses the path. Two questions help:</span>
+<span class="syntax-record">| When | What to do |</span>
+<span class="syntax-record">|---|---|</span>
+<span class="syntax-record">| You start | Read it. Compare it with Git, and correct it if it is not current. |</span>
+<span class="syntax-record">| You finish a step | Write the result in LAST and the subsequent step in NEXT. |</span>
+<span class="syntax-record">| You cannot continue | Write the cause in BLOCK. |</span>
+<span class="syntax-record">| A person must decide | Write it in QUESTION. Remove it when you have the answer. |</span>
+<span class="syntax-record">| You commit | Include it in the commit, with the state after the commit. |</span>
 <span class></span>
-<span class>1. Must the analyst approve the change before the code?</span>
-<span class>2. Will people need the Spec after the code exists?</span>
+<span class="syntax-heading">## 1. Agree</span>
 <span class></span>
-<span class>- **No Spec:** No to both. Make the change and verify it. A change that alters no behavior and no constraint needs no Spec.</span>
-<span class>- **Spec-first:** Only the first. Write one [Spec](../programming/specs/S0010.show-sold-out.spec.md) for the change. Archive or delete it after verification.</span>
-<span class>- **Spec-anchored:** The second. Keep one Spec for each function, for example [sign-in](../programming/specs/S0001.sign-in.spec.md), and keep it current.</span>
+<span class>Does the change fit in the conversation? If it does, continue without a Spec.</span>
+<span class>If it does not, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:</span>
 <span class></span>
-<span class>If there are Scenarios in the [Features](../product/features/), change them before the code. If a Scenario contradicts the change, tell the team lead.</span>
-<span class>Scenarios are recommended. Without them, write the behavior in EARS in the Spec.</span>
+<span class>- **Validate:** the analyst must approve the written change before the code.</span>
+<span class>- **Delegate:** a different person, agent, or session does the work.</span>
+<span class>- **Control:** the work has many parts, and people must see what is not complete.</span>
 <span class></span>
-<span class="syntax-subheading">### Spec status</span>
+<span class>The agent proposes the answer in one sentence and continues. The user can correct it.</span>
+<span class>The agent stops only if it thinks that the analyst must approve the change before the code.</span>
 <span class></span>
-<span class>- `draft`: The author defines the objective and the limits. Do not write code.</span>
-<span class>- `approved`: The analyst agreed. The code can start.</span>
-<span class>- `done`: The verification passed.</span>
-<span class>- `failed`: The work stopped without the intended result. Write why.</span>
+<span class>If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.</span>
 <span class></span>
-<span class="syntax-subheading">### Change a living Spec</span>
+<span class="syntax-subheading">### Write each fact in one place</span>
 <span class></span>
-<span class>Write the change in its `Pending change` section and set the status to `draft`.</span>
-<span class>After verification, move the change into the body, delete the section, and set the status to `done`.</span>
-<span class>If a change affects many living Specs, change each one and add the IDs of the others to `related`. Start the code when all are `approved`.</span>
+<span class>If someone breaks a rule in six months, is that a fault? If it is not, the rule is temporary: write it in the Spec, in EARS.</span>
+<span class>If it is, the rule must last. Write it one time, in its place:</span>
 <span class></span>
-<span class="syntax-subheading">### Records</span>
+<span class="syntax-record">| Fact | Place | Recommended syntax |</span>
+<span class="syntax-record">|---|---|---|</span>
+<span class="syntax-record">| For whom, and why | Description of the [Feature](../product/features/) | User story |</span>
+<span class="syntax-record">| Business rule | `Rule` in the Feature | RuleSpeak |</span>
+<span class="syntax-record">| One case | Scenario in the Feature | Given, When, Then |</span>
+<span class="syntax-record">| Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |</span>
+<span class="syntax-record">| Selection between alternatives | [ADR](../programming/ADR.md) | Context, decision, consequence |</span>
 <span class></span>
-<span class>Put a decision that must last in the [Blueprint](../programming/programming.blueprint.md) or in an [ADR](../programming/ADR.md).</span>
-<span class>Do not copy the reason and the evidence of a change to a different document.</span>
+<span class="syntax-heading">## 2. Develop</span>
 <span class></span>
-<span class="syntax-heading">## Git workflow</span>
+<span class>Start from `main`. Use one short-lived branch for each change. The type is `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`, as in the Spec.</span>
 <span class></span>
-<span class>Use one short-lived branch from `main` for each change, for example `fix/show-sold-out`.</span>
-<span class>Use Conventional Commits, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
-<span class>Open a pull request against `main`. Merge after approval and successful checks.</span>
+<span class="syntax-record">| Change | Branch | Example |</span>
+<span class="syntax-record">|---|---|---|</span>
+<span class="syntax-record">| With a Spec | `type/id-slug` | `fix/S0010-show-sold-out` |</span>
+<span class="syntax-record">| Without a Spec | `type/slug` | `docs/refund-terms` |</span>
 <span class></span>
-<span class="syntax-heading">## Release</span>
+<span class="syntax-heading">## 3. Verify</span>
 <span class></span>
-<span class>Set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.</span>
+<span class>Meet the [Done list](../../AGENTS.md#done). Check each Scenario that changed.</span>
+<span class="syntax-keyword">Then close the Spec: archive or delete it. The Feature stays current.</span>
+<span class>Write in [FINDINGS.md](../../FINDINGS.md) only what you could not correct.</span>
 <span class></span>
-<span class="syntax-heading">## Open work</span>
+<span class="syntax-heading">## 4. Deliver</span>
 <span class></span>
-<span class>The [session notes](session.notes.txt) list only what is open. A session can stop at any time, so write each item when you know it.</span>
-<span class>Remove an item when it is done. Git keeps the history.</span></code></pre>
+<span class>Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
+<span class>Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.</span>
+<span class>To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.</span></code></pre>
           
 
         </section><section class="document-preview" id="session" tabindex="-1" data-preview aria-labelledby="preview-session">
           <div class="preview-header">
             <div>
-              <p class="preview-context">Sign-in example</p>
-              <h2 id="preview-session">Session notes</h2>
+              <p class="preview-context">AstroBookings example</p>
+              <h2 id="preview-session">Session</h2>
             </div>
             <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/session.notes.txt" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/process/session.notes.txt" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/SESSION.txt" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/SESSION.txt" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="preview-file"><code>session.notes.txt</code><span>Plain text</span></div>
-          <pre tabindex="0" aria-label="Example for session.notes.txt"><code><span class>Session notes</span>
+          <div class="preview-file"><code>SESSION.txt</code><span>Plain text</span></div>
+          <pre tabindex="0" aria-label="Example for SESSION.txt"><code><span class>Session state</span>
 <span class>=============</span>
 <span class></span>
-<span class>Open work only. Remove an item when it is done. Rules: process.playbook.md, section Open work.</span>
+<span class>The state now, and not a history. Overwrite it: 0 to 3 items in each section.</span>
+<span class>A session can stop at any time, so write each item when you know it.</span>
+<span class>More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreement to a Spec.</span>
 <span class></span>
 <span class="syntax-keyword">NEXT</span>
 <span class>----</span>
 <span class>- Implement S0010 (approved): use the available seats from the launch API in the launch card.</span>
-<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;. Then archive S0010.</span>
-<span class>- Analyst: approve the pending change of S0001 (limit of sign-in attempts).</span>
+<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;. Then archive S0010 and remove its finding.</span>
+<span class></span>
+<span class="syntax-keyword">LAST</span>
+<span class>----</span>
+<span class>- Release 1.2.0 corrected the sign-in error (SC0001).</span>
 <span class></span>
 <span class="syntax-keyword">BLOCK</span>
 <span class>-----</span>
@@ -230,11 +255,52 @@
 <span class="syntax-keyword">QUESTION</span>
 <span class>--------</span>
 <span class>- What message should passengers see if sign-in fails?</span>
+<span class>- Analyst: how many sign-in attempts can one IP address make in one minute? Add the answer to F0001.</span></code></pre>
+          
+
+        </section><section class="document-preview" id="findings" tabindex="-1" data-preview aria-labelledby="preview-findings">
+          <div class="preview-header">
+            <div>
+              <p class="preview-context">AstroBookings example</p>
+              <h2 id="preview-findings">Findings</h2>
+            </div>
+            <div class="document-links">
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/FINDINGS.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/FINDINGS.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="preview-file"><code>FINDINGS.md</code><span>Markdown</span></div>
+          <pre tabindex="0" aria-label="Example for FINDINGS.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Findings</span>
 <span class></span>
-<span class="syntax-keyword">PROBLEM</span>
-<span class>-------</span>
-<span class>- A full launch shows &quot;Book a seat&quot;. Expected: &quot;Sold out&quot; (SC0003).</span>
-<span class>  Cause: the card uses the rocket capacity and not the available seats.</span></code></pre>
+<span class="syntax-note">&gt; See what is wrong, or can be better, in AstroBookings. Remove each finding after its correction passes verification.</span>
+<span class></span>
+<span class="syntax-heading">## Broken</span>
+<span class></span>
+<span class="syntax-note">&gt; [!CAUTION]</span>
+<span class="syntax-note">&gt; The product does not do what we agreed. Correct these first.</span>
+<span class></span>
+<span class="syntax-subheading">### A full launch shows &quot;Book a seat&quot;</span>
+<span class></span>
+<span class>- **Found by:** test of `SC0003`</span>
+<span class>- **Expected:** the card shows &quot;Sold out&quot;.</span>
+<span class>- **Cause:** the card uses the rocket capacity and not the available seats. [S0010](docs/programming/specs/S0010.show-sold-out.spec.md) corrects it.</span>
+<span class></span>
+<span class="syntax-heading">## Risk</span>
+<span class></span>
+<span class="syntax-note">&gt; [!WARNING]</span>
+<span class="syntax-note">&gt; It works now, but it can fail.</span>
+<span class></span>
+<span class="syntax-subheading">### Sign-in has no limit of attempts</span>
+<span class></span>
+<span class>- **Found by:** agent review</span>
+<span class>- **Effect:** an attacker can try many passwords in a short time.</span>
+<span class></span>
+<span class="syntax-heading">## Debt</span>
+<span class></span>
+<span class="syntax-note">&gt; [!NOTE]</span>
+<span class="syntax-note">&gt; It works, but each change costs more.</span>
+<span class></span>
+<span class>- Three files of the web client contain the same date format. **Found by:** lint.</span></code></pre>
           
 
         </section><section class="document-preview" id="changelog" tabindex="-1" data-preview aria-labelledby="preview-changelog">
@@ -276,7 +342,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Agree on the solution</a></li>
+        <li><a href="AIDD-Programming.html#blueprint">Set the limits</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -284,10 +350,10 @@
     
   <section id="workflow">
     <h2>From one session to the next</h2>
-    <p>Read the <a href="#session">session notes</a> before you start. Follow the
+    <p>Read the <a href="#session">session</a> before you start. Follow the
       <a href="#playbook">Playbook</a> to make and release a change.</p>
-    <p>Write each open item as soon as you know it. Remove it when it is done. Git keeps the history.</p>
-    <p><a href="AIDD-Change.html#paths">Compare the two change paths</a></p>
+    <p>Overwrite the session. If a problem stays open, add it to the <a href="#findings">findings</a>. Git keeps the history.</p>
+    <p><a href="AIDD-Change.html#paths">Do you need a Spec?</a></p>
   </section>
 
   </div>
@@ -295,7 +361,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.14.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

@@ -140,7 +140,7 @@
                     <span class="document-folder-icon" role="img" aria-label="Folder"></span>
                     <code>specs/<wbr>id.slug.spec.md</code>
                   </span>
-                  <span class="document-description">Approve or keep · Optional</span>
+                  <span class="document-description">Agree on one change · Optional</span>
                 </a>
               </li>
         </ul>
@@ -162,16 +162,16 @@
           <div class="preview-file"><code>programming.blueprint.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for programming.blueprint.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Blueprint</span>
 <span class></span>
-<span class="syntax-note">&gt; This blueprint describes the technology and the main components of AstroBookings.</span>
+<span class="syntax-note">&gt; This blueprint tells what AstroBookings is made with, what each part does, and what nobody can break.</span>
 <span class></span>
 <span class="syntax-heading">## Tech stack</span>
 <span class></span>
-<span class="syntax-record">| Layer | Technology | Version | Reason |</span>
-<span class="syntax-record">|---|---|---|---|</span>
-<span class="syntax-record">| Web client | Astro, run with Vite+ | Astro 6 | Static pages load fast and need no server. |</span>
-<span class="syntax-record">| API | Hono on Bun | Hono 4, Bun 1.4 | Small HTTP routes with JSON. |</span>
-<span class="syntax-record">| Database | PostgreSQL | 18 | Transactions protect the seat count. |</span>
-<span class="syntax-record">| Payments | Mock gateway | — | Tests payments and refunds without real money. |</span>
+<span class="syntax-record">| Layer | Technology | Reason |</span>
+<span class="syntax-record">|---|---|---|</span>
+<span class="syntax-record">| Web client | Astro, run with Vite+ | Static pages load fast and need no server. |</span>
+<span class="syntax-record">| API | Hono on Bun | Small HTTP routes with JSON. |</span>
+<span class="syntax-record">| Database | PostgreSQL | Transactions protect the seat count. |</span>
+<span class="syntax-record">| Payments | Mock gateway | Tests payments and refunds without real money. |</span>
 <span class></span>
 <span class="syntax-heading">## Architecture</span>
 <span class></span>
@@ -181,8 +181,6 @@
 <span class="syntax-subheading">### Web client</span>
 <span class>Show launches and send bookings.</span>
 <span class>Use the HTTP API to read launch data and submit bookings.</span>
-<span class>- Run `vp run dev` to start `astro dev`.</span>
-<span class>- Run `vp run build` to run `astro build`.</span>
 <span class></span>
 <span class="syntax-subheading">### Booking API</span>
 <span class>Use JSON for requests and responses.</span>
@@ -194,17 +192,16 @@
 <span class></span>
 <span class="syntax-heading">## Requirements</span>
 <span class></span>
-<span class>[Features](../product/features/F0001.sign-in.feature) specify the behavior. The [sign-in Spec](specs/S0001.sign-in.spec.md) has its own constraints. These constraints apply to the whole system:</span>
+<span class>[Features](../product/features/) specify the behavior. These limits apply to the whole system:</span>
 <span class></span>
-<span class>- `B1` IF two booking requests for the last seat of a launch arrive at the same time,</span>
-<span class>  THEN the API SHALL accept only one of them.</span>
-<span class>- `B2` IF a client repeats a refund request for a payment,</span>
-<span class>  THEN the payment simulator SHALL record only one refund.</span>
-<span class></span>
-<span class="syntax-heading">## Verification</span>
-<span class></span>
-<span class="syntax-keyword">- [ ] `B1` Submit two requests for the last seat at the same time. Check that the API accepts only one booking.</span>
-<span class="syntax-keyword">- [ ] `B2` Repeat a refund request. Check that the simulator records only one refund for the payment.</span></code></pre>
+<span class>- `B1` IF two booking requests for the last seat of a launch arrive at the same time, THEN the API SHALL accept only one of them.</span>
+<span class>  **Check:** submit two requests for the last seat at the same time.</span>
+<span class>- `B2` IF a client repeats a refund request for a payment, THEN the payment simulator SHALL record only one refund.</span>
+<span class>  **Check:** repeat a refund request and read the records of the simulator.</span>
+<span class>- `B3` The API SHALL store only a hash of each password.</span>
+<span class>  **Check:** read the stored accounts.</span>
+<span class>- `B4` The API SHALL NOT write a password to a log or a response.</span>
+<span class>  **Check:** sign in with a known password and search for it in the logs and the response.</span></code></pre>
           
 
         </section><section class="document-preview" id="diagram" tabindex="-1" data-preview aria-labelledby="preview-diagram">
@@ -256,59 +253,44 @@
         </section><section class="document-preview" id="specs" tabindex="-1" data-preview aria-labelledby="preview-specs">
           <div class="preview-header">
             <div>
-              <p class="preview-context">Sign-in example</p>
+              <p class="preview-context">AstroBookings example</p>
               <h2 id="preview-specs">Specs</h2>
             </div>
             <div class="document-links">
               <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/programming/specs/S0010.show-sold-out.spec.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="preview-file"><code>S0001.sign-in.spec.md</code><span>Markdown</span></div>
+          <div class="preview-file"><code>S0010.show-sold-out.spec.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for specs/"><code><span class="syntax-metadata">---</span>
-<span class="syntax-metadata">id: S0001</span>
-<span class="syntax-metadata">slug: sign-in</span>
-<span class="syntax-metadata">status: draft</span>
-<span class="syntax-metadata">type: feat</span>
-<span class="syntax-metadata">related: [F0001]</span>
+<span class="syntax-metadata">id: S0010</span>
+<span class="syntax-metadata">slug: show-sold-out</span>
+<span class="syntax-metadata">status: approved</span>
+<span class="syntax-metadata">type: fix</span>
+<span class="syntax-metadata">related: [F0002]</span>
 <span class="syntax-metadata">---</span>
 <span class></span>
-<span class="syntax-heading syntax-title"># Passenger sign-in</span>
+<span class="syntax-heading syntax-title"># Show when a launch is full</span>
 <span class></span>
-<span class="syntax-note">&gt; This Spec defines how only the account holder gets access to a passenger account.</span>
+<span class="syntax-note">&gt; This Spec defines how a passenger knows that a launch is full before the booking starts.</span>
 <span class></span>
 <span class="syntax-heading">## Problem</span>
 <span class></span>
-<span class>Passengers need access to their bookings.</span>
-<span class>An email address alone does not prove who owns the account.</span>
-<span class></span>
-<span class="syntax-subheading">### Business rules</span>
-<span class></span>
-<span class>- A passenger signs in with the registered email address and the correct password.</span>
+<span class>The card shows &quot;Book a seat&quot; when no seats remain.</span>
+<span class>Passengers start a booking that they cannot complete.</span>
 <span class></span>
 <span class="syntax-subheading">### Out of scope</span>
 <span class></span>
-<span class>- Account registration.</span>
-<span class>- Password recovery.</span>
+<span class>- Waiting lists for full launches.</span>
 <span class></span>
 <span class="syntax-heading">## Solution</span>
 <span class></span>
-<span class>Handle session requests in the [booking API](../programming.blueprint.md#booking-api), so that all clients use the same check.</span>
-<span class>`POST /sessions` checks the password before it creates a session.</span>
+<span class>Use the available seats from the launch API. The rocket capacity does not include the seats that passengers booked.</span>
+<span class>Keep [seat allocation](../../product/domain.diagram.md#seat-allocation) in the API.</span>
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
-<span class>Run the Scenarios tagged `@S0001` in the [sign-in Feature](../../product/features/F0001.sign-in.feature).</span>
-<span class></span>
-<span class="syntax-keyword">- [x] `R1` The API SHALL store only a hash of each password.</span>
-<span class="syntax-keyword">- [x] `R2` The API SHALL NOT write a password to a log or a response.</span>
-<span class></span>
-<span class="syntax-heading">## Pending change</span>
-<span class></span>
-<span class>An attacker can try many passwords in a short time. Limit the sign-in attempts from one address.</span>
-<span class></span>
-<span class="syntax-keyword">- [ ] `R3` IF one IP address sends more than 10 sign-in attempts in one minute</span>
-<span class>  THEN the API SHALL reject its next attempts for one minute.</span></code></pre>
+<span class>Check `SC0003` in the [launch card Feature](../../product/features/F0002.launch-card.feature).</span></code></pre>
           
 
         </section><section class="document-preview" id="adr" tabindex="-1" data-preview aria-labelledby="preview-adr">
@@ -365,7 +347,7 @@
       <h2 id="example-route-title">Follow the sign-in example</h2>
       <ol>
         <li><a href="AIDD-Product.html#features">Describe the behavior</a></li>
-        <li><a href="AIDD-Programming.html#specs">Agree on the solution</a></li>
+        <li><a href="AIDD-Programming.html#blueprint">Set the limits</a></li>
         <li><a href="AIDD-Process.html#changelog">Tell the users</a></li>
       </ol>
     </section>
@@ -376,7 +358,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Process.html">Next · Process <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.14.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

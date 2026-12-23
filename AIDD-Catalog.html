@@ -120,7 +120,7 @@
     <div>
       <h3>Use</h3>
       <dl class="catalog-definitions">
-        <dt>Required</dt><dd>Every project needs it.</dd>
+        <dt>Required</dt><dd>Every project needs it. If it has a start condition, do not create it before.</dd>
         <dt>Optional</dt><dd>Add it when its condition applies.</dd>
       </dl>
     </div>
@@ -142,13 +142,23 @@
     <td>—</td>
     <td>Foundation</td>
     <td class="use" data-value="Required">Required</td>
-  </tr><tr data-area="Product" data-scope="Project" data-use="Optional">
-    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md<span aria-hidden="true"> ↗</span></a></code><small>Goals compete for priority</small></th>
+  </tr><tr data-area="Product" data-scope="Project" data-use="Required">
+    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first goal</small></th>
     <td>Product</td>
     <td>Project</td>
-    <td class="use" data-value="Optional">Optional</td>
+    <td class="use" data-value="Required">Required</td>
   </tr><tr data-area="Process" data-scope="Project" data-use="Required">
-    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md<span aria-hidden="true"> ↗</span></a></code></th>
+    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/FINDINGS.md" target="_blank" rel="noopener">FINDINGS.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first open problem</small></th>
+    <td>Process</td>
+    <td>Project</td>
+    <td class="use" data-value="Required">Required</td>
+  </tr><tr data-area="Process" data-scope="Project" data-use="Required">
+    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/SESSION.txt" target="_blank" rel="noopener">SESSION.txt<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first open work</small></th>
+    <td>Process</td>
+    <td>Project</td>
+    <td class="use" data-value="Required">Required</td>
+  </tr><tr data-area="Process" data-scope="Project" data-use="Required">
+    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first user change</small></th>
     <td>Process</td>
     <td>Project</td>
     <td class="use" data-value="Required">Required</td>
@@ -173,7 +183,7 @@
     <td>Project</td>
     <td class="use" data-value="Optional">Optional</td>
   </tr><tr data-area="Product" data-scope="Change" data-use="Optional">
-    <th scope="row"><code><span class="path-directory">docs/product/features/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature" target="_blank" rel="noopener">id.slug.feature<span aria-hidden="true"> ↗</span></a></code><small>Recommended: Scenarios help to agree and check</small></th>
+    <th scope="row"><code><span class="path-directory">docs/product/features/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature" target="_blank" rel="noopener">id.slug.feature<span aria-hidden="true"> ↗</span></a></code><small>Recommended: agree on behavior and check it</small></th>
     <td>Product</td>
     <td>Change</td>
     <td class="use" data-value="Optional">Optional</td>
@@ -193,7 +203,7 @@
     <td>Project</td>
     <td class="use" data-value="Optional">Optional</td>
   </tr><tr data-area="Programming" data-scope="Change" data-use="Optional">
-    <th scope="row"><code><span class="path-directory">docs/programming/specs/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">id.slug.spec.md<span aria-hidden="true"> ↗</span></a></code><small>A person approves before the code, or you keep the Spec with it</small></th>
+    <th scope="row"><code><span class="path-directory">docs/programming/specs/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">id.slug.spec.md<span aria-hidden="true"> ↗</span></a></code><small>The change does not fit in the conversation</small></th>
     <td>Programming</td>
     <td>Change</td>
     <td class="use" data-value="Optional">Optional</td>
@@ -201,11 +211,6 @@
     <th scope="row"><code><span class="path-directory">docs/process/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/process.playbook.md" target="_blank" rel="noopener">process.playbook.md<span aria-hidden="true"> ↗</span></a></code></th>
     <td>Process</td>
     <td>Foundation</td>
-    <td class="use" data-value="Required">Required</td>
-  </tr><tr data-area="Process" data-scope="Project" data-use="Required">
-    <th scope="row"><code><span class="path-directory">docs/process/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/process/session.notes.txt" target="_blank" rel="noopener">session.notes.txt<span aria-hidden="true"> ↗</span></a></code></th>
-    <td>Process</td>
-    <td>Project</td>
     <td class="use" data-value="Required">Required</td>
   </tr>
 </tbody>
@@ -218,7 +223,7 @@
       
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.14.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

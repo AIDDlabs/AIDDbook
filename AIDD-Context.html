@@ -141,18 +141,20 @@
 <span class></span>
 <span class>![Status: example](https://img.shields.io/badge/status-example-blueviolet) ![Docs: AIDD](https://img.shields.io/badge/docs-AIDD-60A5FA)</span>
 <span class></span>
-<span class>Passengers book seats on rocket launches. Operators manage rockets and launches.</span>
+<span class>**Status:** fictional example, version 1.2.0. Passengers book seats on rocket launches. Operators manage rockets and launches.</span>
 <span class></span>
 <span class="syntax-note">&gt; [!NOTE]</span>
 <span class="syntax-note">&gt; This example contains project documents only. The team uses a simulator for payments and refunds.</span>
 <span class></span>
 <span class="syntax-heading">## Start here</span>
 <span class></span>
+<span class>The team starts the web client with `vp run dev`.</span>
+<span class></span>
 <span class>- Read the [product brief](docs/product/product.brief.md).</span>
 <span class>- Check the [technical blueprint](docs/programming/programming.blueprint.md).</span>
 <span class>- Follow the [playbook](docs/process/process.playbook.md) and the [agent instructions](AGENTS.md).</span>
-<span class>- Read the [session notes](docs/process/session.notes.txt) to see the open work and problems.</span>
-<span class>- See the planned work in the [Roadmap](ROADMAP.md).</span></code></pre>
+<span class>- Read the [session](SESSION.txt) to see the open work, and the [findings](FINDINGS.md) to see the open problems.</span>
+<span class>- See the goals in the [Roadmap](ROADMAP.md).</span></code></pre>
           
 
         </section><section class="document-preview" id="agents" tabindex="-1" data-preview aria-labelledby="preview-agents">
@@ -173,14 +175,17 @@
 <span class></span>
 <span class="syntax-heading">## Context</span>
 <span class></span>
+<span class>Read [SESSION.txt](SESSION.txt) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.</span>
+<span class></span>
 <span class>- [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.</span>
 <span class>- [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.</span>
-<span class>- [Playbook](docs/process/process.playbook.md): change paths, Git workflow, and release.</span>
 <span class>- [Features](docs/product/features/): the behavior contract.</span>
-<span class>- [Specs](docs/programming/specs/): agreements that the analyst approves before the code, or that stay current with it.</span>
-<span class>- [Session notes](docs/process/session.notes.txt): open work. Read them first.</span>
+<span class>- [Specs](docs/programming/specs/): temporary agreements for changes that do not fit in a conversation.</span>
+<span class>- [Findings](FINDINGS.md): open problems, risks, and debt.</span>
 <span class></span>
 <span class="syntax-heading">## Limits</span>
+<span class></span>
+<span class>The team lead sets the objective, the priorities, and the limits. You choose how, and give evidence. Ask when a limit applies.</span>
 <span class></span>
 <span class>- Use only the payment simulator. Do not enter real payment data.</span>
 <span class>- Get approval from the team lead before you merge, release, or change the database schema.</span>
@@ -191,12 +196,10 @@
 <span class="syntax-heading">## Done</span>
 <span class></span>
 <span class>- `bun test` and `vp run build` pass.</span>
-<span class>- If behavior changes, the Scenarios or the Spec describe the new behavior. The evidence names each ID that you checked.</span>
+<span class>- Each Scenario that changed is checked, and the evidence names its ID.</span>
 <span class>- A browser check of the changed functions passes.</span>
-<span class>- The [changelog](CHANGELOG.md) describes each change that users can see.</span>
-<span class>- The pull request gives the reason and the evidence.</span>
-<span class>- The session notes contain all work, questions, and problems that stay open.</span>
-<span class>- Your report tells what changed, the evidence, and each decision that the team lead must confirm.</span></code></pre>
+<span class>- The documents agree with the code: the Feature, the [changelog](CHANGELOG.md), the [session](SESSION.txt), and the [findings](FINDINGS.md).</span>
+<span class>- Your report tells what changed, the evidence, what you did not check, and each decision that the team lead must confirm.</span></code></pre>
           
 
         </section>
@@ -247,7 +250,7 @@
       <p class="guide-next"><a rel="next" href="AIDD-Product.html">Next · Product <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.13.0 · alpha</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v0.14.0 · alpha</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

@@ -16,7 +16,8 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 
 ## Framework
 
-- [Working model](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/aiddbot/foundation.md): What agents need, the documents, when to use a Spec, and how to specify behavior.
+- [Framework terms](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/product/glossary.md): Feature, Scenario, and the groups of documents.
+- [How AIDDbook uses it](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/process/process.playbook.md): When to use a Spec, and where to write each fact.
 
 ## Templates
 
@@ -25,11 +26,12 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 - [Glossary](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/glossary.md): Definitions of the product terms.
 - [Domain diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/domain.diagram.md): Parts of the product and the rules that keep data valid.
 - [Design system](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/DESIGN.md): Rules for the user interface.
-- [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Optional, but recommended. Behavior as Gherkin Scenarios.
+- [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Optional, but recommended. The behavior of one function, in Gherkin.
 - [Architecture diagram](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/architecture.diagram.md): How the components exchange data.
-- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): Optional. An agreement to approve before the code, or to keep current with it.
+- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): Optional. A temporary agreement for a change that does not fit in a conversation.
 - [ADR](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/ADR.md): Records of technical decisions.
-- [Session notes](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/session.notes.txt): Open work: next actions, blocks, questions, and problems.
+- [Session](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/SESSION.txt): The state now: next, last, block, and question.
+- [Findings](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
 
 ## Example
 
