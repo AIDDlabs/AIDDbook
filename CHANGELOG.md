@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook.
 
-## Unreleased
+## 0.16.0 · 2026-12-23
 
 - Learn what AIDD is on the [home page](https://aiddlabs.github.io/AIDDbook/), and copy the adoption prompt from there.
 - Read one page for each group of documents: [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html), and [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html). Each page answers one question.
