@@ -7,13 +7,14 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Test the adoption prompt with an agent in a small and empty project, with only the llms.txt URL.
-- Review the optional documents one by one.
+- Think with the owner: keep only the foundation documents and the method for changes.
+  The other documents become simple recommendations, without templates. The user decides.
+- Test the adoption prompt with an agent. The test is ready in the folder adoption-test, next to this repository.
 - Think with the owner: replace Node.js and GitHub Actions with local scripts.
 
 LAST
 ----
-- The review of the five foundation documents is done.
+- Release 0.14.0: temporary Specs, tracking documents, and the review of the foundation documents.
 
 BLOCK
 -----
@@ -21,4 +22,4 @@ BLOCK
 
 QUESTION
 --------
-- Owner: approve the release of S0005 (temporary Spec) and S0006. The commits are on local main, without a push.
+- None.
