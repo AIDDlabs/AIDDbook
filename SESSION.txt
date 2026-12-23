@@ -7,15 +7,14 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 
 NEXT
 ----
-- Owner: repeat the adoption test in Astro-beat, in a new agent session.
 - Owner: test the adoption prompt in a new project.
 - Owner: test the adoption prompt in a project that has code, but no AIDD documents.
 
 LAST
 ----
+- Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections (FINDINGS.md).
 - Release 1.2.2: the README template tells agents to compare each section, and to plan all the documents.
 - Release 1.2.1: the README template tells how to adopt AIDD in an existing project, step by step.
-- Release 1.2.0: the site loads the brand from its own repository, and keeps no copy (ADR 004).
 
 BLOCK
 -----
