@@ -6,7 +6,7 @@
 
 | Layer | Technology | Reason |
 |---|---|---|
-| Site | Astro, run with Node.js | It builds static pages, and GitHub Pages needs no server. |
+| Site | Astro, run with Bun | It builds static pages, and GitHub Pages needs no server. |
 | Commands | Bun | It installs dependencies, runs the scripts, and checks types. |
 | Source | JavaScript, without `.ts` files | `bun check --allowJs` finds type errors with no second language. |
 
@@ -24,7 +24,7 @@ AIDDbook is a static site. The site and the templates are in the same repository
 ### Scripts
 
 - `check` builds the site and checks types and `llms.txt`. It also finds documents without a heading and a purpose statement,
-  documents over 100 lines (except the changelog), local links without a target, and repeated IDs. GitHub Actions runs it for each push to `main`.
+  documents over 100 lines (except the changelog), local links without a target, and repeated IDs. Run it before each push: no server repeats it.
 - `release` sets the version, runs `check`, and commits. Then it pushes `main`, `gh-pages`, and the tag, and compares the public files with the build.
 - GitHub Pages serves the root of `gh-pages`. The build is in `dist/`.
 

@@ -30,7 +30,7 @@ Agents can also read [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt) fo
 
 ## Run locally
 
-Install the versions of Node.js and Bun that `package.json` names. Then run:
+Install the version of Bun that `package.json` names. Then run:
 
 ```sh
 bun install --frozen-lockfile

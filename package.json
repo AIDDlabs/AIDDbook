@@ -5,9 +5,6 @@
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.5",
-  "engines": {
-    "node": "24"
-  },
   "license": "MIT",
   "author": {
     "name": "Alberto Basalo",
@@ -29,8 +26,8 @@
     "astro"
   ],
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
+    "dev": "bun --bun astro dev",
+    "build": "bun --bun astro build",
     "check": "bun scripts/check-docs.mjs && bun run build && bun scripts/check-llms.mjs && bun check --allowJs --skipLibCheck src scripts astro.config.mjs",
     "release": "bun scripts/release.mjs"
   },

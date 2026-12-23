@@ -8,10 +8,10 @@ More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreemen
 NEXT
 ----
 - Test the adoption prompt with an agent. The test is ready in the folder adoption-test, next to this repository.
-- Think with the owner: replace Node.js and GitHub Actions with local scripts.
 
 LAST
 ----
+- Node.js and the GitHub Actions workflow are removed (ADR 003). No release is necessary.
 - Release 0.15.0: 11 documents with a template, and all others are optional (S0007).
 
 BLOCK

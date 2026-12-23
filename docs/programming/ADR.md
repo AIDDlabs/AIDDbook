@@ -19,3 +19,12 @@ Read the [Blueprint](programming.blueprint.md) for the technology context.
 **Decision** Publish `llms.txt`, a list of links. Do not publish `llms-full.txt`.
 
 **Consequence** An agent opens each document that it needs. `bun run check` must find links without a target.
+
+## ADR 003 · Use only Bun, and check in local
+
+**Context** Only Astro used Node.js. GitHub Actions repeated the check that `release` already runs.
+
+**Decision** Run Astro with Bun. Remove Node.js and the GitHub Actions workflow.
+
+**Consequence** One tool and one command. Astro does not declare support for Bun, so a new version can fail: the build shows it.
+No server checks a push or a pull request. The owner runs `bun run check` before a merge.
