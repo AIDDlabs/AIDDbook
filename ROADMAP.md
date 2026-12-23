@@ -11,7 +11,7 @@
 
 - **Measure:** in one new project and in one existing project, the agent fills README, AGENTS, Brief, Blueprint, and Playbook.
   The owner approves them with no change to the templates.
-- **Capabilities:** give the [adoption prompt](README.md#adopt-aidd) to an agent in the two projects. Record each gap in the templates as a finding.
+- **Features:** give the [adoption prompt](README.md#adopt-aidd) to an agent in the two projects. Record each gap in the templates as a finding.
 
 ## Later
 

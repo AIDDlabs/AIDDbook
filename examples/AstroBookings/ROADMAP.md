@@ -10,7 +10,7 @@
 ### 1. Passengers book a seat without help
 
 - **Measure:** at least 90% of the passengers who start a booking complete it without an operator.
-- **Capabilities:** compare launches and fares, check seats, reserve a seat, and make a simulated payment.
+- **Features:** compare launches and fares, and complete the simulated payment without an operator.
 
 ## Next
 

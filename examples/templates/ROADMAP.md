@@ -4,7 +4,7 @@
 
 <!-- The minimum is one goal in Now, with its measure. Delete a horizon that has no goals. -->
 <!-- The title of a goal tells who gets which result, and not what to build. -->
-<!-- When a goal is met, remove it. Add the new capability to the Brief, and the change to the changelog. -->
+<!-- When a goal is met, remove it. Add its features to the Brief, and the change to the changelog. -->
 
 ## Now
 
@@ -14,7 +14,7 @@
 ### 1. {who-gets-which-result}
 
 - **Measure:** {metric-and-target}
-- **Capabilities:** {capabilities}
+- **Features:** {planned-features}
 
 ## Next
 

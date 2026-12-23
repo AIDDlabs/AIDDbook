@@ -7,12 +7,14 @@ Read the [Brief](product.brief.md) for the product context.
 ## Behavior
 
 ### Feature
-The document that specifies the behavior of one function. It is one `.feature` file in `features/`.
+A function of the product. Its `.feature` file specifies the behavior. Use this word also for a planned feature, and not "capability".
 
-Example: "Agree on the Feature before the code."
+- The [roadmap](../../ROADMAP.md) names the features that we want.
+- The `.feature` file specifies how a feature must behave. Agree on it before the code.
+- The [Brief](product.brief.md) lists the features that exist today.
 
 ### Scenario
-One case in a Feature, with its own ID. Use this term only for a case, and not for the document.
+One case in a `.feature` file, with its own ID. Use this term only for a case, and not for the file.
 
 Example: "`SC0020` is a Scenario of the Feature `F0004`."
 

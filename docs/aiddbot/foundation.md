@@ -37,7 +37,7 @@ These documents are required. **Foundation** documents are what you need to star
 | Tracking | `SESSION.txt` | Where do I continue? | The first session that leaves open work |
 | Tracking | `CHANGELOG.md` | What changed for users? | The first change that users can see |
 
-The roadmap contains only what is not achieved. `SESSION.txt` is a state that you overwrite: NEXT, LAST, BLOCK, and QUESTION, with 0 to 3 items in each one.
+The roadmap contains only the goals and the features that do not exist. When a goal is met, its features go in the Brief, which lists what exists today. `SESSION.txt` is a state that you overwrite: NEXT, LAST, BLOCK, and QUESTION, with 0 to 3 items in each one.
 The findings are what you could not correct during the usual development: Broken, Risk, and Debt. Remove a finding after verification.
 
 The other documents are optional. Add one only when its condition applies:
@@ -75,7 +75,7 @@ A Spec states the objective and the limits, not the steps. It names the Scenario
 ## Contract
 
 Each function has one living document: its Feature. Features are recommended. A person, an agent, or a test can check them.
-Without a Feature, write the behavior in EARS in the Spec, and keep that Spec current.
+Without a Feature file, write the behavior in EARS in the Spec, and keep that Spec current.
 
 If someone breaks a rule in six months, is that a fault? If not, the rule is temporary: write it in the Spec. If it is, select its place:
 

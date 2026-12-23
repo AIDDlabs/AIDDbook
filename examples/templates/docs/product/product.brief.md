@@ -22,17 +22,24 @@
 
 {metric-and-target}
 
+## Features
+
+What {product-name} does today:
+
+<!-- Write one line for each feature that exists. Do not write planned features: they are in the roadmap. -->
+<!-- In a new project, start with an empty list. In a legacy project, fill this list first. An agent can read the code and propose it. -->
+<!-- Link the .feature file if there is one. Without a link, nobody specified the behavior yet. Add the file when you change that feature. -->
+
+- [{feature}](features/id.slug.feature)
+- {feature-without-a-file}
+
 ## Scope
 
-See the [roadmap](../../ROADMAP.md) for product priorities.
-
-### In scope
-
-- {included-capability}
+See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 ### Out of scope
 
-- {excluded-capability}
+- {excluded-feature}
 
 ## Domain
 
@@ -42,9 +49,3 @@ Check the [domain diagram](domain.diagram.md) before you change a business rule.
 ## User interface
 
 Follow the [design system](DESIGN.md) when you change {main-screen}.
-
-## Behavior
-
-<!-- Features are recommended. If the project does not use them, link to the Specs. -->
-
-The [Features](features/id.slug.feature) specify the behavior.

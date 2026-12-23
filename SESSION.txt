@@ -6,7 +6,7 @@ The state now. Overwrite it: 0 to 3 items in each section. Rules: docs/process/p
 NEXT
 ----
 - Review the five foundation documents one by one, then the optional documents.
-  Start with the size of the Blueprint, and with the current capabilities in the Brief.
+  The list of features in the Brief is done. Continue with the other sections of the Brief, then the Blueprint and its size.
 - Test the adoption prompt with only the llms.txt URL.
 
 LAST

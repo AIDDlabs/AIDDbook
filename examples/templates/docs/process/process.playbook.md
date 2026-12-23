@@ -17,7 +17,7 @@ The agent proposes the answer in one sentence and continues. The user can correc
 The agent stops only if it thinks that a person must approve the change before the code.
 
 If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell {owner}.
-Features are recommended. Without a Feature, write the behavior in EARS in the Spec, and keep that Spec current.
+Feature files are recommended. Without one, write the behavior in EARS in the Spec, and keep that Spec current.
 
 ### Spec status
 
@@ -26,9 +26,9 @@ Features are recommended. Without a Feature, write the behavior in EARS in the S
 - `done`: The verification passed. Archive or delete the Spec. The Feature stays current.
 - `failed`: The work stopped without the intended result. Write why.
 
-### Change a Spec without a Feature
+### Change a Spec without a Feature file
 
-<!-- Delete this section if the project uses Features. -->
+<!-- Delete this section if the project uses Feature files. -->
 
 Write the change in its `Pending change` section and set the status to `draft`.
 After verification, move the change into the body, delete the section, and set the status to `done`.
