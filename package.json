@@ -4,7 +4,7 @@
   "description": "A practical guide to AI-driven development.",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "license": "MIT",
   "author": {
     "name": "Alberto Basalo",
@@ -28,7 +28,13 @@
   "scripts": {
     "dev": "bun --bun astro dev",
     "build": "bun --bun astro build",
-    "check": "bun scripts/check-docs.mjs && bun run build && bun scripts/check-llms.mjs && bun check --allowJs --skipLibCheck src scripts astro.config.mjs",
+    "format": "bun fmt src scripts astro.config.mjs package.json",
+    "precheck": "bun run build",
+    "check": "bun run --parallel check:format check:docs check:llms check:lint",
+    "check:format": "bun run format --check",
+    "check:docs": "bun scripts/check-docs.mjs",
+    "check:llms": "bun scripts/check-llms.mjs",
+    "check:lint": "bun lint src scripts astro.config.mjs",
     "release": "bun scripts/release.mjs"
   },
   "devDependencies": {

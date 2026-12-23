@@ -1,0 +1,5 @@
+# `bun run format` uses this style. It keeps the line ends of each file, because Git can change them on Windows.
+[fmt]
+singleQuote = true
+printWidth = 120
+endOfLine = "auto"

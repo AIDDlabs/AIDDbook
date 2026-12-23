@@ -9,7 +9,13 @@ const tracked = new Set(execFileSync('git', ['ls-files'], { encoding: 'utf8' }).
 const errors = [];
 
 if (!lines[0].startsWith('# ')) errors.push('The first line must be a level 1 heading.');
-if (!lines.find((line) => line.trim())?.startsWith('# ') || !lines.slice(1).find((line) => line.trim())?.startsWith('> ')) {
+if (
+  !lines.find((line) => line.trim())?.startsWith('# ') ||
+  !lines
+    .slice(1)
+    .find((line) => line.trim())
+    ?.startsWith('> ')
+) {
   errors.push('A "> " summary must follow the heading.');
 }
 

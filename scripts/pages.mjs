@@ -64,8 +64,8 @@ function updatePages(tree) {
 }
 
 export async function preparePages() {
-  const hasOutput = await Bun.file(new URL('index.html', dist)).exists() &&
-    await Bun.file(new URL('.nojekyll', dist)).exists();
+  const hasOutput =
+    (await Bun.file(new URL('index.html', dist)).exists()) && (await Bun.file(new URL('.nojekyll', dist)).exists());
   if (!hasOutput) throw new Error('Build the site before you prepare gh-pages.');
   checkReleaseWorktree();
   updatePages(await makeTree());

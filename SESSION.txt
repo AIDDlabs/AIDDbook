@@ -11,7 +11,7 @@ NEXT
 
 LAST
 ----
-- Node.js and the GitHub Actions workflow are removed (ADR 003). No release is necessary.
+- Bun 1.5.0 with new dependencies, `bun run format`, and a `check` in small scripts. Node.js and GitHub Actions are removed (ADR 003). No release is necessary.
 - Release 0.15.0: 11 documents with a template, and all others are optional (S0007).
 
 BLOCK

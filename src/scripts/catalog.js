@@ -1,4 +1,4 @@
-const element = id => document.getElementById(id);
+const element = (id) => document.getElementById(id);
 const filters = ['area', 'group'];
 const rows = [...document.querySelectorAll('.documents tr[data-group]')];
 function selectedFilter(id) {
@@ -6,17 +6,17 @@ function selectedFilter(id) {
 }
 function filterCatalog() {
   for (const row of rows) {
-    row.hidden = !filters.every(id => ['all', row.dataset[id]].includes(selectedFilter(id)));
+    row.hidden = !filters.every((id) => ['all', row.dataset[id]].includes(selectedFilter(id)));
   }
-  const visible = rows.filter(row => !row.hidden).length;
+  const visible = rows.filter((row) => !row.hidden).length;
   element('count').textContent = visible + ' / ' + rows.length + ' documents';
   element('empty').hidden = visible > 0;
 }
-document.querySelectorAll('.filter-options').forEach(group => {
+document.querySelectorAll('.filter-options').forEach((group) => {
   const buttons = group.querySelectorAll('button');
-  buttons.forEach(button => {
+  buttons.forEach((button) => {
     button.onclick = () => {
-      buttons.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      buttons.forEach((option) => option.setAttribute('aria-pressed', String(option === button)));
       filterCatalog();
     };
   });

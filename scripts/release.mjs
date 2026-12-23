@@ -65,15 +65,18 @@ function makeReleaseCommit({ manifest, changelog, current }) {
 const normalize = (buffer) => Buffer.from(buffer).toString('latin1').replaceAll('\r', '');
 
 async function findDifferences(files) {
-  const results = await Promise.all(files.map(async (file) => {
-    try {
-      const response = await fetch(`${site}${file}?release=${Date.now()}`);
-      const matches = response.ok && normalize(await response.arrayBuffer()) === normalize(readFileSync('dist/' + file));
-      return matches ? '' : file;
-    } catch {
-      return file;
-    }
-  }));
+  const results = await Promise.all(
+    files.map(async (file) => {
+      try {
+        const response = await fetch(`${site}${file}?release=${Date.now()}`);
+        const matches =
+          response.ok && normalize(await response.arrayBuffer()) === normalize(readFileSync('dist/' + file));
+        return matches ? '' : file;
+      } catch {
+        return file;
+      }
+    }),
+  );
   return results.filter(Boolean);
 }
 
@@ -88,7 +91,8 @@ async function comparePublicSite() {
     await Bun.sleep(5000);
     different = await findDifferences(files);
   }
-  if (different.length) stop(`${tag} is on GitHub, but these public files do not match the build: ${different.join(', ')}`);
+  if (different.length)
+    stop(`${tag} is on GitHub, but these public files do not match the build: ${different.join(', ')}`);
   console.log(`✓ ${files.length} public files match the build`);
 }
 

@@ -13,14 +13,19 @@ const templateTargets = new Set([templates + 'LICENSE']);
 const projects = ['examples/AstroBookings/', templates, ''];
 
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
-  .split('\n').filter((file) => file && existsSync(file));
+  .split('\n')
+  .filter((file) => file && existsSync(file));
 // Compare names with this list and not with the disk, because Windows ignores case and GitHub does not.
 const targets = new Set(['.']);
 for (const file of files) {
   for (let path = file; path !== '.'; path = posix.dirname(path)) targets.add(path);
 }
 // The site source has no project documents, only font licenses.
-const contents = new Map(files.filter((file) => /\.(md|feature|txt)$/.test(file) && !file.startsWith('src/')).map((file) => [file, readFileSync(file, 'utf8')]));
+const contents = new Map(
+  files
+    .filter((file) => /\.(md|feature|txt)$/.test(file) && !file.startsWith('src/'))
+    .map((file) => [file, readFileSync(file, 'utf8')]),
+);
 const markdown = [...contents.keys()].filter((file) => file.endsWith('.md'));
 const errors = [];
 
@@ -54,7 +59,9 @@ function anchors(file) {
 
 let linkCount = 0;
 function checkLinks(file) {
-  const text = withoutCode(contents.get(file)).replace(/<!--[\s\S]*?-->/g, '').replace(/`[^`\n]*`/g, '');
+  const text = withoutCode(contents.get(file))
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/`[^`\n]*`/g, '');
   for (const [, link] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
     if (/^[a-z]+:/i.test(link) || link.includes('{')) continue;
     linkCount += 1;
@@ -62,7 +69,8 @@ function checkLinks(file) {
     const target = path ? posix.join(posix.dirname(file), decodeURIComponent(path)).replace(/\/$/, '') : file;
     if (templateTargets.has(target)) continue;
     if (!targets.has(target)) errors.push(`${file}: no target for ${link}`);
-    else if (anchor && target.endsWith('.md') && !anchors(target).has(anchor)) errors.push(`${file}: no heading for ${link}`);
+    else if (anchor && target.endsWith('.md') && !anchors(target).has(anchor))
+      errors.push(`${file}: no heading for ${link}`);
   }
 }
 
