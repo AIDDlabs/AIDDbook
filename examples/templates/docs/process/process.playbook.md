@@ -2,8 +2,8 @@
 
 > This playbook tells how to act in each step of a change, from the agreement to the delivery.
 
-<!-- Link only to README.md, AGENTS.md, ROADMAP.md, and the files in docs/process/. The other files can be absent, so name them by their path. -->
-<!-- Do not write tools or versions here. The start command is in the README. The technology and the test command are in AGENTS.md. -->
+<!-- This template links only to files that each project has. When a different file exists in the project, change its path to a link. -->
+<!-- Write each command that a person must repeat in the same way, for example to release. Do not repeat the start command of the README, or the technology and the test command of AGENTS.md. -->
 
 ## Board
 
@@ -12,10 +12,10 @@
 - **You start:** read the latest version. Compare it with Git, and correct your items.
 - **You finish a step:** write the result in LAST and the subsequent step in NEXT.
 - **You cannot continue:** move the task to BLOCK, and write the cause.
-- **A person must decide:** write it in QUESTION, and mention that person. Remove it when you have the answer.
+- **A person must decide:** write it in QUESTION, and mention that person. The agent that receives the answer removes the question.
 - **A different person or agent must do a task:** add it to NEXT, and mention who must do it.
-- **You commit:** include the board, with the state after the commit.
-- Write each item in one line: `` `@name`: task ``. Change only your items.
+- **You commit:** include the board in the last commit of the change, with the state after it. A commit that only moves content does not need it.
+- Write each item in one line: `` `@name`: task ``. You can add an item for a different person or agent, but then only they change it.
 - Write a maximum of 10 items in each section. LAST has only the last result of each person or agent. You can add a GitHub note to a section.
 - Too many items? Move a goal to the [roadmap](../../ROADMAP.md), a problem to `FINDINGS.md`, and an agreement to a Spec.
 

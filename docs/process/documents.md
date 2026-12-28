@@ -17,8 +17,9 @@
 
 ## Grow and shrink
 
-- Count the lines with text. Do not count headings or comments.
+- Count the lines with text, also in lists, tables, and subsections. Do not count headings, comments, code, or diagrams.
 - More than 10 lines: move the section to its file. Keep one line of summary and one line with the link.
+- In the new file, its subsections become sections, with the same limit. If you cannot divide a subject, keep it in one section.
 - Fewer than 5 lines, and only one parent: propose to move the file into its parent.
 - From 5 to 10 lines: do not move the content.
 - The parent is the document that has the summary. All other links are references.
@@ -27,8 +28,9 @@
 ## Limits
 
 - A file has a maximum of 100 lines. This includes Specs and Features.
-- If a Spec does not fit, divide the change. If a Feature does not fit, divide the function.
-- The changelog has no maximum, because it is a history.
+- If a Spec does not fit, divide the change.
+- If a Feature does not fit, divide the function. Give the next free F ID to the new Feature, and move the Scenarios with their IDs.
+- The changelog and the archives have no maximum, because they are history. In an archive, correct only the links that do not work.
 - The section Limits has a maximum of 10 lines, and never leaves `AGENTS.md`.
 - Board, Roadmap, Findings, Changelog, Features, and Specs always have their own files. Their sections have no limit of 10 lines.
 
@@ -38,6 +40,7 @@
 - Use checkboxes only for items that a person or an agent completes.
 - Use a table or code if it is clearer than a list.
 - Write one idea in each line.
+- Link a file if it exists in the project. If it does not, write its path as code.
 - Write in ASD-STE100 (Simplified Technical English).
 
 ## Write each fact in one place

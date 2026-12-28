@@ -17,7 +17,8 @@
 <!-- For each one, tell if you keep, change, or add it, and name each section that is missing or different. Do not add sections that the template does not have. -->
 <!-- Never overwrite an existing file. Merge only after approval, in the order of section 1. -->
 <!-- Keep all IDs, and the content that applies only to this project. -->
-<!-- Keep the Specs that are open, or that specify a function without a Feature. Change the status active to approved, and remove the impact field. -->
+<!-- Keep the Specs that are open, or that specify a function without a Feature. Remove the impact field, and change the status active to approved. -->
+<!-- Change the status implemented to done if the verification passed, and archive the Spec without other changes. If it did not pass, use approved. -->
 <!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to BOARD.md and FINDINGS.md. -->
 <!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
 <!-- From AIDD version 1: keep the Brief and the Blueprint if they have more than 10 lines. In AGENTS.md, replace Context with Product, Programming, and Process, and move Done into Process. -->
@@ -25,7 +26,7 @@
 
 <!-- 3. WRITING -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
-<!-- Link only to this file, AGENTS.md, ROADMAP.md, and the files in docs/process/. Name the other files by their path, because they can be absent. -->
+<!-- Link only to this file, AGENTS.md, ROADMAP.md, and the files in docs/process/. Name the other files by their path until they exist in the project. -->
 <!-- Replace {owner} and {repository} in the badge links. Remove a badge if the project has no public repository. -->
 
 # {project-name}

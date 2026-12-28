@@ -11,10 +11,10 @@ AIDDbook is its own example. It follows its own [templates](../../examples/templ
 - **You start:** read the latest version. Compare it with Git, and correct your items.
 - **You finish a step:** write the result in LAST and the subsequent step in NEXT.
 - **You cannot continue:** move the task to BLOCK, and write the cause.
-- **A person must decide:** write it in QUESTION, and mention that person. Remove it when you have the answer.
+- **A person must decide:** write it in QUESTION, and mention that person. The agent that receives the answer removes the question.
 - **A different person or agent must do a task:** add it to NEXT, and mention who must do it.
-- **You commit:** include the board, with the state after the commit.
-- Write each item in one line: `` `@name`: task ``. Change only your items.
+- **You commit:** include the board in the last commit of the change, with the state after it. A commit that only moves content does not need it.
+- Write each item in one line: `` `@name`: task ``. You can add an item for a different person or agent, but then only they change it.
 - Write a maximum of 10 items in each section. LAST has only the last result of each person or agent. You can add a GitHub note to a section.
 - Too many items? Move a goal to [ROADMAP.md](../../ROADMAP.md), a problem to [FINDINGS.md](../../FINDINGS.md), and an agreement to a Spec.
 
