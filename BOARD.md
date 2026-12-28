@@ -5,9 +5,8 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are testing the adoption of version 1.3.0. Do these tasks in order of priority.
+> We are testing the adoption of version 1.3.1. Do these tasks in order of priority.
 
-- `@alberto`: Review the branch `fix/apply-document-rules`, and approve its merge and the release 1.3.1.
 - `@alberto`: Test the adoption prompt in a new project.
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
 
