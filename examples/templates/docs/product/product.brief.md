@@ -8,19 +8,11 @@
 
 ## Context
 
-### Users
+<!-- Intent tells what changes for the users. If the text is no longer valid when you achieve it, it is a goal: write it in the roadmap, with its measure. -->
 
-{user-groups-and-tasks}
-
-### Problem
-
-{problem-and-effect}
-
-### Intent
-
-<!-- Tell what changes for the users. If the text is no longer valid when you achieve it, it is a goal: write it in the roadmap, with its measure. -->
-
-{what-changes-for-users}
+- **Users:** {user-groups-and-tasks}
+- **Problem:** {problem-and-effect}
+- **Intent:** {what-changes-for-users}
 
 ## Features
 

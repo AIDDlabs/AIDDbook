@@ -8,8 +8,8 @@ const rows = [
   {
     name: 'Start here',
     documents: [
-      { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'For people: understand it and start it' },
-      { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root: objective, limits, product, programming, and process' },
+      { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The root for people: understand it and start it' },
+      { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root for agents: objective, limits, product, programming, and process' },
     ],
   },
   {
@@ -34,11 +34,12 @@ const sizes = [
 ];
 ---
 
-<GroupGuide section="foundation" intro="Start with four documents. Two more appear when the project grows.">
+<GroupGuide section="foundation" intro="Start with four documents and a roadmap. Two more appear when the project grows.">
 <section id="foundation-documents" aria-labelledby="rows-title">
   <h2 id="rows-title">Start small</h2>
   <CardRows rows={rows} />
-  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files.</p>
+  <p class="muted">Write one goal in the <a href="AIDD-Tracking.html#roadmap">Roadmap</a> from the start.</p>
+  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files. In the same way, the section Use of the README can move to a manual, <code>MANUAL.md</code>. It is optional.</p>
   <DocumentBrowser documents={groupDocuments.foundation} />
 </section>
 <section id="size" aria-labelledby="size-title">

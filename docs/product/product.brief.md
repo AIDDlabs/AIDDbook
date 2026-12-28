@@ -6,17 +6,9 @@ AIDDbook is a practical guide to the AIDD framework. It helps people develop sof
 
 ## Context
 
-### Users
-
-People who develop software with AI agents, and the agents.
-
-### Problem
-
-An agent does not know the decisions of the project. People repeat them in each session, or the agent invents them.
-
-### Intent
-
-People and agents share the same context. People decide what to do and the limits. The agent chooses how.
+- **Users:** people who develop software with AI agents, and the agents.
+- **Problem:** an agent does not know the decisions of the project. People repeat them in each session, or the agent invents them.
+- **Intent:** people and agents share the same context. People decide what to do and the limits. The agent chooses how.
 
 ## Features
 
@@ -43,4 +35,4 @@ Use the [glossary](glossary.md) for the terms of the framework.
 
 ## User interface
 
-Follow the [Alberto Basalo design system](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md), and the [rules of the site](../programming/programming.blueprint.md#site).
+Follow the [Alberto Basalo design system](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md), and the [rules of the site](../programming/architecture.md#site).

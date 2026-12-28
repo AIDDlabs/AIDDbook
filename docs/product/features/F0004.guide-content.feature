@@ -32,6 +32,7 @@ Feature: Guide content
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
     And it tells that a goal leaves the Roadmap when it is met, and its result goes to the Changelog
+    And it tells how to write an item of the Board, and the maximum number of items
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -49,6 +50,9 @@ Feature: Guide content
     Then the first section has three rows of cards with the file names
     And the first row is README and AGENTS, the second is Playbook and Documents, and the third is Brief and Blueprint
     And it tells that a project starts with the first two rows, and that the third appears when the project grows
+    And it tells that a project also starts with a roadmap
+    And it tells that README is the root for people, and AGENTS is the root for agents
+    And it tells that the section Use of the README can move to an optional MANUAL.md
     And the AGENTS card names the objective, limits, product, programming, and process, and its link opens the preview on the same page
 
   @SC0022

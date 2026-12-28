@@ -1,11 +1,16 @@
-// Check the project documents: heading and purpose statement, length, local links, and unique IDs.
+// Check the project documents: heading and purpose statement, length of files and sections, local links, and unique IDs.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, posix } from 'node:path';
 
 const maxLines = 100;
+const maxSectionLines = 10;
 // These files grow with each release, so they have no line limit.
 const isCumulative = (file) => basename(file) === 'CHANGELOG.md';
+// These files always stay separate, so their sections have no limit.
+const hasFreeSections = (file) =>
+  /^(BOARD|ROADMAP|FINDINGS|CHANGELOG)\.md$|\.(spec|request)\.md$/.test(basename(file)) ||
+  /\/(archive|logs)\//.test(file);
 // The user of a template adds these targets.
 const templates = 'examples/templates/';
 const templateTargets = new Set([templates + 'LICENSE']);
@@ -41,6 +46,18 @@ function checkLength(file) {
 }
 
 const withoutCode = (text) => text.replace(/^```[\s\S]*?^```/gm, '');
+
+// Count the lines with text in each "## " section, without headings, comments, and code.
+function checkSections(file) {
+  if (hasFreeSections(file)) return;
+  const text = withoutCode(contents.get(file)).replace(/<!--[\s\S]*?-->/g, '');
+  for (const section of text.split(/^(?=## )/m).slice(1)) {
+    const [heading, ...lines] = section.split(/\r?\n/);
+    const count = lines.filter((line) => line.trim() && !/^#{1,6}\s/.test(line)).length;
+    if (count > maxSectionLines)
+      errors.push(`${file}: "${heading}" has ${count} lines, the limit is ${maxSectionLines}. Move it to its own file`);
+  }
+}
 
 function anchors(file) {
   const found = new Set();
@@ -92,7 +109,10 @@ function checkIds() {
   return owners.size;
 }
 
-for (const file of markdown) checkStart(file);
+for (const file of markdown) {
+  checkStart(file);
+  checkSections(file);
+}
 for (const file of contents.keys()) {
   checkLength(file);
   checkLinks(file);

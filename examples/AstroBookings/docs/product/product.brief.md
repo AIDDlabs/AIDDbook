@@ -8,17 +8,9 @@
 
 ## Context
 
-### Users
-Passengers book seats. Operators manage rockets and launches.
-
-### Problem
-A passenger can pay for a seat before operators know
-if enough people will book the flight.
-If the launch cannot go ahead, who needs a refund?
-
-### Intent
-Passengers book a seat and always know the status of their launch.
-No passenger loses money if a launch does not go ahead.
+- **Users:** passengers book seats. Operators manage rockets and launches.
+- **Problem:** a passenger can pay for a seat before operators know if enough people will book the flight.
+- **Intent:** passengers always know the status of their launch. They lose no money if it does not go ahead.
 
 ## Features
 
@@ -43,10 +35,11 @@ See the [roadmap](../../ROADMAP.md) for the goals and the planned features.
 
 ## Domain
 
-A rocket sets the seat capacity of each launch. Available seats are the capacity minus the booked seats.
-If people use a term in different ways, create a glossary and link it here.
+- A rocket sets the seat capacity of each launch.
+- Available seats are the capacity minus the booked seats.
+- If people use a term in different ways, create a glossary and link it here.
 
 ## User interface
 
-Always show the launch status as text. Color alone is not enough.
-If the interface needs more visual rules, create a design system and link it here.
+- Always show the launch status as text. Color alone is not enough.
+- If the interface needs more visual rules, create a design system and link it here.

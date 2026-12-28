@@ -18,18 +18,15 @@
 
 ## 1. Agree
 
-Does the change fit in the conversation? If it does, continue without a Spec.
-If it does not, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:
-
-- **Validate:** the analyst must approve the written change before the code.
-- **Delegate:** a different person, agent, or session does the work.
-- **Control:** the work has many parts, and people must see what is not complete.
-
-The agent proposes the answer in one sentence and continues. The user can correct it.
-The agent stops only if it thinks that the analyst must approve the change before the code.
-
-If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.
-Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
+- Does the change fit in the conversation? Continue without a Spec.
+- If it does not fit, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:
+  - **Validate:** the analyst must approve the written change before the code.
+  - **Delegate:** a different person, agent, or session does the work.
+  - **Control:** the work has many parts, and people must see what is not complete.
+- The agent proposes the answer in one sentence and continues. The user can correct it.
+- The agent stops only if it thinks that the analyst must approve the change before the code.
+- If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.
+- Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
 
 ## 2. Develop
 
@@ -47,9 +44,11 @@ Write in [FINDINGS.md](../../FINDINGS.md) only what you could not correct.
 
 ## 4. Deliver
 
-Close the Spec: archive or delete it. The Feature stays current.
-Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
-If the product does something new, add it to the [Brief](../product/product.brief.md). If a goal is discarded, delete it and give the reason in the commit. The team lead approves both changes.
-Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.
-Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.
-To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.
+- **Spec:** archive or delete it. The Feature stays current.
+- **Goal:** when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
+- **Discarded goal:** delete it, and give the reason in the commit. The team lead approves each change to the goals.
+- **New function:** add it to the [Brief](../product/product.brief.md).
+- **Commit:** use Conventional Commits, `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.
+- **Pull request:** open it against `main`, with the reason and the evidence.
+- **Merge:** wait for the approval of the team lead and for successful checks.
+- **Release:** set the version in the changelog and tag `main`. Then check sign-in and one booking in production.

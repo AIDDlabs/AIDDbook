@@ -31,5 +31,5 @@ See the [Blueprint](docs/programming/programming.blueprint.md).
 - `bun test` and `vp run build` pass.
 - Each Scenario that changed is checked, and the evidence names its ID.
 - A browser check of the changed functions passes.
-- The documents agree with the code: the Feature, the [changelog](CHANGELOG.md), the [board](BOARD.md), and the [findings](FINDINGS.md).
+- The documents agree with the code: the Feature, the [manual](MANUAL.md), the [changelog](CHANGELOG.md), the [board](BOARD.md), and the [findings](FINDINGS.md).
 - Your report tells what changed, the evidence, what you did not check, and each decision that the team lead must confirm.

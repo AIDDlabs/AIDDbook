@@ -20,18 +20,16 @@ AIDDbook is its own example. It follows its own [templates](../../examples/templ
 
 ## 1. Agree
 
-Does the change fit in the conversation? If it does, continue without a Spec.
-If it does not, write a Spec in `docs/programming/specs/` for one of these reasons:
-
-- **Validate:** the owner must approve the written change before the code.
-- **Delegate:** a different person, agent, or session does the work.
-- **Control:** the work has many parts, and people must see what is not complete.
-
-The agent proposes the answer in one sentence and continues. The owner can correct it.
-The agent stops only if it thinks that the owner must approve the change before the code. The next ID is `S0010`.
-
-If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
-Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
+- Does the change fit in the conversation? Continue without a Spec.
+- If it does not fit, write a Spec in `docs/programming/specs/` for one of these reasons:
+  - **Validate:** the owner must approve the written change before the code.
+  - **Delegate:** a different person, agent, or session does the work.
+  - **Control:** the work has many parts, and people must see what is not complete.
+- The agent proposes the answer in one sentence and continues. The owner can correct it.
+- The agent stops only if it thinks that the owner must approve the change before the code.
+- If the behavior that readers see changes, change the [Feature](../product/features/) before the code.
+- Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
+- The next ID is `S0010`.
 
 ## 2. Develop
 
@@ -49,16 +47,16 @@ Add `FINDINGS.md` in the root with the first problem that you cannot correct.
 
 ## 4. Deliver
 
-Close the Spec: move it to the [archive](../programming/specs/archive/README.md). The Feature stays current.
-Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
-If the product does something new, add it to the [Brief](../product/product.brief.md). If a goal is discarded, delete it and give the reason in the commit. The owner approves both changes.
-Use Conventional Commits: `type: result`. The commit gives the reason and the evidence. The owner approves each commit.
-
-To release, write the changes under `## Unreleased` in the changelog. After the owner approves, run the `release` script with the new version.
-One approval covers the full script: version, check, commit, push, tag, and publication. Projects use the tag as a fixed template source.
-
-- To test without a change, add `--dry-run`.
-- If the script stops after the commit, run it again with the same version. It continues.
+- **Spec:** move it to the [archive](../programming/specs/archive/README.md). The Feature stays current.
+- **Goal:** when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
+- **Discarded goal:** delete it, and give the reason in the commit. The owner approves each change to the goals.
+- **New function:** add it to the [Brief](../product/product.brief.md).
+- **Commit:** use Conventional Commits, `type: result`. Give the reason and the evidence. The owner approves each commit.
+- **Release:** write the changes under `## Unreleased` in the changelog. After the owner approves, run the `release` script with the new version.
+  - One approval covers the full script: version, check, commit, push, tag, and publication.
+  - To test without a change, add `--dry-run`.
+  - If the script stops after the commit, run it again with the same version. It continues.
+- **Tag:** do not move it. Projects use it as a fixed template source.
 
 ## History
 

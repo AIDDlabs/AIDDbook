@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Learn on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) that a project has two roots, one for people and one for agents, and that a manual is optional.
+- Learn on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html) how to write an item of the Board.
+- Read the steps Agree and Deliver as lists in the [Playbook template](examples/templates/docs/process/process.playbook.md). The context of the [Brief template](examples/templates/docs/product/product.brief.md) is also a list, as in AGENTS.md.
+- See a [manual](examples/AstroBookings/MANUAL.md) in AstroBookings.
+
 ## 1.3.0 · 2026-12-28
 
 - Start with fewer documents. [AGENTS.md](examples/templates/AGENTS.md) is now the root, with Limits, Product, Programming, and Process. The Brief and the Blueprint appear only when their section has more than 10 lines.

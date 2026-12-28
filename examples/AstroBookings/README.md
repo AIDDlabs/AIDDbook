@@ -9,6 +9,11 @@
 > [!NOTE]
 > This example contains project documents only. The team uses a simulator for payments and refunds.
 
+## Use
+
+Passengers book a seat and follow their launch. Operators prepare the launches.
+See the [manual](MANUAL.md).
+
 ## Start here
 
 The team starts the web client with `vp run dev`.

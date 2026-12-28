@@ -21,21 +21,17 @@
 
 ## 1. Agree
 
-Does the change fit in the conversation? If it does, continue without a Spec.
-If it does not, write a Spec in `docs/programming/specs/` for one of these reasons:
-
-- **Validate:** {approver} must approve the written change before the code.
-- **Delegate:** a different person, agent, or session does the work.
-- **Control:** the work has many parts, and people must see what is not complete.
-
-The agent proposes the answer in one sentence and continues. The user can correct it.
-The agent stops only if it thinks that {approver} must approve the change before the code.
-
-If the behavior changes, change its file in `docs/product/features/` before the code. If a Scenario contradicts the change, tell {owner}.
+- Does the change fit in the conversation? Continue without a Spec.
+- If it does not fit, write a Spec in `docs/programming/specs/` for one of these reasons:
+  - **Validate:** {approver} must approve the written change before the code.
+  - **Delegate:** a different person, agent, or session does the work.
+  - **Control:** the work has many parts, and people must see what is not complete.
+- The agent proposes the answer in one sentence and continues. The user can correct it.
+- The agent stops only if it thinks that {approver} must approve the change before the code.
+- If the behavior changes, change its file in `docs/product/features/` before the code. If a Scenario contradicts the change, tell {owner}.
+- Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
 
 <!-- Feature files are recommended. Without one, write the behavior in EARS in the Spec, and keep that Spec current. -->
-
-Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
 
 ## 2. Develop
 
@@ -53,9 +49,11 @@ Write in `FINDINGS.md` only what you could not correct. Create the file if it do
 
 ## 4. Deliver
 
-Close the Spec: archive or delete it. The Feature stays current.
-Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in `CHANGELOG.md`, in the same commit.
-If the product does something new, add it to [Product](../../AGENTS.md#product). If a goal is discarded, delete it and give the reason in the commit. {owner} approves both changes.
-Use Conventional Commits: `type(scope): result (id)`. The ID is a Spec or a Scenario, if there is one. The commit or the pull request gives the reason and the evidence. Do not copy them to a different document.
-Get approval from {reviewer} before integration.
-To release, follow {release-procedure}. Deploy with {deployment-procedure}, then check {release-target}.
+- **Spec:** archive or delete it. The Feature stays current.
+- **Goal:** when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in `CHANGELOG.md`, in the same commit.
+- **Discarded goal:** delete it, and give the reason in the commit. {owner} approves each change to the goals.
+- **New function:** add it to [Product](../../AGENTS.md#product).
+- **Commit:** use Conventional Commits, `type(scope): result (id)`. The ID is a Spec or a Scenario, if there is one.
+- **Evidence:** the commit or the pull request gives the reason and the evidence. Do not copy them to a different document.
+- **Integration:** get approval from {reviewer} first.
+- **Release:** follow {release-procedure}. Deploy with {deployment-procedure}, then check {release-target}.
