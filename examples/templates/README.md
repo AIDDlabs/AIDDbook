@@ -21,7 +21,7 @@
 <!-- Change the status implemented to done if the verification passed, and archive the Spec without other changes. If it did not pass, use approved. -->
 <!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to BOARD.md and FINDINGS.md. -->
 <!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
-<!-- From AIDD version 1: keep the Brief and the Blueprint if they have more than 10 lines. In AGENTS.md, replace Context with Product, Programming, and Process, and move Done into Process. -->
+<!-- From AIDD version 1.2 or earlier: keep the Brief and the Blueprint if they have more than 10 lines. In AGENTS.md, replace Context with Product, Programming, and Process, and move Done into Process. -->
 <!-- Then add docs/process/documents.md. It replaces the table of facts in the Playbook. -->
 
 <!-- 3. WRITING -->

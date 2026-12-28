@@ -9,7 +9,7 @@
 - See the rule in [AstroBookings](examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
 - Tell users how to do each task in the section Use of the [README template](examples/templates/README.md). If it grows, it moves to `MANUAL.md`. It is optional.
 - Close each goal in the same way: it leaves the [roadmap](examples/templates/ROADMAP.md) and its result goes to the [changelog](examples/templates/CHANGELOG.md), in the same commit. The Playbook has this rule in the step Deliver.
-- Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md).
+- Move a project from version 1.2 or earlier with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.
 - Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.
 - Delegate a task with a mention in NEXT. The [Playbook template](examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.

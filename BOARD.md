@@ -5,9 +5,8 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are preparing version 2.0.0: the board, and documents that grow with the project. Do these tasks in order of priority.
+> We are testing the adoption of version 1.3.0. Do these tasks in order of priority.
 
-- `@alberto`: Review the branch `feat/S0009-organic-documents`, and approve its merge and the release 2.0.0. It includes `feat/board`.
 - `@alberto`: Test the adoption prompt in a new project.
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
 
