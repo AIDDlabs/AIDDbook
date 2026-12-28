@@ -26,5 +26,5 @@
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: Implemented [S0009](docs/programming/specs/S0009.organic-documents.spec.md): the documents start in `AGENTS.md`, and grow with the project. Corrected the rules after the test in Astro-beat.
+- `@claude`: Completed [S0009](docs/programming/specs/archive/S0009.organic-documents.spec.md): the documents start in `AGENTS.md`, and grow with the project. Tested the adoption in Astro-beat with a different agent.
 - `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([findings](FINDINGS.md)).
