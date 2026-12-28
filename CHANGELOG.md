@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.3.0 · 2026-12-28
 
 - Start with fewer documents. [AGENTS.md](examples/templates/AGENTS.md) is now the root, with Limits, Product, Programming, and Process. The Brief and the Blueprint appear only when their section has more than 10 lines.
 - Know when a section gets its own file, and when it returns, in the new [document rules](examples/templates/docs/process/documents.md). They also contain the table that tells where to write each fact, which was in the Playbook.
