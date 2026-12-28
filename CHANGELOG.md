@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.3.1 · 2026-12-28
 
 - Learn on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) that a project has two roots, one for people and one for agents, and that a manual is optional.
 - Learn on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html) how to write an item of the Board.
