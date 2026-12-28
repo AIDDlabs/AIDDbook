@@ -4,20 +4,16 @@
 
 ## Board
 
-[BOARD.md](../../BOARD.md) tells who does what now. People and agents share it. Update it in each of these moments, and do not wait for the end:
+[BOARD.md](../../BOARD.md) tells who does what now. People and agents share it. Update it in each of these moments:
 
-| When | What to do |
-|---|---|
-| You start | Read the latest version. Compare it with Git, and correct your items if they are not current. |
-| You finish a step | Write the result in LAST and the subsequent step in NEXT. |
-| You cannot continue | Move the task to BLOCK, and write the cause. |
-| A person must decide | Write it in QUESTION, and mention that person. Remove it when you have the answer. |
-| A different person or agent must do a task | Add the task to NEXT, and mention who must do it. |
-| You commit | Include it in the commit, with the state after the commit. |
-
-- Write each item in one line: `@name: task`. Put the tasks in NEXT in order of priority.
-- Change only your items. Keep the items of other people and agents.
-- Write a maximum of 5 items in each section, and 3 in LAST. LAST has only the last result of each person or agent.
+- **You start:** read the latest version. Compare it with Git, and correct your items.
+- **You finish a step:** write the result in LAST and the subsequent step in NEXT.
+- **You cannot continue:** move the task to BLOCK, and write the cause.
+- **A person must decide:** write it in QUESTION, and mention that person. Remove it when you have the answer.
+- **A different person or agent must do a task:** add it to NEXT, and mention who must do it.
+- **You commit:** include the board, with the state after the commit.
+- Write each item in one line: `` `@name`: task ``. Change only your items.
+- Write a maximum of 5 items in each section, and 3 in LAST: the last result of each person or agent.
 - Too many items? Move a goal to [ROADMAP.md](../../ROADMAP.md), a problem to [FINDINGS.md](../../FINDINGS.md), and an agreement to a Spec.
 
 ## 1. Agree
@@ -33,19 +29,7 @@ The agent proposes the answer in one sentence and continues. The user can correc
 The agent stops only if it thinks that the analyst must approve the change before the code.
 
 If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.
-
-### Write each fact in one place
-
-If someone breaks a rule in six months, is that a fault? If it is not, the rule is temporary: write it in the Spec, in EARS.
-If it is, the rule must last. Write it one time, in its place:
-
-| Fact | Place | Recommended syntax |
-|---|---|---|
-| For whom, and why | Description of the [Feature](../product/features/) | User story |
-| Business rule | `Rule` in the Feature | RuleSpeak |
-| One case | Scenario in the Feature | Given, When, Then |
-| Limit of the system | [Blueprint](../programming/programming.blueprint.md) | EARS |
-| Selection between alternatives | [Blueprint](../programming/programming.blueprint.md) | Context, decision, consequence |
+Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).
 
 ## 2. Develop
 

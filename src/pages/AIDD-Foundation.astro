@@ -9,25 +9,45 @@ const rows = [
     name: 'Start here',
     documents: [
       { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'For people: understand it and start it' },
-      { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'For agents: objective, context, limits, and done' },
+      { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root: objective, limits, product, programming, and process' },
     ],
   },
   {
-    name: 'Decisions',
+    name: 'Work',
+    documents: [
+      { name: 'Playbook', file: 'process.playbook.md', href: '#playbook', description: 'How do we change it?', detail: 'Agree, develop, verify, and deliver' },
+      { name: 'Documents', file: 'documents.md', href: '#documents', description: 'Where do we write it?', detail: 'Structure, size, and the place of each fact' },
+    ],
+  },
+  {
+    name: 'When the project grows',
     documents: [
       { name: 'Brief', file: 'product.brief.md', href: '#brief', description: 'What do we build, and why?', detail: 'Users, problem, and features' },
       { name: 'Blueprint', file: 'programming.blueprint.md', href: '#blueprint', description: 'How do we build it?', detail: 'Technology, architecture, and limits' },
-      { name: 'Playbook', file: 'process.playbook.md', href: '#playbook', description: 'How do we change it?', detail: 'Agree, develop, verify, and deliver' },
     ],
   },
 ];
+const sizes = [
+  { name: 'More than 10 lines', description: 'The section moves to its own file. Its parent keeps a summary and a link.' },
+  { name: '5 to 10 lines', description: 'The content stays where it is.' },
+  { name: 'Fewer than 5 lines', description: 'The file can return to its parent, if it has only one.' },
+];
 ---
 
-<GroupGuide section="foundation" intro="Five documents: two to start, three for the decisions.">
-<section id="five-documents" aria-labelledby="rows-title">
-  <h2 id="rows-title">Start and decide</h2>
+<GroupGuide section="foundation" intro="Start with four documents. Two more appear when the project grows.">
+<section id="foundation-documents" aria-labelledby="rows-title">
+  <h2 id="rows-title">Start small</h2>
   <CardRows rows={rows} />
-  <p class="muted">README and AGENTS link to the three decisions. People and agents read the same ones.</p>
+  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files.</p>
   <DocumentBrowser documents={groupDocuments.foundation} />
+</section>
+<section id="size" aria-labelledby="size-title">
+  <h2 id="size-title">When does a section get its own file?</h2>
+  <dl class="tiles steps">
+    {sizes.map(({ name, description }) => (
+      <div class="tile"><dt>{name}</dt><dd>{description}</dd></div>
+    ))}
+  </dl>
+  <p class="muted">A file has a maximum of 100 lines. See all the rules in <a href="#documents">Documents</a>.</p>
 </section>
 </GroupGuide>

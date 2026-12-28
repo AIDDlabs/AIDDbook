@@ -2,6 +2,8 @@
 
 > This brief defines who uses {product-name} and what the product must do.
 
+<!-- Create this file only when the section Product of AGENTS.md has more than 10 lines. Keep a summary and a link there. -->
+
 {product-description}
 
 ## Context

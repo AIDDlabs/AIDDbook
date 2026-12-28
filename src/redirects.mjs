@@ -53,7 +53,12 @@ export const movedSections = {
     '#readme': foundation['#readme'],
     '#agents': foundation['#agents'],
   },
-  foundation: { '#project': types, '#framework': board, '#agent-needs': foundation['#agents'] },
+  foundation: {
+    '#five-documents': 'AIDD-Foundation.html#foundation-documents',
+    '#project': types,
+    '#framework': board,
+    '#agent-needs': foundation['#agents'],
+  },
   tracking: { '#session': board, '#verification-report': board },
   change: { '#verification': steps, '#agent-needs': foundation['#agents'], '#verification-report': board },
 };

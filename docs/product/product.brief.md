@@ -24,8 +24,8 @@ What AIDDbook does today:
 
 - [Public guide](features/F0001.public-guide.feature): what AIDD is, how to adopt it, the repository layout, and the shared menu.
 - [Document catalog](features/F0002.document-catalog.feature): the purpose and the path of each document.
-- [Guide content](features/F0004.guide-content.feature): Foundation, Changes, and Tracking, with one page for each group of documents.
-  It shows what agents need, when a change needs a Spec, and how to verify results.
+- [Guide content](features/F0004.guide-content.feature): Foundation and Tracking, with previews of each document.
+- [Changes guide](features/F0006.changes-guide.feature): when a change needs a Spec, and how to verify results.
 - [Release](features/F0005.release.feature): one command checks, publishes, and compares the public site.
 - [Templates](../../examples/templates/) that agents adopt in a new or existing project. The instructions are in comments.
   They are the written framework, and AIDDbook uses them for its own maintenance.

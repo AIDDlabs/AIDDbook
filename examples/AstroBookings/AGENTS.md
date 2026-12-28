@@ -1,28 +1,32 @@
 # AstroBookings — Agent instructions
 
-> AstroBookings must let passengers book a seat without help from an operator. Choose how to reach this objective within the limits below.
-
-## Context
-
-Read [BOARD.md](BOARD.md) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.
-
-- [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
-- [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
-- [Features](docs/product/features/): the behavior contract.
-- [Specs](docs/programming/specs/): temporary agreements for changes that do not fit in a conversation.
-- [Findings](FINDINGS.md): open problems, risks, and debt.
+> AstroBookings must let passengers book a seat without help from an operator. Choose how to reach this objective within the limits below. Read the [board](BOARD.md) first.
 
 ## Limits
 
-The team lead sets the objective, the priorities, and the limits. You choose how, and give evidence. Ask when a limit applies.
-
+- The team lead sets the objective, the priorities, and the limits. You choose how, and give evidence.
 - Use only the payment simulator. Do not enter real payment data.
 - Get approval from the team lead before you merge, release, or change the database schema.
 - Get approval before you go out of the scope in the Brief.
 - Do not write code for a Spec in `draft`. Only the analyst changes its status to `approved`.
-- Write all documents in English ASD-STE100 (Simplified Technical English).
 
-## Done
+## Product
+
+Passengers book seats on rocket launches, and operators manage rockets and launches.
+See the [Brief](docs/product/product.brief.md).
+
+## Programming
+
+A static web client calls an API that keeps the booking rules, with a PostgreSQL database and a payment simulator.
+See the [Blueprint](docs/programming/programming.blueprint.md).
+
+## Process
+
+- Follow the [Playbook](docs/process/process.playbook.md) in each change.
+- Follow the [document rules](docs/process/documents.md) when you write a document.
+- Read the open problems, risks, and debt in the [findings](FINDINGS.md).
+
+### Done
 
 - `bun test` and `vp run build` pass.
 - Each Scenario that changed is checked, and the evidence names its ID.

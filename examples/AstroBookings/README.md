@@ -15,6 +15,6 @@ The team starts the web client with `vp run dev`.
 
 - Read the [product brief](docs/product/product.brief.md).
 - Check the [technical blueprint](docs/programming/programming.blueprint.md).
-- Follow the [playbook](docs/process/process.playbook.md) and the [agent instructions](AGENTS.md).
+- Follow the [playbook](docs/process/process.playbook.md), the [document rules](docs/process/documents.md), and the [agent instructions](AGENTS.md).
 - Read the [board](BOARD.md) to see the open work, and the [findings](FINDINGS.md) to see the open problems.
 - See the goals in the [Roadmap](ROADMAP.md).

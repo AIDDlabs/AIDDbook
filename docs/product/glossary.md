@@ -21,9 +21,7 @@ Example: "`SC0020` is a Scenario of the Feature `F0004`."
 ## Documents
 
 ### Foundation document
-A document that you need to start, and before each change. It is the minimum in a new project and in a legacy project.
-
-Example: "The Brief is a foundation document."
+A document with the context that stays. The Brief and the Blueprint appear when their sections in `AGENTS.md` have more than 10 lines.
 
 ### Tracking document
 A required document that starts when it is necessary, and changes frequently.
@@ -33,9 +31,5 @@ Example: "`FINDINGS.md` starts with the first problem that stays open."
 ### Change document
 A document that a change needs: a Feature or a Spec.
 
-Example: "The Spec closes when the change is delivered. The Feature stays."
-
 ### Optional document
 All other documents. They have no template, and the user decides their name, place, and format.
-
-Example: "A design system is optional. It can help when the product has a user interface."

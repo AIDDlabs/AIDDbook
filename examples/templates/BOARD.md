@@ -2,20 +2,33 @@
 
 > See who does what now in {project-name}. This is the current state, and not a history.
 
-<!-- Start each line with a mention of a person or an agent. Keep a section empty if it has no items. The Playbook tells when to update this file. -->
+<!-- Start each line with a mention, as code. Keep the note of a section that has no items. The Playbook tells when to update this file. -->
+<!-- The note of NEXT tells the context of the work. Change it when the goal of the work changes. -->
 
 ## NEXT
 
-- @{assignee}: {next-action}
+> [!IMPORTANT]
+> We are working on {current-goal}. Do these tasks in order of priority.
+
+- `@{assignee}`: {next-action}
 
 ## BLOCK
 
-- @{assignee}: {blocked-task-and-cause}
+> [!CAUTION]
+> These tasks cannot continue. Each one tells the cause.
+
+- `@{assignee}`: {blocked-task-and-cause}
 
 ## QUESTION
 
-- @{person-who-decides}: {question}
+> [!WARNING]
+> A person must decide. The work waits for the answer.
+
+- `@{person-who-decides}`: {question}
 
 ## LAST
 
-- @{author}: {last-result}
+> [!TIP]
+> The last result of each person or agent.
+
+- `@{author}`: {last-result}

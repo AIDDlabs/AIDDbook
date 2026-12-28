@@ -43,7 +43,7 @@ bun run dev
 
 - [Brief](docs/product/product.brief.md) for the users, the problem, and the features.
 - [Blueprint](docs/programming/programming.blueprint.md) for site architecture.
-- [Playbook](docs/process/process.playbook.md) to make a change.
+- [Playbook](docs/process/process.playbook.md) to make a change, and the [document rules](docs/process/documents.md) to write a document.
 - [Roadmap](ROADMAP.md) for the planned goals.
 
 ## Links
