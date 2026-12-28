@@ -6,7 +6,7 @@ Feature: Document catalog
   Scenario: The home page tree shows the catalog paths
     Given a reader is on the home page
     When the reader opens the repository layout
-    Then the tree shows the 11 distinct paths from the Catalog
+    Then the tree shows the 12 distinct paths from the Catalog
     And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, BOARD.md, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
     And the tree shows no optional document
@@ -35,7 +35,7 @@ Feature: Document catalog
       | Programming | Foundation | 1     |
       | Programming | Tracking   | 0     |
       | Programming | Change     | 1     |
-      | Process     | Foundation | 1     |
+      | Process     | Foundation | 2     |
       | Process     | Tracking   | 3     |
       | Process     | Change     | 0     |
 
@@ -48,18 +48,20 @@ Feature: Document catalog
     And it has no link to a template or to an example
 
   @SC0030
-  Scenario: Know when a tracking document starts
+  Scenario: Know when a document starts
     When a reader opens the Catalog
     And selects Tracking as the group
     Then ROADMAP.md, FINDINGS.md, BOARD.md, and CHANGELOG.md appear
     And each one tells what starts it
+    When the reader selects Foundation as the group
+    Then only product.brief.md and programming.blueprint.md tell what starts them: more than 10 lines in AGENTS.md
 
   @SC0012
   Scenario: Reset the area filter
     Given the reader filters by Foundation and Product
     Then only product.brief.md appears
     When the reader clears the area filter
-    Then the three foundation documents and two entry points appear
+    Then the four foundation documents with an area and two entry points appear
     And neither entry point has an area
     When the reader clears all filters
-    Then all 11 entries appear once each
+    Then all 12 entries appear once each

@@ -8,7 +8,8 @@ Feature: Guide content
     Given a reader opens the AIDDbook repository README
     Then the public guide link opens the site
     And the project templates link opens the templates on GitHub
-    And README.md and AGENTS.md link to the Brief, Blueprint, and Playbook
+    And README.md links to the Brief, Blueprint, and Playbook
+    And AGENTS.md links to them from its sections Product, Programming, and Process
     And README.md shows badges for the latest release tag, the license, and the public guide
     And the Scope section of the Brief links to the roadmap in both example folders
 
@@ -19,10 +20,10 @@ Feature: Guide content
     And it shows previews of <documents> in this order
 
     Examples:
-      | group      | question                  | documents                                  |
-      | Foundation | What do I need to start?  | README, AGENTS, Brief, Blueprint, Playbook |
-      | Changes    | How do I make a change?   | Spec, Feature                              |
-      | Tracking   | Where are we?             | ROADMAP, BOARD, FINDINGS, CHANGELOG        |
+      | group      | question                 | documents                                             |
+      | Foundation | What do I need to start? | README, AGENTS, Playbook, Documents, Brief, Blueprint |
+      | Changes    | How do I make a change?  | Spec, Feature                                         |
+      | Tracking   | Where are we?            | ROADMAP, BOARD, FINDINGS, CHANGELOG                   |
 
   @SC0033
   Scenario: Know what each tracking document tells
@@ -41,49 +42,13 @@ Feature: Guide content
     When the reader selects "Template"
     Then GitHub opens the Catalog template for that document
 
-  @SC0020
-  Scenario: Know when a change needs a Spec
-    Given a reader opens Changes from the menu
-    Then the page asks one question: does the change fit in the conversation?
-    And it tells to make the change without a Spec if the answer is yes
-    And it shows three reasons to write a Spec: validate, delegate, and control
-    And it tells that the agent proposes the answer and the user can correct it
-
-  @SC0034
-  Scenario: Know the two documents of a change
-    Given a reader opens Changes from the menu
-    Then the first section tells that the Spec is what changes now, and the Feature is how the product must behave
-    And it tells that the Spec is temporary, and the Feature stays
-    And it tells how the two documents are related, and its cards select the preview below them
-
-  @SC0026
-  Scenario: Approve a change before the code
-    Given a reader opens Changes from the menu
-    Then it tells what draft, approved, and done mean, and names no role
-    And it tells that no code starts in draft
-    And it tells that the approval of a Spec includes the Scenarios that the Spec names
-    And a link opens the Spec preview on the same page
-
-  @SC0027
-  Scenario: Know which document stays after the delivery
-    Given a reader opens Changes from the menu
-    Then the page shows the Spec and the Feature in the four steps of the Playbook: Agree, Develop, Verify, and Deliver
-    And the Feature changes before the code
-    And the Spec closes after verification, to archive or delete
-    And the Feature stays current, to find regressions
-
-  @SC0028
-  Scenario: Specify behavior without a Feature
-    Given a reader opens Changes from the menu
-    Then the page tells that Features are recommended
-    And it tells to write the behavior in EARS in the Spec if there is no Feature
-    And it tells that this Spec stays as the living document
-
   @SC0021
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu
-    Then the first section has two rows of cards with the file names: README and AGENTS, then Brief, Blueprint, and Playbook
-    And the AGENTS card names the objective, context, limits, and done, and its link opens the preview on the same page
+    Then the first section has three rows of cards with the file names
+    And the first row is README and AGENTS, the second is Playbook and Documents, and the third is Brief and Blueprint
+    And it tells that a project starts with the first two rows, and that the third appears when the project grows
+    And the AGENTS card names the objective, limits, product, programming, and process, and its link opens the preview on the same page
 
   @SC0022
   Scenario: Record an open problem
@@ -91,5 +56,14 @@ Feature: Guide content
     Then the page tells that a problem that stays open goes to the Findings
     And links open the BOARD.md and FINDINGS.md previews on the same page
     And the BOARD.md preview shows NEXT, BLOCK, QUESTION, and LAST
-    And each item mentions a person or an agent
+    And each section starts with a GitHub note
+    And each item starts with a mention of a person or an agent, written as code
     And each section has 0 to 5 items, and LAST has 0 to 3
+
+  @SC0035
+  Scenario: Know when a section gets its own file
+    Given a reader opens Foundation from the menu
+    Then the page tells that a section with more than 10 lines moves to its own file
+    And it tells that the parent keeps a summary and a link
+    And it tells that a file with fewer than 5 lines can return to its only parent
+    And it tells that a file has a maximum of 100 lines
