@@ -46,5 +46,5 @@
 
 - `{verification-command}` passes.
 - Each Scenario that changed is checked, and the evidence names its ID.
-- The documents agree with the code: the Feature, `CHANGELOG.md`, `BOARD.md`, and `FINDINGS.md`.
+- The documents agree with the code: the Feature, the manual, `CHANGELOG.md`, `BOARD.md`, and `FINDINGS.md`.
 - Your report tells what changed, the evidence, what you did not check, and each decision that {owner} must confirm.

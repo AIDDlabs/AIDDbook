@@ -7,6 +7,7 @@
 - Start with fewer documents. [AGENTS.md](examples/templates/AGENTS.md) is now the root, with Limits, Product, Programming, and Process. The Brief and the Blueprint appear only when their section has more than 10 lines.
 - Know when a section gets its own file, and when it returns, in the new [document rules](examples/templates/docs/process/documents.md). They also contain the table that tells where to write each fact, which was in the Playbook.
 - See the rule in [AstroBookings](examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
+- Tell users how to do each task in the section Use of the [README template](examples/templates/README.md). If it grows, it moves to `MANUAL.md`. It is optional.
 - Close each goal in the same way: it leaves the [roadmap](examples/templates/ROADMAP.md) and its result goes to the [changelog](examples/templates/CHANGELOG.md), in the same commit. The Playbook has this rule in the step Deliver.
 - Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.

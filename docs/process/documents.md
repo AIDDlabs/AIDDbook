@@ -4,8 +4,8 @@
 
 ## Structure
 
-- `AGENTS.md` is the root. It always has an introduction, Limits, Product, Programming, and Process.
-- `README.md` stays separate, because it is for people.
+- `AGENTS.md` is the root for agents. It always has an introduction, Limits, Product, Programming, and Process.
+- `README.md` is the root for people. Its section Use tells how to do each task, and does not repeat the rules of the Features.
 - Add your own sections only in Product, Programming, or Process.
 
 | Section | File, when it leaves its parent |
@@ -13,7 +13,8 @@
 | Product | `docs/product/product.brief.md` |
 | Programming | `docs/programming/programming.blueprint.md` |
 | Process | `docs/process/process.playbook.md` |
-| A section of these files | `{section}.md`, in the same folder |
+| Use, in the README | `MANUAL.md` |
+| A section of these files | `{section}.md`, in the same folder. For the manual, in `docs/manual/` |
 
 ## Grow and shrink
 

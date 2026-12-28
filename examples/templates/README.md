@@ -7,7 +7,7 @@
 <!-- Add BOARD.md, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
 <!-- Add a Feature for each main behavior. Features are recommended. Add a Spec only when a change does not fit in the conversation. -->
 <!-- All other documents are optional, and they have no template. The user decides their name, place, and format. Propose one only if it helps: -->
-<!-- a glossary, if people use a term in different ways. A design system, if there is a user interface. An entity-relationship diagram, if rules connect several entities. -->
+<!-- a manual, if users do several tasks: start with the section Use of this file. A glossary, if people use a term in different ways. A design system, if there is a user interface. An entity-relationship diagram, if rules connect several entities. -->
 <!-- An architecture diagram, if several components exchange data. An ADR, if a technical decision must last. -->
 
 <!-- 2. EXISTING PROJECT -->
@@ -44,6 +44,12 @@
 2. Run `{install-command}`.
 3. Run `{start-command}`.
 4. Check that {expected-result}.
+
+## Use
+
+<!-- Optional. Write one task in each item, in the words of the user. More than 10 lines? Move them to MANUAL.md, and keep one line of summary and one line with the link. -->
+
+- **{user-task}:** {steps-and-result}
 
 ## Project documents
 
