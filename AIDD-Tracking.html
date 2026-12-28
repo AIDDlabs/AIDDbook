@@ -6,7 +6,7 @@
     <title>AIDD · Tracking</title>
     <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css">
-    <script>(function(){const moved = {"#verification-report":"AIDD-Tracking.html#session"};
+    <script>(function(){const moved = {"#session":"AIDD-Tracking.html#board","#verification-report":"AIDD-Tracking.html#board"};
 if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
     <script>
       (() => {
@@ -104,13 +104,13 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
             <small data-astro-cid-57wxc5lc>Goals in order, each with a measure</small>
           </dd>
         </div><div class="tile" data-astro-cid-57wxc5lc>
-          <dt data-astro-cid-57wxc5lc>Session</dt>
+          <dt data-astro-cid-57wxc5lc>Board</dt>
           <dd data-astro-cid-57wxc5lc>
-            <a href="#session" data-document="session" data-astro-cid-57wxc5lc>
-              <code data-astro-cid-57wxc5lc>SESSION.<wbr data-astro-cid-57wxc5lc>txt<wbr data-astro-cid-57wxc5lc></code>
+            <a href="#board" data-document="board" data-astro-cid-57wxc5lc>
+              <code data-astro-cid-57wxc5lc>BOARD.<wbr data-astro-cid-57wxc5lc>md<wbr data-astro-cid-57wxc5lc></code>
             </a>
             <span data-astro-cid-57wxc5lc>What is in progress</span>
-            <small data-astro-cid-57wxc5lc>The state now, to continue at any time</small>
+            <small data-astro-cid-57wxc5lc>Who does what now, people and agents</small>
           </dd>
         </div>
     </dl>
@@ -138,7 +138,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
         </div>
     </dl>
   </div>
-  <p class="muted">A goal of the Roadmap becomes work in the Session. The result goes to the Changelog. A problem that stays open goes to the Findings.</p>
+  <p class="muted">A goal of the Roadmap becomes work on the Board. When the goal is met, it leaves the Roadmap, and its result goes to the Changelog. A problem that stays open goes to the Findings.</p>
   <div>
   <div class="document-previews">
     <section class="document-preview" id="roadmap" tabindex="-1" data-preview aria-labelledby="preview-roadmap">
@@ -155,7 +155,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
           <div class="preview-file"><code>ROADMAP.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for ROADMAP.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Roadmap</span>
 <span class></span>
-<span class="syntax-note">&gt; See which goals the team wants to meet for AstroBookings.</span>
+<span class="syntax-note">&gt; See which goals the team wants to meet for AstroBookings. A goal that is met leaves this file, and its result goes to the [changelog](CHANGELOG.md).</span>
 <span class></span>
 <span class="syntax-heading">## Now</span>
 <span class></span>
@@ -189,42 +189,52 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
               <a href="https://www.romanpichler.com/downloads/tools/GO-Product-Roadmap-with-Checklist.pdf">Roman Pichler’s GO Product Roadmap (PDF)</a>.
               Number the goals by priority. The GitHub notes give a color to each horizon.
             </p>
-        </section><section class="document-preview" id="session" tabindex="-1" data-preview aria-labelledby="preview-session">
+        </section><section class="document-preview" id="board" tabindex="-1" data-preview aria-labelledby="preview-board">
           <div class="preview-header">
             <div>
               <p class="preview-context">AstroBookings example</p>
-              <h2 id="preview-session">Session</h2>
+              <h2 id="preview-board">Board</h2>
             </div>
             <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/SESSION.txt" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/SESSION.txt" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/BOARD.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/BOARD.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <div class="preview-file"><code>SESSION.txt</code><span>Plain text</span></div>
-          <pre tabindex="0" aria-label="Example for SESSION.txt"><code><span class>Session state</span>
-<span class>=============</span>
+          <div class="preview-file"><code>BOARD.md</code><span>Markdown</span></div>
+          <pre tabindex="0" aria-label="Example for BOARD.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Board</span>
 <span class></span>
-<span class>The state now, and not a history. Overwrite it: 0 to 3 items in each section.</span>
-<span class>A session can stop at any time, so write each item when you know it.</span>
-<span class>More items? Move a goal to ROADMAP.md, a problem to FINDINGS.md, and an agreement to a Spec.</span>
+<span class="syntax-note">&gt; See who does what now in AstroBookings. This is the current state, and not a history.</span>
 <span class></span>
-<span class="syntax-keyword">NEXT</span>
-<span class>----</span>
-<span class>- Implement S0010 (approved): use the available seats from the launch API in the launch card.</span>
-<span class>- Run SC0003. Check that a full launch shows &quot;Sold out&quot;. Then archive S0010 and remove its finding.</span>
+<span class="syntax-heading">## NEXT</span>
 <span class></span>
-<span class="syntax-keyword">LAST</span>
-<span class>----</span>
-<span class>- Release 1.2.0 corrected the sign-in error (SC0001).</span>
+<span class="syntax-note">&gt; [!IMPORTANT]</span>
+<span class="syntax-note">&gt; We are correcting the launch card. Do these tasks in order of priority.</span>
 <span class></span>
-<span class="syntax-keyword">BLOCK</span>
-<span class>-----</span>
-<span class>- None.</span>
+<span class>- `@web-agent`: Implement S0010 (approved). Use the available seats from the launch API in the launch card.</span>
+<span class>- `@tester`: Run SC0003 after S0010. Check that a full launch shows &quot;Sold out&quot;.</span>
 <span class></span>
-<span class="syntax-keyword">QUESTION</span>
-<span class>--------</span>
-<span class>- What message should passengers see if sign-in fails?</span>
-<span class>- Analyst: how many sign-in attempts can one IP address make in one minute? Add the answer to F0001.</span></code></pre>
+<span class="syntax-heading">## BLOCK</span>
+<span class></span>
+<span class="syntax-note">&gt; [!CAUTION]</span>
+<span class="syntax-note">&gt; These tasks cannot continue. Each one tells the cause.</span>
+<span class></span>
+<span class>- `@api-agent`: Add a limit of sign-in attempts to F0001. The analyst must give the number first.</span>
+<span class></span>
+<span class="syntax-heading">## QUESTION</span>
+<span class></span>
+<span class="syntax-note">&gt; [!WARNING]</span>
+<span class="syntax-note">&gt; A person must decide. The work waits for the answer.</span>
+<span class></span>
+<span class>- `@analyst`: How many sign-in attempts can one IP address make in one minute?</span>
+<span class>- `@analyst`: What message should passengers see if sign-in fails?</span>
+<span class></span>
+<span class="syntax-heading">## LAST</span>
+<span class></span>
+<span class="syntax-note">&gt; [!TIP]</span>
+<span class="syntax-note">&gt; The last result of each person or agent.</span>
+<span class></span>
+<span class>- `@api-agent`: Release 1.2.0 corrected the sign-in error (SC0001).</span>
+<span class>- `@tester`: SC0003 failed. A full launch shows &quot;Book a seat&quot; (FINDINGS.md).</span></code></pre>
           
         </section><section class="document-preview" id="findings" tabindex="-1" data-preview aria-labelledby="preview-findings">
           <div class="preview-header">
@@ -284,7 +294,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
           <div class="preview-file"><code>CHANGELOG.md</code><span>Markdown</span></div>
           <pre tabindex="0" aria-label="Example for CHANGELOG.md"><code><span class="syntax-heading syntax-title"># AstroBookings — Changelog</span>
 <span class></span>
-<span class="syntax-note">&gt; Each entry describes a change that affects users of AstroBookings.</span>
+<span class="syntax-note">&gt; Each entry describes a change that affects users of AstroBookings. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.</span>
 <span class></span>
 <span class>This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).</span>
 <span class></span>
@@ -308,7 +318,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       <p class="guide-next"><a rel="next" href="AIDD-Catalog.html">Next · Catalog <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.2.2</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.3.0</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
