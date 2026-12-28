@@ -54,6 +54,8 @@ Write in `FINDINGS.md` only what you could not correct. Create the file if it do
 ## 4. Deliver
 
 Close the Spec: archive or delete it. The Feature stays current.
+Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in `CHANGELOG.md`, in the same commit.
+If the product does something new, add it to [Product](../../AGENTS.md#product). If a goal is discarded, delete it and give the reason in the commit. {owner} approves both changes.
 Use Conventional Commits: `type(scope): result (id)`. The ID is a Spec or a Scenario, if there is one. The commit or the pull request gives the reason and the evidence. Do not copy them to a different document.
 Get approval from {reviewer} before integration.
 To release, follow {release-procedure}. Deploy with {deployment-procedure}, then check {release-target}.

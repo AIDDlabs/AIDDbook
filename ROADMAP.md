@@ -1,6 +1,6 @@
 # AIDDbook — Roadmap
 
-> See which goals the team wants to meet for AIDDbook. The owner approves each change to this file.
+> See which goals the team wants to meet for AIDDbook. A goal that is met leaves this file, and its result goes to the [changelog](CHANGELOG.md). The owner approves each change.
 
 ## Now
 

@@ -31,6 +31,7 @@ Feature: Guide content
     Then the page tells that ROADMAP.md is what we want and BOARD.md is what is in progress
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
+    And it tells that a goal leaves the Roadmap when it is met, and its result goes to the Changelog
 
   @SC0014
   Scenario: Open an example on GitHub

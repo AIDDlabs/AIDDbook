@@ -1,12 +1,13 @@
 # Changelog
 
-> See what changed for readers of AIDDbook.
+> See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
 ## Unreleased
 
 - Start with fewer documents. [AGENTS.md](examples/templates/AGENTS.md) is now the root, with Limits, Product, Programming, and Process. The Brief and the Blueprint appear only when their section has more than 10 lines.
 - Know when a section gets its own file, and when it returns, in the new [document rules](examples/templates/docs/process/documents.md). They also contain the table that tells where to write each fact, which was in the Playbook.
 - See the rule in [AstroBookings](examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
+- Close each goal in the same way: it leaves the [roadmap](examples/templates/ROADMAP.md) and its result goes to the [changelog](examples/templates/CHANGELOG.md), in the same commit. The Playbook has this rule in the step Deliver.
 - Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.
 - Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.

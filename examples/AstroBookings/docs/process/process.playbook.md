@@ -48,6 +48,8 @@ Write in [FINDINGS.md](../../FINDINGS.md) only what you could not correct.
 ## 4. Deliver
 
 Close the Spec: archive or delete it. The Feature stays current.
+Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
+If the product does something new, add it to the [Brief](../product/product.brief.md). If a goal is discarded, delete it and give the reason in the commit. The team lead approves both changes.
 Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.
 Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.
 To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.

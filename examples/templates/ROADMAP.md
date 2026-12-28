@@ -1,10 +1,10 @@
 # {product-name} roadmap
 
-> See which goals the team wants to meet for {product-name}.
+> See which goals the team wants to meet for {product-name}. A goal that is met leaves this file, and its result goes to `CHANGELOG.md`.
 
 <!-- The minimum is one goal in Now, with its measure. Delete a horizon that has no goals. -->
 <!-- The title of a goal tells who gets which result, and not what to build. -->
-<!-- When a goal is met, remove it. Add its features to the Brief, and the change to the changelog. -->
+<!-- This file tells only the future. Do not mark a goal as done: the Playbook tells how to close it, in the step Deliver. -->
 
 ## Now
 

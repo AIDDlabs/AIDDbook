@@ -50,6 +50,8 @@ Add `FINDINGS.md` in the root with the first problem that you cannot correct.
 ## 4. Deliver
 
 Close the Spec: move it to the [archive](../programming/specs/archive/README.md). The Feature stays current.
+Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.
+If the product does something new, add it to the [Brief](../product/product.brief.md). If a goal is discarded, delete it and give the reason in the commit. The owner approves both changes.
 Use Conventional Commits: `type: result`. The commit gives the reason and the evidence. The owner approves each commit.
 
 To release, write the changes under `## Unreleased` in the changelog. After the owner approves, run the `release` script with the new version.

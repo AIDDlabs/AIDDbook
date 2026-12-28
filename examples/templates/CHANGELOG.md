@@ -1,6 +1,6 @@
 # {project-name} changelog
 
-> Each entry describes a change that affects users of {project-name}.
+> Each entry describes a change that affects users of {project-name}. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
 ## Unreleased
 

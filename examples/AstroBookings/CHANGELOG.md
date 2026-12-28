@@ -1,6 +1,6 @@
 # AstroBookings — Changelog
 
-> Each entry describes a change that affects users of AstroBookings.
+> Each entry describes a change that affects users of AstroBookings. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
 This file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
