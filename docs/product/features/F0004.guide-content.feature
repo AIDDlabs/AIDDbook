@@ -58,7 +58,7 @@ Feature: Guide content
     And the BOARD.md preview shows NEXT, BLOCK, QUESTION, and LAST
     And each section starts with a GitHub note
     And each item starts with a mention of a person or an agent, written as code
-    And each section has 0 to 5 items, and LAST has 0 to 3
+    And each section has 0 to 10 items
 
   @SC0035
   Scenario: Know when a section gets its own file

@@ -9,7 +9,7 @@
 - See the rule in [AstroBookings](examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
 - Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.
-- Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act, and each section has a GitHub note: NEXT, BLOCK, QUESTION, and LAST.
+- Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.
 - Delegate a task with a mention in NEXT. The [Playbook template](examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.
 - Move from `SESSION.txt` to the board with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** `SESSION.txt`. Use [version 1.2.2](https://github.com/AIDDlabs/AIDDbook/tree/v1.2.2/examples/templates) if you need it.

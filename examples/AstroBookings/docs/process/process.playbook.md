@@ -13,7 +13,7 @@
 - **A different person or agent must do a task:** add it to NEXT, and mention who must do it.
 - **You commit:** include the board, with the state after the commit.
 - Write each item in one line: `` `@name`: task ``. Change only your items.
-- Write a maximum of 5 items in each section, and 3 in LAST: the last result of each person or agent.
+- Write a maximum of 10 items in each section. LAST has only the last result of each person or agent. You can add a GitHub note to a section.
 - Too many items? Move a goal to [ROADMAP.md](../../ROADMAP.md), a problem to [FINDINGS.md](../../FINDINGS.md), and an agreement to a Spec.
 
 ## 1. Agree
