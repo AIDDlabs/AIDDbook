@@ -86,7 +86,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       
   <div class="hero" id="foundation">
     <h1>What do I need to start?</h1>
-    <p>Start with four documents. Two more appear when the project grows.</p>
+    <p>Start with four documents and a roadmap. Two more appear when the project grows.</p>
   </div>
   
 <section id="foundation-documents" aria-labelledby="rows-title">
@@ -101,7 +101,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
               <code data-astro-cid-57wxc5lc>README.<wbr data-astro-cid-57wxc5lc>md<wbr data-astro-cid-57wxc5lc></code>
             </a>
             <span data-astro-cid-57wxc5lc>What is this project?</span>
-            <small data-astro-cid-57wxc5lc>For people: understand it and start it</small>
+            <small data-astro-cid-57wxc5lc>The root for people: understand it and start it</small>
           </dd>
         </div><div class="tile" data-astro-cid-57wxc5lc>
           <dt data-astro-cid-57wxc5lc>AGENTS</dt>
@@ -110,7 +110,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
               <code data-astro-cid-57wxc5lc>AGENTS.<wbr data-astro-cid-57wxc5lc>md<wbr data-astro-cid-57wxc5lc></code>
             </a>
             <span data-astro-cid-57wxc5lc>What must an agent know?</span>
-            <small data-astro-cid-57wxc5lc>The root: objective, limits, product, programming, and process</small>
+            <small data-astro-cid-57wxc5lc>The root for agents: objective, limits, product, programming, and process</small>
           </dd>
         </div>
     </dl>
@@ -161,7 +161,8 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
         </div>
     </dl>
   </div>
-  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files.</p>
+  <p class="muted">Write one goal in the <a href="AIDD-Tracking.html#roadmap">Roadmap</a> from the start.</p>
+  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files. In the same way, the section Use of the README can move to a manual, <code>MANUAL.md</code>. It is optional.</p>
   <div>
   <div class="document-previews">
     <section class="document-preview" id="readme" tabindex="-1" data-preview aria-labelledby="preview-readme">
@@ -186,6 +187,11 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-note">&gt; [!NOTE]</span>
 <span class="syntax-note">&gt; This example contains project documents only. The team uses a simulator for payments and refunds.</span>
+<span class></span>
+<span class="syntax-heading">## Use</span>
+<span class></span>
+<span class>Passengers book a seat and follow their launch. Operators prepare the launches.</span>
+<span class>See the [manual](MANUAL.md).</span>
 <span class></span>
 <span class="syntax-heading">## Start here</span>
 <span class></span>
@@ -242,7 +248,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class>- `bun test` and `vp run build` pass.</span>
 <span class>- Each Scenario that changed is checked, and the evidence names its ID.</span>
 <span class>- A browser check of the changed functions passes.</span>
-<span class>- The documents agree with the code: the Feature, the [changelog](CHANGELOG.md), the [board](BOARD.md), and the [findings](FINDINGS.md).</span>
+<span class>- The documents agree with the code: the Feature, the [manual](MANUAL.md), the [changelog](CHANGELOG.md), the [board](BOARD.md), and the [findings](FINDINGS.md).</span>
 <span class>- Your report tells what changed, the evidence, what you did not check, and each decision that the team lead must confirm.</span></code></pre>
           
         </section><section class="document-preview" id="playbook" tabindex="-1" data-preview aria-labelledby="preview-playbook">
@@ -277,18 +283,15 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## 1. Agree</span>
 <span class></span>
-<span class>Does the change fit in the conversation? If it does, continue without a Spec.</span>
-<span class>If it does not, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:</span>
-<span class></span>
-<span class>- **Validate:** the analyst must approve the written change before the code.</span>
-<span class>- **Delegate:** a different person, agent, or session does the work.</span>
-<span class>- **Control:** the work has many parts, and people must see what is not complete.</span>
-<span class></span>
-<span class>The agent proposes the answer in one sentence and continues. The user can correct it.</span>
-<span class>The agent stops only if it thinks that the analyst must approve the change before the code.</span>
-<span class></span>
-<span class>If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.</span>
-<span class>Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).</span>
+<span class>- Does the change fit in the conversation? Continue without a Spec.</span>
+<span class>- If it does not fit, write a [Spec](../programming/specs/S0010.show-sold-out.spec.md) for one of these reasons:</span>
+<span class>  - **Validate:** the analyst must approve the written change before the code.</span>
+<span class>  - **Delegate:** a different person, agent, or session does the work.</span>
+<span class>  - **Control:** the work has many parts, and people must see what is not complete.</span>
+<span class>- The agent proposes the answer in one sentence and continues. The user can correct it.</span>
+<span class>- The agent stops only if it thinks that the analyst must approve the change before the code.</span>
+<span class>- If the behavior changes, change the [Feature](../product/features/) before the code. If a Scenario contradicts the change, tell the team lead.</span>
+<span class>- Write each fact in one place: see the [document rules](documents.md#write-each-fact-in-one-place).</span>
 <span class></span>
 <span class="syntax-heading">## 2. Develop</span>
 <span class></span>
@@ -306,12 +309,14 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## 4. Deliver</span>
 <span class></span>
-<span class>Close the Spec: archive or delete it. The Feature stays current.</span>
-<span class>Close the goal: when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.</span>
-<span class>If the product does something new, add it to the [Brief](../product/product.brief.md). If a goal is discarded, delete it and give the reason in the commit. The team lead approves both changes.</span>
-<span class>Use Conventional Commits: `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
-<span class>Open a pull request against `main`, with the reason and the evidence. Merge after the approval of the team lead and successful checks.</span>
-<span class>To release, set the version in the [changelog](../../CHANGELOG.md) and tag `main`. Then check sign-in and one booking in production.</span></code></pre>
+<span class>- **Spec:** archive or delete it. The Feature stays current.</span>
+<span class>- **Goal:** when its measure is met, delete it from the [Roadmap](../../ROADMAP.md) and write its result in the [changelog](../../CHANGELOG.md), in the same commit.</span>
+<span class>- **Discarded goal:** delete it, and give the reason in the commit. The team lead approves each change to the goals.</span>
+<span class>- **New function:** add it to the [Brief](../product/product.brief.md).</span>
+<span class>- **Commit:** use Conventional Commits, `type(scope): result (id)`, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
+<span class>- **Pull request:** open it against `main`, with the reason and the evidence.</span>
+<span class>- **Merge:** wait for the approval of the team lead and for successful checks.</span>
+<span class>- **Release:** set the version in the changelog and tag `main`. Then check sign-in and one booking in production.</span></code></pre>
           
         </section><section class="document-preview" id="documents" tabindex="-1" data-preview aria-labelledby="preview-documents">
           <div class="preview-header">
@@ -406,17 +411,9 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## Context</span>
 <span class></span>
-<span class="syntax-subheading">### Users</span>
-<span class>Passengers book seats. Operators manage rockets and launches.</span>
-<span class></span>
-<span class="syntax-subheading">### Problem</span>
-<span class>A passenger can pay for a seat before operators know</span>
-<span class>if enough people will book the flight.</span>
-<span class>If the launch cannot go ahead, who needs a refund?</span>
-<span class></span>
-<span class="syntax-subheading">### Intent</span>
-<span class>Passengers book a seat and always know the status of their launch.</span>
-<span class>No passenger loses money if a launch does not go ahead.</span>
+<span class>- **Users:** passengers book seats. Operators manage rockets and launches.</span>
+<span class>- **Problem:** a passenger can pay for a seat before operators know if enough people will book the flight.</span>
+<span class>- **Intent:** passengers always know the status of their launch. They lose no money if it does not go ahead.</span>
 <span class></span>
 <span class="syntax-heading">## Features</span>
 <span class></span>
@@ -441,13 +438,14 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-heading">## Domain</span>
 <span class></span>
-<span class>A rocket sets the seat capacity of each launch. Available seats are the capacity minus the booked seats.</span>
-<span class>If people use a term in different ways, create a glossary and link it here.</span>
+<span class>- A rocket sets the seat capacity of each launch.</span>
+<span class>- Available seats are the capacity minus the booked seats.</span>
+<span class>- If people use a term in different ways, create a glossary and link it here.</span>
 <span class></span>
 <span class="syntax-heading">## User interface</span>
 <span class></span>
-<span class>Always show the launch status as text. Color alone is not enough.</span>
-<span class>If the interface needs more visual rules, create a design system and link it here.</span></code></pre>
+<span class>- Always show the launch status as text. Color alone is not enough.</span>
+<span class>- If the interface needs more visual rules, create a design system and link it here.</span></code></pre>
           
         </section><section class="document-preview" id="blueprint" tabindex="-1" data-preview aria-labelledby="preview-blueprint">
           <div class="preview-header">
@@ -510,7 +508,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.3.0</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.3.1</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
