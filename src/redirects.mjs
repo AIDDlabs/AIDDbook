@@ -1,7 +1,7 @@
 // The new place of the content that moved. The key '' is the address without a section, or with an unknown section.
 const types = 'AIDD-Catalog.html#document-types';
 const optional = 'AIDD-Catalog.html#optional';
-const session = 'AIDD-Tracking.html#session';
+const board = 'AIDD-Tracking.html#board';
 const steps = 'AIDD-Change.html#living-document';
 
 const foundation = Object.fromEntries(
@@ -13,7 +13,7 @@ export const removedPages = {
     ...foundation,
     '': foundation['#foundation'],
     '#project': types,
-    '#framework': session,
+    '#framework': board,
   },
   'AIDD-Product': {
     '': 'AIDD-Foundation.html#brief',
@@ -31,18 +31,18 @@ export const removedPages = {
   },
   'AIDD-Process': {
     '': 'AIDD-Foundation.html#playbook',
-    '#session': session,
-    '#workflow': session,
+    '#session': board,
+    '#workflow': board,
     '#findings': 'AIDD-Tracking.html#findings',
     '#changelog': 'AIDD-Tracking.html#changelog',
   },
-  'AIDD-Workflow': { '': session },
+  'AIDD-Workflow': { '': board },
   'AIDD-Documentation': {
     '': types,
     '#foundation': foundation['#foundation'],
-    '#continuity-title': session,
+    '#continuity-title': board,
   },
-  'AIDD-Verification': { '': steps, '#verification-report': session },
+  'AIDD-Verification': { '': steps, '#verification-report': board },
   'AIDD-Project': { '': types },
 };
 
@@ -53,7 +53,7 @@ export const movedSections = {
     '#readme': foundation['#readme'],
     '#agents': foundation['#agents'],
   },
-  foundation: { '#project': types, '#framework': session, '#agent-needs': foundation['#agents'] },
-  tracking: { '#verification-report': session },
-  change: { '#verification': steps, '#agent-needs': foundation['#agents'], '#verification-report': session },
+  foundation: { '#project': types, '#framework': board, '#agent-needs': foundation['#agents'] },
+  tracking: { '#session': board, '#verification-report': board },
+  change: { '#verification': steps, '#agent-needs': foundation['#agents'], '#verification-report': board },
 };

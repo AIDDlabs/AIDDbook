@@ -77,14 +77,15 @@ Feature: Public guide
       | AIDD-Programming.html#specs                | Changes    | #specs               |
       | AIDD-Programming.html#adr                  | Catalog    | #optional            |
       | AIDD-Process.html                          | Foundation | #playbook            |
-      | AIDD-Process.html#session                  | Tracking   | #session             |
+      | AIDD-Process.html#session                  | Tracking   | #board               |
       | AIDD-Process.html#findings                 | Tracking   | #findings            |
       | AIDD-Process.html#changelog                | Tracking   | #changelog           |
       | AIDD-Change.html#agent-needs               | Foundation | #agents              |
-      | AIDD-Workflow.html                         | Tracking   | #session             |
+      | AIDD-Tracking.html#session                 | Tracking   | #board               |
+      | AIDD-Workflow.html                         | Tracking   | #board               |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
       | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
       | AIDD-Documentation.html#frontmatter        | Catalog    | #document-types      |
       | AIDD-Verification.html                     | Changes    | #living-document     |
-      | AIDD-Verification.html#verification-report | Tracking   | #session             |
+      | AIDD-Verification.html#verification-report | Tracking   | #board               |
       | AIDD-Project.html                          | Catalog    | #document-types      |

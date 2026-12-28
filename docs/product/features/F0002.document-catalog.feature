@@ -7,7 +7,7 @@ Feature: Document catalog
     Given a reader is on the home page
     When the reader opens the repository layout
     Then the tree shows the 11 distinct paths from the Catalog
-    And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, SESSION.txt, CHANGELOG.md, and docs/
+    And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, BOARD.md, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
     And the tree shows no optional document
     When the reader collapses a folder
@@ -51,7 +51,7 @@ Feature: Document catalog
   Scenario: Know when a tracking document starts
     When a reader opens the Catalog
     And selects Tracking as the group
-    Then ROADMAP.md, FINDINGS.md, SESSION.txt, and CHANGELOG.md appear
+    Then ROADMAP.md, FINDINGS.md, BOARD.md, and CHANGELOG.md appear
     And each one tells what starts it
 
   @SC0012

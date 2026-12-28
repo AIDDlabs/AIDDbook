@@ -9,7 +9,7 @@ const rows = [
     name: 'Future',
     documents: [
       { name: 'Roadmap', file: 'ROADMAP.md', href: '#roadmap', description: 'What we want', detail: 'Goals in order, each with a measure' },
-      { name: 'Session', file: 'SESSION.txt', href: '#session', description: 'What is in progress', detail: 'The state now, to continue at any time' },
+      { name: 'Board', file: 'BOARD.md', href: '#board', description: 'What is in progress', detail: 'Who does what now, people and agents' },
     ],
   },
   {
@@ -26,7 +26,7 @@ const rows = [
 <section id="four-documents" aria-labelledby="pair-title">
   <h2 id="pair-title">Future and past</h2>
   <CardRows rows={rows} />
-  <p class="muted">A goal of the Roadmap becomes work in the Session. The result goes to the Changelog. A problem that stays open goes to the Findings.</p>
+  <p class="muted">A goal of the Roadmap becomes work on the Board. The result goes to the Changelog. A problem that stays open goes to the Findings.</p>
   <DocumentBrowser documents={groupDocuments.tracking} />
 </section>
 </GroupGuide>

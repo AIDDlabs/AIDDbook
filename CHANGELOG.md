@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook.
 
+## Unreleased
+
+- Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act, and the sections are NEXT, BLOCK, QUESTION, and LAST.
+- Delegate a task with a mention in NEXT. The [Playbook template](examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.
+- Move from `SESSION.txt` to the board with the adoption comments of the [README template](examples/templates/README.md).
+- **Removed:** `SESSION.txt`. Use [version 1.2.2](https://github.com/AIDDlabs/AIDDbook/tree/v1.2.2/examples/templates) if you need it.
+
 ## 1.2.2 · 2026-12-23
 
 - See the full plan before an agent changes an existing project. The [README template](examples/templates/README.md) tells the agent to compare each section with its template, and to include the roadmap, the session, the findings, and the changelog.
@@ -67,7 +74,7 @@
 - Read the difference between Feature and Scenario in the new [glossary](docs/product/glossary.md).
 - See two groups of required documents in the [glossary](docs/product/glossary.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
 - Record the problems that stay open in the new [FINDINGS.md](examples/templates/FINDINGS.md): Broken, Risk, or Debt.
-- Use [SESSION.txt](examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
+- Use [SESSION.txt](https://github.com/AIDDlabs/AIDDbook/blob/v0.14.0/examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
 - Write the [roadmap](examples/templates/ROADMAP.md) with less detail for each later horizon. It is now required, with a minimum of one goal in Now. GitHub notes replace the badges.
 - List the features that exist today in the [Brief](examples/templates/docs/product/product.brief.md). This list replaces In scope and Behavior. The planned features are in the roadmap. In a legacy project, fill this list first.
 - Write the measures only in the roadmap. The Brief tells the users, the problem, and the intent, which stay valid after each goal. **Removed:** the success measure in the Brief.

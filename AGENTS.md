@@ -4,7 +4,7 @@
 
 ## Context
 
-Read [SESSION.txt](SESSION.txt) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.
+Read [BOARD.md](BOARD.md) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
@@ -26,5 +26,5 @@ The project owner sets the objective, the priorities, and the limits. You choose
 - `bun run check` passes.
 - Each Scenario that changed is checked, and the evidence names its ID.
 - A browser check of each affected page passes on desktop and at 375 px, in both themes.
-- The templates, AstroBookings, the documents of this project, and the site agree. The [changelog](CHANGELOG.md) and the [session](SESSION.txt) are current.
+- The templates, AstroBookings, the documents of this project, and the site agree. The [changelog](CHANGELOG.md) and the [board](BOARD.md) are current.
 - Your report tells what changed, the evidence, what you did not check, and each decision that the owner must confirm.

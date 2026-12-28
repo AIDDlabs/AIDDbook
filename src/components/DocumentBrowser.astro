@@ -18,7 +18,7 @@ interface Props {
 const { documents } = Astro.props;
 const repository = 'https://github.com/AIDDlabs/AIDDbook/blob/main/';
 const templates = new Map(catalogDocuments.map(({ directory, name }) => [name, directory + name]));
-const formats: Record<string, string> = { md: 'Markdown', txt: 'Plain text', feature: 'Gherkin' };
+const formats: Record<string, string> = { md: 'Markdown', feature: 'Gherkin' };
 
 const examples = import.meta.glob<string>('../../examples/AstroBookings/**/*', { eager: true, query: '?raw', import: 'default' });
 
@@ -28,7 +28,7 @@ function lineStyle(line: string, metadata: boolean) {
   if (line.startsWith('# ')) return 'syntax-heading syntax-title';
   if (line.startsWith('### ')) return 'syntax-subheading';
   if (/^(#|Feature:|\s*(?:Rule|Scenario):)/.test(line)) return 'syntax-heading';
-  if (/^\s*(Given|When|Then|And)\b|^- \[[ x]\] `[RB]\d+`|^(NEXT|LAST|BLOCK|QUESTION)$/.test(line)) return 'syntax-keyword';
+  if (/^\s*(Given|When|Then|And)\b|^- \[[ x]\] `[RB]\d+`/.test(line)) return 'syntax-keyword';
   if (/^\||^\d{2}:\d{2}/.test(line)) return 'syntax-record';
   return '';
 }

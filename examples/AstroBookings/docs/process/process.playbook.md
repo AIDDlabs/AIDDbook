@@ -2,17 +2,23 @@
 
 > This playbook tells how to act in each step of a change, from the agreement to the delivery.
 
-## Session
+## Board
 
-[SESSION.txt](../../SESSION.txt) tells where to continue. Overwrite it in each of these moments, and do not wait for the end:
+[BOARD.md](../../BOARD.md) tells who does what now. People and agents share it. Update it in each of these moments, and do not wait for the end:
 
 | When | What to do |
 |---|---|
-| You start | Read it. Compare it with Git, and correct it if it is not current. |
+| You start | Read the latest version. Compare it with Git, and correct your items if they are not current. |
 | You finish a step | Write the result in LAST and the subsequent step in NEXT. |
-| You cannot continue | Write the cause in BLOCK. |
-| A person must decide | Write it in QUESTION. Remove it when you have the answer. |
+| You cannot continue | Move the task to BLOCK, and write the cause. |
+| A person must decide | Write it in QUESTION, and mention that person. Remove it when you have the answer. |
+| A different person or agent must do a task | Add the task to NEXT, and mention who must do it. |
 | You commit | Include it in the commit, with the state after the commit. |
+
+- Write each item in one line: `@name: task`. Put the tasks in NEXT in order of priority.
+- Change only your items. Keep the items of other people and agents.
+- Write a maximum of 5 items in each section, and 3 in LAST. LAST has only the last result of each person or agent.
+- Too many items? Move a goal to [ROADMAP.md](../../ROADMAP.md), a problem to [FINDINGS.md](../../FINDINGS.md), and an agreement to a Spec.
 
 ## 1. Agree
 

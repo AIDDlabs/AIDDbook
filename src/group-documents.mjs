@@ -41,7 +41,7 @@ export const groupDocuments = {
   ],
   tracking: [
     { id: 'roadmap', file: 'ROADMAP.md', title: 'Roadmap', source: 'ROADMAP.md' },
-    { id: 'session', file: 'SESSION.txt', title: 'Session', source: 'SESSION.txt' },
+    { id: 'board', file: 'BOARD.md', title: 'Board', source: 'BOARD.md' },
     { id: 'findings', file: 'FINDINGS.md', title: 'Findings', source: 'FINDINGS.md' },
     { id: 'changelog', file: 'CHANGELOG.md', title: 'Changelog', source: 'CHANGELOG.md' },
   ],

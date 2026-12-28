@@ -22,12 +22,12 @@ Feature: Guide content
       | group      | question                  | documents                                  |
       | Foundation | What do I need to start?  | README, AGENTS, Brief, Blueprint, Playbook |
       | Changes    | How do I make a change?   | Spec, Feature                              |
-      | Tracking   | Where are we?             | ROADMAP, SESSION, FINDINGS, CHANGELOG      |
+      | Tracking   | Where are we?             | ROADMAP, BOARD, FINDINGS, CHANGELOG        |
 
   @SC0033
   Scenario: Know what each tracking document tells
     When a reader opens Tracking from the menu
-    Then the page tells that ROADMAP.md is what we want and SESSION.txt is what is in progress
+    Then the page tells that ROADMAP.md is what we want and BOARD.md is what is in progress
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
 
@@ -89,5 +89,7 @@ Feature: Guide content
   Scenario: Record an open problem
     Given a reader opens Tracking from the menu
     Then the page tells that a problem that stays open goes to the Findings
-    And links open the SESSION.txt and FINDINGS.md previews on the same page
-    And the SESSION.txt preview shows NEXT, LAST, BLOCK, and QUESTION, with 0 to 3 items in each one
+    And links open the BOARD.md and FINDINGS.md previews on the same page
+    And the BOARD.md preview shows NEXT, BLOCK, QUESTION, and LAST
+    And each item mentions a person or an agent
+    And each section has 0 to 5 items, and LAST has 0 to 3

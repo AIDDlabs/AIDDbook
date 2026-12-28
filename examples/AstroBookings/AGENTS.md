@@ -4,7 +4,7 @@
 
 ## Context
 
-Read [SESSION.txt](SESSION.txt) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.
+Read [BOARD.md](BOARD.md) first. Follow the [Playbook](docs/process/process.playbook.md) in each change.
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
@@ -27,5 +27,5 @@ The team lead sets the objective, the priorities, and the limits. You choose how
 - `bun test` and `vp run build` pass.
 - Each Scenario that changed is checked, and the evidence names its ID.
 - A browser check of the changed functions passes.
-- The documents agree with the code: the Feature, the [changelog](CHANGELOG.md), the [session](SESSION.txt), and the [findings](FINDINGS.md).
+- The documents agree with the code: the Feature, the [changelog](CHANGELOG.md), the [board](BOARD.md), and the [findings](FINDINGS.md).
 - Your report tells what changed, the evidence, what you did not check, and each decision that the team lead must confirm.

@@ -10,7 +10,7 @@ export const catalogDocuments = [
     group: 'Tracking',
     when: 'Starts with the first open problem',
   },
-  { directory: '', name: 'SESSION.txt', area: 'Process', group: 'Tracking', when: 'Starts with the first open work' },
+  { directory: '', name: 'BOARD.md', area: 'Process', group: 'Tracking', when: 'Starts with the first open work' },
   {
     directory: '',
     name: 'CHANGELOG.md',

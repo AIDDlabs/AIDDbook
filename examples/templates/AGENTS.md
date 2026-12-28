@@ -4,7 +4,7 @@
 
 ## Context
 
-Read `SESSION.txt` first, if it exists. Follow the [Playbook](docs/process/process.playbook.md) in each change.
+Read `BOARD.md` first, if it exists. Follow the [Playbook](docs/process/process.playbook.md) in each change.
 
 - [Brief](docs/product/product.brief.md): users, scope, and what is out of scope.
 - [Blueprint](docs/programming/programming.blueprint.md): architecture and constraints.
@@ -29,5 +29,5 @@ Read `SESSION.txt` first, if it exists. Follow the [Playbook](docs/process/proce
 
 - `{verification-command}` passes.
 - Each Scenario that changed is checked, and the evidence names its ID.
-- The documents agree with the code: the Feature, `CHANGELOG.md`, `SESSION.txt`, and `FINDINGS.md`.
+- The documents agree with the code: the Feature, `CHANGELOG.md`, `BOARD.md`, and `FINDINGS.md`.
 - Your report tells what changed, the evidence, what you did not check, and each decision that {owner} must confirm.

@@ -5,17 +5,23 @@
 <!-- Link only to foundation documents and the roadmap, because the other files can be absent. Name the other files by their path. -->
 <!-- Do not write tools or versions here. The start command is in the README, the technology in the Blueprint, and the test command in AGENTS.md. -->
 
-## Session
+## Board
 
-`SESSION.txt` tells where to continue. Create the file if it does not exist. Overwrite it in each of these moments, and do not wait for the end:
+`BOARD.md` tells who does what now. People and agents share it. Create the file if it does not exist. Update it in each of these moments, and do not wait for the end:
 
 | When | What to do |
 |---|---|
-| You start | Read it. Compare it with Git, and correct it if it is not current. |
+| You start | Read the latest version. Compare it with Git, and correct your items if they are not current. |
 | You finish a step | Write the result in LAST and the subsequent step in NEXT. |
-| You cannot continue | Write the cause in BLOCK. |
-| A person must decide | Write it in QUESTION. Remove it when you have the answer. |
+| You cannot continue | Move the task to BLOCK, and write the cause. |
+| A person must decide | Write it in QUESTION, and mention that person. Remove it when you have the answer. |
+| A different person or agent must do a task | Add the task to NEXT, and mention who must do it. |
 | You commit | Include it in the commit, with the state after the commit. |
+
+- Write each item in one line: `@name: task`. Put the tasks in NEXT in order of priority.
+- Change only your items. Keep the items of other people and agents.
+- Write a maximum of 5 items in each section, and 3 in LAST. LAST has only the last result of each person or agent.
+- Too many items? Move a goal to the [roadmap](../../ROADMAP.md), a problem to `FINDINGS.md`, and an agreement to a Spec.
 
 ## 1. Agree
 
