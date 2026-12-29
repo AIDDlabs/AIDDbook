@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.5.0 · 2026-12-29
 
 - Give people a warmer entry. The [README template](examples/templates/README.md) has one section to use the product and one to develop it, with ROADMAP and CHANGELOG at the top.
 - Tell users how to do each task with the new [MANUAL template](examples/templates/MANUAL.md). It is in the Catalog, which now has 9 documents.
