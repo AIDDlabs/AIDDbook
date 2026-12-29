@@ -3,30 +3,6 @@ export const groupDocuments = {
   foundation: [
     { id: 'readme', file: 'README.md', title: 'README', source: 'README.md' },
     { id: 'agents', file: 'AGENTS.md', title: 'AGENTS', source: 'AGENTS.md' },
-    {
-      id: 'playbook',
-      file: 'process.playbook.md',
-      title: 'Playbook',
-      source: 'docs/process/process.playbook.md',
-    },
-    {
-      id: 'documents',
-      file: 'documents.md',
-      title: 'Documents',
-      source: 'docs/process/documents.md',
-    },
-    {
-      id: 'brief',
-      file: 'product.brief.md',
-      title: 'Brief',
-      source: 'docs/product/product.brief.md',
-    },
-    {
-      id: 'blueprint',
-      file: 'programming.blueprint.md',
-      title: 'Blueprint',
-      source: 'docs/programming/programming.blueprint.md',
-    },
   ],
   change: [
     {

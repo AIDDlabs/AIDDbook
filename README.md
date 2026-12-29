@@ -41,9 +41,9 @@ bun run dev
 
 - [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
 
-- [Brief](docs/product/product.brief.md) for the users, the problem, and the features.
-- [Blueprint](docs/programming/programming.blueprint.md) for site architecture.
-- [Playbook](docs/process/process.playbook.md) to make a change, and the [document rules](docs/process/documents.md) to write a document.
+- [Product](AGENTS.md#product) for the users, the problem, and the features.
+- [Programming](AGENTS.md#programming) for the technology and the architecture of the site.
+- [Process](AGENTS.md#process) to make a change, and to write a document.
 - [Roadmap](ROADMAP.md) for the planned goals.
 
 ## Links

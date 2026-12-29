@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0005
 Feature: Release
   As the maintainer, I want one command for a release, so that readers always get a version that passed the check.

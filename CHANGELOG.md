@@ -2,24 +2,34 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Start with all the instructions in one file. [AGENTS.md](examples/templates/AGENTS.md) has an introduction with the limits, and the sections Product, Programming, and Process, with three subsections each one.
+- Remember only one rule: a file has a maximum of 100 instructions. If AGENTS.md has more, its largest section moves to `docs/PRODUCT.md`, `docs/PROGRAMMING.md`, or `docs/PROCESS.md`. See it on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html#size).
+- Follow a shorter Process: Lifecycle, Verification, and Tracking. It has approximately half of the instructions.
+- See a full example in the [AGENTS.md of AstroBookings](examples/AstroBookings/AGENTS.md).
+- Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md). They tell where the content of each earlier file goes.
+- **Removed:** the templates of the Brief, the Blueprint, the Playbook, and the document rules, and the ADR as an optional document. Eight templates stay. Use [version 1.3.1](https://github.com/AIDDlabs/AIDDbook/tree/v1.3.1/examples/templates) if you need them.
+- **Removed:** the limits of 5 and 10 lines for each section, and the maximum of 100 lines. The instructions replace them.
+
 ## 1.3.1 · 2026-12-28
 
 - Learn on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html) that a project has two roots, one for people and one for agents, and that a manual is optional.
 - Learn on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html) how to write an item of the Board.
-- Read the steps Agree and Deliver as lists in the [Playbook template](examples/templates/docs/process/process.playbook.md). The context of the [Brief template](examples/templates/docs/product/product.brief.md) is also a list, as in AGENTS.md.
+- Read the steps Agree and Deliver as lists in the [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md). The context of the [Brief template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/product/product.brief.md) is also a list, as in AGENTS.md.
 - See a [manual](examples/AstroBookings/MANUAL.md) in AstroBookings.
 
 ## 1.3.0 · 2026-12-28
 
 - Start with fewer documents. [AGENTS.md](examples/templates/AGENTS.md) is now the root, with Limits, Product, Programming, and Process. The Brief and the Blueprint appear only when their section has more than 10 lines.
-- Know when a section gets its own file, and when it returns, in the new [document rules](examples/templates/docs/process/documents.md). They also contain the table that tells where to write each fact, which was in the Playbook.
-- See the rule in [AstroBookings](examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
+- Know when a section gets its own file, and when it returns, in the new [document rules](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/documents.md). They also contain the table that tells where to write each fact, which was in the Playbook.
+- See the rule in [AstroBookings](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/AstroBookings/docs/programming/architecture.md): its architecture has its own file, and the Blueprint keeps a summary and a link.
 - Tell users how to do each task in the section Use of the [README template](examples/templates/README.md). If it grows, it moves to `MANUAL.md`. It is optional.
 - Close each goal in the same way: it leaves the [roadmap](examples/templates/ROADMAP.md) and its result goes to the [changelog](examples/templates/CHANGELOG.md), in the same commit. The Playbook has this rule in the step Deliver.
 - Move a project from version 1.2 or earlier with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.
 - Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.
-- Delegate a task with a mention in NEXT. The [Playbook template](examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.
+- Delegate a task with a mention in NEXT. The [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.
 - Move from `SESSION.txt` to the board with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** `SESSION.txt`. Use [version 1.2.2](https://github.com/AIDDlabs/AIDDbook/tree/v1.2.2/examples/templates) if you need it.
 
@@ -38,14 +48,14 @@
 ## 1.1.0 · 2026-12-23
 
 - See only the documents of the Catalog in the [AstroBookings example](examples/AstroBookings/README.md). A short text tells when to create an optional document. **Removed:** its glossary, design system, diagrams, and ADR. Use [version 1.0.0](https://github.com/AIDDlabs/AIDDbook/tree/v1.0.0/examples/AstroBookings) if you need them.
-- Write each technical decision in the Blueprint. The [Playbook template](examples/templates/docs/process/process.playbook.md) no longer names a record of decisions.
+- Write each technical decision in the Blueprint. The [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md) no longer names a record of decisions.
 
 ## 1.0.0 · 2026-12-23
 
 - Use the first stable version of AIDDbook. The status is no longer alpha.
 - See the foundation documents in two rows on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html): two to start, and three for the decisions. **Removed:** the blocks "Say what, not how" and "Document conventions". The examples and the templates show both.
 - See the four tracking documents in two pairs on [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): two for the future, and two for the past.
-- **Removed:** the table of facts on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The [Playbook template](examples/templates/docs/process/process.playbook.md) contains it.
+- **Removed:** the table of facts on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html). The [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md) contains it.
 - Select an example from the cards at the top of Foundation, Changes, and Tracking. Each card shows the file name.
 
 ## 0.16.2 · 2026-12-23
@@ -54,7 +64,7 @@
 
 ## 0.16.1 · 2026-12-23
 
-- Close the Spec in the step Deliver of the [Playbook](examples/templates/docs/process/process.playbook.md), after verification. The [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) page already shows it there.
+- Close the Spec in the step Deliver of the [Playbook](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md), after verification. The [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) page already shows it there.
 
 ## 0.16.0 · 2026-12-23
 
@@ -76,21 +86,21 @@
 - Answer one question on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths): does the change fit in the conversation? If it does, you need no Spec. If not, write one to validate, delegate, or control the work. The agent proposes, and you can correct it. This replaces No Spec, Spec-first, and Spec-anchored.
 - Keep one living document for each function: its Feature. Agree on the Feature before the code. The Spec is temporary: archive or delete it after verification. Keep a Spec current only if the function has no Feature.
 - See the place and the recommended syntax of each fact on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#verification). The [Feature template](examples/templates/docs/product/features/id.slug.feature) now has a `Rule`, and the [sign-in example](examples/AstroBookings/docs/product/features/F0001.sign-in.feature) shows it.
-- Write the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) with only three sections: Tech stack, Architecture, and Requirements. Each limit now has its check. **Removed:** the versions, and the Local development, Verification, and Deployment sections. README, AGENTS.md, and the Playbook contain that information.
-- Follow four steps in the [Playbook](examples/templates/docs/process/process.playbook.md): Agree, Develop, Verify, and Deliver. The rules of the Spec, the session, and the findings are now in those files. A table tells when to update the session. Name the branch from the type and the ID of the Spec, for example `feat/S0012-seat-selection`.
-- Find where to write each fact, and with which syntax, in the [Playbook template](examples/templates/docs/process/process.playbook.md). Before, only the site and the working model had this table.
+- Write the [Blueprint](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/programming/programming.blueprint.md) with only three sections: Tech stack, Architecture, and Requirements. Each limit now has its check. **Removed:** the versions, and the Local development, Verification, and Deployment sections. README, AGENTS.md, and the Playbook contain that information.
+- Follow four steps in the [Playbook](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md): Agree, Develop, Verify, and Deliver. The rules of the Spec, the session, and the findings are now in those files. A table tells when to update the session. Name the branch from the type and the ID of the Spec, for example `feat/S0012-seat-selection`.
+- Find where to write each fact, and with which syntax, in the [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md). Before, only the site and the working model had this table.
 - Tell agents to read the session first and to follow the Playbook in each change, in [AGENTS.md](examples/templates/AGENTS.md). Its Done list has only four results, and the report tells what you did not check.
 - Follow the adoption comments of the [templates README](examples/templates/README.md) in three blocks: order, existing project, and writing.
 - Link only to foundation documents and the roadmap in the templates. The other files can be absent, so the templates name their paths.
 - **Removed:** the working model, `docs/aiddbot/foundation.md`. The templates contain the method, and the site explains it. AIDDbook uses only its own templates.
-- Put a constraint in the [Blueprint](examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
+- Put a constraint in the [Blueprint](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/programming/programming.blueprint.md) only if it applies to many functions. If there are more than 10, move them to a separate file.
 - **Removed:** the Spec tag in the Feature. The Spec names the Scenario IDs. The sign-in Spec of AstroBookings is also removed, because its Feature specifies the behavior.
-- Read the difference between Feature and Scenario in the new [glossary](docs/product/glossary.md).
-- See two groups of required documents in the [glossary](docs/product/glossary.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
+- Read the difference between Feature and Scenario in the new [glossary](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/docs/product/glossary.md).
+- See two groups of required documents in the [glossary](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/docs/product/glossary.md#documents). Foundation documents are what you need to start. Tracking documents are in the root, and each one starts when it is necessary.
 - Record the problems that stay open in the new [FINDINGS.md](examples/templates/FINDINGS.md): Broken, Risk, or Debt.
 - Use [SESSION.txt](https://github.com/AIDDlabs/AIDDbook/blob/v0.14.0/examples/templates/SESSION.txt) in place of `docs/process/session.notes.txt`. It is a state that you overwrite, with 0 to 3 items in NEXT, LAST, BLOCK, and QUESTION. Problems move to the findings.
 - Write the [roadmap](examples/templates/ROADMAP.md) with less detail for each later horizon. It is now required, with a minimum of one goal in Now. GitHub notes replace the badges.
-- List the features that exist today in the [Brief](examples/templates/docs/product/product.brief.md). This list replaces In scope and Behavior. The planned features are in the roadmap. In a legacy project, fill this list first.
+- List the features that exist today in the [Brief](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/product/product.brief.md). This list replaces In scope and Behavior. The planned features are in the roadmap. In a legacy project, fill this list first.
 - Write the measures only in the roadmap. The Brief tells the users, the problem, and the intent, which stay valid after each goal. **Removed:** the success measure in the Brief.
 
 ## 0.13.0 · 2026-12-22
@@ -150,12 +160,12 @@ Agents now need less detail about how to work, and more clarity about the result
 
 ## 0.9.8 · 2026-12-19
 
-- Read a higher-level [Blueprint template](examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](https://github.com/AIDDlabs/AIDDbook/blob/v0.14.0/examples/templates/docs/product/domain.diagram.md).
-- Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/foundation.md#foundation) and the [Playbook template](examples/templates/docs/process/process.playbook.md).
+- Read a higher-level [Blueprint template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/programming/programming.blueprint.md). It starts with a Tech stack table: layer, technology, version, and reason. Data integrity moves to the [domain diagram template](https://github.com/AIDDlabs/AIDDbook/blob/v0.14.0/examples/templates/docs/product/domain.diagram.md).
+- Write each foundation document in 10 to 100 STE sentences. Show the essentials first and link to the details. Each detail links back up. See the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/foundation.md#foundation) and the [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md).
 
 ## 0.9.7 · 2026-12-19
 
-- Read a shorter [Playbook template](examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
+- Read a shorter [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md). It states goals and reasons. The other templates give the formats in their comments.
 - Read the AIDDbot references in three short documents: the [working model](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/docs/aiddbot/foundation.md), the new [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md), and the [Spec-anchored SDLC](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/SDLC-SDD.md). Each has 100 lines or less. Update bookmarks to sections 6 to 8 of the working model.
 
 ## 0.9.6 · 2026-12-19

@@ -2,7 +2,7 @@
 
 > See who does what now in {project-name}. This is the current state, and not a history.
 
-<!-- Start each line with a mention, as code. The notes are optional. The Playbook tells when to update this file. -->
+<!-- Start each line with a mention, as code. The notes are optional. The section Process of AGENTS.md tells when to update this file, in Tracking. -->
 <!-- The note of NEXT tells the context of the work. Change it when the goal of the work changes. -->
 
 ## NEXT

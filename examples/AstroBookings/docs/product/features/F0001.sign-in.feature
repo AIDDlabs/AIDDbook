@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0001
 Feature: Passenger sign-in
   As a passenger

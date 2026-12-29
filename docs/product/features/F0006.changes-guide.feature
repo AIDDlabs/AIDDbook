@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0006
 Feature: Changes guide
   Readers learn when a change needs a Spec, and what the Spec and the Feature do in each step.
@@ -29,7 +29,7 @@ Feature: Changes guide
   @SC0027
   Scenario: Know which document stays after the delivery
     Given a reader opens Changes from the menu
-    Then the page shows the Spec and the Feature in the four steps of the Playbook: Agree, Develop, Verify, and Deliver
+    Then the page shows the Spec and the Feature in the four steps of the subsection Lifecycle: Agree, Develop, Verify, and Deliver
     And the Feature changes before the code
     And the Spec closes after verification, to archive or delete
     And the Feature stays current, to find regressions

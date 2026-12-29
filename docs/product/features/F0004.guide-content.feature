@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0004
 Feature: Guide content
   Readers learn the documents of each group from previews of the AstroBookings example.
@@ -8,10 +8,9 @@ Feature: Guide content
     Given a reader opens the AIDDbook repository README
     Then the public guide link opens the site
     And the project templates link opens the templates on GitHub
-    And README.md links to the Brief, Blueprint, and Playbook
-    And AGENTS.md links to them from its sections Product, Programming, and Process
+    And README.md links to the sections Product, Programming, and Process of AGENTS.md
     And README.md shows badges for the latest release tag, the license, and the public guide
-    And the Scope section of the Brief links to the roadmap in both example folders
+    And the subsection Features of AGENTS.md links to the roadmap in both example folders
 
   @SC0010
   Scenario Outline: Open a group
@@ -20,10 +19,10 @@ Feature: Guide content
     And it shows previews of <documents> in this order
 
     Examples:
-      | group      | question                 | documents                                             |
-      | Foundation | What do I need to start? | README, AGENTS, Playbook, Documents, Brief, Blueprint |
-      | Changes    | How do I make a change?  | Spec, Feature                                         |
-      | Tracking   | Where are we?            | ROADMAP, BOARD, FINDINGS, CHANGELOG                   |
+      | group      | question                 | documents                           |
+      | Foundation | What do I need to start? | README, AGENTS                      |
+      | Changes    | How do I make a change?  | Spec, Feature                       |
+      | Tracking   | Where are we?            | ROADMAP, BOARD, FINDINGS, CHANGELOG |
 
   @SC0033
   Scenario: Know what each tracking document tells
@@ -47,13 +46,12 @@ Feature: Guide content
   @SC0021
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu
-    Then the first section has three rows of cards with the file names
-    And the first row is README and AGENTS, the second is Playbook and Documents, and the third is Brief and Blueprint
-    And it tells that a project starts with the first two rows, and that the third appears when the project grows
+    Then the first section has one row of cards with the file names README and AGENTS
     And it tells that a project also starts with a roadmap
     And it tells that README is the root for people, and AGENTS is the root for agents
     And it tells that the section Use of the README can move to an optional MANUAL.md
     And the AGENTS card names the objective, limits, product, programming, and process, and its link opens the preview on the same page
+    And the second section shows Product, Programming, and Process, each with its three subsections and what they tell
 
   @SC0022
   Scenario: Record an open problem
@@ -68,7 +66,6 @@ Feature: Guide content
   @SC0035
   Scenario: Know when a section gets its own file
     Given a reader opens Foundation from the menu
-    Then the page tells that a section with more than 10 lines moves to its own file
-    And it tells that the parent keeps a summary and a link
-    And it tells that a file with fewer than 5 lines can return to its only parent
-    And it tells that a file has a maximum of 100 lines
+    Then the page tells that a file has a maximum of 100 instructions, and what an instruction is
+    And it tells that the largest section leaves AGENTS.md when the file has more
+    And it tells the path of the new file, and that AGENTS.md keeps a summary and a link

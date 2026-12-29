@@ -1,6 +1,6 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
-import { catalogDocuments, optionalDocuments } from '../catalog-documents.mjs';
+import { catalogDocuments, optionalDocuments, sectionFiles } from '../catalog-documents.mjs';
 import '../styles/catalog.css';
 import behavior from '../scripts/catalog.js?raw';
 
@@ -56,6 +56,7 @@ import behavior from '../scripts/catalog.js?raw';
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>
 </div>
+<p class="muted section-files">Each project starts with README and AGENTS. A section that leaves AGENTS has no template: it moves to {sectionFiles.map((file, index) => <>{index > 0 && (index === sectionFiles.length - 1 ? ', or ' : ', ')}<code>{file}</code></>)}. See <a href="AIDD-Foundation.html#size">when it leaves</a>.</p>
 </section>
 <section id="optional" class="optional-documents" aria-labelledby="optional-title">
 <h2 id="optional-title">All other documents are optional</h2>

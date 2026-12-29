@@ -245,3 +245,6 @@ section {
 .optional-documents dd {
   margin: 0;
 }
+.section-files {
+  margin: 16px 0 0;
+}

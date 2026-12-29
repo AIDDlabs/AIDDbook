@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0002
 Feature: Document catalog
 
@@ -6,7 +6,7 @@ Feature: Document catalog
   Scenario: The home page tree shows the catalog paths
     Given a reader is on the home page
     When the reader opens the repository layout
-    Then the tree shows the 12 distinct paths from the Catalog
+    Then the tree shows the 8 distinct paths from the Catalog
     And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, BOARD.md, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
     And the tree shows no optional document
@@ -29,13 +29,13 @@ Feature: Document catalog
 
     Examples:
       | area        | group      | count |
-      | Product     | Foundation | 1     |
+      | Product     | Foundation | 0     |
       | Product     | Tracking   | 1     |
       | Product     | Change     | 1     |
-      | Programming | Foundation | 1     |
+      | Programming | Foundation | 0     |
       | Programming | Tracking   | 0     |
       | Programming | Change     | 1     |
-      | Process     | Foundation | 2     |
+      | Process     | Foundation | 0     |
       | Process     | Tracking   | 3     |
       | Process     | Change     | 0     |
 
@@ -43,7 +43,7 @@ Feature: Document catalog
   Scenario: Decide which other documents a project needs
     When a reader opens the Catalog
     Then a block below the table tells that all other documents are optional
-    And it tells when a glossary, a design system, an entity-relationship diagram, an architecture diagram, and an ADR can help
+    And it tells when a glossary, a design system, an entity-relationship diagram, and an architecture diagram can help
     And it tells that the user decides their name, place, and format
     And it has no link to a template or to an example
 
@@ -54,14 +54,14 @@ Feature: Document catalog
     Then ROADMAP.md, FINDINGS.md, BOARD.md, and CHANGELOG.md appear
     And each one tells what starts it
     When the reader selects Foundation as the group
-    Then only product.brief.md and programming.blueprint.md tell what starts them: more than 10 lines in AGENTS.md
+    Then README.md and AGENTS.md appear, and each project starts with them
+    And a text tells that a section that leaves AGENTS.md has no template
 
   @SC0012
   Scenario: Reset the area filter
     Given the reader filters by Foundation and Product
-    Then only product.brief.md appears
+    Then no document appears, and a message tells it
     When the reader clears the area filter
-    Then the four foundation documents with an area and two entry points appear
-    And neither entry point has an area
+    Then README.md and AGENTS.md appear, without an area
     When the reader clears all filters
-    Then all 12 entries appear once each
+    Then all 8 entries appear once each

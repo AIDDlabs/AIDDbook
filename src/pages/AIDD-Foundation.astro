@@ -4,51 +4,107 @@ import CardRows from '../components/CardRows.astro';
 import DocumentBrowser from '../components/DocumentBrowser.astro';
 import { groupDocuments } from '../group-documents.mjs';
 
-const rows = [
+const roots = [
+  { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The root for people: understand it and start it' },
+  { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root for agents: objective, limits, product, programming, and process' },
+];
+const sections = [
   {
-    name: 'Start here',
-    documents: [
-      { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The root for people: understand it and start it' },
-      { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root for agents: objective, limits, product, programming, and process' },
+    id: 'product',
+    name: 'Product',
+    question: 'What do we build, and why?',
+    parts: [
+      { name: 'Users', description: 'Who they are, and their problem' },
+      { name: 'Features', description: 'What it does today, and what is out of scope' },
+      { name: 'Domain', description: 'Terms, entities, and their rules' },
     ],
   },
   {
-    name: 'Work',
-    documents: [
-      { name: 'Playbook', file: 'process.playbook.md', href: '#playbook', description: 'How do we change it?', detail: 'Agree, develop, verify, and deliver' },
-      { name: 'Documents', file: 'documents.md', href: '#documents', description: 'Where do we write it?', detail: 'Structure, size, and the place of each fact' },
+    id: 'programming',
+    name: 'Programming',
+    question: 'How do we build it?',
+    parts: [
+      { name: 'Stack', description: 'Technologies, and the reason of each one' },
+      { name: 'Architecture', description: 'Components, and decisions that must last' },
+      { name: 'Requirements', description: 'Limits of the system and of the interface' },
     ],
   },
   {
-    name: 'When the project grows',
-    documents: [
-      { name: 'Brief', file: 'product.brief.md', href: '#brief', description: 'What do we build, and why?', detail: 'Users, problem, and features' },
-      { name: 'Blueprint', file: 'programming.blueprint.md', href: '#blueprint', description: 'How do we build it?', detail: 'Technology, architecture, and limits' },
+    id: 'process',
+    name: 'Process',
+    question: 'How do we change it?',
+    parts: [
+      { name: 'Lifecycle', description: 'Agree, develop, verify, and deliver' },
+      { name: 'Verification', description: 'What is necessary to finish' },
+      { name: 'Tracking', description: 'Where we write the state of the work' },
     ],
   },
 ];
-const sizes = [
-  { name: 'More than 10 lines', description: 'The section moves to its own file. Its parent keeps a summary and a link.' },
-  { name: '5 to 10 lines', description: 'The content stays where it is.' },
-  { name: 'Fewer than 5 lines', description: 'The file can return to its parent, if it has only one.' },
+const growth = [
+  { name: '100 instructions', description: 'The maximum of a file. An instruction is one line with text: a list item, a table row, or a sentence.' },
+  { name: 'The largest section leaves', description: 'If AGENTS has more, its largest section moves to its own file.' },
+  { name: 'A summary stays', description: 'AGENTS keeps one line of summary and one line with the link.' },
 ];
 ---
 
-<GroupGuide section="foundation" intro="Start with four documents and a roadmap. Two more appear when the project grows.">
+<GroupGuide section="foundation" intro="Start with two documents and a roadmap. One rule tells when to divide them.">
 <section id="foundation-documents" aria-labelledby="rows-title">
-  <h2 id="rows-title">Start small</h2>
-  <CardRows rows={rows} />
-  <p class="muted">Write one goal in the <a href="AIDD-Tracking.html#roadmap">Roadmap</a> from the start.</p>
-  <p class="muted">Product and Programming start as sections of AGENTS. The Brief and the Blueprint are their files. In the same way, the section Use of the README can move to a manual, <code>MANUAL.md</code>. It is optional.</p>
+  <h2 id="rows-title">Two roots</h2>
+  <CardRows rows={[{ documents: roots }]} />
+  <p class="muted">Write one goal in the <a href="AIDD-Tracking.html#roadmap">Roadmap</a> from the start. The section Use of the README can move to a manual, <code>MANUAL.md</code>. It is optional.</p>
   <DocumentBrowser documents={groupDocuments.foundation} />
+</section>
+<section id="sections" aria-labelledby="sections-title">
+  <h2 id="sections-title">What does AGENTS contain?</h2>
+  <p class="muted">An introduction with the objective and the limits, and three sections. Write only the parts that have content.</p>
+  <div class="tiles steps">
+    {sections.map(({ id, name, question, parts }) => (
+      <div class="tile" id={id}>
+        <h3>{name}</h3>
+        <p>{question}</p>
+        <dl>
+          {parts.map(part => <div><dt>{part.name}</dt><dd>{part.description}</dd></div>)}
+        </dl>
+      </div>
+    ))}
+  </div>
 </section>
 <section id="size" aria-labelledby="size-title">
   <h2 id="size-title">When does a section get its own file?</h2>
   <dl class="tiles steps">
-    {sizes.map(({ name, description }) => (
+    {growth.map(({ name, description }) => (
       <div class="tile"><dt>{name}</dt><dd>{description}</dd></div>
     ))}
   </dl>
-  <p class="muted">A file has a maximum of 100 lines. See all the rules in <a href="#documents">Documents</a>.</p>
+  <p class="muted">The new file is <code>docs/PRODUCT.md</code>, <code>docs/PROGRAMMING.md</code>, or <code>docs/PROCESS.md</code>. The introduction is not a section, so it always stays.</p>
 </section>
 </GroupGuide>
+
+<style>
+  .tile h3 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .tile p {
+    margin: 4px 0 12px;
+  }
+
+  .tile dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+
+  .tile dl dt {
+    color: var(--ink);
+  }
+
+  .tile dl dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+</style>

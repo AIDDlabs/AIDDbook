@@ -5,7 +5,7 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are testing the adoption of version 1.3.1. Do these tasks in order of priority.
+> We are testing the adoption of version 2.0.0. Do these tasks in order of priority.
 
 - `@alberto`: Test the adoption prompt in a new project.
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
@@ -25,5 +25,5 @@
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: The guide, the templates, and AstroBookings follow the document rules, and `check:docs` finds sections over 10 lines.
+- `@claude`: Version 2.0.0 has all the instructions in `AGENTS.md`, with one rule of 100 instructions (S0010).
 - `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([findings](FINDINGS.md)).

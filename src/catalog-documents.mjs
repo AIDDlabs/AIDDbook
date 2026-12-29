@@ -19,25 +19,11 @@ export const catalogDocuments = [
     when: 'Starts with the first user change',
   },
   {
-    directory: 'docs/product/',
-    name: 'product.brief.md',
-    area: 'Product',
-    group: 'Foundation',
-    when: 'Starts when Product has more than 10 lines in AGENTS.md',
-  },
-  {
     directory: 'docs/product/features/',
     name: 'id.slug.feature',
     area: 'Product',
     group: 'Change',
     when: 'Recommended: agree on behavior and check it',
-  },
-  {
-    directory: 'docs/programming/',
-    name: 'programming.blueprint.md',
-    area: 'Programming',
-    group: 'Foundation',
-    when: 'Starts when Programming has more than 10 lines in AGENTS.md',
   },
   {
     directory: 'docs/programming/specs/',
@@ -46,13 +32,14 @@ export const catalogDocuments = [
     group: 'Change',
     when: 'The change does not fit in the conversation',
   },
-  { directory: 'docs/process/', name: 'process.playbook.md', area: 'Process', group: 'Foundation', when: '' },
-  { directory: 'docs/process/', name: 'documents.md', area: 'Process', group: 'Foundation', when: '' },
 ];
+
+// These files have no template, because each one is a section that moved from AGENTS.md.
+export const sectionFiles = ['docs/PRODUCT.md', 'docs/PROGRAMMING.md', 'docs/PROCESS.md'];
 
 // All other documents are optional. They have no template, path, or format.
 export const optionalDocuments = [
-  { name: 'Glossary', when: 'People use a term in different ways' },
+  { name: 'Glossary', when: 'The terms do not fit in Domain, in AGENTS.md' },
   { name: 'Design system', when: 'There is a user interface' },
   {
     name: 'Entity-relationship diagram',
@@ -62,5 +49,4 @@ export const optionalDocuments = [
     name: 'Architecture diagram',
     when: 'Several components exchange data',
   },
-  { name: 'ADR', when: 'A technical decision must last' },
 ];

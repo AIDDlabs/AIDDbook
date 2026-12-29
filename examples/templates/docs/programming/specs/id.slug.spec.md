@@ -14,7 +14,7 @@ related: [] # Features and other Specs, for example [F0001, S0002]. Omit if unus
 <!-- Write a Spec only if the agreement must leave the conversation: to validate, to delegate, or to control the work. -->
 <!-- A Spec is temporary. Archive or delete it after verification. Keep it current only if the function has no Feature. -->
 <!-- Write the objective and the limits, not the steps. A few sentences are sufficient. -->
-<!-- A maximum of 100 lines. If it does not fit, divide the change. Delete each section that adds nothing. A small Spec can have only a problem and one constraint. -->
+<!-- A maximum of 100 instructions. If it does not fit, divide the change. Delete each section that adds nothing. A small Spec can have only a problem and one constraint. -->
 
 # {title}
 
@@ -32,7 +32,7 @@ related: [] # Features and other Specs, for example [F0001, S0002]. Omit if unus
 
 <!-- Write only decisions that the agent must not change. The agent chooses the rest. -->
 
-Follow the [architecture](../../../AGENTS.md#programming).
+Follow the [architecture](../../../AGENTS.md#architecture).
 
 {decision-and-reason}
 
@@ -41,7 +41,7 @@ Follow the [architecture](../../../AGENTS.md#programming).
 Check {scenario-ids} in `docs/product/features/{feature-file}`. The approval of this Spec includes them.
 
 <!-- Do not repeat the Feature here. If there is no Feature, delete the line above and write the behavior in EARS. -->
-<!-- Add temporary requirements in EARS. Rules that must last go in the Feature or in the section Programming of AGENTS.md. -->
+<!-- Add temporary requirements in EARS. Rules that must last go in the Feature or in Requirements of AGENTS.md. -->
 
 - [ ] `R1` WHEN {event} the system SHALL {response}.
 - [ ] `R2` IF {unwanted-condition} THEN the system SHALL {response}.

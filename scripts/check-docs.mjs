@@ -1,16 +1,11 @@
-// Check the project documents: heading and purpose statement, length of files and sections, local links, and unique IDs.
+// Check the project documents: heading and purpose statement, length of files, local links, and unique IDs.
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, posix } from 'node:path';
 
-const maxLines = 100;
-const maxSectionLines = 10;
-// These files grow with each release, so they have no line limit.
-const isCumulative = (file) => basename(file) === 'CHANGELOG.md';
-// These files always stay separate, so their sections have no limit.
-const hasFreeSections = (file) =>
-  /^(BOARD|ROADMAP|FINDINGS|CHANGELOG)\.md$|\.(spec|request)\.md$/.test(basename(file)) ||
-  /\/(archive|logs)\//.test(file);
+const maxInstructions = 100;
+// These files are history, so they have no limit.
+const isHistory = (file) => basename(file) === 'CHANGELOG.md' || /\/(archive|logs)\//.test(file);
 // The user of a template adds these targets.
 const templates = 'examples/templates/';
 const templateTargets = new Set([templates + 'LICENSE']);
@@ -40,23 +35,29 @@ function checkStart(file) {
   }
 }
 
-function checkLength(file) {
-  const count = contents.get(file).trimEnd().split('\n').length;
-  if (count > maxLines && !isCumulative(file)) errors.push(`${file}: ${count} lines, the limit is ${maxLines}`);
-}
-
 const withoutCode = (text) => text.replace(/^```[\s\S]*?^```/gm, '');
 
-// Count the lines with text in each "## " section, without headings, comments, and code.
-function checkSections(file) {
-  if (hasFreeSections(file)) return;
-  const text = withoutCode(contents.get(file)).replace(/<!--[\s\S]*?-->/g, '');
-  for (const section of text.split(/^(?=## )/m).slice(1)) {
-    const [heading, ...lines] = section.split(/\r?\n/);
-    const count = lines.filter((line) => line.trim() && !/^#{1,6}\s/.test(line)).length;
-    if (count > maxSectionLines)
-      errors.push(`${file}: "${heading}" has ${count} lines, the limit is ${maxSectionLines}. Move it to its own file`);
-  }
+// An instruction is one line with text. Metadata, headings, comments, code, table headers, and note markers are not instructions.
+function countInstructions(text) {
+  const lines = withoutCode(text.replace(/^---\r?\n[\s\S]*?^---$/m, (part, start) => (start ? part : '')))
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .split(/\r?\n/)
+    .map((line) => line.trim());
+  const isSeparator = (line) => /^\|[-:| ]+\|$/.test(line ?? '');
+  return lines.filter(
+    (line, index) =>
+      line &&
+      !line.startsWith('#') &&
+      !/^> \[!\w+\]$/.test(line) &&
+      !isSeparator(line) &&
+      !isSeparator(lines[index + 1]),
+  ).length;
+}
+
+function checkLength(file) {
+  if (isHistory(file)) return;
+  const count = countInstructions(contents.get(file));
+  if (count > maxInstructions) errors.push(`${file}: ${count} instructions, the limit is ${maxInstructions}`);
 }
 
 function anchors(file) {
@@ -109,10 +110,7 @@ function checkIds() {
   return owners.size;
 }
 
-for (const file of markdown) {
-  checkStart(file);
-  checkSections(file);
-}
+for (const file of markdown) checkStart(file);
 for (const file of contents.keys()) {
   checkLength(file);
   checkLinks(file);

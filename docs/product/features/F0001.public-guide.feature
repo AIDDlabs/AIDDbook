@@ -1,4 +1,4 @@
-# Product scope: [Brief](../product.brief.md#scope)
+# Product scope: [Features](../../../AGENTS.md#features)
 @F0001
 Feature: Public guide
 
@@ -12,7 +12,7 @@ Feature: Public guide
   @SC0031
   Scenario: Learn what AIDD is
     When a reader opens Home
-    Then it tells that AIDD has 12 documents, three groups, and one way to make changes
+    Then it tells that AIDD has 8 documents, three groups, and one way to make changes
     And it tells the purpose of Foundation, Changes, and Tracking
 
   @SC0032
@@ -69,14 +69,18 @@ Feature: Public guide
       | earlier_url                                | page       | section              |
       | AIDD-Context.html                          | Foundation | #foundation          |
       | AIDD-Context.html#agents                   | Foundation | #agents              |
-      | AIDD-Product.html                          | Foundation | #brief               |
+      | AIDD-Product.html                          | Foundation | #product             |
       | AIDD-Product.html#features                 | Changes    | #features            |
       | AIDD-Product.html#roadmap                  | Tracking   | #roadmap             |
       | AIDD-Product.html#glossary                 | Catalog    | #optional            |
-      | AIDD-Programming.html                      | Foundation | #blueprint           |
+      | AIDD-Programming.html                      | Foundation | #programming         |
       | AIDD-Programming.html#specs                | Changes    | #specs               |
-      | AIDD-Programming.html#adr                  | Catalog    | #optional            |
-      | AIDD-Process.html                          | Foundation | #playbook            |
+      | AIDD-Programming.html#adr                  | Foundation | #programming         |
+      | AIDD-Process.html                          | Foundation | #process             |
+      | AIDD-Foundation.html#brief                 | Foundation | #product             |
+      | AIDD-Foundation.html#blueprint             | Foundation | #programming         |
+      | AIDD-Foundation.html#playbook              | Foundation | #process             |
+      | AIDD-Foundation.html#documents             | Foundation | #size                |
       | AIDD-Process.html#session                  | Tracking   | #board               |
       | AIDD-Process.html#findings                 | Tracking   | #findings            |
       | AIDD-Process.html#changelog                | Tracking   | #changelog           |

@@ -1,4 +1,4 @@
-# Product scope: [Product](../../../AGENTS.md#product)
+# Product scope: [Features](../../../AGENTS.md#features)
 # Name the file with the Feature ID, for example F0001.sign-in.feature. Do not use an ID again.
 # Write or change this file before the code. It stays current after the delivery. A Gherkin tool is not necessary.
 @{id}
