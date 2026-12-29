@@ -42,6 +42,7 @@ Check {scenario-ids} in `docs/product/features/{feature-file}`. The approval of 
 
 <!-- Do not repeat the Feature here. If there is no Feature, delete the line above and write the behavior in EARS. -->
 <!-- Add temporary requirements in EARS. Rules that must last go in the Feature or in Requirements of AGENTS.md. -->
+<!-- To know if a rule must last, ask: if someone breaks it in six months, is that a fault? -->
 
 - [ ] `R1` WHEN {event} the system SHALL {response}.
 - [ ] `R2` IF {unwanted-condition} THEN the system SHALL {response}.

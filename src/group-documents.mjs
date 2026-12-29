@@ -2,6 +2,7 @@
 export const groupDocuments = {
   foundation: [
     { id: 'readme', file: 'README.md', title: 'README', source: 'README.md' },
+    { id: 'manual', file: 'MANUAL.md', title: 'MANUAL', source: 'MANUAL.md' },
     { id: 'agents', file: 'AGENTS.md', title: 'AGENTS', source: 'AGENTS.md' },
   ],
   change: [
@@ -22,9 +23,9 @@ export const groupDocuments = {
     },
   ],
   tracking: [
-    { id: 'roadmap', file: 'ROADMAP.md', title: 'Roadmap', source: 'ROADMAP.md' },
-    { id: 'board', file: 'BOARD.md', title: 'Board', source: 'BOARD.md' },
-    { id: 'findings', file: 'FINDINGS.md', title: 'Findings', source: 'FINDINGS.md' },
-    { id: 'changelog', file: 'CHANGELOG.md', title: 'Changelog', source: 'CHANGELOG.md' },
+    { id: 'roadmap', file: 'ROADMAP.md', title: 'ROADMAP', source: 'ROADMAP.md' },
+    { id: 'board', file: 'BOARD.md', title: 'BOARD', source: 'BOARD.md' },
+    { id: 'findings', file: 'FINDINGS.md', title: 'FINDINGS', source: 'FINDINGS.md' },
+    { id: 'changelog', file: 'CHANGELOG.md', title: 'CHANGELOG', source: 'CHANGELOG.md' },
   ],
 };

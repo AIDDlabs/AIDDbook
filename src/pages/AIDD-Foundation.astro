@@ -5,8 +5,27 @@ import DocumentBrowser from '../components/DocumentBrowser.astro';
 import { groupDocuments } from '../group-documents.mjs';
 
 const roots = [
-  { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The root for people: understand it and start it' },
-  { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The root for agents: objective, limits, product, programming, and process' },
+  { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The entry for people: use it or develop it' },
+  { name: 'MANUAL', file: 'MANUAL.md', href: '#manual', description: 'How do I do each task?', detail: 'For users. It starts when they do several tasks' },
+  { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The entry for agents: objective, limits, product, programming, and process' },
+];
+const readers = [
+  {
+    name: 'Use it',
+    question: 'For the people who use the product',
+    parts: [
+      { name: 'Getting started', description: 'Open or install it, and see a first result' },
+      { name: 'Learn more', description: 'Each task, here or in MANUAL' },
+    ],
+  },
+  {
+    name: 'Develop it',
+    question: 'For the people who change the product',
+    parts: [
+      { name: 'Set it up', description: 'Install it, start it, and check it' },
+      { name: 'Useful documents', description: 'BOARD and AGENTS' },
+    ],
+  },
 ];
 const sections = [
   {
@@ -35,7 +54,7 @@ const sections = [
     question: 'How do we change it?',
     parts: [
       { name: 'Lifecycle', description: 'Agree, develop, verify, and deliver' },
-      { name: 'Verification', description: 'What is necessary to finish' },
+      { name: 'Verification', description: 'What is necessary to finish, and a quality review' },
       { name: 'Tracking', description: 'Where we write the state of the work' },
     ],
   },
@@ -47,16 +66,31 @@ const growth = [
 ];
 ---
 
-<GroupGuide section="foundation" intro="Start with two documents and a roadmap. One rule tells when to divide them.">
+<GroupGuide section="foundation" intro="One entry for people, and one for agents. Start with the two, and a ROADMAP.">
 <section id="foundation-documents" aria-labelledby="rows-title">
-  <h2 id="rows-title">Two roots</h2>
+  <h2 id="rows-title">Two entries</h2>
   <CardRows rows={[{ documents: roots }]} />
-  <p class="muted">Write one goal in the <a href="AIDD-Tracking.html#roadmap">Roadmap</a> from the start. The section Use of the README can move to a manual, <code>MANUAL.md</code>. It is optional.</p>
+  <p class="muted">Write one goal in <a href="AIDD-Tracking.html#roadmap">ROADMAP</a> from the start.</p>
   <DocumentBrowser documents={groupDocuments.foundation} />
+</section>
+<section id="readers" aria-labelledby="readers-title">
+  <h2 id="readers-title">What does README contain?</h2>
+  <p class="muted">At the top, the purpose, the status, and the links to ROADMAP and CHANGELOG. Then, one section for each reader. At the bottom, the author, the license, and the repository.</p>
+  <div class="tiles pair">
+    {readers.map(({ name, question, parts }) => (
+      <div class="tile">
+        <h3>{name}</h3>
+        <p>{question}</p>
+        <dl>
+          {parts.map(part => <div><dt>{part.name}</dt><dd>{part.description}</dd></div>)}
+        </dl>
+      </div>
+    ))}
+  </div>
 </section>
 <section id="sections" aria-labelledby="sections-title">
   <h2 id="sections-title">What does AGENTS contain?</h2>
-  <p class="muted">An introduction with the objective and the limits, and three sections. Write only the parts that have content.</p>
+  <p class="muted">An introduction with the objective, the limits, and how to write, and three sections. Write only the parts that have content.</p>
   <div class="tiles steps">
     {sections.map(({ id, name, question, parts }) => (
       <div class="tile" id={id}>
@@ -81,6 +115,16 @@ const growth = [
 </GroupGuide>
 
 <style>
+  .tiles.pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 760px) {
+    .tiles.pair {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .tile h3 {
     margin: 0;
     color: var(--accent);

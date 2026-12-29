@@ -12,7 +12,7 @@ Feature: Public guide
   @SC0031
   Scenario: Learn what AIDD is
     When a reader opens Home
-    Then it tells that AIDD has 8 documents, three groups, and one way to make changes
+    Then it tells that AIDD has 9 documents, three groups, and one way to make changes
     And it tells the purpose of Foundation, Changes, and Tracking
 
   @SC0032

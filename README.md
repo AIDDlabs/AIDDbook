@@ -1,53 +1,48 @@
 # AIDDbook
 
-> A guide to project documentation, change, and verification for people and AI agents.
+> AIDDbook helps people and AI agents share the documents of a project, agree on each change, and verify it.
 
 [![Version](https://img.shields.io/github/v/tag/AIDDlabs/AIDDbook?sort=semver&label=version)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/github/license/AIDDlabs/AIDDbook)](LICENSE)
 [![Public guide](https://img.shields.io/badge/guide-online-60A5FA)](https://aiddlabs.github.io/AIDDbook/)
 
-**Status:** production.
+**Status:** production. See [where we are going](ROADMAP.md) and [what is new](CHANGELOG.md).
 
-## Guide
+## Use it
 
-- [Read AIDDbook](https://aiddlabs.github.io/AIDDbook/)
-- [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html), [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html), and [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): the three groups of documents
-- [Repository layout](https://aiddlabs.github.io/AIDDbook/#repository-layout)
-- [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html)
+### Getting started
 
-## Adopt AIDD
-
-Give this prompt to your agent in a new or existing project:
+Give this prompt to your agent, in a new or existing project:
 
 ```text
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
 
-Agents can also read [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt) for all templates.
+The agent shows you a plan. Approve it, and your project has its first documents.
 
 > [!TIP]
 > For a fixed template source, use the release tag from the version badge in place of `main`.
 
-## Run locally
+### Learn more
 
-Install the version of Bun that `package.json` names. Then run:
+- [Read the guide](https://aiddlabs.github.io/AIDDbook/): what each document is for, and [how to make a change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
+- Look at a full example in [AstroBookings](examples/AstroBookings/README.md), or go to the [templates](examples/templates/README.md).
+- Is your agent the reader? Give it [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt).
 
-```sh
-bun install --frozen-lockfile
-bun run dev
-```
+## Develop it
 
-## Project references
+### Set it up
 
-- [Project templates](examples/templates/README.md) · [AstroBookings example](examples/AstroBookings/README.md)
+1. Install the version of Bun that `package.json` names.
+2. Run `bun install --frozen-lockfile`.
+3. Run `bun run dev`.
+4. Check that the guide opens in the browser.
 
-- [Product](AGENTS.md#product) for the users, the problem, and the features.
-- [Programming](AGENTS.md#programming) for the technology and the architecture of the site.
-- [Process](AGENTS.md#process) to make a change, and to write a document.
-- [Roadmap](ROADMAP.md) for the planned goals.
+### Useful documents
 
-## Links
+- [BOARD](BOARD.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
+- [AGENTS](AGENTS.md): the [product](AGENTS.md#product), the [technology](AGENTS.md#programming), and [how we make a change](AGENTS.md#process).
 
-[AIDDbook on GitHub](https://github.com/AIDDlabs/AIDDbook) · [AIDDlabs](https://github.com/AIDDlabs) · [AIDDbot](https://aiddbot.com)
+---
 
-[Alberto Basalo](https://albertobasalo.dev) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/) · [MIT license](LICENSE)
+Made by [Alberto Basalo](https://albertobasalo.dev) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/) · [MIT license](LICENSE) · [Repository](https://github.com/AIDDlabs/AIDDbook) · [AIDDbot](https://aiddbot.com)

@@ -10,7 +10,7 @@ Feature: Guide content
     And the project templates link opens the templates on GitHub
     And README.md links to the sections Product, Programming, and Process of AGENTS.md
     And README.md shows badges for the latest release tag, the license, and the public guide
-    And the subsection Features of AGENTS.md links to the roadmap in both example folders
+    And the subsection Features of AGENTS.md links to ROADMAP in both example folders
 
   @SC0010
   Scenario Outline: Open a group
@@ -20,7 +20,7 @@ Feature: Guide content
 
     Examples:
       | group      | question                 | documents                           |
-      | Foundation | What do I need to start? | README, AGENTS                      |
+      | Foundation | What do I need to start? | README, MANUAL, AGENTS              |
       | Changes    | How do I make a change?  | Spec, Feature                       |
       | Tracking   | Where are we?            | ROADMAP, BOARD, FINDINGS, CHANGELOG |
 
@@ -30,8 +30,8 @@ Feature: Guide content
     Then the page tells that ROADMAP.md is what we want and BOARD.md is what is in progress
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
-    And it tells that a goal leaves the Roadmap when it is met, and its result goes to the Changelog
-    And it tells how to write an item of the Board, and the maximum number of items
+    And it tells that a goal leaves ROADMAP when it is met, and its result goes to CHANGELOG
+    And it tells how to write an item of BOARD, and the maximum number of items
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -46,17 +46,18 @@ Feature: Guide content
   @SC0021
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu
-    Then the first section has one row of cards with the file names README and AGENTS
-    And it tells that a project also starts with a roadmap
-    And it tells that README is the root for people, and AGENTS is the root for agents
-    And it tells that the section Use of the README can move to an optional MANUAL.md
+    Then the first section has one row of cards with the file names README, MANUAL, and AGENTS
+    And it tells that a project also starts with a ROADMAP
+    And it tells that README is the entry for people, and AGENTS is the entry for agents
+    And it tells that MANUAL starts when users do several tasks
     And the AGENTS card names the objective, limits, product, programming, and process, and its link opens the preview on the same page
-    And the second section shows Product, Programming, and Process, each with its three subsections and what they tell
+    And the second section shows the README sections Use it and Develop it, each with its reader and its two subsections
+    And the third section shows Product, Programming, and Process, each with its three subsections and what they tell
 
   @SC0022
   Scenario: Record an open problem
     Given a reader opens Tracking from the menu
-    Then the page tells that a problem that stays open goes to the Findings
+    Then the page tells that what a verification or a quality review finds, and stays open, goes to FINDINGS as broken, risk, or debt
     And links open the BOARD.md and FINDINGS.md previews on the same page
     And the BOARD.md preview shows NEXT, BLOCK, QUESTION, and LAST
     And each section starts with a GitHub note

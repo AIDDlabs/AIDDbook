@@ -1,6 +1,6 @@
 # AstroBookings — Roadmap
 
-> See which goals the team wants to meet for AstroBookings. A goal that is met leaves this file, and its result goes to the [changelog](CHANGELOG.md).
+> See which goals the team wants to meet for AstroBookings. A goal that is met leaves this file, and its result goes to the [CHANGELOG](CHANGELOG.md).
 
 ## Now
 

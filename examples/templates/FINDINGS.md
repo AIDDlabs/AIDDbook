@@ -4,7 +4,8 @@
 
 <!-- Add this file with the first finding that stays open. If you correct a finding immediately, do not write it. -->
 <!-- Delete a section that has no findings. -->
-<!-- Keep approximately 5 findings or fewer in each section. If there are more, correct some, or make a goal in the roadmap. -->
+<!-- Keep approximately 5 findings or fewer in each section. If there are more, correct some, or make a goal in ROADMAP. -->
+<!-- The section Verification of AGENTS.md tells what comes here. Add a finding also if the change passes: a risk or a debt does not stop it. -->
 
 ## Broken
 

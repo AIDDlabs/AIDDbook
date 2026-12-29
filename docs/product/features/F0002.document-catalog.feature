@@ -6,8 +6,8 @@ Feature: Document catalog
   Scenario: The home page tree shows the catalog paths
     Given a reader is on the home page
     When the reader opens the repository layout
-    Then the tree shows the 8 distinct paths from the Catalog
-    And the root contains README.md, AGENTS.md, ROADMAP.md, FINDINGS.md, BOARD.md, CHANGELOG.md, and docs/
+    Then the tree shows the 9 distinct paths from the Catalog
+    And the root contains README.md, MANUAL.md, AGENTS.md, ROADMAP.md, FINDINGS.md, BOARD.md, CHANGELOG.md, and docs/
     And each path has a template with the same name in examples/templates/
     And the tree shows no optional document
     When the reader collapses a folder
@@ -29,7 +29,7 @@ Feature: Document catalog
 
     Examples:
       | area        | group      | count |
-      | Product     | Foundation | 0     |
+      | Product     | Foundation | 1     |
       | Product     | Tracking   | 1     |
       | Product     | Change     | 1     |
       | Programming | Foundation | 0     |
@@ -54,14 +54,16 @@ Feature: Document catalog
     Then ROADMAP.md, FINDINGS.md, BOARD.md, and CHANGELOG.md appear
     And each one tells what starts it
     When the reader selects Foundation as the group
-    Then README.md and AGENTS.md appear, and each project starts with them
+    Then README.md, MANUAL.md, and AGENTS.md appear
+    And only MANUAL.md tells what starts it, because each project starts with the other two
     And a text tells that a section that leaves AGENTS.md has no template
 
   @SC0012
   Scenario: Reset the area filter
     Given the reader filters by Foundation and Product
-    Then no document appears, and a message tells it
+    Then only MANUAL.md appears
     When the reader clears the area filter
-    Then README.md and AGENTS.md appear, without an area
+    Then README.md, MANUAL.md, and AGENTS.md appear
+    And README.md and AGENTS.md have no area
     When the reader clears all filters
-    Then all 8 entries appear once each
+    Then all 9 entries appear once each

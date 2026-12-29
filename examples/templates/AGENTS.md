@@ -1,50 +1,53 @@
 # {project-name} — Agent instructions
 
-> {project-name} must {main-objective}. Choose how to reach this objective within the limits below. Read `BOARD.md` first, if it exists.
+> {project-name} must {main-objective}. You choose how, within these limits:
 
-<!-- This file has all the instructions of the project: an introduction with the limits, and the sections Product, Programming, and Process. Do not add other sections. -->
-<!-- Write only the subsections that have content. Add your own subsections only if these do not fit. -->
-<!-- Write only limits that an agent cannot find in the code. Before you add one, ask: if we delete it, what fails, and who detects it? If there is no answer, do not add it. -->
+<!-- Write only limits that an agent cannot find in the code, and that cause damage if it breaks them. The other rules go in their section. -->
+<!-- The user selects the language. If it is not English, follow the principles of ASD-STE100: short sentences, one idea in each line, and one word for each thing. -->
 
-- {owner} sets the objective, the priorities, and the limits. You choose how, and give evidence.
-- Get approval from {owner} before you {restricted-action}.
-- Get approval before you go out of the scope of the product.
-- Do not change {protected-files-or-data} without approval.
-- Do not write code for a Spec in `draft`. Only a person changes its status to `approved`.
+- Get approval from {owner} before you {restricted-action}, or go out of the [scope](#features).
+- Do not change {protected-files-or-data}.
+- Write the documents in {language}, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
+- Keep each document under 100 instructions, or lines with text. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
+
+<!-- Write only the subsections that have content. Do not add other sections. -->
 
 ## Product
 
 ### Users
 
-- **{user-group}:** {tasks}
-- **Problem:** {problem-and-effect}
+<!-- One line for each type of user. The reason is the problem that they have without the product. -->
+
+- **{user}:** wants to {goal}, because {problem}.
 
 ### Features
 
-<!-- One line for each feature that exists. In a legacy project, an agent can read the code and propose the list. Link the .feature file if there is one. -->
+<!-- One line for each feature that exists, with the result for its user. Link the .feature file if there is one. In a legacy project, an agent can read the code and propose the list. -->
 
-- {feature}
-- **Out of scope:** {excluded-feature}
-- The goals and the planned features are in the [Roadmap](ROADMAP.md).
+- **{feature}:** {user} can {result}.
+- **Out of scope:** {excluded-feature}, because {reason}.
+- **Planned:** see the [ROADMAP](ROADMAP.md).
 
 ### Domain
 
-<!-- Terms that people use in different ways, entities, and the rules between them. -->
+<!-- The words of the business that an agent can confuse, each with its definition and its rule. Use the same words in the code. -->
 
-- **{term-or-entity}:** {definition-or-rule}
+- **{entity-or-term}:** {definition}. {rule}.
 
 ## Programming
 
-<!-- Write only what an agent cannot find in the code. Versions are in the package files, and the start command is in the README. -->
-
 ### Stack
 
+<!-- Versions are in the package files. -->
+
 - **{layer}:** {technology}, because {reason}.
+- **Commands:** `{start-command}` starts the project, and `{verification-command}` verifies it.
 
 ### Architecture
 
-- **{component}:** {responsibility}
-- **Decision:** {selection-between-alternatives}, because {reason}.
+<!-- One line for each component, with its decisions. Write only what an agent cannot find in the code. -->
+
+- **{component}:** {responsibility}. It uses {other-component}. {decision}, because {reason}.
 
 ### Requirements
 
@@ -55,50 +58,33 @@
 
 ## Process
 
-<!-- Keep these rules in each project. Replace the data in braces. When a file exists in the project, change its path to a link. -->
+<!-- Keep these rules in each project, and replace the data in braces. When a file exists in the project, change its path to a link. -->
 
 ### Lifecycle
 
-- **Agree** before the code.
-  - Does the change fit in the conversation? Continue without a Spec. Propose the answer in one sentence, and continue.
-  - If it does not fit, write a Spec in `docs/programming/specs/`, to validate the change before the code, to delegate it, or to control its parts.
-  - Stop only if you think that {approver} must approve the change before the code.
-  - If the behavior changes, change its Feature in `docs/product/features/` first. If a Scenario contradicts the change, tell {owner}.
-- **Develop** in the branch `type/id-slug`, or `type/slug` without a Spec, from `{base-branch}`. The type is `feat`, `fix`, `refactor`, `test`, `docs`, or `chore`.
-- **Verify** the result: see [Verification](#verification).
-- **Deliver** after the approval of {reviewer}.
-  - Commit with Conventional Commits, `type(scope): result (id)`, and give the reason and the evidence.
-  - Archive or delete the Spec. The Feature stays current. Add a new function to [Features](#features).
-  - Release with {release-procedure}, deploy with {deployment-procedure}, and then check {release-target}.
-
-Write each fact one time, in {language}, with one idea in each line and the rules of ASD-STE100.
-If someone breaks a rule in six months, is that a fault? If it is not, write it in the Spec, in EARS. If it is, write it in its place:
-
-| Fact | Place | Recommended syntax |
-|---|---|---|
-| For whom, and why | Description of the Feature | User story |
-| Business rule | `Rule` in the Feature | RuleSpeak |
-| One case | Scenario in the Feature | Given, When, Then |
-| Limit of the system | [Requirements](#requirements) | EARS |
-| Selection between alternatives | [Architecture](#architecture) | Decision and reason |
+- **Agree** on the change before the code.
+  - If the behavior changes, change its Feature in `docs/product/features/` first.
+  - Write a Spec in `docs/programming/specs/` only if the change does not fit in the conversation, or if {approver} must approve it before the code.
+  - Do not write code for a Spec in `draft`. Only a person changes its status to `approved`.
+- **Develop** in a branch `type/slug` from `{base-branch}`. You choose how.
+- **Verify** each point of [Verification](#verification).
+- **Deliver** after the approval of {reviewer}, with Conventional Commits that give the reason and the evidence.
+  - Archive the Spec. The Feature stays current.
+  - Release with {release-procedure}, and then check {release-target}.
 
 ### Verification
 
-- `{verification-command}` passes.
-- Each Scenario that changed is checked, and the evidence names its ID.
-- The documents agree with the code: this file, the Feature, the manual, `CHANGELOG.md`, `BOARD.md`, and `FINDINGS.md`.
-- Each file has a maximum of 100 instructions: lines with text, without headings, table headers, comments, code, and diagrams. The changelog and the archives have no maximum.
-- If this file has more, move its largest section to `docs/PRODUCT.md`, `docs/PROGRAMMING.md`, or `docs/PROCESS.md`. Keep here one line of summary and one line with the link, and correct all links.
-- If a different file has more, make it shorter, or divide the change or the function.
-- Your report tells what changed, the evidence, what you did not check, and each decision that {owner} must confirm.
+- **Code:** `{verification-command}` passes.
+- **Behavior:** each Scenario that changed is checked, and the evidence names its ID.
+- **Documents:** they agree with the code, also MANUAL, if it exists.
+- **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated code, complex code, or a name that is not in [Domain](#domain).
+- **Findings:** correct what you find. If you cannot correct it now, write it in FINDINGS, as broken, risk, or debt.
+- **Report:** what changed, the evidence, what you did not check, and what {owner} must decide.
 
 ### Tracking
 
-- `BOARD.md` tells who does what now. Read the latest version when you start, and compare it with Git.
-- Update it when you finish a step, when you cannot continue, and when a person must decide. Include it in the last commit of the change.
-- Write each item in one line, `` `@name`: task ``, with a maximum of 10 items in each section. Only its owner changes an item.
-- To delegate a task, add it to NEXT, and mention who must do it. When a person answers a QUESTION, delete it.
-- The [Roadmap](ROADMAP.md) tells the goals. {owner} approves each change to them.
-- When the measure of a goal is met, delete the goal, and write its result in `CHANGELOG.md` in the same commit. If you discard it, give the reason in the commit.
-- `FINDINGS.md` tells the problems that you could not correct. Delete each one after its correction passes verification.
-- Create a tracking document when it has something to tell.
+- **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals.
+- **BOARD:** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
+- **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
+- **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification.
+- **CHANGELOG:** what changed for the users. When a goal is met, move it here from ROADMAP, in the same commit.

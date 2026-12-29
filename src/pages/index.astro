@@ -6,7 +6,7 @@ import { catalogDocuments } from '../catalog-documents.mjs';
 import readme from '../../README.md?raw';
 
 // The README is the source of the adoption prompt.
-const prompt = readme.match(/## Adopt AIDD[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
+const prompt = readme.match(/### Getting started[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
 if (!prompt) throw new Error('No adoption prompt in README.md');
 const countDocuments = (group: string) => catalogDocuments.filter(document => document.group === group).length;
 ---

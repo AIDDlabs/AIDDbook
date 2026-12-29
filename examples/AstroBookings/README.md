@@ -4,22 +4,36 @@
 
 ![Status: example](https://img.shields.io/badge/status-example-blueviolet) ![Docs: AIDD](https://img.shields.io/badge/docs-AIDD-60A5FA)
 
-**Status:** fictional example, version 1.2.0. Passengers book seats on rocket launches. Operators manage rockets and launches.
+**Status:** fictional example, version 1.2.0. See [where we are going](ROADMAP.md) and [what is new](CHANGELOG.md).
 
 > [!NOTE]
 > This example contains project documents only. The team uses a simulator for payments and refunds.
 
-## Use
+## Use it
 
-Passengers book a seat and follow their launch. Operators prepare the launches.
-See the [manual](MANUAL.md).
+### Getting started
 
-## Start here
+1. Open the AstroBookings website.
+2. Sign in with your email address and your password.
+3. Check that you see the list of launches. You are ready to select your flight.
 
-The team starts the web client with `vp run dev`.
+### Learn more
 
-- **[Product](AGENTS.md#product):** who uses it, and what it does.
-- **[Programming](AGENTS.md#programming):** what it is made with.
-- **[Process](AGENTS.md#process):** how to make a change.
-- Read the [board](BOARD.md) to see the open work, and the [findings](FINDINGS.md) to see the open problems.
-- See the goals in the [Roadmap](ROADMAP.md).
+Do you want to book a seat, follow your launch, or prepare one as an operator? The [MANUAL](MANUAL.md) tells you how, step by step.
+
+## Develop it
+
+### Set it up
+
+1. Install Bun, Vite+, and PostgreSQL.
+2. Run `vp run dev` to start the web client.
+3. Check that the launch list opens in the browser.
+
+### Useful documents
+
+- [BOARD](BOARD.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
+- [AGENTS](AGENTS.md): the [product](AGENTS.md#product), the [technology](AGENTS.md#programming), and [how we make a change](AGENTS.md#process).
+
+---
+
+Made by [Alberto Basalo](https://albertobasalo.dev) · [MIT license](../../LICENSE) · [Repository](https://github.com/AIDDlabs/AIDDbook)

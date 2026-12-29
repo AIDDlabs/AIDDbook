@@ -1,6 +1,13 @@
 // These documents have a template. "when" tells what starts a document. It is empty if each project starts with it.
 export const catalogDocuments = [
   { directory: '', name: 'README.md', area: '', group: 'Foundation', when: '' },
+  {
+    directory: '',
+    name: 'MANUAL.md',
+    area: 'Product',
+    group: 'Foundation',
+    when: 'Starts when users do several tasks',
+  },
   { directory: '', name: 'AGENTS.md', area: '', group: 'Foundation', when: '' },
   { directory: '', name: 'ROADMAP.md', area: 'Product', group: 'Tracking', when: 'Starts with the first goal' },
   {

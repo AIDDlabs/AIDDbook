@@ -5,7 +5,7 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are testing the adoption of version 1.4.0. Do these tasks in order of priority.
+> We are testing the adoption of version 1.5.0. Do these tasks in order of priority.
 
 - `@alberto`: Test the adoption prompt in a new project.
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
@@ -25,5 +25,5 @@
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: Version 1.4.0 has all the instructions in `AGENTS.md`, with one rule of 100 instructions (S0010).
-- `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([findings](FINDINGS.md)).
+- `@claude`: Version 1.5.0 has one entry for people, README, and one for agents, AGENTS. MANUAL is in the Catalog.
+- `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([FINDINGS](FINDINGS.md)).

@@ -1,6 +1,15 @@
 # Changelog
 
-> See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
+> See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
+
+## Unreleased
+
+- Give people a warmer entry. The [README template](examples/templates/README.md) has one section to use the product and one to develop it, with ROADMAP and CHANGELOG at the top.
+- Tell users how to do each task with the new [MANUAL template](examples/templates/MANUAL.md). It is in the Catalog, which now has 9 documents.
+- Read a shorter [AGENTS template](examples/templates/AGENTS.md): 34 instructions, and it had 49. The introduction has only the objective, the limits, and how to write. Each line of the sections has a name, a fact, and its reason.
+- Find errors, risks, and debt with a quality review in each change and before each release. What stays open goes to [FINDINGS](examples/templates/FINDINGS.md).
+- See the names of the unique documents in uppercase in all the texts.
+- **Removed:** the table that told where to write each fact. Each section and each template tells it.
 
 ## 1.4.0 · 2026-12-29
 
