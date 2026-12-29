@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
-## Unreleased
+## 2.0.0 · 2026-12-29
 
 - Start with all the instructions in one file. [AGENTS.md](examples/templates/AGENTS.md) has an introduction with the limits, and the sections Product, Programming, and Process, with three subsections each one.
 - Remember only one rule: a file has a maximum of 100 instructions. If AGENTS.md has more, its largest section moves to `docs/PRODUCT.md`, `docs/PROGRAMMING.md`, or `docs/PROCESS.md`. See it on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html#size).
