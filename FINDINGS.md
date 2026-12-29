@@ -15,14 +15,8 @@
 
 ### An agent in the cloud cannot complete a release
 
-- **Found by:** releases 1.4.0, 1.5.0, and 1.5.1.
+- **Found by:** releases 1.4.0, 1.5.0, 1.5.1, and 1.5.2.
 - **Effect:** GitHub rejects the tag. `main` and the site are public without it, and the owner must push it by hand.
-
-### No project completed the update from version 1.3
-
-- **Found by:** quality review of version 1.5.0.
-- **Effect:** an agent prepared the plan for Astro-beat, and found seven gaps in the adoption comments. Version 1.5.1 corrects them, but the plan is not done.
-- **Cause:** the comments have approximately 40 lines, and the rule of 100 instructions does not count comments.
 
 ## Debt
 

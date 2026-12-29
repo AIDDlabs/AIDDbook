@@ -8,7 +8,7 @@
 - Get approval from {owner} before you {restricted-action}, or go out of the [scope](#features).
 - Do not change {protected-files-or-data}.
 - Write the documents in {language}, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
-- Keep each document under 100 instructions, or lines with text. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
+- Keep each document under 100 instructions: lines with text, without headings, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
 
 <!-- Write only the subsections that have content. Do not add other sections. -->
 
@@ -86,5 +86,5 @@
 - **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals.
 - **BOARD:** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
 - **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
-- **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification.
+- **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification.
 - **CHANGELOG:** what changed for the users. When a goal is met, move it here from ROADMAP, in the same commit.

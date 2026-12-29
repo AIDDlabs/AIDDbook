@@ -2,6 +2,12 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Know what an instruction is: the size rule of the [AGENTS template](examples/templates/AGENTS.md) tells again what you do not count, such as code and diagrams.
+- Read FINDINGS when you start, so that known problems are not a surprise.
+- Update with more confidence: a real project completed the update from version 1.3.
+
 ## 1.5.1 · 2026-12-29
 
 - Update a large project from version 1.3 with better [adoption comments](examples/templates/README.md). They tell what to do with the files that left the Brief and the Blueprint, with more than 100 instructions, with ADR IDs, and with documents that the code uses.
