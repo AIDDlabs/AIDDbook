@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.5.2 · 2026-12-29
 
 - Know what an instruction is: the size rule of the [AGENTS template](examples/templates/AGENTS.md) tells again what you do not count, such as code and diagrams.
 - Read FINDINGS when you start, so that known problems are not a surprise.
