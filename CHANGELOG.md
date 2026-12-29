@@ -2,13 +2,13 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [roadmap](ROADMAP.md) and comes here.
 
-## 2.0.0 · 2026-12-29
+## 1.4.0 · 2026-12-29
 
 - Start with all the instructions in one file. [AGENTS.md](examples/templates/AGENTS.md) has an introduction with the limits, and the sections Product, Programming, and Process, with three subsections each one.
 - Remember only one rule: a file has a maximum of 100 instructions. If AGENTS.md has more, its largest section moves to `docs/PRODUCT.md`, `docs/PROGRAMMING.md`, or `docs/PROCESS.md`. See it on [Foundation](https://aiddlabs.github.io/AIDDbook/AIDD-Foundation.html#size).
 - Follow a shorter Process: Lifecycle, Verification, and Tracking. It has approximately half of the instructions.
 - See a full example in the [AGENTS.md of AstroBookings](examples/AstroBookings/AGENTS.md).
-- Move a project from version 1 with the adoption comments of the [README template](examples/templates/README.md). They tell where the content of each earlier file goes.
+- Move a project from version 1.3 or earlier with the adoption comments of the [README template](examples/templates/README.md). They tell where the content of each earlier file goes.
 - **Removed:** the templates of the Brief, the Blueprint, the Playbook, and the document rules, and the ADR as an optional document. Eight templates stay. Use [version 1.3.1](https://github.com/AIDDlabs/AIDDbook/tree/v1.3.1/examples/templates) if you need them.
 - **Removed:** the limits of 5 and 10 lines for each section, and the maximum of 100 lines. The instructions replace them.
 

@@ -23,7 +23,7 @@
 <!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to BOARD.md and FINDINGS.md. -->
 <!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
 
-<!-- 3. FROM AIDD VERSION 1 -->
+<!-- 3. FROM AIDD VERSION 1.3 OR EARLIER -->
 <!-- AGENTS.md replaces the Brief, the Blueprint, the Playbook, and the document rules. In the plan, tell where the content of each one goes: -->
 <!-- Limits goes to the introduction of AGENTS.md, as a list without a heading. -->
 <!-- product.brief.md goes to Product: Context to Users, Features and Scope to Features, and Domain and the glossary to Domain. Its rules for the user interface go to Requirements. -->
