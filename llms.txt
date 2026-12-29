@@ -4,7 +4,7 @@
 
 To adopt AIDD in a new or existing project, read the templates README first. Its comments give the order and the rules.
 Never overwrite an existing file. Show the plan to the user and merge only after approval.
-For a fixed source, replace `main` in each link with a release tag from the changelog, in the form `vX.Y.Z`.
+For a fixed source, replace `main` in each link with a release tag from CHANGELOG, in the form `vX.Y.Z`.
 
 ## Adopt
 
@@ -17,12 +17,13 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 
 ## Templates
 
-- [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Goals in Now, Next, and Later horizons.
-- [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
+- [MANUAL](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/MANUAL.md): Only when users do several tasks. How to do each one.
+- [ROADMAP](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Goals in Now, Next, and Later horizons.
+- [CHANGELOG](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
 - [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Recommended. The behavior of one function, in Gherkin.
 - [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): A temporary agreement for a change that does not fit in a conversation.
-- [Board](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/BOARD.md): Who does what now: next, block, question, and last.
-- [Findings](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
+- [BOARD](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/BOARD.md): Who does what now: next, block, question, and last.
+- [FINDINGS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
 
 ## Example
 
@@ -36,5 +37,5 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 - [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html): How to make a change, in four steps.
 - [Tracking](https://aiddlabs.github.io/AIDDbook/AIDD-Tracking.html): The goals, the work, and the problems.
 - [Document catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html): The path, area, and group of each document.
-- [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/CHANGELOG.md): What changed in each AIDDbook version.
-- [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/ROADMAP.md): Planned goals for AIDDbook.
+- [CHANGELOG](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/CHANGELOG.md): What changed in each AIDDbook version.
+- [ROADMAP](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/ROADMAP.md): Planned goals for AIDDbook.
