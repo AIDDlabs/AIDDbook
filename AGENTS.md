@@ -31,7 +31,7 @@
 - **Feature:** a function of the product, also if it is only planned. Its `.feature` file specifies the behavior. Do not use "capability".
 - **Scenario:** one case in a `.feature` file, with its own ID. Do not use this term for the file.
 - **Foundation document:** it contains the context that stays: README, MANUAL, and AGENTS.
-- **Tracking document:** it starts when it is necessary, and changes frequently: ROADMAP, BOARD, FINDINGS, and CHANGELOG.
+- **Tracking document:** it tells the state of the work, and changes frequently: ROADMAP, BOARD, FINDINGS, and CHANGELOG.
 - **Change document:** a change needs it: a Feature or a Spec.
 - **Optional document:** all the others. They have no template, and the user decides their name, place, and format.
 

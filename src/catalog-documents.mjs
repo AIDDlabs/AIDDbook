@@ -9,7 +9,7 @@ export const catalogDocuments = [
     when: 'Starts when users do several tasks',
   },
   { directory: '', name: 'AGENTS.md', area: '', group: 'Foundation', when: '' },
-  { directory: '', name: 'ROADMAP.md', area: 'Product', group: 'Tracking', when: 'Starts with the first goal' },
+  { directory: '', name: 'ROADMAP.md', area: 'Product', group: 'Tracking', when: '' },
   {
     directory: '',
     name: 'FINDINGS.md',
@@ -37,7 +37,7 @@ export const catalogDocuments = [
     name: 'id.slug.spec.md',
     area: 'Programming',
     group: 'Change',
-    when: 'The change does not fit in the conversation',
+    when: 'The change does not fit in the conversation, or a person must approve it',
   },
 ];
 

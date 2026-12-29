@@ -6,7 +6,7 @@
 <!-- Write all the instructions for agents in AGENTS.md. Its largest section moves to docs/ only when the file has more than 100 instructions. The new file has no template. -->
 <!-- Add MANUAL.md when users do several tasks. Until then, write them in the subsection Learn more of this file. -->
 <!-- Add BOARD.md, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
-<!-- Add a Feature for each main behavior. Features are recommended. Add a Spec only when a change does not fit in the conversation. -->
+<!-- Add a Feature for each main behavior. Features are recommended. Add a Spec only when a change does not fit in the conversation, or when a person must approve it before the code. -->
 <!-- All other documents are optional, and they have no template. The user decides their name, place, and format. Propose one only if it helps: -->
 <!-- a glossary, if the terms do not fit in Domain. A design system, if there is a user interface. -->
 <!-- An entity-relationship diagram, if rules connect several entities. An architecture diagram, if several components exchange data. -->
@@ -25,18 +25,20 @@
 <!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
 
 <!-- 3. FROM AIDD VERSION 1.3 OR EARLIER -->
-<!-- AGENTS.md replaces the Brief, the Blueprint, the Playbook, and the document rules. In the plan, tell where the content of each one goes: -->
+<!-- Look for a branch with an update that is not merged. If there is one, ask the user if you start from it. -->
+<!-- AGENTS.md replaces the Brief, the Blueprint, the Playbook, and the document rules. In the plan, show a table with each earlier file, its number of instructions, and the place of its content: -->
 <!-- Limits goes to the introduction of AGENTS.md. Keep there only what causes damage if an agent breaks it. The other rules go to their section. -->
 <!-- product.brief.md goes to Product: Context to Users, Features and Scope to Features, and Domain and the glossary to Domain. Its rules for the user interface go to Requirements. -->
-<!-- programming.blueprint.md goes to Programming: the files architecture.md and requirements.md go to their subsections, and each ADR becomes one line in Architecture. -->
+<!-- programming.blueprint.md goes to Programming. Each ADR becomes one line in Architecture, with its ID and its reason. -->
 <!-- process.playbook.md and documents.md go to Process. Use the text of the template, and keep the commands and the rules that apply only to this project. Done goes to Verification. -->
-<!-- Count the instructions after the merge. If there are more than 100, move the largest section to docs/. -->
+<!-- A file that left one of these documents, such as architecture.md or requirements.md, goes to its subsection. If only some changes need it, such as a file format or a test procedure, keep it as an optional document, and link it from its subsection. -->
+<!-- If the total has more than 100 instructions, write the largest section directly in docs/, and repeat until AGENTS.md fits. The new file also has a maximum of 100: make it shorter, or move detail to a Feature. -->
+<!-- Before you move or delete a file, look for its path in the code, the scripts, and the installers. A document can be part of the product. -->
 <!-- Delete each earlier file only after all its content has a place and the user approves. Then correct the links to it, also in the archives and in the first line of each Feature. -->
-
 <!-- From version 1.4: update the introduction and the three sections of AGENTS.md with the text of the template, and divide this file into Use it and Develop it. -->
 
 <!-- 4. WRITING -->
-<!-- Write in ASD-STE100. Use English unless the user selects a different language. -->
+<!-- Write in ASD-STE100. Use English unless the user selects a different language. Then translate also the headings, but not the file names. -->
 <!-- Link only to this file, AGENTS.md, and ROADMAP.md. Name the other files by their path until they exist in the project. -->
 <!-- Replace {owner} and {repository} in the badge links. Remove a badge if the project has no public repository. -->
 

@@ -2,6 +2,13 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Update a large project from version 1.3 with better [adoption comments](examples/templates/README.md). They tell what to do with the files that left the Brief and the Blueprint, with more than 100 instructions, with ADR IDs, and with documents that the code uses.
+- Read the previews on a phone without a horizontal scroll.
+- Find the same two reasons to write a Spec on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html) and in the templates.
+- Start each project with README, AGENTS, and ROADMAP, also in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
+
 ## 1.5.0 · 2026-12-29
 
 - Give people a warmer entry. The [README template](examples/templates/README.md) has one section to use the product and one to develop it, with ROADMAP and CHANGELOG at the top.

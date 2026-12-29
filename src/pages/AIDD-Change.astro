@@ -10,9 +10,8 @@ const pair = [
   { name: 'Feature', file: 'id.slug.feature', href: '#features', description: 'How the product must behave', detail: 'Living: it stays for the next change' },
 ];
 const reasons = [
-  { name: 'Validate', description: 'Approve it before the code' },
-  { name: 'Delegate', description: 'Hand over the work' },
-  { name: 'Control', description: 'Track many parts' },
+  { name: 'It does not fit in the conversation', description: 'It has many parts, or a different person, agent, or session continues it.' },
+  { name: 'A person must approve it', description: 'The written change is necessary before the code.' },
 ];
 const moments = [
   { name: 'Agree', spec: 'Problem + limits', feature: 'Write or change it' },
@@ -34,9 +33,9 @@ const statuses = [
   <DocumentBrowser documents={groupDocuments.change} />
 </section>
 <section id="paths" aria-labelledby="paths-title">
-  <h2 id="paths-title">Does the change fit in the conversation?</h2>
-  <p><strong>Yes:</strong> no Spec. <strong>No:</strong> write a <a href="#specs">Spec</a>, for one of these reasons.</p>
-  <dl class="tiles steps">
+  <h2 id="paths-title">When does a change need a Spec?</h2>
+  <p>Most changes do not need one. Write a <a href="#specs">Spec</a> only for one of these reasons:</p>
+  <dl class="tiles pair">
     {reasons.map(({ name, description }) => (
       <div class="tile"><dt>{name}</dt><dd>{description}</dd></div>
     ))}

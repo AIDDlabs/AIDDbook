@@ -57,6 +57,8 @@
   min-height: 16rem;
   max-width: 100%;
   overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0;
   padding: clamp(14px, 3vw, 24px);
   background: var(--canvas);

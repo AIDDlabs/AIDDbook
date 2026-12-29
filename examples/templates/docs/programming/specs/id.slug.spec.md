@@ -11,7 +11,7 @@ type: "{type}" # feat | fix | refactor | test | docs | chore
 related: [] # Features and other Specs, for example [F0001, S0002]. Omit if unused.
 ---
 
-<!-- Write a Spec only if the agreement must leave the conversation: to validate, to delegate, or to control the work. -->
+<!-- Write a Spec only if the change does not fit in the conversation, or if a person must approve it before the code. -->
 <!-- A Spec is temporary. Archive or delete it after verification. Keep it current only if the function has no Feature. -->
 <!-- Write the objective and the limits, not the steps. A few sentences are sufficient. -->
 <!-- A maximum of 100 instructions. If it does not fit, divide the change. Delete each section that adds nothing. A small Spec can have only a problem and one constraint. -->

@@ -6,9 +6,9 @@ Feature: Changes guide
   @SC0020
   Scenario: Know when a change needs a Spec
     Given a reader opens Changes from the menu
-    Then the page asks one question: does the change fit in the conversation?
-    And it tells to make the change without a Spec if the answer is yes
-    And it shows three reasons to write a Spec: validate, delegate, and control
+    Then the page asks one question: when does a change need a Spec?
+    And it tells that most changes do not need one
+    And it shows two reasons to write a Spec: the change does not fit in the conversation, or a person must approve it before the code
     And it tells that the agent proposes the answer and the user can correct it
 
   @SC0034

@@ -43,6 +43,12 @@ Feature: Guide content
     When the reader selects "Template"
     Then GitHub opens the Catalog template for that document
 
+  @SC0036
+  Scenario: Read a preview on a phone
+    Given a reader opens Foundation, Changes, or Tracking at 375 px
+    When the reader selects a document
+    Then the lines of its preview wrap, and no horizontal scroll is necessary
+
   @SC0021
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu

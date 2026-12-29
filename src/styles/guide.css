@@ -32,6 +32,9 @@ main > section > h2 {
   padding: 0;
   list-style: none;
 }
+.tiles.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .tile {
   padding: 16px;
   overflow-wrap: anywhere;
@@ -57,7 +60,7 @@ main > section > h2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
-  .tiles.steps {
+  .tiles:is(.steps, .pair) {
     grid-template-columns: 1fr;
   }
   .tile {

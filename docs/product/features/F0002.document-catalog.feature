@@ -52,7 +52,8 @@ Feature: Document catalog
     When a reader opens the Catalog
     And selects Tracking as the group
     Then ROADMAP.md, FINDINGS.md, BOARD.md, and CHANGELOG.md appear
-    And each one tells what starts it
+    And FINDINGS.md, BOARD.md, and CHANGELOG.md tell what starts them
+    And ROADMAP.md does not, because each project starts with it
     When the reader selects Foundation as the group
     Then README.md, MANUAL.md, and AGENTS.md appear
     And only MANUAL.md tells what starts it, because each project starts with the other two
