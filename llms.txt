@@ -9,19 +9,14 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 ## Adopt
 
 - [Templates README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md): Start here. Fill this file first.
-- [AGENTS.md template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/AGENTS.md): The root of the documents: objective, limits, product, programming, and process.
-- [Playbook template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/process.playbook.md): How to change and release.
-- [Document rules template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/process/documents.md): When a section gets its own file, and where to write each fact.
+- [AGENTS.md template](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/AGENTS.md): All the instructions for agents: objective, limits, product, programming, and process. It also tells when a section gets its own file, and where to write each fact.
 
 ## Framework
 
-- [Framework terms](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/product/glossary.md): Feature, Scenario, and the groups of documents.
-- [How AIDDbook uses it](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/docs/process/process.playbook.md): When to use a Spec, and how to make each change.
+- [How AIDDbook uses it](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/AGENTS.md): The terms of the framework, when to use a Spec, and how to make each change.
 
 ## Templates
 
-- [Brief](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/product.brief.md): Only when Product has more than 10 lines in AGENTS.md. Who uses the product and what it must do.
-- [Blueprint](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/programming.blueprint.md): Only when Programming has more than 10 lines in AGENTS.md. Technology and main components.
 - [Roadmap](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Goals in Now, Next, and Later horizons.
 - [Changelog](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
 - [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Recommended. The behavior of one function, in Gherkin.
@@ -32,9 +27,7 @@ For a fixed source, replace `main` in each link with a release tag from the chan
 ## Example
 
 - [AstroBookings README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/README.md): A fictional project with filled documents.
-- [AstroBookings Brief](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/docs/product/product.brief.md): A filled Brief.
-- [AstroBookings Blueprint](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/docs/programming/programming.blueprint.md): A filled Blueprint.
-- [AstroBookings Playbook](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/docs/process/process.playbook.md): A filled Playbook.
+- [AstroBookings AGENTS.md](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/AGENTS.md): A filled AGENTS.md, with its nine subsections.
 
 ## Optional
 
