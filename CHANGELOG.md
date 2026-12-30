@@ -2,6 +2,16 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Start a new project without invented content. The [templates](examples/templates/README.md) tell what to do when no feature exists, when nobody can use the product, and when there is no tag or license.
+- Meet the last goal of Now with no contradiction: [ROADMAP](examples/templates/ROADMAP.md) can have an empty Now, and the agent proposes the next goal in QUESTION.
+- Close a finding that you decide not to correct: delete it, and give the reason in the commit.
+- Write in a different language with less doubt: translate the keywords of Gherkin, and keep the keywords of EARS, such as SHALL.
+- Know where a limit goes: the [Feature](examples/templates/docs/product/features/id.slug.feature) has the value, the code defines it in one place, and the tests write it again.
+- Count instructions in a Feature: the tags and the titles do not count, but the rules and the steps do.
+- Update an earlier project with two more cases: an approved ADR without code, and an active Spec that its Feature already contains.
+
 ## 1.5.2 · 2026-12-29
 
 - Know what an instruction is: the size rule of the [AGENTS template](examples/templates/AGENTS.md) tells again what you do not count, such as code and diagrams.

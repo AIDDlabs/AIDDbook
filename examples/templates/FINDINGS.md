@@ -1,6 +1,6 @@
 # {project-name} findings
 
-> See what is wrong, or can be better, in {project-name}. Remove each finding after its correction passes verification.
+> See what is wrong, or can be better, in {project-name}. Remove each finding after its correction passes verification, or after a decision not to correct it.
 
 <!-- Add this file with the first finding that stays open. If you correct a finding immediately, do not write it. -->
 <!-- Delete a section that has no findings. -->

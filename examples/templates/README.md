@@ -2,7 +2,7 @@
 
 <!-- 1. ORDER -->
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
-<!-- Start with this file and AGENTS.md. Then write ROADMAP.md, with a minimum of one goal in Now. -->
+<!-- Start with this file and AGENTS.md. Then write ROADMAP.md, and start with a minimum of one goal in Now. -->
 <!-- Write all the instructions for agents in AGENTS.md. Its largest section moves to docs/ only when the file has more than 100 instructions. The new file has no template. -->
 <!-- Add MANUAL.md when users do several tasks. Until then, write them in the subsection Learn more of this file. -->
 <!-- Add BOARD.md, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
@@ -20,6 +20,7 @@
 <!-- Never overwrite an existing file. Merge only after approval, in the order of section 1. -->
 <!-- Keep all IDs, and the content that applies only to this project. -->
 <!-- Keep the Specs that are open, or that specify a function without a Feature. Remove the impact field, and change the status active to approved. -->
+<!-- If the Feature of an active Spec contains all its behavior, and the code agrees, change the status to done, and archive the Spec. -->
 <!-- Change the status implemented to done if the verification passed, and archive the Spec without other changes. If it did not pass, use approved. -->
 <!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to BOARD.md and FINDINGS.md. -->
 <!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
@@ -30,6 +31,7 @@
 <!-- Limits goes to the introduction of AGENTS.md. Keep there only what causes damage if an agent breaks it. The other rules go to their section. -->
 <!-- product.brief.md goes to Product: Context to Users, Features and Scope to Features, and Domain and the glossary to Domain. Its rules for the user interface go to Requirements. -->
 <!-- programming.blueprint.md goes to Programming. Each ADR becomes one line in Architecture, with its ID and its reason. -->
+<!-- An ADR that is approved, but has no code, becomes a Spec with the status approved. Link it from its goal in ROADMAP.md. After the verification, write its line in Architecture, and archive the Spec. -->
 <!-- process.playbook.md and documents.md go to Process. Use the text of the template, and keep the commands and the rules that apply only to this project. Done goes to Verification. -->
 <!-- A file that left one of these documents, such as architecture.md or requirements.md, goes to its subsection. If only some changes need it, such as a file format or a test procedure, keep it as an optional document, and link it from its subsection. -->
 <!-- If the total has more than 100 instructions, write the largest section directly in docs/, and repeat until AGENTS.md fits. The new file also has a maximum of 100: make it shorter, or move detail to a Feature. -->
@@ -38,9 +40,10 @@
 <!-- From version 1.4: update the introduction and the three sections of AGENTS.md with the text of the template, and divide this file into Use it and Develop it. -->
 
 <!-- 4. WRITING -->
-<!-- Write in ASD-STE100. Use English unless the user selects a different language. Then translate also the headings, but not the file names. -->
+<!-- Write in ASD-STE100. Use English unless the user selects a different language. Then translate also the headings and the keywords of Gherkin, but not the file names or the keywords of EARS. -->
 <!-- Link only to this file, AGENTS.md, and ROADMAP.md. Name the other files by their path until they exist in the project. -->
-<!-- Replace {owner} and {repository} in the badge links. Remove a badge if the project has no public repository. -->
+<!-- Replace {owner} and {repository} in the badge links. Remove the badges if the project has no public repository. -->
+<!-- Add the version badge with the first Git tag, and the license badge and the license link with the file LICENSE. Until then, remove them. -->
 
 # {project-name}
 
@@ -54,6 +57,7 @@
 ## Use it
 
 <!-- For the people who use the product. Speak to them as "you". Do not write here how to develop it. -->
+<!-- Add this section with the first version that a person can use. Until then, omit it, and tell in Status that the product is not ready to use. -->
 
 ### Getting started
 

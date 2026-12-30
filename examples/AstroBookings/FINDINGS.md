@@ -1,6 +1,6 @@
 # AstroBookings — Findings
 
-> See what is wrong, or can be better, in AstroBookings. Remove each finding after its correction passes verification.
+> See what is wrong, or can be better, in AstroBookings. Remove each finding after its correction passes verification, or after a decision not to correct it.
 
 ## Broken
 

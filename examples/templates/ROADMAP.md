@@ -2,7 +2,8 @@
 
 > See which goals the team wants to meet for {product-name}. A goal that is met leaves this file, and its result goes to `CHANGELOG.md`.
 
-<!-- The minimum is one goal in Now, with its measure. Delete a horizon that has no goals. -->
+<!-- Start with a minimum of one goal in Now, with its measure. Delete Next or Later if it has no goals. -->
+<!-- Now can become empty when its last goal is met. Keep its heading, and change its note to tell that the owner must select the next goal. -->
 <!-- The title of a goal tells who gets which result, and not what to build. -->
 <!-- This file tells only the future. Do not mark a goal as done: when it is met, move its result to CHANGELOG. -->
 <!-- The owner approves each goal and its measure. An agent can propose them. -->

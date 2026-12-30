@@ -5,7 +5,7 @@
 - Get approval from the team lead before you merge, release, change the database schema, or go out of the [scope](#features).
 - Use only the payment simulator, and never real payment data.
 - Write the documents in English, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
-- Keep each document under 100 instructions: lines with text, without headings, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
+- Keep each document under 100 instructions: lines with text, without headings, tags, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
 
 ## Product
 
@@ -82,8 +82,8 @@
 
 ### Tracking
 
-- **[ROADMAP](ROADMAP.md):** what we want. Only the team lead approves a change to the goals.
+- **[ROADMAP](ROADMAP.md):** what we want. Only the team lead approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of BOARD.
 - **[BOARD](BOARD.md):** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
 - **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
-- **[FINDINGS](FINDINGS.md):** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification.
+- **[FINDINGS](FINDINGS.md):** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification. If the team lead decides not to correct it, delete it, and give the reason in the commit.
 - **[CHANGELOG](CHANGELOG.md):** what changed for the users. When a goal is met, move it here from ROADMAP, in the same commit.

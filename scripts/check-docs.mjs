@@ -37,7 +37,11 @@ function checkStart(file) {
 
 const withoutCode = (text) => text.replace(/^```[\s\S]*?^```/gm, '');
 
-// An instruction is one line with text. Metadata, headings, comments, code, table headers, and note markers are not instructions.
+// Tags and titles in a .feature file. The text of a Rule is an instruction, so it is not here.
+const isGherkinTitle = (line) =>
+  /^(@\S+(\s+@\S+)*|(Feature|Background|Scenario|Scenario Outline|Examples):.*)$/.test(line);
+
+// An instruction is one line with text. Metadata, headings, tags, comments, code, table headers, and note markers are not instructions.
 function countInstructions(text) {
   const lines = withoutCode(text.replace(/^---\r?\n[\s\S]*?^---$/m, (part, start) => (start ? part : '')))
     .replace(/<!--[\s\S]*?-->/g, '')
@@ -49,6 +53,9 @@ function countInstructions(text) {
       line &&
       !line.startsWith('#') &&
       !/^> \[!\w+\]$/.test(line) &&
+      !isGherkinTitle(line) &&
+      // The first row after Examples is a table header.
+      lines[index - 1] !== 'Examples:' &&
       !isSeparator(line) &&
       !isSeparator(lines[index + 1]),
   ).length;

@@ -4,11 +4,12 @@
 
 <!-- Write only limits that an agent cannot find in the code, and that cause damage if it breaks them. The other rules go in their section. -->
 <!-- The user selects the language. If it is not English, follow the principles of ASD-STE100: short sentences, one idea in each line, and one word for each thing. -->
+<!-- In all languages, keep the words of EARS in English and in uppercase: WHEN, WHILE, WHERE, IF, THEN, and SHALL. They are keywords, and agents and tools can find them. -->
 
 - Get approval from {owner} before you {restricted-action}, or go out of the [scope](#features).
 - Do not change {protected-files-or-data}.
 - Write the documents in {language}, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
-- Keep each document under 100 instructions: lines with text, without headings, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
+- Keep each document under 100 instructions: lines with text, without headings, tags, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
 
 <!-- Write only the subsections that have content. Do not add other sections. -->
 
@@ -23,6 +24,7 @@
 ### Features
 
 <!-- One line for each feature that exists, with the result for its user. Link the .feature file if there is one. In a legacy project, an agent can read the code and propose the list. -->
+<!-- In a new project, no feature exists. Keep only Out of scope and Planned, and add the line of each feature when you deliver it. -->
 
 - **{feature}:** {user} can {result}.
 - **Out of scope:** {excluded-feature}, because {reason}.
@@ -51,7 +53,7 @@
 
 ### Requirements
 
-<!-- Use EARS. Add a limit only if it applies to many functions, and an agent can break it and not know. Omit a limit that a tool checks. Keep existing IDs. -->
+<!-- Use EARS. Add a limit only if it applies to many functions, and an agent can break it and not know. Omit a limit that a tool checks. If a limit applies to one function, write it in its Feature. Keep existing IDs. -->
 
 - `B1` The system SHALL {system-constraint}. **Check:** {how-to-prove-it}.
 - `B2` The user interface SHALL {interface-constraint}. **Check:** {how-to-prove-it}.
@@ -83,8 +85,8 @@
 
 ### Tracking
 
-- **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals.
+- **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of BOARD.
 - **BOARD:** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
 - **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
-- **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification.
+- **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification. If {owner} decides not to correct it, delete it, and give the reason in the commit.
 - **CHANGELOG:** what changed for the users. When a goal is met, move it here from ROADMAP, in the same commit.
