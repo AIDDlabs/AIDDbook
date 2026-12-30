@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.6.0 · 2026-12-30
 
 - Start a new project without invented content. The [templates](examples/templates/README.md) tell what to do when no feature exists, when nobody can use the product, and when there is no tag or license.
 - Meet the last goal of Now with no contradiction: [ROADMAP](examples/templates/ROADMAP.md) can have an empty Now, and the agent proposes the next goal in QUESTION.
