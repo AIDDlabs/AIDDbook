@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- See the symbol `A_` with a blue A in the header of the site. This is the symbol of AIDD in the [brand guide](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md).
+
 ## 1.7.0 · 2026-12-31
 
 - See the state of the work in [STATUS.md](examples/templates/STATUS.md), the new name of `BOARD.md`. NEXT, BLOCK, QUESTION, and LAST are the same. The name "board" is now free for the tools that show the work.
