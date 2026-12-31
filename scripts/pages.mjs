@@ -51,7 +51,8 @@ async function makeTree() {
 
 function updatePages(tree) {
   const local = lookup(branch);
-  const parent = local || lookup(remoteBranch);
+  // The remote branch goes first, because a release from a different computer leaves the local branch behind.
+  const parent = lookup(remoteBranch) || local;
   const isUnchanged = parent && git(['rev-parse', `${parent}^{tree}`]) === tree;
   let commit = parent;
   if (!isUnchanged) {
