@@ -1,4 +1,4 @@
-# {project-name} — Board
+# {project-name} — Status
 
 > See who does what now in {project-name}. This is the current state, and not a history.
 

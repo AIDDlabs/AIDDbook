@@ -1,4 +1,4 @@
-# AstroBookings — Board
+# AstroBookings — Status
 
 > See who does what now in AstroBookings. This is the current state, and not a history.
 

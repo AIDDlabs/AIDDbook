@@ -22,7 +22,7 @@ For a fixed source, replace `main` in each link with a release tag from CHANGELO
 - [CHANGELOG](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
 - [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Recommended. The behavior of one function, in Gherkin.
 - [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): A temporary agreement for a change that does not fit in a conversation, or that a person must approve.
-- [BOARD](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/BOARD.md): Who does what now: next, block, question, and last.
+- [STATUS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/STATUS.md): Who does what now: next, block, question, and last.
 - [FINDINGS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
 
 ## Example

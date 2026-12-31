@@ -31,7 +31,7 @@
 - **Feature:** a function of the product, also if it is only planned. Its `.feature` file specifies the behavior. Do not use "capability".
 - **Scenario:** one case in a `.feature` file, with its own ID. Do not use this term for the file.
 - **Foundation document:** it contains the context that stays: README, MANUAL, and AGENTS.
-- **Tracking document:** it tells the state of the work, and changes frequently: ROADMAP, BOARD, FINDINGS, and CHANGELOG.
+- **Tracking document:** it tells the state of the work, and changes frequently: ROADMAP, STATUS, FINDINGS, and CHANGELOG.
 - **Change document:** a change needs it: a Feature or a Spec.
 - **Optional document:** all the others. They have no template, and the user decides their name, place, and format.
 
@@ -90,8 +90,8 @@
 
 ### Tracking
 
-- **[ROADMAP](ROADMAP.md):** what we want. Only the owner approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of BOARD.
-- **[BOARD](BOARD.md):** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
-- **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
+- **[ROADMAP](ROADMAP.md):** what we want. Only the owner approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of STATUS.
+- **[STATUS](STATUS.md):** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
+- **Items of STATUS:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
 - **[FINDINGS](FINDINGS.md):** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification. If the owner decides not to correct it, delete it, and give the reason in the commit.
 - **[CHANGELOG](CHANGELOG.md):** what changed for the readers. When a goal is met, move it here from ROADMAP, in the same commit.

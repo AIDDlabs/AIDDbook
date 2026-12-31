@@ -31,7 +31,7 @@ Do you want to book a seat, follow your launch, or prepare one as an operator? T
 
 ### Useful documents
 
-- [BOARD](BOARD.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
+- [STATUS](STATUS.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
 - [AGENTS](AGENTS.md): the [product](AGENTS.md#product), the [technology](AGENTS.md#programming), and [how we make a change](AGENTS.md#process).
 
 ---

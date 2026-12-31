@@ -22,16 +22,16 @@ Feature: Guide content
       | group      | question                 | documents                           |
       | Foundation | What do I need to start? | README, MANUAL, AGENTS              |
       | Changes    | How do I make a change?  | Spec, Feature                       |
-      | Tracking   | Where are we?            | ROADMAP, BOARD, FINDINGS, CHANGELOG |
+      | Tracking   | Where are we?            | ROADMAP, STATUS, FINDINGS, CHANGELOG |
 
   @SC0033
   Scenario: Know what each tracking document tells
     When a reader opens Tracking from the menu
-    Then the page tells that ROADMAP.md is what we want and BOARD.md is what is in progress
+    Then the page tells that ROADMAP.md is what we want and STATUS.md is what is in progress
     And it tells that FINDINGS.md is what is wrong and CHANGELOG.md is what changed
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
     And it tells that a goal leaves ROADMAP when it is met, and its result goes to CHANGELOG
-    And it tells how to write an item of BOARD, and the maximum number of items
+    And it tells how to write an item of STATUS, and the maximum number of items
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -64,8 +64,8 @@ Feature: Guide content
   Scenario: Record an open problem
     Given a reader opens Tracking from the menu
     Then the page tells that what a verification or a quality review finds, and stays open, goes to FINDINGS as broken, risk, or debt
-    And links open the BOARD.md and FINDINGS.md previews on the same page
-    And the BOARD.md preview shows NEXT, BLOCK, QUESTION, and LAST
+    And links open the STATUS.md and FINDINGS.md previews on the same page
+    And the STATUS.md preview shows NEXT, BLOCK, QUESTION, and LAST
     And each section starts with a GitHub note
     And each item starts with a mention of a person or an agent, written as code
     And each section has 0 to 10 items

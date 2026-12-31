@@ -2,6 +2,12 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- See the state of the work in [STATUS.md](examples/templates/STATUS.md), the new name of `BOARD.md`. NEXT, BLOCK, QUESTION, and LAST are the same. The name "board" is now free for the tools that show the work.
+- Update a project from version 1.6 or earlier with one step: the [README template](examples/templates/README.md) tells how to rename the file and keep its items.
+- Open an earlier link to the section `#board` of Tracking, and arrive at `#status`.
+
 ## 1.6.0 · 2026-12-30
 
 - Start a new project without invented content. The [templates](examples/templates/README.md) tell what to do when no feature exists, when nobody can use the product, and when there is no tag or license.
@@ -60,7 +66,7 @@
 - Close each goal in the same way: it leaves the [roadmap](examples/templates/ROADMAP.md) and its result goes to the [changelog](examples/templates/CHANGELOG.md), in the same commit. The Playbook has this rule in the step Deliver.
 - Move a project from version 1.2 or earlier with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** the sections Context and Done of `AGENTS.md`. Done is now a part of Process.
-- Share one board between people and agents. [BOARD.md](examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.
+- Share one board between people and agents. [BOARD.md](https://github.com/AIDDlabs/AIDDbook/blob/v1.6.0/examples/templates/BOARD.md) replaces `SESSION.txt`. Each item mentions who must act. NEXT, BLOCK, QUESTION, and LAST can have a GitHub note, and a maximum of 10 items each one.
 - Delegate a task with a mention in NEXT. The [Playbook template](https://github.com/AIDDlabs/AIDDbook/blob/v1.3.1/examples/templates/docs/process/process.playbook.md) tells when to update the board, and how to keep the items of other people and agents.
 - Move from `SESSION.txt` to the board with the adoption comments of the [README template](examples/templates/README.md).
 - **Removed:** `SESSION.txt`. Use [version 1.2.2](https://github.com/AIDDlabs/AIDDbook/tree/v1.2.2/examples/templates) if you need it.

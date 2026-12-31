@@ -40,7 +40,7 @@ The agent shows you a plan. Approve it, and your project has its first documents
 
 ### Useful documents
 
-- [BOARD](BOARD.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
+- [STATUS](STATUS.md): who does what now, people and agents. If your name is in QUESTION, the work waits for you.
 - [AGENTS](AGENTS.md): the [product](AGENTS.md#product), the [technology](AGENTS.md#programming), and [how we make a change](AGENTS.md#process).
 
 ---

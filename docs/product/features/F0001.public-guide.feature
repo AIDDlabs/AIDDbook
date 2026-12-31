@@ -81,15 +81,16 @@ Feature: Public guide
       | AIDD-Foundation.html#blueprint             | Foundation | #programming         |
       | AIDD-Foundation.html#playbook              | Foundation | #process             |
       | AIDD-Foundation.html#documents             | Foundation | #size                |
-      | AIDD-Process.html#session                  | Tracking   | #board               |
+      | AIDD-Process.html#session                  | Tracking   | #status              |
       | AIDD-Process.html#findings                 | Tracking   | #findings            |
       | AIDD-Process.html#changelog                | Tracking   | #changelog           |
       | AIDD-Change.html#agent-needs               | Foundation | #agents              |
-      | AIDD-Tracking.html#session                 | Tracking   | #board               |
-      | AIDD-Workflow.html                         | Tracking   | #board               |
+      | AIDD-Tracking.html#session                 | Tracking   | #status              |
+      | AIDD-Tracking.html#board                   | Tracking   | #status              |
+      | AIDD-Workflow.html                         | Tracking   | #status              |
       | AIDD-Documentation.html                    | Catalog    | #document-types      |
       | AIDD-Documentation.html#foundation         | Foundation | #foundation          |
       | AIDD-Documentation.html#frontmatter        | Catalog    | #document-types      |
       | AIDD-Verification.html                     | Changes    | #living-document     |
-      | AIDD-Verification.html#verification-report | Tracking   | #board               |
+      | AIDD-Verification.html#verification-report | Tracking   | #status              |
       | AIDD-Project.html                          | Catalog    | #document-types      |

@@ -5,7 +5,7 @@
 <!-- Start with this file and AGENTS.md. Then write ROADMAP.md, and start with a minimum of one goal in Now. -->
 <!-- Write all the instructions for agents in AGENTS.md. Its largest section moves to docs/ only when the file has more than 100 instructions. The new file has no template. -->
 <!-- Add MANUAL.md when users do several tasks. Until then, write them in the subsection Learn more of this file. -->
-<!-- Add BOARD.md, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
+<!-- Add STATUS.md, FINDINGS.md, and CHANGELOG.md when they have something to tell. Do not add an empty one. -->
 <!-- Add a Feature for each main behavior. Features are recommended. Add a Spec only when a change does not fit in the conversation, or when a person must approve it before the code. -->
 <!-- All other documents are optional, and they have no template. The user decides their name, place, and format. Propose one only if it helps: -->
 <!-- a glossary, if the terms do not fit in Domain. A design system, if there is a user interface. -->
@@ -15,15 +15,15 @@
 <!-- 2. EXISTING PROJECT -->
 <!-- Read the code and the documents first. Then show the plan to the user, with the list of features for AGENTS.md. -->
 <!-- A document that exists is not always complete. Compare each section with its template, also if the project uses an earlier version of AIDD. -->
-<!-- In the plan, include this file, MANUAL.md, AGENTS.md with its nine subsections, ROADMAP.md, BOARD.md, FINDINGS.md, and CHANGELOG.md. -->
+<!-- In the plan, include this file, MANUAL.md, AGENTS.md with its nine subsections, ROADMAP.md, STATUS.md, FINDINGS.md, and CHANGELOG.md. -->
 <!-- For each one, tell if you keep, change, or add it, and name each section that is missing or different. Do not add sections that the template does not have. -->
 <!-- Never overwrite an existing file. Merge only after approval, in the order of section 1. -->
 <!-- Keep all IDs, and the content that applies only to this project. -->
 <!-- Keep the Specs that are open, or that specify a function without a Feature. Remove the impact field, and change the status active to approved. -->
 <!-- If the Feature of an active Spec contains all its behavior, and the code agrees, change the status to done, and archive the Spec. -->
 <!-- Change the status implemented to done if the verification passed, and archive the Spec without other changes. If it did not pass, use approved. -->
-<!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to BOARD.md and FINDINGS.md. -->
-<!-- If the project has SESSION.txt, BOARD.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
+<!-- Keep Requests, daily logs, session notes, and issue logs as history. In the plan, tell which open items move to STATUS.md and FINDINGS.md. -->
+<!-- If the project has SESSION.txt, STATUS.md replaces it. Move its open items, add a mention to each one, and then delete SESSION.txt. -->
 
 <!-- 3. FROM AIDD VERSION 1.3 OR EARLIER -->
 <!-- Look for a branch with an update that is not merged. If there is one, ask the user if you start from it. -->
@@ -38,6 +38,7 @@
 <!-- Before you move or delete a file, look for its path in the code, the scripts, and the installers. A document can be part of the product. -->
 <!-- Delete each earlier file only after all its content has a place and the user approves. Then correct the links to it, also in the archives and in the first line of each Feature. -->
 <!-- From version 1.4: update the introduction and the three sections of AGENTS.md with the text of the template, and divide this file into Use it and Develop it. -->
+<!-- From version 1.6 or earlier: STATUS.md is the new name of BOARD.md, and its sections are the same. In one commit, rename the file, keep all its items, and correct its name in the documents, the links, the scripts, and the instructions of other tools. Do not keep the two files. -->
 
 <!-- 4. WRITING -->
 <!-- Write in ASD-STE100. Use English unless the user selects a different language. Then translate also the headings and the keywords of Gherkin, but not the file names or the keywords of EARS. -->
@@ -57,7 +58,7 @@
 ## Use it
 
 <!-- For the people who use the product. Speak to them as "you". Do not write here how to develop it. -->
-<!-- Add this section with the first version that a person can use. Until then, omit it, and tell in Status that the product is not ready to use. -->
+<!-- Add this section with the first version that a person can use. Until then, omit it, and tell in the line Status, below the title of this file, that the product is not ready to use. -->
 
 ### Getting started
 
@@ -86,7 +87,7 @@
 
 <!-- Link only the documents that help a person. Delete the others. -->
 
-- BOARD, in `BOARD.md`: who does what now, people and agents. If your name is in QUESTION, the work waits for you.
+- STATUS, in `STATUS.md`: who does what now, people and agents. If your name is in QUESTION, the work waits for you.
 - [AGENTS](AGENTS.md): the [product](AGENTS.md#product), the [technology](AGENTS.md#programming), and [how we make a change](AGENTS.md#process).
 
 ---

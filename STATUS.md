@@ -1,4 +1,4 @@
-# AIDDbook — Board
+# AIDDbook — Status
 
 > See who does what now in AIDDbook. This is the current state, and not a history.
 
@@ -19,10 +19,12 @@
 > [!WARNING]
 > A person must decide. The work waits for the answer.
 
+- `@alberto`: Do we release 1.7.0, with the change to `STATUS.md`? The site shows `BOARD.md` until then.
+
 ## LAST
 
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: version 1.6.0 corrects the gaps that the first new project and AstroBroadcast found in the templates. The test in a new project is complete, with the [mortgage simulator](https://github.com/AlbertoBasaloLabs/simulador-hipotecas-aidd).
+- `@claude`: `STATUS.md` is the new name of `BOARD.md`. It is in `main`, and not released. The test in a new project is complete, with the [mortgage simulator](https://github.com/AlbertoBasaloLabs/simulador-hipotecas-aidd).
 - `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([FINDINGS](FINDINGS.md)).

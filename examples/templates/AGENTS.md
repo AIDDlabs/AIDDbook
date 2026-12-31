@@ -85,8 +85,8 @@
 
 ### Tracking
 
-- **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of BOARD.
-- **BOARD:** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
-- **Items of BOARD:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
+- **[ROADMAP](ROADMAP.md):** what we want. Only {owner} approves a change to the goals. If Now becomes empty, do not invent a goal: propose the next one in QUESTION of STATUS.
+- **STATUS:** who does what now. Read it when you start. Update it when you finish a step, when you cannot continue, and when a person must decide.
+- **Items of STATUS:** one line each, `` `@name`: task ``, and a maximum of 10 in each section. Change only yours. To delegate a task, add it to NEXT.
 - **FINDINGS:** what is broken, a risk, or debt, and waits for its correction. Read it when you start. Before each release, review the full project, and select what to correct. Delete a finding after its correction passes verification. If {owner} decides not to correct it, delete it, and give the reason in the commit.
 - **CHANGELOG:** what changed for the users. When a goal is met, move it here from ROADMAP, in the same commit.
