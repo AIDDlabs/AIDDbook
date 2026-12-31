@@ -7,6 +7,8 @@
 > [!IMPORTANT]
 > We are testing the adoption of version 1.7.0. Do these tasks in order of priority.
 
+- `@alberto`: Set "Template repository" in the [settings of AIDDbase](https://github.com/AIDDlabs/AIDDbase/settings) after the release of version 1.8.0.
+- `@claude`: Test a project made from AIDDbase, and archive [S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md).
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
 
 ## BLOCK
@@ -18,8 +20,6 @@
 
 > [!WARNING]
 > A person must decide. The work waits for the answer.
-
-- `@alberto`: Create the empty repository AIDDbase, and approve the release that fills it ([S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md)).
 
 ## LAST
 
