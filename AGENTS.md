@@ -70,7 +70,7 @@
 
 - **Agree** on the change before the code.
   - If the behavior changes, change its [Feature](docs/product/features/) first.
-  - Write a Spec in `docs/programming/specs/` only if the change does not fit in the conversation, or if the owner must approve it before the code. The next ID is `S0011`.
+  - Write a Spec in `docs/programming/specs/` only if the change does not fit in the conversation, or if the owner must approve it before the code. The next ID is `S0012`.
   - Do not write code for a Spec in `draft`. Only the owner changes its status to `approved`.
 - **Develop** in a branch `type/slug` from `main`. You choose how.
 - **Verify** each point of [Verification](#verification).

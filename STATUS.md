@@ -19,6 +19,8 @@
 > [!WARNING]
 > A person must decide. The work waits for the answer.
 
+- `@alberto`: Approve [S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md), the starter repository AIDDbase, and answer its two questions.
+
 ## LAST
 
 > [!TIP]

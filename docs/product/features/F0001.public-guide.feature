@@ -23,6 +23,13 @@ Feature: Public guide
     And the page confirms the copy
     And the reader can select the prompt without JavaScript
 
+  @SC0038
+  Scenario: Start a new project from AIDDbase
+    Given a reader wants to start a new project
+    When the reader follows the link to AIDDbase from the home page or the README
+    Then GitHub offers to create a repository from the template
+    And the new repository contains the 9 templates, and no other file
+
   @SC0002
   Scenario: Open an explainer and return home
     Given a reader is on the home page

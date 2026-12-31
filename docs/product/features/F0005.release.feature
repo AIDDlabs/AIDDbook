@@ -26,3 +26,11 @@ Feature: Release
     When the maintainer runs the release command again with the same version
     Then the command completes the missing steps
     And it makes no second release commit
+
+  @SC0037
+  Scenario: A release updates AIDDbase
+    Given AIDDbase contains the templates of the previous release
+    And a template changed, and a different one was deleted
+    When the maintainer runs the release command with the new version
+    Then the main branch of AIDDbase contains the same files as examples/templates/
+    And it contains no other file of AIDDbook
