@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.7.0 · 2026-12-31
 
 - See the state of the work in [STATUS.md](examples/templates/STATUS.md), the new name of `BOARD.md`. NEXT, BLOCK, QUESTION, and LAST are the same. The name "board" is now free for the tools that show the work.
 - Update a project from version 1.6 or earlier with one step: the [README template](examples/templates/README.md) tells how to rename the file and keep its items.
