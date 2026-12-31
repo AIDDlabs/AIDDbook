@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- See the symbol `A_` with a blue A in the browser tab too.
+
 ## 1.8.0 · 2026-12-31
 
 - Start a new project with one button: [AIDDbase](https://github.com/AIDDlabs/AIDDbase) is a GitHub template with the 9 documents, and each release updates it.
