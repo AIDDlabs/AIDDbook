@@ -12,7 +12,9 @@
 
 ### Getting started
 
-Give this prompt to your agent, in a new or existing project:
+**In a new project:** open [AIDDbase](https://github.com/AIDDlabs/AIDDbase), select **Use this template**, and give this prompt to your agent: `Document this project with AIDD. Start with README.md.`
+
+**In an existing project:** give this prompt to your agent. It also works in a new project:
 
 ```text
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md

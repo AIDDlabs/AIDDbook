@@ -20,7 +20,7 @@
 - **[Document catalog](docs/product/features/F0002.document-catalog.feature):** the purpose and the path of each document.
 - **[Guide content](docs/product/features/F0004.guide-content.feature):** Foundation and Tracking, with previews of each document.
 - **[Changes guide](docs/product/features/F0006.changes-guide.feature):** when a change needs a Spec, and how to verify results.
-- **[Release](docs/product/features/F0005.release.feature):** one command checks, publishes, and compares the public site.
+- **[Release](docs/product/features/F0005.release.feature):** one command checks, publishes, compares the public site, and updates [AIDDbase](https://github.com/AIDDlabs/AIDDbase), the GitHub template for new projects.
 - **[Templates](examples/templates/):** agents can adopt them in a new or existing project. They are the written framework, and AIDDbook follows them.
 - **AIDDlabs directory:** projects, starters, and examples.
 - **Out of scope:** scripts, skills, or a specific agent in the templates, because each project selects its technology.
@@ -51,8 +51,9 @@
 - **Previews:** they read [AstroBookings](examples/AstroBookings/). Edit it together with the [templates](examples/templates/). The home page reads the adoption prompt from the [README](README.md#getting-started).
 - **Brand:** the site loads it from [its repository](https://github.com/AlbertoBasalo/albertobasalo) with jsDelivr, and keeps no copy, because a copy becomes different from the source.
 - **`llms.txt`:** a list of links for agents. There is no `llms-full.txt`, because agents must load only what they need.
+- **AIDDbase:** its files are the tree of `examples/templates/` in the release commit. Do not edit it by hand, because the next release replaces the change.
 - **`check`:** it builds the site, and finds errors in the format, the documents, `llms.txt`, and the code. Run it before each push, because no server repeats it.
-- **`release`:** it sets the version, runs `check`, commits, pushes `main`, `gh-pages`, and the tag, and compares the public files with the build.
+- **`release`:** it sets the version, runs `check`, commits, pushes `main` and `gh-pages`, updates AIDDbase, pushes the tag, and compares the public files with the build.
 
 ### Requirements
 

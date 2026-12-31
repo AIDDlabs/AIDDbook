@@ -2,6 +2,8 @@
 
 <!-- 1. ORDER -->
 <!-- Get the templates from https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates. For a fixed source, use a release tag in place of main. -->
+<!-- You can use these templates in any project, also a commercial one, without a notice or a license file. -->
+<!-- If the project started from AIDDbase, all the templates are already in it. Fill them in the same order. Delete MANUAL.md, STATUS.md, FINDINGS.md, and CHANGELOG.md if they have nothing to tell. Keep id.slug.feature and id.slug.spec.md as models, and copy them for each Feature and Spec. -->
 <!-- Start with this file and AGENTS.md. Then write ROADMAP.md, and start with a minimum of one goal in Now. -->
 <!-- Write all the instructions for agents in AGENTS.md. Its largest section moves to docs/ only when the file has more than 100 instructions. The new file has no template. -->
 <!-- Add MANUAL.md when users do several tasks. Until then, write them in the subsection Learn more of this file. -->

@@ -1,6 +1,7 @@
 // Publish a release: bun run release <version> [--dry-run]. Run it only after the owner approves.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { git, preparePages } from './pages.mjs';
+import { updateStarter } from './starter.mjs';
 
 // A test can use a different address and a shorter wait.
 const site = process.env.RELEASE_SITE ?? 'https://aiddlabs.github.io/AIDDbook/';
@@ -116,6 +117,13 @@ if (isDryRun) {
 git(['push', '--quiet', 'origin', 'main']);
 await preparePages();
 git(['push', '--quiet', 'origin', 'gh-pages']);
+// Before the tag, because an agent in the cloud cannot push the tag.
+try {
+  updateStarter(version);
+} catch (error) {
+  stop(`AIDDbase is not updated: ${error.message}. Correct the cause, and run the same command again.`);
+}
+console.log('✓ AIDDbase has the current templates');
 if (!taggedCommit) git(['tag', tag]);
 git(['push', '--quiet', 'origin', tag]);
 console.log(`✓ main, gh-pages, and ${tag} are on GitHub`);

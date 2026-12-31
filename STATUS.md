@@ -19,7 +19,7 @@
 > [!WARNING]
 > A person must decide. The work waits for the answer.
 
-- `@alberto`: Approve [S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md), the starter repository AIDDbase, and answer its two questions.
+- `@alberto`: Create the empty repository AIDDbase, and approve the release that fills it ([S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md)).
 
 ## LAST
 

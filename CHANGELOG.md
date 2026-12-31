@@ -4,6 +4,8 @@
 
 ## Unreleased
 
+- Start a new project with one button: [AIDDbase](https://github.com/AIDDlabs/AIDDbase) is a GitHub template with the 9 documents, and each release updates it.
+- Use the templates in any project without a notice. The [README template](examples/templates/README.md) tells it.
 - See the symbol `A_` with a blue A in the header of the site. This is the symbol of AIDD in the [brand guide](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md).
 
 ## 1.7.0 · 2026-12-31

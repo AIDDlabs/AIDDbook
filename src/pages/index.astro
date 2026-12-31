@@ -1,7 +1,7 @@
 ---
 import Explainer from '../layouts/Explainer.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
-import { explainers } from '../explainers.mjs';
+import { aiddlabs, explainers } from '../explainers.mjs';
 import { catalogDocuments } from '../catalog-documents.mjs';
 import readme from '../../README.md?raw';
 
@@ -33,7 +33,10 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
 
   <section class="adopt" id="adopt" aria-labelledby="adopt-title">
     <h2 id="adopt-title">Adopt AIDD</h2>
-    <p>Give this prompt to your agent, in a new or existing project.</p>
+    <p>
+      Give this prompt to your agent, in a new or existing project. A new project can also start from
+      <a href={`${aiddlabs.organizationUrl}/AIDDbase`} target="_blank" rel="noopener">AIDDbase</a>, a GitHub template with the {catalogDocuments.length} documents.
+    </p>
     <div class="prompt">
       <pre tabindex="0" aria-label="Adoption prompt"><code id="adoption-prompt">{prompt}</code></pre>
       <button id="copy-prompt" type="button" hidden>Copy</button>
