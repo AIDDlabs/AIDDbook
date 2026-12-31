@@ -3,6 +3,7 @@
 > AIDDbook is a guide to project documentation, change, and verification for people and AI agents. It defines the AIDD framework and gives Markdown templates that agents fill in.
 
 To adopt AIDD in a new or existing project, read the templates README first. Its comments give the order and the rules.
+If the project started from the GitHub template AIDDlabs/AIDDbase, the templates are already in it: start with its README.md.
 Never overwrite an existing file. Show the plan to the user and merge only after approval.
 For a fixed source, replace `main` in each link with a release tag from CHANGELOG, in the form `vX.Y.Z`.
 
