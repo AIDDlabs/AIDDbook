@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.8.0 · 2026-12-31
 
 - Start a new project with one button: [AIDDbase](https://github.com/AIDDlabs/AIDDbase) is a GitHub template with the 9 documents, and each release updates it.
 - Use the templates in any project without a notice. The [README template](examples/templates/README.md) tells it.
