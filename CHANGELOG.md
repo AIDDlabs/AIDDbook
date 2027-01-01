@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.9.0 · 2027-01-01
 
 - Document only what your project needs, with three profiles: Lite (README, AGENTS, and STATUS), Standard (also ROADMAP and `specs/`), and Full. Your agent proposes one, and the [README template](examples/templates/README.md) tells how to go to a higher one without a loss of content.
 - Use AIDD in a project without software. See the examples [AstroNight](examples/AstroNight/README.md) (Lite) and [AstroClub](examples/AstroClub/README.md) (Standard).
