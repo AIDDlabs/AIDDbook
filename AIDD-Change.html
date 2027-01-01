@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AIDD · Changes</title>
-    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon-blue.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css">
     <script>(function(){const moved = {"#verification":"AIDD-Change.html#living-document","#agent-needs":"AIDD-Foundation.html#agents","#verification-report":"AIDD-Tracking.html#status"};
 if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
@@ -126,8 +126,8 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
               <h2 id="preview-specs">Spec</h2>
             </div>
             <div class="document-links">
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/docs/programming/specs/S0010.show-sold-out.spec.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/specs/id.slug.spec.md" target="_blank" rel="noopener">Template <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/AstroBookings/specs/S0010.show-sold-out.spec.md" target="_blank" rel="noopener">Example <span aria-hidden="true">↗</span></a>
             </div>
           </div>
           <div class="preview-file"><code>S0010.show-sold-out.spec.md</code><span>Markdown</span></div>
@@ -155,11 +155,11 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class="syntax-heading">## Solution</span>
 <span class></span>
 <span class>Use the available seats from the launch API. The rocket capacity does not include the seats that passengers booked.</span>
-<span class>Keep the seat count in the [booking API](../../../AGENTS.md#architecture).</span>
+<span class>Keep the seat count in the [booking API](../AGENTS.md#architecture).</span>
 <span class></span>
 <span class="syntax-heading">## Verification</span>
 <span class></span>
-<span class>Check `SC0003` in the [launch card Feature](../../product/features/F0002.launch-card.feature).</span></code></pre>
+<span class>Check `SC0003` in the [launch card Feature](../docs/product/features/F0002.launch-card.feature).</span></code></pre>
           
         </section><section class="document-preview" id="features" tabindex="-1" data-preview aria-labelledby="preview-features">
           <div class="preview-header">
@@ -205,13 +205,13 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
   <h2 id="paths-title">When does a change need a Spec?</h2>
   <p>Most changes do not need one. Write a <a href="#specs">Spec</a> only for one of these reasons:</p>
   <dl class="tiles pair">
-    <div class="tile"><dt>It does not fit in the conversation</dt><dd>It has many parts, or a different person, agent, or session continues it.</dd></div><div class="tile"><dt>A person must approve it</dt><dd>The written change is necessary before the code.</dd></div>
+    <div class="tile"><dt>It does not fit in the conversation</dt><dd>It has many parts, or a different person, agent, or session continues it.</dd></div><div class="tile"><dt>A person must approve it</dt><dd>The written change is necessary before the work.</dd></div>
   </dl>
   <p class="muted">The agent proposes. You can correct it.</p>
 </section>
 <section id="living-document" aria-labelledby="living-title">
   <h2 id="living-title">Four steps, two documents</h2>
-  <p class="muted">Agree on the <a href="#features">Feature</a> before the code. It then finds regressions.</p>
+  <p class="muted">Agree on the <a href="#features">Feature</a> before the work. It then finds regressions.</p>
   <table class="paths">
     <thead>
       <tr>
@@ -244,13 +244,13 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       </tr>
     </tbody>
   </table>
-  <p class="muted">Features are recommended. No Feature? Write the behavior in EARS in the Spec. That Spec stays as the living document.</p>
+  <p class="muted">The Spec starts with the profile Standard, and the Feature with the profile Full. Features are recommended. No Feature? Write the behavior in EARS in the Spec. That Spec stays as the living document.</p>
 </section>
 <section id="approval" aria-labelledby="approval-title">
   <h2 id="approval-title">What does each status mean?</h2>
   <p class="muted">The approval of a <a href="#specs">Spec</a> includes the Scenarios that it names.</p>
   <ol class="tiles steps">
-    <li class="tile"><strong><code>draft</code></strong>Not agreed. No code.</li><li class="tile"><strong><code>approved</code></strong>Agreed. The code can start.</li><li class="tile"><strong><code>done</code></strong>Verified. Archive or delete it.</li>
+    <li class="tile"><strong><code>draft</code></strong>Not agreed. No work starts.</li><li class="tile"><strong><code>approved</code></strong>Agreed. The work can start.</li><li class="tile"><strong><code>done</code></strong>Verified. Archive or delete it.</li>
   </ol>
 </section>
 
@@ -258,7 +258,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       <p class="guide-next"><a rel="next" href="AIDD-Tracking.html">Next · Tracking <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.8.0</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.9.0</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>

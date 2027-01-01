@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AIDD · Catalog</title>
-    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon-blue.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css">
     
     <script>
@@ -86,6 +86,11 @@
 <section id="document-types" aria-labelledby="types-title">
 <h1 id="types-title">Where is each document?</h1>
 <div class="toolbar">
+<div class="filter-options" role="group" id="profile" aria-labelledby="profile-label">
+<span class="filter-label" id="profile-label">Profile</span>
+<button type="button" value="all" aria-pressed="true">All</button>
+<button type="button" value="Lite" aria-pressed="false">Lite</button><button type="button" value="Standard" aria-pressed="false">Standard</button><button type="button" value="Full" aria-pressed="false">Full</button>
+</div>
 <div class="filter-options" role="group" id="area" aria-labelledby="area-label">
 <span class="filter-label" id="area-label">Area</span>
 <button type="button" value="all" aria-pressed="true">All</button>
@@ -99,8 +104,12 @@
 <span class="count" id="count" role="status" aria-live="polite"></span>
 </div>
 <details class="catalog-help">
-  <summary>What do Area and Group mean?</summary>
+  <summary>What do Profile, Area, and Group mean?</summary>
   <div class="catalog-help-groups">
+    <div>
+      <h3>Profile</h3>
+      <p>How much a project documents. Each profile also has the documents of the one before it. See <a href="index.html#profiles">how to select one</a>.</p>
+    </div>
     <div>
       <h3>Area</h3>
       <p>Product, Programming, or Process.</p>
@@ -116,45 +125,54 @@
   </div>
   <p>See <a href="AIDD-Change.html">Changes</a> for when to use a Feature or a Spec.</p>
 </details>
-<div class="table-wrap" role="region" aria-label="Document types by area and group" tabindex="0">
+<div class="table-wrap" role="region" aria-label="Document types by profile, area, and group" tabindex="0">
 <table class="documents">
 <caption>Paths from the repository root. Select a file name to open its template on GitHub.</caption>
-<thead><tr><th scope="col">Document</th><th scope="col">Area</th><th scope="col">Group</th></tr></thead>
+<thead><tr><th scope="col">Document</th><th scope="col">Profile</th><th scope="col">Area</th><th scope="col">Group</th></tr></thead>
 <tbody>
-<tr data-area data-group="Foundation">
+<tr data-profile="Lite" data-area data-group="Foundation">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/README.md" target="_blank" rel="noopener">README.md<span aria-hidden="true"> ↗</span></a></code></th>
+    <td>Lite</td>
     <td>—</td>
     <td>Foundation</td>
-  </tr><tr data-area="Product" data-group="Foundation">
+  </tr><tr data-profile="Full" data-area="Product" data-group="Foundation">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/MANUAL.md" target="_blank" rel="noopener">MANUAL.md<span aria-hidden="true"> ↗</span></a></code><small>Starts when users do several tasks</small></th>
+    <td>Full</td>
     <td>Product</td>
     <td>Foundation</td>
-  </tr><tr data-area data-group="Foundation">
+  </tr><tr data-profile="Lite" data-area data-group="Foundation">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/AGENTS.md" target="_blank" rel="noopener">AGENTS.md<span aria-hidden="true"> ↗</span></a></code></th>
+    <td>Lite</td>
     <td>—</td>
     <td>Foundation</td>
-  </tr><tr data-area="Product" data-group="Tracking">
+  </tr><tr data-profile="Standard" data-area="Product" data-group="Tracking">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/ROADMAP.md" target="_blank" rel="noopener">ROADMAP.md<span aria-hidden="true"> ↗</span></a></code></th>
+    <td>Standard</td>
     <td>Product</td>
     <td>Tracking</td>
-  </tr><tr data-area="Process" data-group="Tracking">
+  </tr><tr data-profile="Full" data-area="Process" data-group="Tracking">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/FINDINGS.md" target="_blank" rel="noopener">FINDINGS.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first open problem</small></th>
+    <td>Full</td>
     <td>Process</td>
     <td>Tracking</td>
-  </tr><tr data-area="Process" data-group="Tracking">
-    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/STATUS.md" target="_blank" rel="noopener">STATUS.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first open work</small></th>
+  </tr><tr data-profile="Lite" data-area="Process" data-group="Tracking">
+    <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/STATUS.md" target="_blank" rel="noopener">STATUS.md<span aria-hidden="true"> ↗</span></a></code></th>
+    <td>Lite</td>
     <td>Process</td>
     <td>Tracking</td>
-  </tr><tr data-area="Process" data-group="Tracking">
+  </tr><tr data-profile="Full" data-area="Process" data-group="Tracking">
     <th scope="row"><code><span class="path-directory"></span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md<span aria-hidden="true"> ↗</span></a></code><small>Starts with the first user change</small></th>
+    <td>Full</td>
     <td>Process</td>
     <td>Tracking</td>
-  </tr><tr data-area="Product" data-group="Change">
+  </tr><tr data-profile="Full" data-area="Product" data-group="Change">
     <th scope="row"><code><span class="path-directory">docs/product/features/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature" target="_blank" rel="noopener">id.slug.feature<span aria-hidden="true"> ↗</span></a></code><small>Recommended: agree on behavior and check it</small></th>
+    <td>Full</td>
     <td>Product</td>
     <td>Change</td>
-  </tr><tr data-area="Programming" data-group="Change">
-    <th scope="row"><code><span class="path-directory">docs/programming/specs/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md" target="_blank" rel="noopener">id.slug.spec.md<span aria-hidden="true"> ↗</span></a></code><small>The change does not fit in the conversation, or a person must approve it</small></th>
+  </tr><tr data-profile="Standard" data-area="Programming" data-group="Change">
+    <th scope="row"><code><span class="path-directory">specs/</span><wbr><a href="https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/specs/id.slug.spec.md" target="_blank" rel="noopener">id.slug.spec.md<span aria-hidden="true"> ↗</span></a></code><small>The change does not fit in the conversation, or a person must approve it</small></th>
+    <td>Standard</td>
     <td>Programming</td>
     <td>Change</td>
   </tr>
@@ -162,7 +180,7 @@
 </table>
 <p class="empty" id="empty" hidden>No documents match these filters.</p>
 </div>
-<p class="muted section-files">Each project starts with README, AGENTS, and ROADMAP. A section that leaves AGENTS has no template: it moves to <code>docs/PRODUCT.md</code>, <code>docs/PROGRAMMING.md</code>, or <code>docs/PROCESS.md</code>. See <a href="AIDD-Foundation.html#size">when it leaves</a>.</p>
+<p class="muted section-files">Each project starts with README, AGENTS, and STATUS. From the profile Standard, also with ROADMAP. A section that leaves AGENTS has no template: it moves to <code>docs/PRODUCT.md</code>, <code>docs/PROGRAMMING.md</code>, or <code>docs/PROCESS.md</code>. See <a href="AIDD-Foundation.html#size">when it leaves</a>.</p>
 </section>
 <section id="optional" class="optional-documents" aria-labelledby="optional-title">
 <h2 id="optional-title">All other documents are optional</h2>
@@ -176,7 +194,7 @@
       
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.8.0</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.9.0</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
@@ -190,13 +208,19 @@
     </footer>
     <script>const element = (id) => document.getElementById(id);
 const filters = ['area', 'group'];
+const profiles = [...element('profile').querySelectorAll('button')].map((button) => button.value).slice(1);
 const rows = [...document.querySelectorAll('.documents tr[data-group]')];
 function selectedFilter(id) {
   return element(id).querySelector('[aria-pressed="true"]').value;
 }
+// A profile contains the documents of the profiles before it.
+function isInProfile(row) {
+  const selected = selectedFilter('profile');
+  return selected === 'all' || profiles.indexOf(row.dataset.profile) <= profiles.indexOf(selected);
+}
 function filterCatalog() {
   for (const row of rows) {
-    row.hidden = !filters.every((id) => ['all', row.dataset[id]].includes(selectedFilter(id)));
+    row.hidden = !isInProfile(row) || !filters.every((id) => ['all', row.dataset[id]].includes(selectedFilter(id)));
   }
   const visible = rows.filter((row) => !row.hidden).length;
   element('count').textContent = visible + ' / ' + rows.length + ' documents';

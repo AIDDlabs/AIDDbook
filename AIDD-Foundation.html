@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AIDD · Foundation</title>
-    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon-blue.svg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css">
     <script>(function(){const moved = {"#five-documents":"AIDD-Foundation.html#foundation-documents","#project":"AIDD-Catalog.html#document-types","#framework":"AIDD-Tracking.html#status","#agent-needs":"AIDD-Foundation.html#agents","#brief":"AIDD-Foundation.html#product","#blueprint":"AIDD-Foundation.html#programming","#playbook":"AIDD-Foundation.html#process","#documents":"AIDD-Foundation.html#size"};
 if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
@@ -87,7 +87,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       
   <div class="hero" id="foundation">
     <h1>What do I need to start?</h1>
-    <p>One entry for people, and one for agents. Start with the two, and a ROADMAP.</p>
+    <p>One entry for people, and one for agents. Start with the two, and a STATUS.</p>
   </div>
   
 <section id="foundation-documents" aria-labelledby="rows-title" data-astro-cid-an77tv5w>
@@ -111,7 +111,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
               <code data-astro-cid-57wxc5lc>MANUAL.<wbr data-astro-cid-57wxc5lc>md<wbr data-astro-cid-57wxc5lc></code>
             </a>
             <span data-astro-cid-57wxc5lc>How do I do each task?</span>
-            <small data-astro-cid-57wxc5lc>For users. It starts when they do several tasks</small>
+            <small data-astro-cid-57wxc5lc>For users. In the profile Full, when they do several tasks</small>
           </dd>
         </div><div class="tile" data-astro-cid-57wxc5lc>
           <dt data-astro-cid-57wxc5lc>AGENTS</dt>
@@ -125,7 +125,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
         </div>
     </dl>
   </div>
-  <p class="muted" data-astro-cid-an77tv5w>Write one goal in <a href="AIDD-Tracking.html#roadmap" data-astro-cid-an77tv5w>ROADMAP</a> from the start.</p>
+  <p class="muted" data-astro-cid-an77tv5w>Write the work in <a href="AIDD-Tracking.html#status" data-astro-cid-an77tv5w>STATUS</a> from the start. From the profile Standard, write also one goal in <a href="AIDD-Tracking.html#roadmap" data-astro-cid-an77tv5w>ROADMAP</a>.</p>
   <div>
   <div class="document-previews">
     <section class="document-preview" id="readme" tabindex="-1" data-preview aria-labelledby="preview-readme">
@@ -233,6 +233,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class>- Get approval from the team lead before you merge, release, change the database schema, or go out of the [scope](#features).</span>
 <span class>- Use only the payment simulator, and never real payment data.</span>
+<span class>- This project uses the AIDD profile Full.</span>
 <span class>- Write the documents in English, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.</span>
 <span class>- Keep each document under 100 instructions: lines with text, without headings, tags, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.</span>
 <span class></span>
@@ -290,22 +291,27 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 <span class></span>
 <span class="syntax-subheading">### Lifecycle</span>
 <span class></span>
-<span class>- **Agree** on the change before the code.</span>
+<span class>- **Agree** on the change before the work.</span>
 <span class>  - If the behavior changes, change its [Feature](docs/product/features/) first.</span>
-<span class>  - Write a [Spec](docs/programming/specs/S0010.show-sold-out.spec.md) only if the change does not fit in the conversation, or if the analyst must approve it before the code.</span>
-<span class>  - Do not write code for a Spec in `draft`. Only the analyst changes its status to `approved`.</span>
-<span class>- **Develop** in a branch `type/slug` from `main`. You choose how.</span>
+<span class>  - Write a [Spec](specs/S0010.show-sold-out.spec.md) only if the change does not fit in the conversation, or if the analyst must approve it before the work.</span>
+<span class>  - Do not start the work of a Spec in `draft`. Only the analyst changes its status to `approved`.</span>
+<span class>- **Develop** the change. You choose how.</span>
+<span class>  - Use a branch `type/slug` from `main`.</span>
 <span class>- **Verify** each point of [Verification](#verification).</span>
-<span class>- **Deliver** after the approval of the team lead, with Conventional Commits that give the reason and the evidence, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
-<span class>  - Archive the Spec. The Feature stays current.</span>
+<span class>- **Deliver** after the approval of the team lead, and give the reason and the evidence.</span>
+<span class>  - Use Conventional Commits, for example `fix(auth): reject incorrect passwords (SC0001)`.</span>
+<span class>  - Archive the Spec.</span>
+<span class>  - Keep the Feature current.</span>
 <span class>  - To release, set the version in CHANGELOG and tag `main`. Then check sign-in and one booking in production.</span>
 <span class></span>
 <span class="syntax-subheading">### Verification</span>
 <span class></span>
 <span class>- **Code:** `bun test` and `vp run build` pass, and a browser check of the changed functions passes.</span>
+<span class>- **Result:** the change does what we agreed, and the evidence shows it.</span>
 <span class>- **Behavior:** each Scenario that changed is checked, and the evidence names its ID.</span>
-<span class>- **Documents:** they agree with the code, also the [MANUAL](MANUAL.md).</span>
-<span class>- **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated code, complex code, or a name that is not in [Domain](#domain).</span>
+<span class>- **Documents:** they agree with the result.</span>
+<span class>- **Manual:** the [MANUAL](MANUAL.md) agrees with the result.</span>
+<span class>- **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated content, unnecessary complexity, or a name that is not in [Domain](#domain).</span>
 <span class>- **Findings:** correct what you find. If you cannot correct it now, write it in [FINDINGS](FINDINGS.md), as broken, risk, or debt.</span>
 <span class>- **Report:** what changed, the evidence, what you did not check, and what the team lead must decide.</span>
 <span class></span>
@@ -344,7 +350,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
 </section>
 <section id="sections" aria-labelledby="sections-title" data-astro-cid-an77tv5w>
   <h2 id="sections-title" data-astro-cid-an77tv5w>What does AGENTS contain?</h2>
-  <p class="muted" data-astro-cid-an77tv5w>An introduction with the objective, the limits, and how to write, and three sections. Write only the parts that have content.</p>
+  <p class="muted" data-astro-cid-an77tv5w>An introduction with the objective, the limits, and how to write, and three sections. Write only the parts that have content. A project without software has no Programming.</p>
   <div class="tiles steps" data-astro-cid-an77tv5w>
     <div class="tile" id="product" data-astro-cid-an77tv5w>
         <h3 data-astro-cid-an77tv5w>Product</h3>
@@ -379,7 +385,7 @@ if (moved[location.hash]) location.replace(moved[location.hash]);})();</script>
       <p class="guide-next"><a rel="next" href="AIDD-Change.html">Next · Changes <span aria-hidden="true">→</span></a></p>
     </main>
     <footer class="site-footer">
-      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.8.0</a></p>
+      <p>© 2026 <a href="https://albertobasalo.dev" target="_blank" rel="noopener"><strong>Alberto Basalo</strong></a> · <a href="https://github.com/AIDDlabs/AIDDbook/blob/main/CHANGELOG.md" target="_blank" rel="noopener">v1.9.0</a></p>
       <nav aria-label="Contact and projects">
         <ul>
           <li><a href="https://github.com/AIDDlabs/AIDDbook" target="_blank" rel="noopener">AIDDbook on GitHub</a></li>
