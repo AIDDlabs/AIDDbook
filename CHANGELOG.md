@@ -2,6 +2,11 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Trust the version badge: GitHub adds the tag of a release only after it compares the public site.
+- See the current year at the bottom of each page.
+
 ## 1.9.0 · 2027-01-01
 
 - Document only what your project needs, with three profiles: Lite (README, AGENTS, and STATUS), Standard (also ROADMAP and `specs/`), and Full. Your agent proposes one, and the [README template](examples/templates/README.md) tells how to go to a higher one without a loss of content.

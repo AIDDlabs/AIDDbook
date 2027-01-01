@@ -55,8 +55,9 @@
 - **`llms.txt`:** a list of links for agents. There is no `llms-full.txt`, because agents must load only what they need.
 - **AIDDbase:** its files are the tree of `examples/templates/` in the release commit. Do not edit it by hand, because the next release replaces the change.
 - **Marks:** a comment at the end of a line in the AGENTS and README templates tells its profiles, because three sets of templates would be copies. If a template names a document of a higher profile, `check` fails.
-- **`check`:** it builds the site, and finds errors in the format, the documents, the profiles, `llms.txt`, and the code. Run it before each push, because no server repeats it.
-- **`release`:** it sets the version, runs `check`, commits, pushes `main` and `gh-pages`, updates AIDDbase, pushes the tag, and compares the public files with the build.
+- **`check`:** it builds the site, and finds errors in the format, the documents, the profiles, `llms.txt`, and the code. Run it before each push, because GitHub repeats it only in a release.
+- **`release`:** it sets the version, runs `check`, commits, pushes `main` and `gh-pages`, updates AIDDbase, and waits for the tag.
+- **[Workflow](.github/workflows/release.yml):** when a release commit arrives in `main`, GitHub runs `check`, compares the public files with `gh-pages`, and adds the tag. An agent in the cloud can push branches, but not tags. Each person or agent that can push to `main` can start it.
 
 ### Requirements
 
@@ -81,7 +82,7 @@
 - **Deliver** after the approval of the owner, with Conventional Commits that give the reason and the evidence.
   - Archive the Spec. The Feature stays current.
   - To release, write the changes under `## Unreleased` in CHANGELOG, and run `bun run release <version>`. One approval covers all its steps.
-  - If the release stops after the commit, run it again with the same version. Do not move a tag.
+  - If the release stops after the commit, run it again with the same version. If only the tag is missing, run the workflow again. Do not move a tag.
 
 ### Verification
 

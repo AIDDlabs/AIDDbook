@@ -1,0 +1,30 @@
+# Complete a release: check the commit, compare the public site, and add the tag.
+name: Release
+
+on:
+  push:
+    branches: [main]
+  # To run it again by hand.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  tag:
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || startsWith(github.event.head_commit.message, 'chore: release '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The tags and the commits since the last one are necessary.
+          fetch-depth: 0
+      - name: Install the version of Bun that package.json names
+        run: npm install --global "$(node -p "require('./package.json').packageManager")"
+      - run: bun install --frozen-lockfile
+      - run: bun run check
+      - run: bun scripts/finish-release.mjs

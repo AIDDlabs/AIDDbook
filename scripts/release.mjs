@@ -1,11 +1,11 @@
 // Publish a release: bun run release <version> [--dry-run]. Run it only after the owner approves.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { git, preparePages } from './pages.mjs';
 import { updateStarter } from './starter.mjs';
 
-// A test can use a different address and a shorter wait.
-const site = process.env.RELEASE_SITE ?? 'https://aiddlabs.github.io/AIDDbook/';
-const waitSeconds = Number(process.env.RELEASE_WAIT ?? 180);
+const workflow = 'https://github.com/AIDDlabs/AIDDbook/actions/workflows/release.yml';
+// A test can use a shorter wait.
+const waitSeconds = Number(process.env.RELEASE_WAIT ?? 900);
 const args = process.argv.slice(2);
 const isDryRun = args.includes('--dry-run');
 const version = args.find((arg) => !arg.startsWith('--'));
@@ -58,43 +58,22 @@ function makeReleaseCommit({ manifest, changelog, current }) {
   const evidence = [
     'Reason: publish the changes in the changelog.',
     'Evidence: bun run check passed.',
-    'Not checked before the release: the public pages. The release command compares them later.',
+    'Not checked before the release: the public pages. The workflow compares them before it adds the tag.',
   ].join('\n');
   git(['commit', '--quiet', '-m', `chore: release ${version}`, '-m', evidence, '--', 'package.json', 'CHANGELOG.md']);
 }
 
-const normalize = (buffer) => Buffer.from(buffer).toString('latin1').replaceAll('\r', '');
-
-async function findDifferences(files) {
-  const results = await Promise.all(
-    files.map(async (file) => {
-      try {
-        const response = await fetch(`${site}${file}?release=${Date.now()}`);
-        const matches =
-          response.ok && normalize(await response.arrayBuffer()) === normalize(readFileSync('dist/' + file));
-        return matches ? '' : file;
-      } catch {
-        return file;
-      }
-    }),
-  );
-  return results.filter(Boolean);
-}
-
-// GitHub Pages needs some time to publish.
-async function comparePublicSite() {
-  const files = readdirSync('dist', { recursive: true })
-    .map((file) => file.replaceAll('\\', '/'))
-    .filter((file) => /\.\w+$/.test(file) && file !== '.nojekyll');
+// The workflow "Release" compares the public site, and then adds the tag. Thus the tag tells that the release is complete.
+async function waitForTag() {
+  const commit = git(['rev-parse', 'HEAD']);
   const limit = Date.now() + waitSeconds * 1000;
-  let different = await findDifferences(files);
-  while (different.length && Date.now() < limit) {
+  const isTagged = () => git(['ls-remote', 'origin', `refs/tags/${tag}`]).startsWith(commit);
+  while (!isTagged()) {
+    if (Date.now() > limit)
+      stop(`GitHub did not add ${tag}. See the cause in ${workflow}, and run the workflow again.`);
     await Bun.sleep(5000);
-    different = await findDifferences(files);
   }
-  if (different.length)
-    stop(`${tag} is on GitHub, but these public files do not match the build: ${different.join(', ')}`);
-  console.log(`✓ ${files.length} public files match the build`);
+  git(['fetch', '--quiet', '--tags', 'origin']);
 }
 
 if (!/^\d+\.\d+\.\d+$/.test(version ?? '')) stop('give a version, for example: bun run release 0.12.0');
@@ -117,14 +96,12 @@ if (isDryRun) {
 git(['push', '--quiet', 'origin', 'main']);
 await preparePages();
 git(['push', '--quiet', 'origin', 'gh-pages']);
-// Before the tag, because an agent in the cloud cannot push the tag.
 try {
   updateStarter(version);
 } catch (error) {
   stop(`AIDDbase is not updated: ${error.message}. Correct the cause, and run the same command again.`);
 }
 console.log('✓ AIDDbase has the current templates');
-if (!taggedCommit) git(['tag', tag]);
-git(['push', '--quiet', 'origin', tag]);
-console.log(`✓ main, gh-pages, and ${tag} are on GitHub`);
-await comparePublicSite();
+console.log(`GitHub checks the release and adds ${tag}. Wait some minutes.`);
+await waitForTag();
+console.log(`✓ main, gh-pages, and ${tag} are on GitHub, and the public files match`);
