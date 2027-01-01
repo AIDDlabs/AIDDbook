@@ -37,7 +37,8 @@ function readState() {
 function checkRepository() {
   if (git(['branch', '--show-current']) !== 'main') stop('switch to main.');
   if (git(['status', '--porcelain'])) stop('the working tree has changes. Commit them first.');
-  git(['fetch', '--quiet', '--tags', 'origin']);
+  // Name gh-pages, because a clone with only main does not update it.
+  git(['fetch', '--quiet', '--tags', 'origin', 'main', '+refs/heads/gh-pages:refs/remotes/origin/gh-pages']);
   if (git(['rev-list', '--count', 'main..origin/main']) !== '0') stop('origin/main has new commits. Pull them first.');
 }
 

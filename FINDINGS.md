@@ -13,11 +13,6 @@
 - **Effect:** the plan omitted `SESSION.txt`, the roadmap, and the four steps of the Playbook. The agent corrected them after one message from the owner.
 - **Cause:** not confirmed. The [README template](examples/templates/README.md) names these documents. Examine the plan before you approve it.
 
-### An agent in the cloud cannot complete a release
-
-- **Found by:** releases 1.4.0, 1.5.0, 1.5.1, and 1.5.2.
-- **Effect:** GitHub rejects the tag. `main` and the site are public without it, and the owner must push it by hand.
-
 ## Debt
 
 > [!NOTE]
