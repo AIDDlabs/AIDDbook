@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.9.1 · 2027-01-01
 
 - Trust the version badge: GitHub adds the tag of a release only after it compares the public site.
 - See the current year at the bottom of each page.
