@@ -20,7 +20,13 @@
 Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
 ```
 
-The agent shows you a plan. Approve it, and your project has its first documents.
+The agent proposes a profile and shows you a plan. Approve it, and your project has its first documents. Each profile contains the one before it, and is for a project with software or without it:
+
+| Profile | Documents | Example |
+|---|---|---|
+| Lite | README, AGENTS, and STATUS | [AstroNight](examples/AstroNight/README.md) |
+| Standard | Also ROADMAP and `specs/` | [AstroClub](examples/AstroClub/README.md) |
+| Full | Also CHANGELOG, FINDINGS, MANUAL, and `docs/` | [AstroBookings](examples/AstroBookings/README.md) |
 
 > [!TIP]
 > For a fixed template source, use the release tag from the version badge in place of `main`.
@@ -28,7 +34,7 @@ The agent shows you a plan. Approve it, and your project has its first documents
 ### Learn more
 
 - [Read the guide](https://aiddlabs.github.io/AIDDbook/): what each document is for, and [how to make a change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
-- Look at a full example in [AstroBookings](examples/AstroBookings/README.md), or go to the [templates](examples/templates/README.md).
+- Go to the [templates](examples/templates/README.md).
 - Is your agent the reader? Give it [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt).
 
 ## Develop it

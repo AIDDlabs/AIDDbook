@@ -3,7 +3,7 @@
 > See who does what now in {project-name}. This is the current state, and not a history.
 
 <!-- Start each line with a mention, as code. The notes are optional. The section Process of AGENTS.md tells when to update this file, in Tracking. -->
-<!-- The note of NEXT tells the context of the work. Change it when the goal of the work changes. -->
+<!-- The note of NEXT tells the context of the work. Change it when the goal of the work changes. In the profile Lite there is no ROADMAP, so this note tells the goal and its measure. -->
 
 ## NEXT
 

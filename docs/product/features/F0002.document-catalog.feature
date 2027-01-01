@@ -7,7 +7,7 @@ Feature: Document catalog
     Given a reader is on the home page
     When the reader opens the repository layout
     Then the tree shows the 9 distinct paths from the Catalog
-    And the root contains README.md, MANUAL.md, AGENTS.md, ROADMAP.md, FINDINGS.md, STATUS.md, CHANGELOG.md, and docs/
+    And the root contains README.md, MANUAL.md, AGENTS.md, ROADMAP.md, FINDINGS.md, STATUS.md, CHANGELOG.md, specs/, and docs/
     And each path has a template with the same name in examples/templates/
     And the tree shows no optional document
     When the reader collapses a folder
@@ -52,12 +52,25 @@ Feature: Document catalog
     When a reader opens the Catalog
     And selects Tracking as the group
     Then ROADMAP.md, FINDINGS.md, STATUS.md, and CHANGELOG.md appear
-    And FINDINGS.md, STATUS.md, and CHANGELOG.md tell what starts them
-    And ROADMAP.md does not, because each project starts with it
+    And FINDINGS.md and CHANGELOG.md tell what starts them
+    And STATUS.md does not, because each project starts with it
+    And ROADMAP.md does not, because each project from the profile Standard starts with it
     When the reader selects Foundation as the group
     Then README.md, MANUAL.md, and AGENTS.md appear
     And only MANUAL.md tells what starts it, because each project starts with the other two
     And a text tells that a section that leaves AGENTS.md has no template
+
+  @SC0042
+  Scenario Outline: Find the documents of a profile
+    When a reader selects <profile> in the Catalog
+    Then the Catalog shows <count> entries
+    And they include the documents of the profiles before it
+
+    Examples:
+      | profile  | count |
+      | Lite     | 3     |
+      | Standard | 5     |
+      | Full     | 9     |
 
   @SC0012
   Scenario: Reset the area filter

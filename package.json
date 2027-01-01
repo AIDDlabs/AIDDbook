@@ -30,9 +30,10 @@
     "build": "bun --bun astro build",
     "format": "bun fmt src scripts astro.config.mjs package.json",
     "precheck": "bun run build",
-    "check": "bun run --parallel check:format check:docs check:llms check:lint",
+    "check": "bun run --parallel check:format check:docs check:profiles check:llms check:lint",
     "check:format": "bun run format --check",
     "check:docs": "bun scripts/check-docs.mjs",
+    "check:profiles": "bun scripts/check-profiles.mjs",
     "check:llms": "bun scripts/check-llms.mjs",
     "check:lint": "bun lint src scripts astro.config.mjs",
     "release": "bun scripts/release.mjs"

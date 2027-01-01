@@ -10,7 +10,7 @@ const isHistory = (file) => basename(file) === 'CHANGELOG.md' || /\/(archive|log
 const templates = 'examples/templates/';
 const templateTargets = new Set([templates + 'LICENSE']);
 // Each project has its own IDs.
-const projects = ['examples/AstroBookings/', templates, ''];
+const projects = ['examples/AstroBookings/', 'examples/AstroClub/', 'examples/AstroNight/', templates, ''];
 
 const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' })
   .split('\n')

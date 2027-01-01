@@ -12,7 +12,7 @@ Feature: Public guide
   @SC0031
   Scenario: Learn what AIDD is
     When a reader opens Home
-    Then it tells that AIDD has 9 documents, three groups, and one way to make changes
+    Then it tells that AIDD has 9 documents, three profiles, and one way to make changes
     And it tells the purpose of Foundation, Changes, and Tracking
 
   @SC0032
@@ -29,6 +29,31 @@ Feature: Public guide
     When the reader follows the link to AIDDbase from the home page or the README
     Then GitHub offers to create a repository from the template
     And the new repository contains the 9 templates, and no other file
+
+  @SC0039
+  Scenario: Select a profile
+    When a reader opens Home
+    Then it shows the profiles Lite, Standard, and Full in this order
+    And Lite has README.md, AGENTS.md, and STATUS.md
+    And Standard adds ROADMAP.md and specs/
+    And Full adds MANUAL.md, FINDINGS.md, CHANGELOG.md, and docs/
+    And it tells that a profile is for a project with software or without it
+    And each profile links to an example
+
+  @SC0040
+  Scenario: Adopt a profile
+    Given a project has no AIDD documents
+    When a user gives the adoption prompt to an agent, and names no profile
+    Then the agent proposes the smallest profile that is sufficient, and waits for the answer
+    And the project contains only documents of the selected profile
+    And AGENTS.md tells the profile
+
+  @SC0041
+  Scenario: Go to a higher profile
+    Given a project uses the profile Lite
+    When the user approves the profile Standard
+    Then the goal in the note of NEXT is the first goal of ROADMAP.md
+    And README.md, AGENTS.md, and STATUS.md keep their names and their content
 
   @SC0002
   Scenario: Open an explainer and return home

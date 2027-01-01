@@ -11,7 +11,7 @@ export const groupDocuments = {
       file: 'specs/',
       pattern: 'id.slug.spec.md',
       title: 'Spec',
-      source: 'docs/programming/specs/S0010.show-sold-out.spec.md',
+      source: 'specs/S0010.show-sold-out.spec.md',
     },
     {
       id: 'features',

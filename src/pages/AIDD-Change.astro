@@ -11,7 +11,7 @@ const pair = [
 ];
 const reasons = [
   { name: 'It does not fit in the conversation', description: 'It has many parts, or a different person, agent, or session continues it.' },
-  { name: 'A person must approve it', description: 'The written change is necessary before the code.' },
+  { name: 'A person must approve it', description: 'The written change is necessary before the work.' },
 ];
 const moments = [
   { name: 'Agree', spec: 'Problem + limits', feature: 'Write or change it' },
@@ -19,8 +19,8 @@ const moments = [
   { name: 'Verify', spec: 'Check each limit', feature: 'Check each Scenario' },
 ];
 const statuses = [
-  { name: 'draft', description: 'Not agreed. No code.' },
-  { name: 'approved', description: 'Agreed. The code can start.' },
+  { name: 'draft', description: 'Not agreed. No work starts.' },
+  { name: 'approved', description: 'Agreed. The work can start.' },
   { name: 'done', description: 'Verified. Archive or delete it.' },
 ];
 ---
@@ -44,7 +44,7 @@ const statuses = [
 </section>
 <section id="living-document" aria-labelledby="living-title">
   <h2 id="living-title">Four steps, two documents</h2>
-  <p class="muted">Agree on the <a href="#features">Feature</a> before the code. It then finds regressions.</p>
+  <p class="muted">Agree on the <a href="#features">Feature</a> before the work. It then finds regressions.</p>
   <table class="paths">
     <thead>
       <tr>
@@ -71,7 +71,7 @@ const statuses = [
       </tr>
     </tbody>
   </table>
-  <p class="muted">Features are recommended. No Feature? Write the behavior in EARS in the Spec. That Spec stays as the living document.</p>
+  <p class="muted">The Spec starts with the profile Standard, and the Feature with the profile Full. Features are recommended. No Feature? Write the behavior in EARS in the Spec. That Spec stays as the living document.</p>
 </section>
 <section id="approval" aria-labelledby="approval-title">
   <h2 id="approval-title">What does each status mean?</h2>

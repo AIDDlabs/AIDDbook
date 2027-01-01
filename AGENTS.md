@@ -4,6 +4,7 @@
 
 - Get approval from the owner before you commit, push, publish, or go out of the [scope](#features).
 - Do not rewrite the archives. Correct only their links.
+- This project uses the AIDD profile Full.
 - Write the documents in English, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
 - Keep each document under 100 instructions: lines with text, without headings, tags, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link. CHANGELOG and the archives have no maximum.
 
@@ -21,7 +22,7 @@
 - **[Guide content](docs/product/features/F0004.guide-content.feature):** Foundation and Tracking, with previews of each document.
 - **[Changes guide](docs/product/features/F0006.changes-guide.feature):** when a change needs a Spec, and how to verify results.
 - **[Release](docs/product/features/F0005.release.feature):** one command checks, publishes, compares the public site, and updates [AIDDbase](https://github.com/AIDDlabs/AIDDbase), the GitHub template for new projects.
-- **[Templates](examples/templates/):** agents can adopt them in a new or existing project. They are the written framework, and AIDDbook follows them.
+- **[Templates](examples/templates/):** agents can adopt them in a new or existing project. They are the written framework, and AIDDbook follows them. They have three profiles: Lite, Standard, and Full.
 - **AIDDlabs directory:** projects, starters, and examples.
 - **Out of scope:** scripts, skills, or a specific agent in the templates, because each project selects its technology.
 - **Planned:** see the [ROADMAP](ROADMAP.md).
@@ -33,6 +34,7 @@
 - **Foundation document:** it contains the context that stays: README, MANUAL, and AGENTS.
 - **Tracking document:** it tells the state of the work, and changes frequently: ROADMAP, STATUS, FINDINGS, and CHANGELOG.
 - **Change document:** a change needs it: a Feature or a Spec.
+- **Profile:** the set of documents that a project can use. Each profile contains the one before it. Do not use it for a type of project.
 - **Optional document:** all the others. They have no template, and the user decides their name, place, and format.
 
 ## Programming
@@ -48,11 +50,12 @@
 
 - **Pages:** the text is written by hand, because the templates tell agents what to do, and the site tells people why.
 - **Page data:** `src/catalog-documents.mjs` for the Catalog and the home page tree, `src/group-documents.mjs` for the previews, and `src/redirects.mjs` for the earlier addresses.
-- **Previews:** they read [AstroBookings](examples/AstroBookings/). Edit it together with the [templates](examples/templates/). The home page reads the adoption prompt from the [README](README.md#getting-started).
+- **Previews:** they read [AstroBookings](examples/AstroBookings/). Edit it together with the [templates](examples/templates/), and with [AstroNight](examples/AstroNight/) (Lite) and [AstroClub](examples/AstroClub/) (Standard). The home page reads the adoption prompt from the [README](README.md#getting-started).
 - **Brand:** the site loads it from [its repository](https://github.com/AlbertoBasalo/albertobasalo) with jsDelivr, and keeps no copy, because a copy becomes different from the source.
 - **`llms.txt`:** a list of links for agents. There is no `llms-full.txt`, because agents must load only what they need.
 - **AIDDbase:** its files are the tree of `examples/templates/` in the release commit. Do not edit it by hand, because the next release replaces the change.
-- **`check`:** it builds the site, and finds errors in the format, the documents, `llms.txt`, and the code. Run it before each push, because no server repeats it.
+- **Marks:** a comment at the end of a line in the AGENTS and README templates tells its profiles, because three sets of templates would be copies. If a template names a document of a higher profile, `check` fails.
+- **`check`:** it builds the site, and finds errors in the format, the documents, the profiles, `llms.txt`, and the code. Run it before each push, because no server repeats it.
 - **`release`:** it sets the version, runs `check`, commits, pushes `main` and `gh-pages`, updates AIDDbase, pushes the tag, and compares the public files with the build.
 
 ### Requirements
@@ -71,7 +74,7 @@
 
 - **Agree** on the change before the code.
   - If the behavior changes, change its [Feature](docs/product/features/) first.
-  - Write a Spec in `docs/programming/specs/` only if the change does not fit in the conversation, or if the owner must approve it before the code. The next ID is `S0012`.
+  - Write a Spec in `docs/programming/specs/` only if the change does not fit in the conversation, or if the owner must approve it before the code. The next ID is `S0013`. This project keeps this path, and the templates use `specs/`.
   - Do not write code for a Spec in `draft`. Only the owner changes its status to `approved`.
 - **Develop** in a branch `type/slug` from `main`. You choose how.
 - **Verify** each point of [Verification](#verification).
@@ -84,7 +87,7 @@
 
 - **Code:** `bun run check` passes, and a browser check of each affected page passes on desktop and at 375 px, in both themes.
 - **Behavior:** each Scenario that changed is checked, and the evidence names its ID.
-- **Documents:** the templates, AstroBookings, the site, and the documents of this project agree.
+- **Documents:** the templates, the three examples, the site, and the documents of this project agree.
 - **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated code, complex code, or a name that is not in [Domain](#domain).
 - **Findings:** correct what you find. If you cannot correct it now, write it in [FINDINGS](FINDINGS.md), as broken, risk, or debt.
 - **Report:** what changed, the evidence, what you did not check, and what the owner must decide.

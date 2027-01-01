@@ -10,7 +10,7 @@ Feature: Guide content
     And the project templates link opens the templates on GitHub
     And README.md links to the sections Product, Programming, and Process of AGENTS.md
     And README.md shows badges for the latest release tag, the license, and the public guide
-    And the subsection Features of AGENTS.md links to ROADMAP in both example folders
+    And the subsection Features of AGENTS.md links to ROADMAP in the example folders that have one
 
   @SC0010
   Scenario Outline: Open a group
@@ -32,6 +32,7 @@ Feature: Guide content
     And the first section has two rows of two cards, Future and Past, and tells how work moves between them
     And it tells that a goal leaves ROADMAP when it is met, and its result goes to CHANGELOG
     And it tells how to write an item of STATUS, and the maximum number of items
+    And it tells which profile starts each document
 
   @SC0014
   Scenario: Open an example on GitHub
@@ -53,9 +54,9 @@ Feature: Guide content
   Scenario: Learn what an agent needs
     Given a reader opens Foundation from the menu
     Then the first section has one row of cards with the file names README, MANUAL, and AGENTS
-    And it tells that a project also starts with a ROADMAP
+    And it tells that a project also starts with a STATUS, and with a ROADMAP from the profile Standard
     And it tells that README is the entry for people, and AGENTS is the entry for agents
-    And it tells that MANUAL starts when users do several tasks
+    And it tells that MANUAL starts in the profile Full, when users do several tasks
     And the AGENTS card names the objective, limits, product, programming, and process, and its link opens the preview on the same page
     And the second section shows the README sections Use it and Develop it, each with its reader and its two subsections
     And the third section shows Product, Programming, and Process, each with its three subsections and what they tell

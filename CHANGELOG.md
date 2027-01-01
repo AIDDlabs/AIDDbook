@@ -4,6 +4,10 @@
 
 ## Unreleased
 
+- Document only what your project needs, with three profiles: Lite (README, AGENTS, and STATUS), Standard (also ROADMAP and `specs/`), and Full. Your agent proposes one, and the [README template](examples/templates/README.md) tells how to go to a higher one without a loss of content.
+- Use AIDD in a project without software. See the examples [AstroNight](examples/AstroNight/README.md) (Lite) and [AstroClub](examples/AstroClub/README.md) (Standard).
+- Find the documents of each profile in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
+- Write the Specs of a new project in `specs/`. An existing project can keep `docs/programming/specs/`.
 - See the symbol `A_` with a blue A in the browser tab too.
 
 ## 1.8.0 · 2026-12-31
@@ -154,7 +158,7 @@
 ## 0.13.0 · 2026-12-22
 
 - Choose between No Spec, Spec-first, and Spec-anchored on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). They replace Direct and Contract. Two questions help: must a person approve before the code, and will people need the Spec later?
-- Write a change to a living Spec in its new `Pending change` section. See the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) and the [sign-in example](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md). There is no separate Request.
+- Write a change to a living Spec in its new `Pending change` section. See the [Spec template](examples/templates/specs/id.slug.spec.md) and the [sign-in example](https://github.com/AIDDlabs/AIDDbook/blob/v0.13.0/examples/AstroBookings/docs/programming/specs/S0001.sign-in.spec.md). There is no separate Request.
 - Scenarios are now recommended, not mandatory. Without Scenarios, write the behavior in EARS in the Spec. Features are optional in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html).
 - **Removed:** the `impact` field of the Spec. `related` links the affected Specs. Delete the field from your Specs.
 
@@ -164,7 +168,7 @@
 
 ## 0.12.0 · 2026-12-22
 
-- Use the [Spec template](examples/templates/docs/programming/specs/id.slug.spec.md) again, as an optional document. It is a guardrail between roles: a person changes its status to `approved` before the code starts. It keeps the problem, solution, and verification structure, and it can be very short.
+- Use the [Spec template](examples/templates/specs/id.slug.spec.md) again, as an optional document. It is a guardrail between roles: a person changes its status to `approved` before the code starts. It keeps the problem, solution, and verification structure, and it can be very short.
 - Put constraints of one function in its Spec, with `R` IDs. The Blueprint has only constraints of the whole system.
 - See which documents are required and which are optional in the [Catalog](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html). Each optional document tells when to add it.
 
@@ -198,7 +202,7 @@ Agents now need less detail about how to work, and more clarity about the result
 
 ## 0.10.0 · 2026-12-19
 
-- Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/examples/templates/docs/programming/specs/id.slug.spec.md).
+- Specify behavior only as Scenarios in Features. Use EARS requirements only for quality constraints: `R1` in a Spec, `B1` in the Blueprint for the whole system. Tag Scenarios with Spec IDs, not requirement IDs. See the [change model](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/docs/aiddbot/change-model.md#scenarios-and-tests) and the [Spec template](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.2/examples/templates/specs/id.slug.spec.md).
 - Compare the three change paths in one table on [Changes](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html#paths). A legend shows which documents are kept, temporary, or optional.
 
 ## 0.9.9 · 2026-12-19

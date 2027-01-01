@@ -2,12 +2,15 @@
 import Explainer from '../layouts/Explainer.astro';
 import RepositoryMap from '../components/RepositoryMap.astro';
 import { aiddlabs, explainers } from '../explainers.mjs';
-import { catalogDocuments } from '../catalog-documents.mjs';
+import { catalogDocuments, profiles } from '../catalog-documents.mjs';
 import readme from '../../README.md?raw';
 
 // The README is the source of the adoption prompt.
 const prompt = readme.match(/### Getting started[\s\S]*?```text\r?\n([\s\S]*?)\r?\n```/)?.[1];
 if (!prompt) throw new Error('No adoption prompt in README.md');
+const newDocuments = (profile: string) => catalogDocuments
+  .filter(document => document.profile === profile)
+  .map(({ directory, name }) => directory ? directory.split('/').slice(0, 1) + '/' : name);
 const countDocuments = (group: string) => catalogDocuments.filter(document => document.group === group).length;
 ---
 
@@ -15,7 +18,7 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
   <section class="hero" aria-labelledby="home-title">
     <div>
       <h1 id="home-title">AI-driven<br>development</h1>
-      <p class="summary">{catalogDocuments.length} documents, three groups, one way to make changes.</p>
+      <p class="summary">{catalogDocuments.length} documents, three profiles, one way to make changes.</p>
       <p class="intro">People and AI agents share the same context. People set the goal and the limits. The agent chooses how.</p>
       <a class="get-started" href="#adopt">Adopt AIDD <span aria-hidden="true">↓</span></a>
     </div>
@@ -31,11 +34,29 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
     </nav>
   </section>
 
+  <section class="profiles" id="profiles" aria-labelledby="profiles-title">
+    <h2 id="profiles-title">Select a profile</h2>
+    <p>Document only what your project needs, with software or without it. You can go to a higher profile later, and keep each document.</p>
+    <ol>
+      {profiles.map(({ name, example, description, use }, index) => (
+        <li>
+          <h3>{name}</h3>
+          <p>{description}</p>
+          <ul aria-label={index ? `Documents that ${name} adds` : `Documents of ${name}`}>
+            {newDocuments(name).map(file => <li><code>{index > 0 && '+ '}{file}</code></li>)}
+          </ul>
+          <p class="use">{use}. <a href={`${aiddlabs.organizationUrl}/AIDDbook/tree/main/examples/${example}`} target="_blank" rel="noopener">{example} <span aria-hidden="true">↗</span></a></p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="adopt" id="adopt" aria-labelledby="adopt-title">
     <h2 id="adopt-title">Adopt AIDD</h2>
     <p>
       Give this prompt to your agent, in a new or existing project. A new project can also start from
       <a href={`${aiddlabs.organizationUrl}/AIDDbase`} target="_blank" rel="noopener">AIDDbase</a>, a GitHub template with the {catalogDocuments.length} documents.
+      The agent proposes a profile. Do you know it? Add it to the prompt, for example <code>Use the profile Lite.</code>
     </p>
     <div class="prompt">
       <pre tabindex="0" aria-label="Adoption prompt"><code id="adoption-prompt">{prompt}</code></pre>
@@ -144,6 +165,54 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
     font-size: 0.875rem;
   }
 
+  .profiles { margin-block-start: clamp(32px, 6vw, 64px); }
+
+  .profiles :is(ol, ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .profiles ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-block-start: 16px;
+  }
+
+  .profiles ol > li {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--outline);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+
+  .profiles h2 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+  }
+
+  .profiles h3 {
+    margin: 0;
+    color: var(--accent);
+    font-size: 1.25rem;
+  }
+
+  .profiles p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .profiles .use {
+    margin-block-start: auto;
+    font-size: 0.875rem;
+  }
+
+  .profiles code { font: 500 0.875rem/1.6 var(--ab-font-code); }
+
   .adopt {
     margin-block-start: clamp(32px, 6vw, 64px);
     scroll-margin-top: 20px;
@@ -182,7 +251,8 @@ const countDocuments = (group: string) => catalogDocuments.filter(document => do
   }
 
   @media (max-width: 700px) {
-    .hero {
+    .hero,
+    .profiles ol {
       grid-template-columns: 1fr;
     }
   }

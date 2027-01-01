@@ -4,6 +4,7 @@
 
 To adopt AIDD in a new or existing project, read the templates README first. Its comments give the order and the rules.
 If the project started from the GitHub template AIDDlabs/AIDDbase, the templates are already in it: start with its README.md.
+Select a profile with the user: Lite (README, AGENTS, STATUS), Standard (also ROADMAP and specs/), or Full (all the documents). Each one is for a project with software, or without it.
 Never overwrite an existing file. Show the plan to the user and merge only after approval.
 For a fixed source, replace `main` in each link with a release tag from CHANGELOG, in the form `vX.Y.Z`.
 
@@ -18,17 +19,19 @@ For a fixed source, replace `main` in each link with a release tag from CHANGELO
 
 ## Templates
 
-- [MANUAL](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/MANUAL.md): Only when users do several tasks. How to do each one.
-- [ROADMAP](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Goals in Now, Next, and Later horizons.
-- [CHANGELOG](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Changes that affect users.
-- [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Recommended. The behavior of one function, in Gherkin.
-- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/programming/specs/id.slug.spec.md): A temporary agreement for a change that does not fit in a conversation, or that a person must approve.
-- [STATUS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/STATUS.md): Who does what now: next, block, question, and last.
-- [FINDINGS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Open problems, risks, and debt.
+- [STATUS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/STATUS.md): Lite. Who does what now: next, block, question, and last.
+- [MANUAL](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/MANUAL.md): Full. Only when users do several tasks. How to do each one.
+- [ROADMAP](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/ROADMAP.md): Standard. Goals in Now, Next, and Later horizons.
+- [CHANGELOG](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/CHANGELOG.md): Full. Changes that affect users.
+- [Feature](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/docs/product/features/id.slug.feature): Full. Recommended. The behavior of one function, in Gherkin.
+- [Spec](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/specs/id.slug.spec.md): Standard. A temporary agreement for a change that does not fit in a conversation, or that a person must approve.
+- [FINDINGS](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/FINDINGS.md): Full. Open problems, risks, and debt.
 
 ## Example
 
-- [AstroBookings README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/README.md): A fictional project with filled documents.
+- [AstroBookings README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/README.md): The profile Full. A fictional project with filled documents.
+- [AstroClub README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroClub/README.md): The profile Standard, in a project without software.
+- [AstroNight README](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroNight/README.md): The profile Lite, in a project without software.
 - [AstroBookings AGENTS.md](https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/AstroBookings/AGENTS.md): A filled AGENTS.md, with its nine subsections.
 
 ## Optional

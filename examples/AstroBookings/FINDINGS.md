@@ -11,7 +11,7 @@
 
 - **Found by:** test of `SC0003`
 - **Expected:** the card shows "Sold out".
-- **Cause:** the card uses the rocket capacity and not the available seats. [S0010](docs/programming/specs/S0010.show-sold-out.spec.md) corrects it.
+- **Cause:** the card uses the rocket capacity and not the available seats. [S0010](specs/S0010.show-sold-out.spec.md) corrects it.
 
 ## Risk
 

@@ -6,7 +6,7 @@ import { groupDocuments } from '../group-documents.mjs';
 
 const roots = [
   { name: 'README', file: 'README.md', href: '#readme', description: 'What is this project?', detail: 'The entry for people: use it or develop it' },
-  { name: 'MANUAL', file: 'MANUAL.md', href: '#manual', description: 'How do I do each task?', detail: 'For users. It starts when they do several tasks' },
+  { name: 'MANUAL', file: 'MANUAL.md', href: '#manual', description: 'How do I do each task?', detail: 'For users. In the profile Full, when they do several tasks' },
   { name: 'AGENTS', file: 'AGENTS.md', href: '#agents', description: 'What must an agent know?', detail: 'The entry for agents: objective, limits, product, programming, and process' },
 ];
 const readers = [
@@ -66,11 +66,11 @@ const growth = [
 ];
 ---
 
-<GroupGuide section="foundation" intro="One entry for people, and one for agents. Start with the two, and a ROADMAP.">
+<GroupGuide section="foundation" intro="One entry for people, and one for agents. Start with the two, and a STATUS.">
 <section id="foundation-documents" aria-labelledby="rows-title">
   <h2 id="rows-title">Two entries</h2>
   <CardRows rows={[{ documents: roots }]} />
-  <p class="muted">Write one goal in <a href="AIDD-Tracking.html#roadmap">ROADMAP</a> from the start.</p>
+  <p class="muted">Write the work in <a href="AIDD-Tracking.html#status">STATUS</a> from the start. From the profile Standard, write also one goal in <a href="AIDD-Tracking.html#roadmap">ROADMAP</a>.</p>
   <DocumentBrowser documents={groupDocuments.foundation} />
 </section>
 <section id="readers" aria-labelledby="readers-title">
@@ -90,7 +90,7 @@ const growth = [
 </section>
 <section id="sections" aria-labelledby="sections-title">
   <h2 id="sections-title">What does AGENTS contain?</h2>
-  <p class="muted">An introduction with the objective, the limits, and how to write, and three sections. Write only the parts that have content.</p>
+  <p class="muted">An introduction with the objective, the limits, and how to write, and three sections. Write only the parts that have content. A project without software has no Programming.</p>
   <div class="tiles steps">
     {sections.map(({ id, name, question, parts }) => (
       <div class="tile" id={id}>

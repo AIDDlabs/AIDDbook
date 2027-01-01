@@ -4,6 +4,7 @@
 
 - Get approval from the team lead before you merge, release, change the database schema, or go out of the [scope](#features).
 - Use only the payment simulator, and never real payment data.
+- This project uses the AIDD profile Full.
 - Write the documents in English, with the rules of ASD-STE100 (Simplified Technical English), and each fact in only one place.
 - Keep each document under 100 instructions: lines with text, without headings, tags, table headers, comments, code, and diagrams. If this one has more, move its largest section to `docs/`, for example `docs/PROCESS.md`, and leave a summary and a link.
 
@@ -61,22 +62,27 @@
 
 ### Lifecycle
 
-- **Agree** on the change before the code.
+- **Agree** on the change before the work.
   - If the behavior changes, change its [Feature](docs/product/features/) first.
-  - Write a [Spec](docs/programming/specs/S0010.show-sold-out.spec.md) only if the change does not fit in the conversation, or if the analyst must approve it before the code.
-  - Do not write code for a Spec in `draft`. Only the analyst changes its status to `approved`.
-- **Develop** in a branch `type/slug` from `main`. You choose how.
+  - Write a [Spec](specs/S0010.show-sold-out.spec.md) only if the change does not fit in the conversation, or if the analyst must approve it before the work.
+  - Do not start the work of a Spec in `draft`. Only the analyst changes its status to `approved`.
+- **Develop** the change. You choose how.
+  - Use a branch `type/slug` from `main`.
 - **Verify** each point of [Verification](#verification).
-- **Deliver** after the approval of the team lead, with Conventional Commits that give the reason and the evidence, for example `fix(auth): reject incorrect passwords (SC0001)`.
-  - Archive the Spec. The Feature stays current.
+- **Deliver** after the approval of the team lead, and give the reason and the evidence.
+  - Use Conventional Commits, for example `fix(auth): reject incorrect passwords (SC0001)`.
+  - Archive the Spec.
+  - Keep the Feature current.
   - To release, set the version in CHANGELOG and tag `main`. Then check sign-in and one booking in production.
 
 ### Verification
 
 - **Code:** `bun test` and `vp run build` pass, and a browser check of the changed functions passes.
+- **Result:** the change does what we agreed, and the evidence shows it.
 - **Behavior:** each Scenario that changed is checked, and the evidence names its ID.
-- **Documents:** they agree with the code, also the [MANUAL](MANUAL.md).
-- **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated code, complex code, or a name that is not in [Domain](#domain).
+- **Documents:** they agree with the result.
+- **Manual:** the [MANUAL](MANUAL.md) agrees with the result.
+- **Quality:** read the change as a reviewer who did not write it. Find errors, risks, and debt, such as duplicated content, unnecessary complexity, or a name that is not in [Domain](#domain).
 - **Findings:** correct what you find. If you cannot correct it now, write it in [FINDINGS](FINDINGS.md), as broken, risk, or debt.
 - **Report:** what changed, the evidence, what you did not check, and what the team lead must decide.
 
