@@ -21,7 +21,7 @@
 > [!WARNING]
 > A person must decide. The work waits for the answer.
 
-- `@alberto`: Can we merge S0012, the three profiles, and release it as 1.9.0? The work is on the branch `feat/S0012-profiles`.
+- `@alberto`: Can we release S0012, the three profiles, as 1.9.0? It is in `main`, and the release also updates AIDDbase.
 
 ## LAST
 
