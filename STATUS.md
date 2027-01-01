@@ -5,7 +5,7 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are testing the adoption of version 1.8.0. Do these tasks in order of priority.
+> We are testing the adoption of version 1.9.0. Do these tasks in order of priority.
 
 - `@claude`: Test `SC0040` and `SC0041` of [S0012](docs/programming/specs/S0012.aiddbase-profiles.spec.md) in a real project without software.
 - `@claude`: Test a project made from AIDDbase, and archive [S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md).
@@ -21,12 +21,10 @@
 > [!WARNING]
 > A person must decide. The work waits for the answer.
 
-- `@alberto`: Can we release S0012, the three profiles, as 1.9.0? It is in `main`, and the release also updates AIDDbase.
-
 ## LAST
 
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: Version 1.8.0 is public, and it filled [AIDDbase](https://github.com/AIDDlabs/AIDDbase) with the 9 templates.
+- `@claude`: Version 1.9.0 has the profiles Lite, Standard, and Full ([S0012](docs/programming/specs/S0012.aiddbase-profiles.spec.md)).
 - `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([FINDINGS](FINDINGS.md)).
