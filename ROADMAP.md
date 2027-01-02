@@ -19,3 +19,4 @@
 > These are ideas, not plans. Add yours in one line.
 
 - Readers see GitHub notes and badges in the site previews as GitHub shows them.
+- People review the significant decisions of an agent, with their alternatives, impact, reversibility, and approval, in the Spec, AGENTS, and STATUS. The verification of the code stays. The templates get no other required document, script, or skill. [Reference](https://github.com/mattpocock/skills/pull/1622).
