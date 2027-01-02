@@ -29,8 +29,10 @@ function marksOf(line) {
 function checkMarks(file) {
   const base = level(catalogDocuments.find(({ directory, name }) => directory + name === file).profile);
   const lines = readFileSync(templates + file, 'utf8').split(/\r?\n/);
+  // In README, only the lines after the fence are a template. The others are the guide of AIDDbase.
+  const start = lines.indexOf('````markdown');
   lines.forEach((line, index) => {
-    if (line.startsWith('<!--')) return;
+    if (index < start || line.startsWith('<!--')) return;
     const found = marksOf(line);
     for (const mark of found) {
       if (!marks.includes(mark)) errors.push(`${templates}${file}:${index + 1}: unknown mark "${mark}"`);
@@ -50,6 +52,14 @@ function checkTemplates() {
   const paths = catalogDocuments.map(({ directory, name }) => directory + name);
   for (const file of found) if (!paths.includes(file)) errors.push(`${templates}${file}: not in the Catalog`);
   for (const path of paths) if (!found.includes(path)) errors.push(`${templates}${path}: no template`);
+}
+
+// The guide of AIDDbase and the README of this project give the same prompt.
+function checkPrompt() {
+  const [prompt, copy] = ['README.md', templates + 'README.md'].map(
+    (file) => readFileSync(file, 'utf8').match(/```text\r?\n(.+)/)?.[1],
+  );
+  if (!prompt || prompt !== copy) errors.push(`${templates}README.md: the prompt is not the same as in README.md`);
 }
 
 // An example has all the documents of its profile that do not wait for content, and none of a higher one.
@@ -72,6 +82,7 @@ function checkExample({ name, example }) {
 }
 
 checkTemplates();
+checkPrompt();
 for (const file of ['AGENTS.md', 'README.md', 'STATUS.md', 'ROADMAP.md']) checkMarks(file);
 profiles.forEach(checkExample);
 

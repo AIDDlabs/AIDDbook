@@ -12,12 +12,10 @@
 
 ### Getting started
 
-**In a new project:** open [AIDDbase](https://github.com/AIDDlabs/AIDDbase), select **Use this template**, and give this prompt to your agent: `Document this project with AIDD. Start with README.md.`
-
-**In an existing project:** give this prompt to your agent. It also works in a new project:
+Open your project with your agent, new or existing, and give it this prompt:
 
 ```text
-Document this project with AIDD. Start with https://raw.githubusercontent.com/AIDDlabs/AIDDbook/main/examples/templates/README.md
+Document this project with AIDD. Follow https://raw.githubusercontent.com/AIDDlabs/AIDDbase/main/README.md
 ```
 
 The agent proposes a profile and shows you a plan. Approve it, and your project has its first documents. Each profile contains the one before it, and is for a project with software or without it:
@@ -28,13 +26,12 @@ The agent proposes a profile and shows you a plan. Approve it, and your project 
 | Standard | Also ROADMAP and `specs/` | [AstroClub](examples/AstroClub/README.md) |
 | Full | Also CHANGELOG, FINDINGS, MANUAL, and `docs/` | [AstroBookings](examples/AstroBookings/README.md) |
 
-> [!TIP]
-> For a fixed template source, use the release tag from the version badge in place of `main`.
+No project yet? Open [AIDDbase](https://github.com/AIDDlabs/AIDDbase), select **Use this template**, and give the same prompt in the new repository.
 
 ### Learn more
 
 - [Read the guide](https://aiddlabs.github.io/AIDDbook/): what each document is for, and [how to make a change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
-- Go to the [templates](examples/templates/README.md).
+- See [what the agent does](examples/templates/README.md) with the prompt, step by step.
 - Is your agent the reader? Give it [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt).
 
 ## Develop it

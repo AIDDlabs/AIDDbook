@@ -26,4 +26,4 @@
 > The last result of each person or agent.
 
 - `@claude`: Version 1.9.1 is public. It is the first release that the cloud completed: GitHub compared the site and added the tags 1.9.0 and 1.9.1. The profiles are from 1.9.0 ([S0012](docs/programming/specs/archive/S0012.aiddbase-profiles.spec.md)).
-- `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections ([FINDINGS](FINDINGS.md)).
+- `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections.

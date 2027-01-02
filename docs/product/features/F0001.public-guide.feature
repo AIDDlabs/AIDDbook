@@ -30,6 +30,21 @@ Feature: Public guide
     Then GitHub offers to create a repository from the template
     And the new repository contains the 9 templates, and no other file
 
+  @SC0045
+  Scenario: Understand AIDDbase without other help
+    Given a reader knows nothing about AIDD
+    When the reader opens the AIDDbase repository on GitHub
+    Then the page tells what AIDDbase is, and gives one prompt for a new or an existing project
+    And it tells what the agent does, and that it changes nothing before the approval
+    And it has no text in braces outside the template of README.md, except one example
+    And it does not tell how to update from an earlier version
+
+  @SC0046
+  Scenario: Adopt AIDD in a project with the instructions of one tool
+    Given a project has a CLAUDE.md, and no AGENTS.md
+    When a user gives the adoption prompt to an agent
+    Then the plan proposes to move the common rules to AGENTS.md, and to import it from CLAUDE.md
+
   @SC0039
   Scenario: Select a profile
     When a reader opens Home
@@ -44,7 +59,7 @@ Feature: Public guide
   Scenario: Adopt a profile
     Given a project has no AIDD documents
     When a user gives the adoption prompt to an agent, and names no profile
-    Then the agent proposes the smallest profile that is sufficient, and waits for the answer
+    Then the agent shows one plan, with the smallest profile that is sufficient and the language, and waits for the answer
     And the project contains only documents of the selected profile
     And AGENTS.md tells the profile
 
