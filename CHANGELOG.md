@@ -2,7 +2,7 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
-## Unreleased
+## 1.10.0 · 2027-01-02
 
 - Understand [AIDDbase](https://github.com/AIDDlabs/AIDDbase) when you open it: its README now tells what it is, how to start, and what each document answers.
 - Start with one prompt in a new or an existing project. The agent shows one plan, with the profile and the language, and changes nothing before you approve it.
