@@ -48,7 +48,9 @@ See complete examples: [Lite](https://github.com/AIDDlabs/AIDDbook/tree/main/exa
 
 Use your agent as always. To continue the work, tell it: `Read STATUS.md, and do the next task.`
 
-You can use these files in any project, also a commercial one, with no notice. Questions or ideas? Go to [AIDDbook](https://github.com/AIDDlabs/AIDDbook), the guide of the method.
+**Did something fail, or can it be better?** [Open an issue](https://github.com/AIDDlabs/AIDDbook/issues/new). One sentence is sufficient, in English or in Spanish. Your agent can write it for you.
+
+You can use these files in any project, also a commercial one, with no notice. To learn the method, go to [AIDDbook](https://github.com/AIDDlabs/AIDDbook).
 
 ## Instructions for the agent
 
@@ -84,6 +86,7 @@ Show one plan in one message, and wait for the approval. Ask only what the files
 - No braces, comments, or marks of the templates stay, except in the two models. All the links work.
 - No document of a higher profile stays, if it came from AIDDbase. Delete also the folder `aiddbase`, if the user added it.
 - Tell the user what you wrote, what you could not find, and the first task of STATUS.
+- If a step was not clear, failed, or can be better, show the user a short issue for https://github.com/AIDDlabs/AIDDbook/issues/new. Open it only if the user approves, and include no data of the project.
 
 ### Change the profile later
 

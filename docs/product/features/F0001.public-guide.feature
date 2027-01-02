@@ -71,6 +71,14 @@ Feature: Public guide
     Then the goal in the note of NEXT is the first goal of ROADMAP.md
     And README.md, AGENTS.md, and STATUS.md keep their names and their content
 
+  @SC0047
+  Scenario: Report a problem or an improvement
+    Given a user or an agent finds a problem, or a possible improvement, in AIDD
+    When the user reads the README of AIDDbase or of AIDDbook
+    Then a link opens a new issue in AIDDbook
+    And an agent opens an issue only if the user approves its text
+    And the issue contains no data of the project of the user
+
   @SC0002
   Scenario: Open an explainer and return home
     Given a reader is on the home page

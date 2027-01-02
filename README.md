@@ -32,6 +32,7 @@ No project yet? Open [AIDDbase](https://github.com/AIDDlabs/AIDDbase), select **
 
 - [Read the guide](https://aiddlabs.github.io/AIDDbook/): what each document is for, and [how to make a change](https://aiddlabs.github.io/AIDDbook/AIDD-Change.html).
 - See [what the agent does](examples/templates/README.md) with the prompt, step by step.
+- Did something fail, or can it be better? [Open an issue](https://github.com/AIDDlabs/AIDDbook/issues/new), in English or in Spanish.
 - Is your agent the reader? Give it [llms.txt](https://aiddlabs.github.io/AIDDbook/llms.txt).
 
 ## Develop it

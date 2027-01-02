@@ -2,6 +2,10 @@
 
 > See what changed for readers of AIDDbook. A goal that is met leaves the [ROADMAP](ROADMAP.md) and comes here.
 
+## Unreleased
+
+- Tell us what fails, or what can be better, with one [issue](https://github.com/AIDDlabs/AIDDbook/issues/new). Your agent can write it, and asks you before it opens it.
+
 ## 1.10.0 · 2027-01-02
 
 - Understand [AIDDbase](https://github.com/AIDDlabs/AIDDbase) when you open it: its README now tells what it is, how to start, and what each document answers.
