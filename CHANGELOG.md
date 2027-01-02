@@ -5,6 +5,7 @@
 ## Unreleased
 
 - Tell us what fails, or what can be better, with one [issue](https://github.com/AIDDlabs/AIDDbook/issues/new). Your agent can write it, and asks you before it opens it.
+- Read how to start in Spanish, in one line of the README of [AIDDbase](https://github.com/AIDDlabs/AIDDbase).
 
 ## 1.10.0 · 2027-01-02
 

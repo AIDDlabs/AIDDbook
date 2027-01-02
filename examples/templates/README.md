@@ -4,6 +4,8 @@
 
 Agents forget your decisions, and you repeat them in each session. With these documents, the agent knows what the project is, what it must not do, and what comes next.
 
+**En español:** copia el prompt de abajo y dáselo a tu agente. Te enseñará un plan, no tocará nada hasta que lo apruebes y escribirá los documentos en tu idioma.
+
 ## Start
 
 Open your project with your agent, new or existing, and give it this prompt:
