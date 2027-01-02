@@ -67,7 +67,7 @@ Show one plan in one message, and wait for the approval. Ask only what the files
 - **Language:** the language of the documents that exist, or the language of the user.
 - **Documents:** for each one of the profile, tell if you add it, complete it, or keep it, and what is missing. Keep the other documents of the project.
 - **Features:** the list that you found in the project. In a new project, ask for the objective, the users, and the first goal.
-- **Instructions of other tools:** a file such as `CLAUDE.md` can hide `AGENTS.md` from its tool. Propose to move its common rules to `AGENTS.md`, and to import it from there, in that case with the line `@AGENTS.md`.
+- **Claude:** if the project has a `CLAUDE.md`, connect it to `AGENTS.md`. If not, do not create it.
 
 ### 3. Write
 

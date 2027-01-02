@@ -40,10 +40,11 @@ Feature: Public guide
     And it does not tell how to update from an earlier version
 
   @SC0046
-  Scenario: Adopt AIDD in a project with the instructions of one tool
+  Scenario: Adopt AIDD in a project that has a CLAUDE.md
     Given a project has a CLAUDE.md, and no AGENTS.md
     When a user gives the adoption prompt to an agent
-    Then the plan proposes to move the common rules to AGENTS.md, and to import it from CLAUDE.md
+    Then the plan connects CLAUDE.md to AGENTS.md
+    And the agent does not create a CLAUDE.md in a project that does not have one
 
   @SC0039
   Scenario: Select a profile

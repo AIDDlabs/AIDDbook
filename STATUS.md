@@ -5,7 +5,7 @@
 ## NEXT
 
 > [!IMPORTANT]
-> We are testing the adoption of version 1.9.1. Do these tasks in order of priority.
+> We are testing the adoption of version 1.10.0. Do these tasks in order of priority.
 
 - `@claude`: Test a project made from AIDDbase, and archive [S0011](docs/programming/specs/S0011.aiddbase-starter.spec.md).
 - `@alberto`: Test the adoption prompt in a project that has code, but no AIDD documents.
@@ -25,5 +25,5 @@
 > [!TIP]
 > The last result of each person or agent.
 
-- `@claude`: Version 1.9.1 is public. It is the first release that the cloud completed: GitHub compared the site and added the tags 1.9.0 and 1.9.1. The profiles are from 1.9.0 ([S0012](docs/programming/specs/archive/S0012.aiddbase-profiles.spec.md)).
+- `@claude`: Version 1.10.0 makes the README of AIDDbase a guide that a visitor can understand, with one prompt for new and existing projects.
 - `@alberto`: Astro-beat, an existing project, adopted AIDD. The agent needed one message with corrections.

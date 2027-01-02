@@ -6,7 +6,7 @@
 
 - Understand [AIDDbase](https://github.com/AIDDlabs/AIDDbase) when you open it: its README now tells what it is, how to start, and what each document answers.
 - Start with one prompt in a new or an existing project. The agent shows one plan, with the profile and the language, and changes nothing before you approve it.
-- Use your documents also if the project has a `CLAUDE.md` or the instructions of a different tool: the plan tells how to connect them to `AGENTS.md`.
+- Keep your `CLAUDE.md`, if you have one: the agent connects it to `AGENTS.md`.
 - **Removed:** the steps to update from earlier versions, the badges, and the legacy documents in the [README template](examples/templates/README.md).
 
 ## 1.9.1 · 2027-01-01
